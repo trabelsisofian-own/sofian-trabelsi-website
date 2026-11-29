@@ -1224,7 +1224,7 @@ function guideCss(css){
 }
 async function loadHajj(){
   const mount = document.getElementById('hajjMount'); if (!mount) return;
-  if (hajjHost){ mount.replaceChildren(hajjHost); return; }
+  if (hajjHost){ mount.replaceChildren(hajjHost); hajjHost.setAttribute('lang', LANG); if (window.__hajjSetLang) window.__hajjSetLang(LANG); return; }
   const msg = mount.querySelector('.hajj-msg');
   try {
     hajjLoading = hajjLoading || (async () => {
@@ -1243,7 +1243,7 @@ async function loadHajj(){
       const l = document.createElement('link'); l.id = 'guideFonts'; l.rel = 'stylesheet';
       l.href = 'https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600&display=swap'; document.head.appendChild(l);
     }
-    const host = document.createElement('div'); host.className = 'hajj-host'; host.setAttribute('dir', 'rtl'); host.setAttribute('lang', 'ar'); host.dataset.noi18n = '1';
+    const host = document.createElement('div'); host.className = 'hajj-host'; host.setAttribute('dir', 'rtl'); host.setAttribute('lang', LANG); host.dataset.noi18n = '1';
     const root = host.attachShadow({mode: 'open'});
     root.innerHTML = `<style>${guideCss(g.css)}</style><div class="gbody">${g.body}</div>`;
     mount.replaceChildren(host);
@@ -1256,7 +1256,7 @@ async function loadHajj(){
       documentElement: de, body: root.querySelector('.gbody')
     };
     window.__hajjDoc = new Proxy(document, { get(t, p){ if (p in over) return over[p]; const v = t[p]; return typeof v === 'function' ? v.bind(t) : v; } });
-    window.__hajjRan = false;
+    window.__hajjRan = false; window.__siteLang = LANG;
     const sc = document.createElement('script');
     sc.textContent = '(function(document){\n' + g.code + '\n;window.__hajjRan = true;})(window.__hajjDoc);';
     document.body.appendChild(sc); sc.remove();
