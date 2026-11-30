@@ -1386,7 +1386,7 @@ function gcCount(){
   const path = gcPath(); if (path === gcLast) return; gcLast = path;
   try { window.goatcounter.count({path, title: document.title}); } catch {}
 }
-function visitsFmt(n){ return n.toLocaleString(LANG === 'ar' ? 'ar-EG' : LANG === 'de' ? 'de-DE' : 'en-US'); }
+function visitsFmt(n){ return n.toLocaleString(LANG === 'de' ? 'de-DE' : 'en-US'); }  /* Western digits (0–9) in every language */
 function visitsHtml(){ return `<span class="visits"${gcTotal == null ? ' hidden' : ''}><span>عدد الزوار</span> <b>${gcTotal == null ? '' : visitsFmt(gcTotal)}</b></span>`; }
 if (GC_CODE){
   const sc = document.createElement('script'); sc.async = true; sc.src = 'https://gc.zgo.at/count.js';
