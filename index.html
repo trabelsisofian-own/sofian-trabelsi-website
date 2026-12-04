@@ -1199,8 +1199,7 @@ function homeHtml(){
         <h1>${esc(p.name)}</h1>
         <blockquote>${nl(p.statement)}</blockquote>
         <div class="actions">
-          <a class="btn gold" href="#courses" data-go="courses">تصفّح الدورات</a>
-          <button type="button" class="btn on-band" data-register="">اشترك في دورة</button>
+          <a class="btn gold" href="#mawadda" data-go="mawadda">ادخل منصة مودة</a>
           <span class="ctl"><button type="button" class="icon-btn" data-profile>تعديل البيانات الشخصية</button></span>
         </div>
       </div>
@@ -1217,11 +1216,7 @@ function homeHtml(){
     <p class="about-lead" style="margin-bottom:0">${nl(p.about)}</p>${moreBtn('about')}
   </div></section>
 
-  <section class="block alt" id="sec-courses"><div class="wrap">
-    ${head('courses',PAGES.courses.t,PAGES.courses.s,'courses')}${coursesHtml(1)}${moreRow('courses', state.courses[0]?.id)}
-  </div></section>
-
-  <section class="block" id="sec-session"><div class="wrap">
+  <section class="block alt" id="sec-session"><div class="wrap">
     <div class="session-card">
       <div><h2>مودة للاستشارات الأسرية</h2><div class="flourish">${RUB}${RUB}</div>
         <p>من التعارف إلى الخطوبة والزواج وتربية الأبناء: مكتبة مشكلات وحلول عملية، واختبار «اعرف نفسك»، واستشارة أسرية.</p></div>
@@ -1229,7 +1224,6 @@ function homeHtml(){
     </div>
   </div></section>
 
-  ${stepsBand()}
 
   ${langBooks().length ? `<section class="block" id="sec-books"><div class="wrap">
     ${head('books',PAGES.books.t,PAGES.books.s,'books')}${booksHtml(1)}${moreRow('books', langBooks()[0]?.id)}
@@ -1455,6 +1449,7 @@ function itemPageHtml({kind, i, x}){
     ${contactHtml()}`;
 }
 function route(token, opts={}){
+  if (token==='courses' || token==='join') token = 'mawadda';
   if (isGuideToken(token) && (view === 'hajj' || token !== '')){ if (view !== 'hajj'){ view = 'hajj'; render(); } else if (typeof gcCount === 'function') gcCount(); return; }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (PAGES[token] || progById(token) || findItem(token) || token==='hajj' || token==='session' || token==='mawadda'){
