@@ -371,7 +371,7 @@
       <p class="mw-aud">${esc(c.audience)}</p>
       <p>${esc(c.pitch)}</p>
       <h4>ماذا ستتعلم؟</h4>${li(c.outcomes)}
-      <div class="mw-badges"><span>${c.modules.length} وحدات</span><span>${c.workshops.length} ورش عمل</span><span>كتاب خاص</span></div>
+      <div class="mw-badges"><span>${c.modules.length} وحدات</span><span>${c.workshops_n || c.workshops.length} ورش عمل</span><span>كتاب خاص</span></div>
       <details class="mw-det"><summary>تفاصيل الدورة</summary>
         <h4>الوحدات</h4><ol>${c.modules.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
         <h4>ورش العمل</h4>${li(c.workshops)}
@@ -464,8 +464,12 @@
         <div><button type="button" class="btn small" data-v="print">طباعة</button> <button type="button" class="btn small" data-v="close">إغلاق</button></div></header>
       ${d.intro ? `<p class="mw-v-intro">${esc(d.intro)}</p>` : ''}
       <div class="mw-v-tabs" role="tablist">${tabs.map((t, i) => `<button type="button" role="tab" data-tab="${t[0]}" aria-selected="${i === 0}">${t[1]}</button>`).join('')}</div>
-      ${tabs.map((t, i) => `<div class="mw-v-pane" data-pane="${t[0]}"${i ? ' hidden' : ''}>${t[2].map(x => `<article><h3>${esc(x.title)}</h3><div>${x.html}</div></article>`).join('')}</div>`).join('')}
+      ${tabs.map((t, i) => `<div class="mw-v-pane" data-pane="${t[0]}"${i ? ' hidden' : ''}>${t[2].map(x => `<article><h3>${esc(x.title)}</h3>${x.pdf ? '<p><a class="btn gold small" data-pdf download="book.pdf">تحميل الكتاب (PDF)</a></p>' : ''}<div>${x.html || ''}</div></article>`).join('')}</div>`).join('')}
     </div>`;
+    if (d.book && d.book.pdf) {
+      const bytes = unb64(d.book.pdf), url = URL.createObjectURL(new Blob([bytes], {type: 'application/pdf'}));
+      $$('[data-pdf]', v).forEach(a => { a.href = url; a.download = (d.book.title || 'book') + '.pdf'; });
+    }
     document.body.appendChild(v); document.body.style.overflow = 'hidden';
     const close = () => { v.remove(); document.body.style.overflow = ''; };
     v.addEventListener('click', e => {
