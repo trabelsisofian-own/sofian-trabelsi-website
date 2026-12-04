@@ -112,6 +112,18 @@
     ['تحليل نمط الشخصية', 'جلسة لفهم أسلوبك وأسلوب شريكك وكيف تتكاملان.', 'تحليل نمط الشخصية'],
     ['الأبوة الجديدة', 'لمن ينتظر طفلًا أو رُزق به حديثًا: الأدوار والإنهاك وحماية العلاقة.', 'الحمل والإنجاب']
   ];
+  const FAQ = [
+    ['هل الدورات فيديو أم نصية؟', 'الدورات نصية: لكل دورة وحدات مكتوبة وورش عمل تطبيقية وكتاب خاص بها، تقرؤها وتنفذها بالوقت الذي يناسبك.'],
+    ['كيف أشترك وكيف أفتح الدورة؟', 'اضغط «اشترك في الدورة» وأرسل طلبك عبر واتساب أو البريد. بعد تأكيد الاشتراك يصلك رمز دخول خاص بك، تكتبه في «لدي رمز الدخول» فتُفتح الدورة.'],
+    ['هل أستطيع تجربة الدورة قبل الاشتراك؟', 'نعم. في كل دورة وحدة مجانية تقرؤها فورًا بزر «جرّب وحدة مجانية»، لتعرف أسلوب الدورة قبل أن تشترك.'],
+    ['كم أحتاج من الوقت؟', 'يُنصح بوحدة في الأسبوع وتنفيذ ورشتها مع الشريك أو وحدك، فتُنجَز الدورة في أسابيع قليلة. لا يوجد موعد محدد، وتمضي بحسب وقتك.'],
+    ['هل يناسبني إن كنت وحدي دون شريك؟', 'نعم، خاصة دورتا «التهيئة للزواج» و«الخطوبة الواعية»، وفي كل ورشة نسخة للفرد. أما دورات الأزواج فالأفضل أن تُنفَّذ ورشها مع الشريك.'],
+    ['هل تغني المنصة عن العلاج النفسي أو الاستشارة؟', 'لا. المنصة تثقيفية وتدريبية ولا تقدّم علاجًا ولا تشخيصًا ولا أحكامًا شرعية أو قانونية. إن كان في أسرتك عنف أو خطر أو أفكار بإيذاء النفس فاطلب مساعدة مختص أو الطوارئ فورًا.'],
+    ['هل الاستشارة الأسرية عن بُعد أم حضورية؟', 'يُتفق على شكل الجلسة وموعدها عند التواصل. أرسل طلبك من «احجز استشارة» واذكر موضوعك.'],
+    ['كيف أدفع وما سياسة الاسترداد؟', 'تُحدَّد طريقة الدفع وشروط الاشتراك عند تأكيد طلبك، قبل أي دفع. اسأل عمّا يهمك وقت التواصل.'],
+    ['هل بياناتي محفوظة؟', 'لا يخزّن الموقع بيانات طلبك؛ تُرسَل رسالتك عبر واتساب أو بريدك فقط عند ضغطك «إرسال». التفاصيل في صفحة الخصوصية.'],
+    ['هل المحتوى متاح بالألمانية أو الإنجليزية؟', 'حاليًا بالعربية فقط، وستُضاف ترجمات لاحقًا.']
+  ];
   let COURSES = [];
   const COURSES_N = 9;
   const KEYPREFIX = 'mw-code-';
@@ -171,6 +183,7 @@
         <button type="button" data-mw-go="mw-problems">مكتبة المشكلات</button>
         <button type="button" data-mw-go="mw-quiz">اعرف نفسك</button>
         <button type="button" data-mw-go="mw-advisor">للمستشار الأسري</button>
+        <button type="button" data-mw-go="mw-faq">أسئلة شائعة</button>
       </div></nav>
 
 
@@ -273,6 +286,13 @@
         <div class="sec-head"><div><h2>للمستشار الأسري</h2><div class="flourish">${rub()}${rub()}</div>
           <p>إطار عملي لمن يعمل في الاستشارة الأسرية أو يتدرب عليها: مراحل الجلسة، والمهارات، وأخلاقيات المهنة، ومتى تُحيل.</p></div></div>
         <div id="mwAdvisor"><p class="mw-loading">جارٍ التحميل…</p></div>
+      </div></section>
+
+      <section class="block" id="mw-faq"><div class="wrap">
+        <div class="sec-head"><div><h2>أسئلة شائعة</h2><div class="flourish">${rub()}${rub()}</div></div></div>
+        <div class="mw-faq">
+          ${FAQ.map(f => `<details class="mw-acc"><summary>${esc(f[0])}</summary><div class="mw-acc-b"><p>${esc(f[1])}</p></div></details>`).join('')}
+        </div>
       </div></section>
 
       <section class="block alt" id="mw-help"><div class="wrap">
@@ -379,6 +399,7 @@
         <h4>الكتاب المرافق</h4><p>${esc(c.book.title)}</p></details>
       <div class="mw-course-actions">
         <button type="button" class="btn gold small" data-mw-join="${c.id}">اشترك في الدورة</button>
+        <button type="button" class="btn small" data-mw-sample="${c.id}">جرّب وحدة مجانية</button>
         <button type="button" class="btn small" data-mw-unlock="${c.id}"><span aria-hidden="true">🔒</span> لدي رمز الدخول</button>
       </div></article>`;
   }
@@ -456,6 +477,12 @@
       });
   }
 
+  function openSample(cid) {
+    fetch(base + 'samples/' + cid + '.json').then(r => { if (!r.ok) throw 0; return r.json(); })
+      .then(d => { d.sample = true; showViewer(COURSES.find(x => x.id === cid), d); })
+      .catch(() => toast('تعذّر تحميل الوحدة المجانية الآن.'));
+  }
+
   function showViewer(c, d) {
     const old = document.getElementById('mwViewer'); if (old) old.remove();
     const tabs = [['lessons', 'الدروس', d.lessons], ['workshops', 'ورش العمل', d.workshops], ['book', 'الكتاب', d.book ? [d.book] : []]].filter(t => t[2] && t[2].length);
@@ -464,6 +491,7 @@
     v.innerHTML = `<div class="mw-v-box"><header><div><small>دورة</small><h2>${esc(c ? c.title : '')}</h2></div>
         <div><button type="button" class="btn small" data-v="print">طباعة</button> <button type="button" class="btn small" data-v="close">إغلاق</button></div></header>
       ${d.intro ? `<p class="mw-v-intro">${esc(d.intro)}</p>` : ''}
+      ${d.sample ? '<div class="mw-v-sample"><span>هذه وحدة مجانية من الدورة. باقي الوحدات وورش العمل والكتاب لمشتركي الدورة.</span> <button type="button" class="btn gold small" data-v="join">اشترك في الدورة</button></div>' : ''}
       <div class="mw-v-tabs" role="tablist">${tabs.map((t, i) => `<button type="button" role="tab" data-tab="${t[0]}" aria-selected="${i === 0}">${t[1]}</button>`).join('')}</div>
       ${tabs.map((t, i) => `<div class="mw-v-pane" data-pane="${t[0]}"${i ? ' hidden' : ''}>${t[2].map(x => `<article><h3>${esc(x.title)}</h3>${x.pdf ? '<p><a class="btn gold small" data-pdf download="book.pdf">تحميل الكتاب (PDF)</a></p>' : ''}<div>${x.html || ''}</div></article>`).join('')}</div>`).join('')}
     </div>`;
@@ -477,7 +505,7 @@
       const t = e.target.closest('[data-tab]');
       if (t) { $$('[data-tab]', v).forEach(b => b.setAttribute('aria-selected', String(b === t))); $$('[data-pane]', v).forEach(p => p.hidden = p.dataset.pane !== t.dataset.tab); return; }
       const a = e.target.closest('[data-v]'); if (!a) return;
-      if (a.dataset.v === 'close') close(); else window.print();
+      if (a.dataset.v === 'close') close(); else if (a.dataset.v === 'join') { close(); openJoin(c.id); } else window.print();
     });
     document.addEventListener('keydown', function k(e) { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', k); } });
   }
@@ -578,6 +606,7 @@
 
     root.addEventListener('click', e => {
       const jn = e.target.closest('[data-mw-join]'); if (jn) { openJoin(jn.dataset.mwJoin); return; }
+      const sm = e.target.closest('[data-mw-sample]'); if (sm) { openSample(sm.dataset.mwSample); return; }
       const un = e.target.closest('[data-mw-unlock]'); if (un) { openUnlock(un.dataset.mwUnlock, true); return; }
       const go = e.target.closest('[data-mw-go]'); if (go) { scrollToId(go.dataset.mwGo, root); return; }
       const st = e.target.closest('[data-mw-stage]'); if (st) { flt.stage = st.dataset.mwStage; flt.q = ''; const s = $('#mwSearch', root); if (s) s.value = ''; renderList(root); scrollToId('mw-problems', root); return; }

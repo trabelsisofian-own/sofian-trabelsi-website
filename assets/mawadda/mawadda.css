@@ -132,3 +132,6 @@
 @media print{body>*:not(#mwViewer){display:none!important}.mw-viewer{position:static;background:none;padding:0}.mw-v-box header .btn,.mw-v-tabs{display:none}.mw-v-pane[hidden]{display:block!important}}
 .mw-course .mw-tag{align-self:flex-start}
 .mw-price{margin:0 0 4px!important;color:var(--ink)!important}.mw-price strong{font-family:var(--kufi);font-size:24px;color:var(--accent)}.mw-price small{color:var(--muted);font-size:13px}
+.mw-faq{max-width:820px;margin:0 auto}
+.mw-faq .mw-acc-b p{margin:0;line-height:2}
+.mw-v-sample{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--accent-soft);border:1px solid var(--gold);border-radius:10px;padding:12px 16px;margin:12px 0;line-height:1.8}
