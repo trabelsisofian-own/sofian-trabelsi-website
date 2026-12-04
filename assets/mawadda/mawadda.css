@@ -131,3 +131,4 @@
 .mw-v-pane h3{font-family:var(--kufi);color:var(--accent);font-size:20px}
 @media print{body>*:not(#mwViewer){display:none!important}.mw-viewer{position:static;background:none;padding:0}.mw-v-box header .btn,.mw-v-tabs{display:none}.mw-v-pane[hidden]{display:block!important}}
 .mw-course .mw-tag{align-self:flex-start}
+.mw-price{margin:0 0 4px!important;color:var(--ink)!important}.mw-price strong{font-family:var(--kufi);font-size:24px;color:var(--accent)}.mw-price small{color:var(--muted);font-size:13px}

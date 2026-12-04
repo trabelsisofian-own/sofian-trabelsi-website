@@ -372,6 +372,7 @@
       <p>${esc(c.pitch)}</p>
       <h4>ماذا ستتعلم؟</h4>${li(c.outcomes)}
       <div class="mw-badges"><span>${c.modules.length} وحدات</span><span>${c.workshops_n || c.workshops.length} ورش عمل</span><span>كتاب خاص</span></div>
+      ${c.price ? `<p class="mw-price"><strong>${c.price} €</strong> <small>شاملة الكتاب والورش</small></p>` : ''}
       <details class="mw-det"><summary>تفاصيل الدورة</summary>
         <h4>الوحدات</h4><ol>${c.modules.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
         <h4>ورش العمل</h4>${li(c.workshops)}
