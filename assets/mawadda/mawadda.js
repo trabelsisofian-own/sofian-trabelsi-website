@@ -104,6 +104,18 @@
   };
   const pairKey = (a, b) => STYLE_KEYS.indexOf(a) <= STYLE_KEYS.indexOf(b) ? a + '+' + b : b + '+' + a;
 
+  const SERVICES = [
+    ['استشارة ما قبل الزواج', 'جلسة للمقبلين على الزواج: المعايير، والتوقعات، وأسئلة لا بد أن تُطرح.', 'جلسة ما قبل الزواج'],
+    ['استشارة الأزواج', 'للأزواج الذين يريدون تحسين التواصل أو الخروج من دائرة الخلاف المتكرر.', 'الحياة الزوجية'],
+    ['استشارة تربوية', 'للآباء والأمهات: العناد، الشاشات، المراهقة، والتربية في المهجر.', 'تربية الأطفال'],
+    ['استشارة فردية في قرار الارتباط', 'لمن يحتار في اختيار الشريك أو إتمام الخطوبة.', 'التعارف واختيار الشريك'],
+    ['تحليل نمط الشخصية', 'جلسة لفهم أسلوبك وأسلوب شريكك وكيف تتكاملان.', 'تحليل نمط الشخصية'],
+    ['الأبوة الجديدة', 'لمن ينتظر طفلًا أو رُزق به حديثًا: الأدوار والإنهاك وحماية العلاقة.', 'الحمل والإنجاب']
+  ];
+  let COURSES = [];
+  const COURSES_N = 9;
+  const KEYPREFIX = 'mw-code-';
+
   /* ---------- state ---------- */
   let LIB = null, ADV = null, loading = null, loadError = false;
   const flt = {stage: 'all', q: ''};
@@ -114,8 +126,9 @@
     if (loading) return loading;
     loading = Promise.all([
       fetch(base + 'problems.json').then(r => { if (!r.ok) throw 0; return r.json(); }),
-      fetch(base + 'advisor.json').then(r => { if (!r.ok) throw 0; return r.json(); }).catch(() => null)
-    ]).then(([p, a]) => { LIB = p; ADV = a; loadError = false; })
+      fetch(base + 'advisor.json').then(r => { if (!r.ok) throw 0; return r.json(); }).catch(() => null),
+      fetch(base + 'courses.json').then(r => r.ok ? r.json() : []).catch(() => [])
+    ]).then(([p, a, c]) => { LIB = p; ADV = a; COURSES = c; loadError = false; })
       .catch(() => { loadError = true; loading = null; });
     return loading;
   }
@@ -138,25 +151,67 @@
           <nav class="crumbs" aria-label="مسار الصفحة"><a href="#top" data-go="top">الرئيسية</a>${rub()}<span aria-current="page">مودة</span></nav>
           <h1>مودة للاستشارات الأسرية</h1>
           <div class="flourish">${rub()}${rub()}</div>
-          <p class="page-intro">من التعارف إلى الخطوبة والزواج والإنجاب وتربية الأبناء: رفيقك في بناء بيت مستقر وسعيد.</p>
+          <p class="page-intro">منصة متكاملة لبناء الأسرة السعيدة: استشارات أسرية، ودورات تدريبية مع ورش عمل وكتاب خاص بكل دورة، ومكتبة حلول مجانية.</p>
           <div class="mw-hero-actions">
-            <button type="button" class="btn gold" data-mw-go="mw-quiz">اعرف نمطك</button>
-            <button type="button" class="btn on-band" data-mw-go="mw-problems">تصفّح المشكلات</button>
-            <button type="button" class="btn on-band" data-session>اطلب استشارة</button>
+            <button type="button" class="btn gold" data-mw-go="mw-courses">استعرض الدورات</button>
+            <button type="button" class="btn on-band" data-session>احجز استشارة</button>
+            <button type="button" class="btn on-band" data-mw-go="mw-quiz">اعرف نمطك مجانًا</button>
           </div>
+          <ul class="mw-trust">
+            <li>جلسات فردية وللزوجين</li><li>${COURSES_N} دورات تدريبية</li><li>ورش عمل وكتاب لكل دورة</li><li>مكتبة وأدوات مجانية</li>
+          </ul>
         </div>
       </section>
       ${note}
       <nav class="mw-subnav" aria-label="أقسام المنصة"><div class="wrap">
+        <button type="button" data-mw-go="mw-for">لمن مودة؟</button>
+        <button type="button" data-mw-go="mw-services">الاستشارات</button>
+        <button type="button" data-mw-go="mw-courses">الدورات</button>
         <button type="button" data-mw-go="mw-stages">رحلة الأسرة</button>
         <button type="button" data-mw-go="mw-problems">مكتبة المشكلات</button>
         <button type="button" data-mw-go="mw-quiz">اعرف نفسك</button>
-        <button type="button" data-mw-go="mw-learn">الدورات والكتب</button>
         <button type="button" data-mw-go="mw-advisor">للمستشار الأسري</button>
       </div></nav>
 
-      <section class="block" id="mw-stages"><div class="wrap">
-        <div class="sec-head"><div><h2>رحلة الأسرة</h2><div class="flourish">${rub()}${rub()}</div>
+
+      <section class="block" id="mw-for"><div class="wrap">
+        <div class="sec-head"><div><h2>لمن مودة؟</h2><div class="flourish">${rub()}${rub()}</div>
+          <p>لكل مرحلة من مراحل الأسرة طريق واضح، ولكل سؤال جهة تجيب عنه.</p></div></div>
+        <div class="mw-cards mw-for">
+          <div class="mw-card"><h3>المقبلون على الزواج</h3><p>اعرف نفسك، وحدّد معاييرك، وتعلّم كيف تختار بوعي.</p></div>
+          <div class="mw-card"><h3>المخطوبون</h3><p>اتفقا على التوقعات والحدود قبل العقد، لا بعده.</p></div>
+          <div class="mw-card"><h3>الأزواج</h3><p>تواصل أفضل، وخلاف أهدأ، ومودة تتجدد.</p></div>
+          <div class="mw-card"><h3>الآباء والأمهات</h3><p>من الحمل إلى المراهقة: تربية بحزم ودفء، في الوطن وفي المهجر.</p></div>
+          <div class="mw-card"><h3>المستشارون والمدربون</h3><p>إطار مهني وأخلاقي وأدوات تدريب عملية.</p></div>
+        </div>
+      </div></section>
+
+      <section class="block alt" id="mw-services"><div class="wrap">
+        <div class="sec-head"><div><h2>الاستشارات الأسرية</h2><div class="flourish">${rub()}${rub()}</div>
+          <p>جلسات فردية أو للزوجين، يُتفق على شكلها وموعدها عند التواصل. يُرسَل الطلب عبر واتساب أو البريد.</p></div></div>
+        <div class="mw-cards">
+          ${SERVICES.map(v => `<div class="mw-card"><h3>${esc(v[0])}</h3><p>${esc(v[1])}</p>
+            <button type="button" class="btn small" data-session data-topic="${esc(v[2])}">اطلب هذه الاستشارة</button></div>`).join('')}
+        </div>
+      </div></section>
+
+      <section class="block" id="mw-courses"><div class="wrap">
+        <div class="sec-head"><div><h2>الدورات التدريبية</h2><div class="flourish">${rub()}${rub()}</div>
+          <p>لكل دورة وحدات تدريبية، وورش عمل تطبيقية، وكتاب خاص بها. المحتوى مغلق ولا يُفتح إلا للمشتركين برمز الدخول.</p></div></div>
+        <div class="mw-courses" id="mwCourses"><p class="mw-loading">جارٍ التحميل…</p></div>
+        <div class="mw-how">
+          <h3>كيف تعمل الدورات؟</h3>
+          <ol>
+            <li><strong>اشترك</strong> في الدورة التي تناسبك بإرسال طلبك.</li>
+            <li><strong>استلم رمز الدخول</strong> الخاص بك بعد تأكيد الاشتراك.</li>
+            <li><strong>افتح الدورة</strong> بالرمز: دروسها وورش عملها وكتابها.</li>
+          </ol>
+          <button type="button" class="btn small" data-mw-unlock="">لدي رمز دخول</button>
+        </div>
+      </div></section>
+
+      <section class="block alt" id="mw-stages"><div class="wrap">
+        <div class="sec-head"><div><h2>رحلة الأسرة (مجانًا)</h2><div class="flourish">${rub()}${rub()}</div>
           <p>خمس مراحل تمرّ بها كل أسرة، ولكل مرحلة تحدياتها وأدواتها. اختر مرحلتك لتصل إلى مشكلاتها وحلولها.</p></div></div>
         <div class="mw-stages">
           ${STAGES.map((s, i) => `<button type="button" class="mw-stage" data-mw-stage="${s.id}">
@@ -167,7 +222,7 @@
         </div>
       </div></section>
 
-      <section class="block alt" id="mw-problems"><div class="wrap">
+      <section class="block" id="mw-problems"><div class="wrap">
         <div class="sec-head"><div><h2>مكتبة المشكلات الأسرية</h2><div class="flourish">${rub()}${rub()}</div>
           <p>لكل مشكلة: كيف تظهر، وما أسبابها، وخطوات عملية للحل، وما يجب تجنّبه، ومتى تطلب مختصًا.</p></div></div>
         <div class="mw-tools">
@@ -213,11 +268,6 @@
         </div>
       </div></section>
 
-      <section class="block alt" id="mw-learn"><div class="wrap">
-        <div class="sec-head"><div><h2>الدورات والكتب التدريبية</h2><div class="flourish">${rub()}${rub()}</div>
-          <p>مواد تدريبية تعمّق ما تقرؤه هنا، وستُضاف إلى المنصة دورات وكتب جديدة تباعًا.</p></div></div>
-        <div class="mw-cards" id="mwLearn"></div>
-      </div></section>
 
       <section class="block" id="mw-advisor"><div class="wrap">
         <div class="sec-head"><div><h2>للمستشار الأسري</h2><div class="flourish">${rub()}${rub()}</div>
@@ -312,19 +362,119 @@
       ${(ADV.mistakes || []).length ? acc('أخطاء شائعة للمستشار المبتدئ', list(ADV.mistakes)) : ''}`;
   }
 
-  /* ---------- courses and books (from the site's own data) ---------- */
+  /* ---------- courses ---------- */
+  const li = a => '<ul>' + a.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>';
+  function courseCard(c) {
+    return `<article class="mw-course" id="mwc-${c.id}">
+      <span class="mw-tag">${esc(stageName(c.stage) || 'للمستشارين')}</span>
+      <h3>${esc(c.title)}</h3>
+      <p class="mw-aud">${esc(c.audience)}</p>
+      <p>${esc(c.pitch)}</p>
+      <h4>ماذا ستتعلم؟</h4>${li(c.outcomes)}
+      <div class="mw-badges"><span>${c.modules.length} وحدات</span><span>${c.workshops.length} ورش عمل</span><span>كتاب خاص</span></div>
+      <details class="mw-det"><summary>تفاصيل الدورة</summary>
+        <h4>الوحدات</h4><ol>${c.modules.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+        <h4>ورش العمل</h4>${li(c.workshops)}
+        <h4>الكتاب المرافق</h4><p>${esc(c.book.title)}</p></details>
+      <div class="mw-course-actions">
+        <button type="button" class="btn gold small" data-mw-join="${c.id}">اشترك في الدورة</button>
+        <button type="button" class="btn small" data-mw-unlock="${c.id}"><span aria-hidden="true">🔒</span> لدي رمز الدخول</button>
+      </div></article>`;
+  }
   function renderLearn(root) {
-    const box = $('#mwLearn', root);
-    if (!box || typeof state === 'undefined') return;
-    const fam = /زوج|أسر|اسر|بيت|مودة/;
-    const cut = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '…' : s; };
-    const courses = (state.courses || []).filter(c => fam.test((c.title || '') + ' ' + (c.desc || '').slice(0, 80)));
-    const books = (state.books || []).filter(b => b.id === 'bk-zawaj');
-    const card = (kind, id, title, desc) => `<a class="mw-card" href="#${esc(id)}" data-go="${esc(id)}"><span class="mw-kind">${kind}</span><h3>${esc(title)}</h3><p>${esc(cut(desc, 130))}</p><span class="mw-go">التفاصيل</span></a>`;
-    box.innerHTML =
-      courses.map(c => card('دورة تدريبية', c.id, c.title, c.desc)).join('') +
-      books.map(b => card('كتاب تدريبي', b.id, (b.title || '').split('—')[0].trim(), b.desc)).join('') +
-      `<button type="button" class="mw-card mw-card-btn" data-mw-go="mw-quiz"><span class="mw-kind">أداة تفاعلية</span><h3>اختبار «اعرف نفسك»</h3><p>اكتشف أسلوبك في التعامل في ثلاث دقائق، وتعرّف على ما يناسبك وما يحتاجه شريكك.</p><span class="mw-go">ابدأ الآن</span></button>`;
+    const box = $('#mwCourses', root);
+    if (!box) return;
+    box.innerHTML = COURSES.length ? COURSES.map(courseCard).join('') : '<p class="mw-loading">تعذّر تحميل الدورات الآن.</p>';
+  }
+
+  function sendRequest(title, lines, msgAr, mailSubject, how) {
+    const c = state.contact, t = lines.join('\n');
+    const msg = msgAr + '\n' + t;
+    const url = how === 'mail' ? `mailto:${c.email}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(msg)}`
+      : `https://wa.me/${String(c.whatsapp).replace(/\D/g, '')}?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank', 'noopener');
+  }
+
+  function openJoin(cid) {
+    const c = state.contact;
+    const btns = (c.whatsapp ? '<button class="btn" value="wa">إرسال عبر واتساب</button>' : '') + (c.email ? '<button class="btn ghost" value="mail">إرسال بالبريد</button>' : '');
+    openDialog('الاشتراك في دورة', 'يُرسَل طلبك مباشرة، وبعد تأكيد الاشتراك يصلك رمز الدخول الخاص بك.',
+      `<label class="field"><span>الدورة *</span><select name="course">${COURSES.map(x => `<option value="${x.id}"${x.id === cid ? ' selected' : ''}>${esc(x.title)}</option>`).join('')}</select></label>
+       <label class="field"><span>الاسم الكامل *</span><input name="name" autocomplete="name"></label>
+       <label class="field"><span>رقم الهاتف *</span><input name="phone" type="tel" dir="ltr" autocomplete="tel"></label>
+       <label class="field"><span>المدينة والبلد</span><input name="city"></label>
+       <label class="field"><span>ملاحظات</span><textarea name="notes" style="min-height:70px"></textarea></label>`,
+      btns, (how, fd) => {
+        const name = (fd.get('name') || '').trim(), phone = (fd.get('phone') || '').trim();
+        if (!name || !phone) { form.querySelector('#dlgErr').textContent = 'أدخل اسمك ورقم هاتفك لإرسال الطلب.'; return; }
+        const co = COURSES.find(x => x.id === fd.get('course')) || {};
+        sendRequest('', [`الدورة: ${co.title || ''}`, `الاسم: ${name}`, `الهاتف: ${phone}`, fd.get('city') ? `المدينة: ${fd.get('city')}` : '', fd.get('notes') ? `ملاحظات: ${fd.get('notes')}` : ''].filter(Boolean),
+          'السلام عليكم، أرغب في الاشتراك في دورة.', 'الاشتراك في دورة: ' + (co.title || ''), how);
+        dlg.close(); toast('فُتحت رسالة طلبك، اضغط «إرسال» لإتمامه.');
+      });
+  }
+
+  /* ---------- locked course: decrypt in the browser with the subscriber's code ---------- */
+  const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  async function decryptCourse(cid, code) {
+    if (!window.crypto || !crypto.subtle) throw new Error('nocrypto');
+    const r = await fetch(base + 'locked/' + cid + '.json');
+    if (!r.ok) throw new Error('nofile');
+    const d = await r.json();
+    const norm2 = String(code).replace(/[\s-]+/g, '').toUpperCase();
+    const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(norm2), 'PBKDF2', false, ['deriveKey']);
+    for (const w of d.wraps) {
+      try {
+        const wk = await crypto.subtle.deriveKey({name: 'PBKDF2', salt: unb64(w.salt), iterations: d.iter, hash: 'SHA-256'}, km, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
+        const raw = await crypto.subtle.decrypt({name: 'AES-GCM', iv: unb64(w.iv)}, wk, unb64(w.ct));
+        const ck = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+        const pt = await crypto.subtle.decrypt({name: 'AES-GCM', iv: unb64(d.iv)}, ck, unb64(d.ct));
+        return JSON.parse(new TextDecoder().decode(pt));
+      } catch (e) { /* try next */ }
+    }
+    throw new Error('badcode');
+  }
+
+  function openUnlock(cid, auto) {
+    const saved = (() => { try { return cid ? localStorage.getItem(KEYPREFIX + cid) || '' : ''; } catch (e) { return ''; } })();
+    const run = async (id, code) => {
+      const data = await decryptCourse(id, code);
+      try { localStorage.setItem(KEYPREFIX + id, code); } catch (e) {}
+      showViewer(COURSES.find(x => x.id === id), data);
+    };
+    if (auto && saved) { run(cid, saved).catch(() => openUnlock(cid, false)); return; }
+    openDialog('فتح الدورة', 'أدخل رمز الدخول الذي وصلك بعد الاشتراك.',
+      `<label class="field"><span>الدورة *</span><select name="course">${COURSES.map(x => `<option value="${x.id}"${x.id === cid ? ' selected' : ''}>${esc(x.title)}</option>`).join('')}</select></label>
+       <label class="field"><span>رمز الدخول *</span><input name="code" dir="ltr" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX" value="${esc(saved)}"></label>`,
+      '<button class="btn gold" value="open">فتح</button>', async (how, fd) => {
+        const code = (fd.get('code') || '').trim(), err = form.querySelector('#dlgErr');
+        if (!code) { err.textContent = 'أدخل رمز الدخول.'; return; }
+        err.textContent = 'جارٍ التحقق…';
+        try { await run(fd.get('course'), code); dlg.close(); }
+        catch (e) { err.textContent = e.message === 'nocrypto' ? 'يتطلب فتح الدورة اتصالًا آمنًا (https).' : e.message === 'nofile' ? 'لم يُنشر محتوى هذه الدورة بعد. سنخبرك عند فتحها.' : 'الرمز غير صحيح. تحقق منه أو تواصل معنا.'; }
+      });
+  }
+
+  function showViewer(c, d) {
+    const old = document.getElementById('mwViewer'); if (old) old.remove();
+    const tabs = [['lessons', 'الدروس', d.lessons], ['workshops', 'ورش العمل', d.workshops], ['book', 'الكتاب', d.book ? [d.book] : []]].filter(t => t[2] && t[2].length);
+    const v = document.createElement('div');
+    v.id = 'mwViewer'; v.className = 'mw-viewer'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true'); v.dir = 'rtl'; v.lang = 'ar'; v.dataset.noi18n = '1';
+    v.innerHTML = `<div class="mw-v-box"><header><div><small>دورة</small><h2>${esc(c ? c.title : '')}</h2></div>
+        <div><button type="button" class="btn small" data-v="print">طباعة</button> <button type="button" class="btn small" data-v="close">إغلاق</button></div></header>
+      ${d.intro ? `<p class="mw-v-intro">${esc(d.intro)}</p>` : ''}
+      <div class="mw-v-tabs" role="tablist">${tabs.map((t, i) => `<button type="button" role="tab" data-tab="${t[0]}" aria-selected="${i === 0}">${t[1]}</button>`).join('')}</div>
+      ${tabs.map((t, i) => `<div class="mw-v-pane" data-pane="${t[0]}"${i ? ' hidden' : ''}>${t[2].map(x => `<article><h3>${esc(x.title)}</h3><div>${x.html}</div></article>`).join('')}</div>`).join('')}
+    </div>`;
+    document.body.appendChild(v); document.body.style.overflow = 'hidden';
+    const close = () => { v.remove(); document.body.style.overflow = ''; };
+    v.addEventListener('click', e => {
+      const t = e.target.closest('[data-tab]');
+      if (t) { $$('[data-tab]', v).forEach(b => b.setAttribute('aria-selected', String(b === t))); $$('[data-pane]', v).forEach(p => p.hidden = p.dataset.pane !== t.dataset.tab); return; }
+      const a = e.target.closest('[data-v]'); if (!a) return;
+      if (a.dataset.v === 'close') close(); else window.print();
+    });
+    document.addEventListener('keydown', function k(e) { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', k); } });
   }
 
   /* ---------- quiz ---------- */
@@ -418,10 +568,12 @@
     if (!root) return;
     flt.stage = 'all'; flt.q = '';
     quiz.i = 0; quiz.answers = []; quiz.done = false; quiz.order = []; quiz.started = false;
-    renderQuiz(root); renderPair(root); renderLearn(root);
-    ensureData().then(() => { if (!document.body.contains(root)) return; renderList(root); renderCounts(root); renderAdvisor(root); });
+    renderQuiz(root); renderPair(root);
+    ensureData().then(() => { if (!document.body.contains(root)) return; renderList(root); renderCounts(root); renderAdvisor(root); renderLearn(root); });
 
     root.addEventListener('click', e => {
+      const jn = e.target.closest('[data-mw-join]'); if (jn) { openJoin(jn.dataset.mwJoin); return; }
+      const un = e.target.closest('[data-mw-unlock]'); if (un) { openUnlock(un.dataset.mwUnlock, true); return; }
       const go = e.target.closest('[data-mw-go]'); if (go) { scrollToId(go.dataset.mwGo, root); return; }
       const st = e.target.closest('[data-mw-stage]'); if (st) { flt.stage = st.dataset.mwStage; flt.q = ''; const s = $('#mwSearch', root); if (s) s.value = ''; renderList(root); scrollToId('mw-problems', root); return; }
       const fl = e.target.closest('[data-mw-filter]'); if (fl) { flt.stage = fl.dataset.mwFilter; renderList(root); return; }
