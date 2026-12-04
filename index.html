@@ -66,8 +66,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 /* nav */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--band)}
-header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--band);border-bottom:1px solid var(--band-line);color:var(--band-ink)}
-.nav .wrap{display:flex;align-items:center;gap:22px;height:70px}
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;height:0;overflow:visible;color:var(--band-ink)}
+.nav .wrap{position:relative;top:12px;display:flex;align-items:center;gap:20px;height:64px;padding:0 22px;width:calc(100% - 24px);max-width:1160px;background:var(--nav-bg,#F9F6EE);border:1px solid rgba(178,139,46,.2);border-radius:14px;box-shadow:0 10px 28px -12px rgba(8,8,40,.55)}
 .brand{display:flex;align-items:center;gap:12px;font-family:var(--kufi);font-size:22px;font-weight:600;text-decoration:none;color:var(--band-ink);white-space:nowrap}
 .brand img{height:40px;width:auto}
 .links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:center}
@@ -647,6 +647,39 @@ dialog::backdrop{background:rgba(12,12,36,.6)}
   .course{padding:30px 24px 24px}
   .hero-foot .wrap{gap:10px 24px}
 }
+/* floating navigation card (cream, rounded, logo on one side and a menu button on the other) */
+:root{--nav-bg:#F9F6EE;--nav-ink:#1E1D58;--nav-muted:#55547E;--nav-gold:#8A6919}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--nav-bg:#1A1A40;--nav-ink:#ECEBF7;--nav-muted:#B9B8DA;--nav-gold:#D9B964}}
+:root[data-theme="dark"]{--nav-bg:#1A1A40;--nav-ink:#ECEBF7;--nav-muted:#B9B8DA;--nav-gold:#D9B964}
+.hero,.page-hero{padding-top:78px}
+.brand{color:var(--nav-ink)}
+.brand .m-lt{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand .m-lt{display:block}:root:not([data-theme="light"]) .brand .m-dk{display:none}}
+:root[data-theme="dark"] .brand .m-lt{display:block}
+:root[data-theme="dark"] .brand .m-dk{display:none}
+.links a{color:var(--nav-muted)}
+.links a:hover,.links a[aria-current]{color:var(--nav-gold)}
+.links a::after,.links a[aria-current]::after{background:var(--nav-gold)}
+.lang-switch{border-color:rgba(138,105,25,.35)}
+.lang-switch button{color:var(--nav-muted)}
+.lang-switch button:hover{color:var(--nav-gold)}
+.lang-switch button[aria-pressed="true"]{background:var(--gold);color:#14133D}
+.menu-btn{display:none;flex:none;width:46px;height:46px;padding:0;border:0;border-radius:10px;background:transparent;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.menu-btn span{display:block;width:28px;height:3.5px;border-radius:3px;background:var(--nav-ink);transition:transform .2s,opacity .2s}
+.nav.open .menu-btn span:nth-child(1){transform:translateY(9.5px) rotate(45deg)}
+.nav.open .menu-btn span:nth-child(2){opacity:0}
+.nav.open .menu-btn span:nth-child(3){transform:translateY(-9.5px) rotate(-45deg)}
+@media (max-width:900px){
+  .nav .wrap{height:62px;padding:0 14px 0 18px;gap:10px}
+  .menu-btn{display:flex;margin-inline-start:auto}
+  .brand span{display:inline;font-size:20px}
+  .links{display:none;position:absolute;top:calc(100% + 8px);inset-inline:0;flex-direction:column;gap:0;flex:none;overflow:visible;justify-content:flex-start;background:var(--nav-bg);border:1px solid rgba(178,139,46,.2);border-radius:14px;padding:8px;box-shadow:0 18px 40px -14px rgba(8,8,40,.55)}
+  .nav.open .links{display:flex}
+  .links a{padding:14px 16px;font-size:17px;border-bottom:1px solid rgba(138,105,25,.16)}
+  .links a::after{display:none}
+  .links .lang-switch{align-self:center;margin:12px 0 6px}
+}
+@media (prefers-reduced-motion:reduce){.menu-btn span{transition:none}}
 </style>
 </head>
 <body>
@@ -661,7 +694,7 @@ dialog::backdrop{background:rgba(12,12,36,.6)}
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#top" data-go="top" id="brand"></a>
-    <nav class="links" aria-label="أقسام الموقع">
+    <nav class="links" id="navLinks" aria-label="أقسام الموقع">
       <a href="#about" data-go="about">السيرة الذاتية</a>
       <a href="#courses" data-go="courses">الدورات</a>
       <a href="#books" data-go="books">الكتب</a>
@@ -671,6 +704,7 @@ dialog::backdrop{background:rgba(12,12,36,.6)}
       <a href="#contact" data-go="contact">التواصل</a>
     </nav>
     <button class="btn on-band small edit-toggle" id="editToggle" hidden="">تعديل الموقع</button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
   </div>
 </header>
 
@@ -1222,8 +1256,8 @@ function pageHtml(key){
 }
 
 function render(){
-  const p = state.profile, markL = p.markLight || p.mark;
-  document.getElementById('brand').innerHTML = (markL?`<img src="${markL}" alt="">`:'') + `<span>${esc(p.name)}</span>`;
+  const p = state.profile, markL = p.markLight || p.mark, markD = p.mark || p.markLight;
+  document.getElementById('brand').innerHTML = (markD?`<img class="m-dk" src="${markD}" alt="">`:'') + (markL?`<img class="m-lt" src="${markL}" alt="">`:'') + `<span>${esc(p.name)}</span>`;
   if (view!=='home' && view!=='hajj' && !PAGES[view] && !progById(view) && !findItem(view)) view = view.startsWith('tv-') ? 'tv' : view.startsWith('bk-') ? 'books' : view.startsWith('cr-') ? 'courses' : view.startsWith('vd-') ? 'videos' : 'home';
   const prog = PAGES[view] ? null : progById(view);
   const item = (PAGES[view] || prog || view==='home' || view==='hajj') ? null : findItem(view);
@@ -1264,7 +1298,7 @@ function guideCss(css){
     .replace(/\bbody\b/g, '.gbody')
     .replace(/env\(safe-area-inset-top,\s*0px\)/g, 'var(--gtop)')
     + `
-:host{display:block;direction:rtl;text-align:right;padding:0!important;--gtop:calc(70px + env(safe-area-inset-top,0px))}
+:host{display:block;direction:rtl;text-align:right;padding:78px 0 0!important;--gtop:calc(82px + env(safe-area-inset-top,0px))}
 .gbody{min-height:70vh}
 .themebtn{top:12px!important}
 .side{max-height:calc(100vh - 220px)!important}`;
@@ -1438,7 +1472,7 @@ if (GC_CODE){
 }
 
 /* ---------- languages: Arabic (source), German, English ---------- */
-const UI_I18N = {"فيسبوك":["Facebook","Facebook"],"إنستغرام":["Instagram","Instagram"],"الصفحة":["Seite","Page"],"الحساب":["Profil","Profile"],"عدد الزوار":["Besucher","Visitors"],"تعذّر عرض الدليل داخل هذه الصفحة.":["Der Leitfaden kann hier nicht angezeigt werden.","The guide can’t be shown on this page."],"افتح دليل الحج والعمرة":["Hadsch- und Umra-Leitfaden öffnen","Open the Hajj & Umrah guide"],"جارٍ تحميل دليل الحج والعمرة…":["Der Hadsch- und Umra-Leitfaden wird geladen …","Loading the Hajj & Umrah guide…"],"تعذّر تحميل الدليل الآن. حاول مرة أخرى.":["Der Leitfaden konnte nicht geladen werden. Bitte versuchen Sie es erneut.","The guide couldn’t be loaded. Please try again."],"الحج والعمرة":["Hadsch & Umra","Hajj & Umrah"],"السيرة الذاتية": ["Lebenslauf", "About"], "الدورات": ["Kurse", "Courses"], "الكتب": ["Bücher", "Books"], "الفيديوهات": ["Videos", "Videos"], "الاشتراك": ["Anmeldung", "Registration"], "التواصل": ["Kontakt", "Contact"], "الرئيسية": ["Startseite", "Home"], "تعديل الموقع": ["Website bearbeiten", "Edit site"], "تصفّح الدورات": ["Kurse ansehen", "Browse courses"], "اشترك في دورة": ["Für einen Kurs anmelden", "Register for a course"], "اقرأ المزيد": ["Mehr erfahren", "Read more"], "عرض الكل": ["Alle anzeigen", "Show all"], "الدورات التدريبية": ["Trainingskurse", "Training Courses"], "دورات معتمدة في التنمية الذاتية والقيادة والعلاقات الأسرية.": ["Zertifizierte Kurse zu Persönlichkeitsentwicklung, Führung und Familienbeziehungen.", "Certified courses in personal development, leadership and family relationships."], "مؤلفات في التنمية الذاتية والفكر والدعوة.": ["Werke zu Persönlichkeitsentwicklung, Denken und Glaubensvermittlung.", "Works on personal development, thought and Islamic outreach."], "مختارات من المحاضرات والخطب والبرامج التلفزيونية.": ["Eine Auswahl an Vorträgen, Predigten und Fernsehsendungen.", "A selection of lectures, sermons and TV programs."], "المسيرة العلمية والمهنية.": ["Akademischer und beruflicher Werdegang.", "Academic and professional background."], "البرامج التلفزيونية": ["Fernsehsendungen", "TV Programs"], "خطب الجمعة": ["Freitagspredigten", "Friday Sermons"], "دروس ومحاضرات": ["Lehrstunden und Vorträge", "Lessons and Lectures"], "القناة على يوتيوب": ["YouTube-Kanal", "YouTube channel"], "كيفية الاشتراك في الدورات": ["So melden Sie sich an", "How to register"], "كيفية الاشتراك": ["So melden Sie sich an", "How to register"], "ابدأ طلب الاشتراك": ["Anmeldung starten", "Start registration"], "اشترك في الدورة": ["Zum Kurs anmelden", "Register for the course"], "سجّل اهتمامك": ["Interesse bekunden", "Register interest"], "التسجيل مفتوح": ["Anmeldung offen", "Registration open"], "قريبًا": ["Demnächst", "Coming soon"], "مكتمل": ["Ausgebucht", "Fully booked"], "حضوري": ["Vor Ort", "In person"], "عن بُعد": ["Online", "Online"], "حضوري وعن بُعد": ["Vor Ort und online", "In person and online"], "المدة": ["Dauer", "Duration"], "المدة:": ["Dauer:", "Duration:"], "الحضور": ["Format", "Format"], "الحضور:": ["Format:", "Format:"], "الانطلاق": ["Beginn", "Starts"], "الانطلاق:": ["Beginn:", "Starts:"], "الرسوم": ["Gebühr", "Fee"], "الرسوم:": ["Gebühr:", "Fee:"], "دورة تدريبية": ["Trainingskurs", "Training course"], "كتاب": ["Buch", "Book"], "اقرأ الكتاب": ["Buch lesen", "Read the book"], "تنزيل PDF": ["PDF herunterladen", "Download PDF"], "تنزيل": ["Herunterladen", "Download"], "اقتنِ النسخة الورقية": ["Gedruckte Ausgabe kaufen", "Buy the print edition"], "القراءات:": ["Gelesen:", "Reads:"], "التنزيلات:": ["Downloads:", "Downloads:"], "كتب أخرى": ["Weitere Bücher", "More books"], "دورات أخرى": ["Weitere Kurse", "More courses"], "فيديوهات أخرى": ["Weitere Videos", "More videos"], "برامج أخرى": ["Weitere Sendungen", "More programs"], "عرض كل الكتب": ["Alle Bücher anzeigen", "Show all books"], "عرض كل الدورات": ["Alle Kurse anzeigen", "Show all courses"], "عرض كل الفيديوهات": ["Alle Videos anzeigen", "Show all videos"], "كل البرامج التلفزيونية": ["Alle Fernsehsendungen", "All TV programs"], "شاهد على يوتيوب": ["Auf YouTube ansehen", "Watch on YouTube"], "شاهد الحلقات": ["Folgen ansehen", "Watch episodes"], "برنامج تلفزيوني": ["Fernsehsendung", "TV program"], "خطبة": ["Predigt", "Sermon"], "درس": ["Lehrstunde", "Lesson"], "محاضرة": ["Vortrag", "Lecture"], "دورة": ["Kurs", "Course"], "لقاء": ["Interview", "Interview"], "أخرى": ["Sonstiges", "Other"], "الكل": ["Alle", "All"], "حلقات متفرقة": ["Einzelne Folgen", "Individual episodes"], "لا حلقات بعد": ["Noch keine Folgen", "No episodes yet"], "تصفّح الأقسام الأخرى": ["Weitere Bereiche", "Explore other sections"], "العودة إلى الرئيسية": ["Zurück zur Startseite", "Back to home"], "المؤهلات العلمية": ["Akademische Qualifikationen", "Academic qualifications"], "الخبرات العملية": ["Berufserfahrung", "Professional experience"], "المهارات": ["Kompetenzen", "Skills"], "من برامجي التلفزيونية": ["Meine Fernsehsendungen", "My TV programs"], "للدعوات إلى المحاضرات والخطب والتدريب، أو للاستفسار عن الدورات.": ["Für Einladungen zu Vorträgen, Predigten und Trainings oder Fragen zu den Kursen.", "For invitations to lectures, sermons and training, or questions about the courses."], "الهاتف (تونس)": ["Telefon (Tunesien)", "Phone (Tunisia)"], "الهاتف (ألمانيا)": ["Telefon (Deutschland)", "Phone (Germany)"], "البريد الإلكتروني": ["E-Mail", "Email"], "يوتيوب": ["YouTube", "YouTube"], "القناة": ["Kanal", "Channel"], "واتساب": ["WhatsApp", "WhatsApp"], "ستُضاف الكتب قريبًا.": ["Bücher folgen in Kürze.", "Books coming soon."], "ستُضاف الفيديوهات قريبًا.": ["Videos folgen in Kürze.", "Videos coming soon."], "ستُضاف المواد قريبًا.": ["Inhalte folgen in Kürze.", "Content coming soon."], "ستُضاف البرامج قريبًا.": ["Sendungen folgen in Kürze.", "Programs coming soon."], "ستُضاف حلقات هذا البرنامج قريبًا.": ["Folgen dieser Sendung folgen in Kürze.", "Episodes of this program coming soon."], "ستُعلن الدورات القادمة قريبًا.": ["Neue Kurse werden in Kürze bekanntgegeben.", "Upcoming courses will be announced soon."], "طلب الاشتراك في دورة": ["Kursanmeldung", "Course registration"], "يُرسَل طلبك مباشرة، ونتواصل معك لتأكيد التسجيل.": ["Ihre Anfrage wird direkt gesendet; wir melden uns zur Bestätigung.", "Your request is sent directly, and we’ll contact you to confirm."], "الدورة": ["Kurs", "Course"], "الاسم الكامل *": ["Vollständiger Name *", "Full name *"], "رقم الهاتف *": ["Telefonnummer *", "Phone number *"], "المدينة والبلد": ["Stadt und Land", "City and country"], "ملاحظات": ["Anmerkungen", "Notes"], "إرسال عبر واتساب": ["Per WhatsApp senden", "Send via WhatsApp"], "إرسال بالبريد": ["Per E-Mail senden", "Send by email"], "إلغاء": ["Abbrechen", "Cancel"], "أدخل اسمك ورقم هاتفك لإرسال الطلب.": ["Bitte geben Sie Ihren Namen und Ihre Telefonnummer ein.", "Please enter your name and phone number."], "فُتحت رسالة طلبك، اضغط «إرسال» لإتمامه.": ["Ihre Nachricht wurde geöffnet – tippen Sie auf „Senden“, um sie abzuschicken.", "Your message is ready – tap “Send” to complete it."], "إغلاق": ["Schließen", "Close"], "تصغير": ["Verkleinern", "Zoom out"], "تكبير": ["Vergrößern", "Zoom in"], "جارٍ تحميل الكتاب…": ["Buch wird geladen …", "Loading the book…"], "تعذّر فتح الكتاب الآن. تحقّق من الاتصال وحاول مرة أخرى.": ["Das Buch konnte nicht geöffnet werden. Bitte prüfen Sie Ihre Verbindung und versuchen Sie es erneut.", "The book couldn’t be opened. Please check your connection and try again."], "تم تنزيل الكتاب.": ["Das Buch wurde heruntergeladen.", "The book has been downloaded."], "تعذّر التنزيل الآن، حاول مرة أخرى.": ["Download fehlgeschlagen, bitte erneut versuchen.", "Download failed, please try again."], "انتظر قليلًا ثم أعد المحاولة.": ["Bitte warten Sie kurz und versuchen Sie es erneut.", "Please wait a moment and try again."], "فتح في يوتيوب": ["Auf YouTube öffnen", "Open on YouTube"], "أقسام الموقع": ["Bereiche der Website", "Site sections"], "مسار الصفحة": ["Brotkrümelnavigation", "Breadcrumb"], "تصفية الفيديوهات": ["Videos filtern", "Filter videos"], "روابط قانونية": ["Rechtliches", "Legal"], "شريط التعديل": ["Bearbeitungsleiste", "Editing bar"]};
+const UI_I18N = {"القائمة":["Menü","Menu"],"فيسبوك":["Facebook","Facebook"],"إنستغرام":["Instagram","Instagram"],"الصفحة":["Seite","Page"],"الحساب":["Profil","Profile"],"عدد الزوار":["Besucher","Visitors"],"تعذّر عرض الدليل داخل هذه الصفحة.":["Der Leitfaden kann hier nicht angezeigt werden.","The guide can’t be shown on this page."],"افتح دليل الحج والعمرة":["Hadsch- und Umra-Leitfaden öffnen","Open the Hajj & Umrah guide"],"جارٍ تحميل دليل الحج والعمرة…":["Der Hadsch- und Umra-Leitfaden wird geladen …","Loading the Hajj & Umrah guide…"],"تعذّر تحميل الدليل الآن. حاول مرة أخرى.":["Der Leitfaden konnte nicht geladen werden. Bitte versuchen Sie es erneut.","The guide couldn’t be loaded. Please try again."],"الحج والعمرة":["Hadsch & Umra","Hajj & Umrah"],"السيرة الذاتية": ["Lebenslauf", "About"], "الدورات": ["Kurse", "Courses"], "الكتب": ["Bücher", "Books"], "الفيديوهات": ["Videos", "Videos"], "الاشتراك": ["Anmeldung", "Registration"], "التواصل": ["Kontakt", "Contact"], "الرئيسية": ["Startseite", "Home"], "تعديل الموقع": ["Website bearbeiten", "Edit site"], "تصفّح الدورات": ["Kurse ansehen", "Browse courses"], "اشترك في دورة": ["Für einen Kurs anmelden", "Register for a course"], "اقرأ المزيد": ["Mehr erfahren", "Read more"], "عرض الكل": ["Alle anzeigen", "Show all"], "الدورات التدريبية": ["Trainingskurse", "Training Courses"], "دورات معتمدة في التنمية الذاتية والقيادة والعلاقات الأسرية.": ["Zertifizierte Kurse zu Persönlichkeitsentwicklung, Führung und Familienbeziehungen.", "Certified courses in personal development, leadership and family relationships."], "مؤلفات في التنمية الذاتية والفكر والدعوة.": ["Werke zu Persönlichkeitsentwicklung, Denken und Glaubensvermittlung.", "Works on personal development, thought and Islamic outreach."], "مختارات من المحاضرات والخطب والبرامج التلفزيونية.": ["Eine Auswahl an Vorträgen, Predigten und Fernsehsendungen.", "A selection of lectures, sermons and TV programs."], "المسيرة العلمية والمهنية.": ["Akademischer und beruflicher Werdegang.", "Academic and professional background."], "البرامج التلفزيونية": ["Fernsehsendungen", "TV Programs"], "خطب الجمعة": ["Freitagspredigten", "Friday Sermons"], "دروس ومحاضرات": ["Lehrstunden und Vorträge", "Lessons and Lectures"], "القناة على يوتيوب": ["YouTube-Kanal", "YouTube channel"], "كيفية الاشتراك في الدورات": ["So melden Sie sich an", "How to register"], "كيفية الاشتراك": ["So melden Sie sich an", "How to register"], "ابدأ طلب الاشتراك": ["Anmeldung starten", "Start registration"], "اشترك في الدورة": ["Zum Kurs anmelden", "Register for the course"], "سجّل اهتمامك": ["Interesse bekunden", "Register interest"], "التسجيل مفتوح": ["Anmeldung offen", "Registration open"], "قريبًا": ["Demnächst", "Coming soon"], "مكتمل": ["Ausgebucht", "Fully booked"], "حضوري": ["Vor Ort", "In person"], "عن بُعد": ["Online", "Online"], "حضوري وعن بُعد": ["Vor Ort und online", "In person and online"], "المدة": ["Dauer", "Duration"], "المدة:": ["Dauer:", "Duration:"], "الحضور": ["Format", "Format"], "الحضور:": ["Format:", "Format:"], "الانطلاق": ["Beginn", "Starts"], "الانطلاق:": ["Beginn:", "Starts:"], "الرسوم": ["Gebühr", "Fee"], "الرسوم:": ["Gebühr:", "Fee:"], "دورة تدريبية": ["Trainingskurs", "Training course"], "كتاب": ["Buch", "Book"], "اقرأ الكتاب": ["Buch lesen", "Read the book"], "تنزيل PDF": ["PDF herunterladen", "Download PDF"], "تنزيل": ["Herunterladen", "Download"], "اقتنِ النسخة الورقية": ["Gedruckte Ausgabe kaufen", "Buy the print edition"], "القراءات:": ["Gelesen:", "Reads:"], "التنزيلات:": ["Downloads:", "Downloads:"], "كتب أخرى": ["Weitere Bücher", "More books"], "دورات أخرى": ["Weitere Kurse", "More courses"], "فيديوهات أخرى": ["Weitere Videos", "More videos"], "برامج أخرى": ["Weitere Sendungen", "More programs"], "عرض كل الكتب": ["Alle Bücher anzeigen", "Show all books"], "عرض كل الدورات": ["Alle Kurse anzeigen", "Show all courses"], "عرض كل الفيديوهات": ["Alle Videos anzeigen", "Show all videos"], "كل البرامج التلفزيونية": ["Alle Fernsehsendungen", "All TV programs"], "شاهد على يوتيوب": ["Auf YouTube ansehen", "Watch on YouTube"], "شاهد الحلقات": ["Folgen ansehen", "Watch episodes"], "برنامج تلفزيوني": ["Fernsehsendung", "TV program"], "خطبة": ["Predigt", "Sermon"], "درس": ["Lehrstunde", "Lesson"], "محاضرة": ["Vortrag", "Lecture"], "دورة": ["Kurs", "Course"], "لقاء": ["Interview", "Interview"], "أخرى": ["Sonstiges", "Other"], "الكل": ["Alle", "All"], "حلقات متفرقة": ["Einzelne Folgen", "Individual episodes"], "لا حلقات بعد": ["Noch keine Folgen", "No episodes yet"], "تصفّح الأقسام الأخرى": ["Weitere Bereiche", "Explore other sections"], "العودة إلى الرئيسية": ["Zurück zur Startseite", "Back to home"], "المؤهلات العلمية": ["Akademische Qualifikationen", "Academic qualifications"], "الخبرات العملية": ["Berufserfahrung", "Professional experience"], "المهارات": ["Kompetenzen", "Skills"], "من برامجي التلفزيونية": ["Meine Fernsehsendungen", "My TV programs"], "للدعوات إلى المحاضرات والخطب والتدريب، أو للاستفسار عن الدورات.": ["Für Einladungen zu Vorträgen, Predigten und Trainings oder Fragen zu den Kursen.", "For invitations to lectures, sermons and training, or questions about the courses."], "الهاتف (تونس)": ["Telefon (Tunesien)", "Phone (Tunisia)"], "الهاتف (ألمانيا)": ["Telefon (Deutschland)", "Phone (Germany)"], "البريد الإلكتروني": ["E-Mail", "Email"], "يوتيوب": ["YouTube", "YouTube"], "القناة": ["Kanal", "Channel"], "واتساب": ["WhatsApp", "WhatsApp"], "ستُضاف الكتب قريبًا.": ["Bücher folgen in Kürze.", "Books coming soon."], "ستُضاف الفيديوهات قريبًا.": ["Videos folgen in Kürze.", "Videos coming soon."], "ستُضاف المواد قريبًا.": ["Inhalte folgen in Kürze.", "Content coming soon."], "ستُضاف البرامج قريبًا.": ["Sendungen folgen in Kürze.", "Programs coming soon."], "ستُضاف حلقات هذا البرنامج قريبًا.": ["Folgen dieser Sendung folgen in Kürze.", "Episodes of this program coming soon."], "ستُعلن الدورات القادمة قريبًا.": ["Neue Kurse werden in Kürze bekanntgegeben.", "Upcoming courses will be announced soon."], "طلب الاشتراك في دورة": ["Kursanmeldung", "Course registration"], "يُرسَل طلبك مباشرة، ونتواصل معك لتأكيد التسجيل.": ["Ihre Anfrage wird direkt gesendet; wir melden uns zur Bestätigung.", "Your request is sent directly, and we’ll contact you to confirm."], "الدورة": ["Kurs", "Course"], "الاسم الكامل *": ["Vollständiger Name *", "Full name *"], "رقم الهاتف *": ["Telefonnummer *", "Phone number *"], "المدينة والبلد": ["Stadt und Land", "City and country"], "ملاحظات": ["Anmerkungen", "Notes"], "إرسال عبر واتساب": ["Per WhatsApp senden", "Send via WhatsApp"], "إرسال بالبريد": ["Per E-Mail senden", "Send by email"], "إلغاء": ["Abbrechen", "Cancel"], "أدخل اسمك ورقم هاتفك لإرسال الطلب.": ["Bitte geben Sie Ihren Namen und Ihre Telefonnummer ein.", "Please enter your name and phone number."], "فُتحت رسالة طلبك، اضغط «إرسال» لإتمامه.": ["Ihre Nachricht wurde geöffnet – tippen Sie auf „Senden“, um sie abzuschicken.", "Your message is ready – tap “Send” to complete it."], "إغلاق": ["Schließen", "Close"], "تصغير": ["Verkleinern", "Zoom out"], "تكبير": ["Vergrößern", "Zoom in"], "جارٍ تحميل الكتاب…": ["Buch wird geladen …", "Loading the book…"], "تعذّر فتح الكتاب الآن. تحقّق من الاتصال وحاول مرة أخرى.": ["Das Buch konnte nicht geöffnet werden. Bitte prüfen Sie Ihre Verbindung und versuchen Sie es erneut.", "The book couldn’t be opened. Please check your connection and try again."], "تم تنزيل الكتاب.": ["Das Buch wurde heruntergeladen.", "The book has been downloaded."], "تعذّر التنزيل الآن، حاول مرة أخرى.": ["Download fehlgeschlagen, bitte erneut versuchen.", "Download failed, please try again."], "انتظر قليلًا ثم أعد المحاولة.": ["Bitte warten Sie kurz und versuchen Sie es erneut.", "Please wait a moment and try again."], "فتح في يوتيوب": ["Auf YouTube öffnen", "Open on YouTube"], "أقسام الموقع": ["Bereiche der Website", "Site sections"], "مسار الصفحة": ["Brotkrümelnavigation", "Breadcrumb"], "تصفية الفيديوهات": ["Videos filtern", "Filter videos"], "روابط قانونية": ["Rechtliches", "Legal"], "شريط التعديل": ["Bearbeitungsleiste", "Editing bar"]};
 let LANG = 'ar';
 try { const l = localStorage.getItem('site-lang'); if (l === 'de' || l === 'en') LANG = l; } catch {}
 const LI = () => LANG === 'de' ? 0 : 1;
@@ -1526,6 +1560,26 @@ function paintLangSwitch(){ document.querySelectorAll('.lang-switch [data-lang]'
   box.innerHTML = [['ar','ع','العربية'],['de','DE','Deutsch'],['en','EN','English']].map(([k, l, n]) => `<button type="button" data-lang="${k}" lang="${k}" title="${n}" aria-pressed="${k === LANG}">${l}</button>`).join('');
   w.insertBefore(box, document.getElementById('editToggle'));
   box.addEventListener('click', e => { const b = e.target.closest('[data-lang]'); if (b) switchLang(b.dataset.lang); });
+})();
+
+/* menu button: on narrow screens the links (and the language switch) open in a panel under the bar */
+(() => {
+  const nav = document.querySelector('header.nav'), btn = document.getElementById('menuBtn'), links = document.getElementById('navLinks');
+  if (!nav || !btn || !links) return;
+  const wrap = nav.querySelector('.wrap'), mq = window.matchMedia('(max-width:900px)');
+  const setOpen = on => { nav.classList.toggle('open', on); btn.setAttribute('aria-expanded', String(on)); };
+  const placeLang = () => {
+    const box = document.querySelector('.lang-switch'); if (!box) return;
+    if (mq.matches){ if (box.parentNode !== links) links.appendChild(box); }
+    else { if (box.parentNode !== wrap) wrap.insertBefore(box, document.getElementById('editToggle')); setOpen(false); }
+  };
+  btn.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+  links.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('click', e => { if (nav.classList.contains('open') && !nav.contains(e.target)) setOpen(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')){ setOpen(false); btn.focus(); } });
+  window.addEventListener('hashchange', () => setOpen(false));
+  (mq.addEventListener ? mq.addEventListener('change', placeLang) : mq.addListener(placeLang));
+  placeLang();
 })();
 
 /* translations for new content, written once by Claude when the owner publishes */
