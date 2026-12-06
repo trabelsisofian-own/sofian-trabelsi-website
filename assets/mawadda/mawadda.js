@@ -633,6 +633,7 @@
   }
 
   const lat = (k, o) => (typeof LAT === 'function' ? LAT(k, o) : '');
+  const ic = k => (typeof secIcon === 'function' ? secIcon(k) : '');
   const rub = () => (typeof RUB === 'string' ? RUB : '');
   const stageName = id => (STAGES.find(s => s.id === id) || {}).t || '';
 
@@ -645,7 +646,7 @@
   const SEC = {
     for: () => `
       <section class="block" id="mw-for"><div class="wrap">
-        <div class="sec-head"><div><h2>لمن مودة؟</h2><div class="flourish">${rub()}${rub()}</div>
+        <div class="sec-head"><div>${ic('people')}<h2>لمن مودة؟</h2><div class="flourish">${rub()}${rub()}</div>
           <p>لكل مرحلة من مراحل الأسرة طريق واضح، ولكل سؤال جهة تجيب عنه.</p></div></div>
         <div class="mw-cards mw-for">
           <div class="mw-card"><h3>المقبلون على الزواج</h3><p>اعرف نفسك، وحدّد معاييرك، وتعلّم كيف تختار بوعي.</p></div>
@@ -658,7 +659,7 @@
     `,
     services: () => `
       <section class="block alt" id="mw-services"><div class="wrap">
-        <div class="sec-head"><div><h2>الاستشارات الأسرية</h2><div class="flourish">${rub()}${rub()}</div>
+        <div class="sec-head"><div>${ic('services')}<h2>الاستشارات الأسرية</h2><div class="flourish">${rub()}${rub()}</div>
           <p>جلسات فردية أو للزوجين، يُتفق على شكلها وموعدها عند التواصل. يُرسَل الطلب عبر واتساب أو البريد.</p></div></div>
         <div class="mw-cards">
           ${SERVICES.map(v => `<div class="mw-card"><h3>${esc(v[0])}</h3><p>${esc(v[1])}</p>
@@ -668,7 +669,7 @@
     `,
     courses: () => `
       <section class="block" id="mw-courses"><div class="wrap">
-        <div class="sec-head"><div><h2>الدورات التدريبية</h2><div class="flourish">${rub()}${rub()}</div>
+        <div class="sec-head"><div>${ic('courses')}<h2>الدورات التدريبية</h2><div class="flourish">${rub()}${rub()}</div>
           <p>لكل دورة وحدات تدريبية، وورش عمل تطبيقية، وكتاب خاص بها. المحتوى مغلق ولا يُفتح إلا للمشتركين برمز الدخول.</p></div></div>
         <div class="mw-courses" id="mwCourses"><p class="mw-loading">جارٍ التحميل…</p></div>
         <div class="mw-how">
@@ -684,7 +685,7 @@
     `,
     stages: () => `
       <section class="block alt" id="mw-stages"><div class="wrap">
-        <div class="sec-head"><div><h2>رحلة الأسرة (مجانًا)</h2><div class="flourish">${rub()}${rub()}</div>
+        <div class="sec-head"><div>${ic('journey')}<h2>رحلة الأسرة (مجانًا)</h2><div class="flourish">${rub()}${rub()}</div>
           <p>خمس مراحل تمرّ بها كل أسرة، ولكل مرحلة تحدياتها وأدواتها. اختر مرحلتك لتصل إلى مشكلاتها وحلولها.</p></div></div>
         <div class="mw-stages">
           ${STAGES.map((s, i) => `<button type="button" class="mw-stage" data-mw-stage="${s.id}">
@@ -697,7 +698,7 @@
     `,
     problems: () => `
       <section class="block" id="mw-problems"><div class="wrap">
-        <div class="sec-head"><div><h2>مكتبة المشكلات الأسرية</h2><div class="flourish">${rub()}${rub()}</div>
+        <div class="sec-head"><div>${ic('library')}<h2>مكتبة المشكلات الأسرية</h2><div class="flourish">${rub()}${rub()}</div>
           <p>لكل مشكلة: كيف تظهر، وما أسبابها، وخطوات عملية للحل، وما يجب تجنّبه، ومتى تطلب مختصًا.</p></div></div>
         <div class="mw-tools">
           <div class="mw-chips" role="group" aria-label="تصفية حسب المرحلة">
@@ -713,7 +714,7 @@
     `,
     quiz: () => `
       <section class="block" id="mw-quiz"><div class="wrap">
-        <div class="sec-head"><div><h2>اعرف نفسك: أسلوبك في التعامل</h2><div class="flourish">${rub()}${rub()}</div>
+        <div class="sec-head"><div>${ic('quiz')}<h2>اعرف نفسك: أسلوبك في التعامل</h2><div class="flourish">${rub()}${rub()}</div>
           <p>اثنا عشر سؤالًا قصيرًا تكشف أسلوبك الغالب بين أربعة أساليب، وما تحتاجه، وما قد يتعبك ويتعب شريكك، وكيف تتفاهم مع من يختلف عنك.</p></div></div>
         <div class="mw-quiz" id="mwQuiz"></div>
         <div class="mw-note"><strong>تنبيه:</strong> هذا الاختبار أداة تدريبية مبسّطة مأخوذة من فصل «أنماط الشخصيات» في كتاب «فن إدارة الحياة الزوجية»، وليس تشخيصًا علميًا. هو للفهم لا للحكم؛ فلا تضع نفسك أو شريكك في خانة وتغلق الباب، فالناس أعقد من أي تصنيف.</div>
@@ -745,14 +746,14 @@
     `,
     advisor: () => `
       <section class="block" id="mw-advisor"><div class="wrap">
-        <div class="sec-head"><div><h2>للمستشار الأسري</h2><div class="flourish">${rub()}${rub()}</div>
+        <div class="sec-head"><div>${ic('advisor')}<h2>للمستشار الأسري</h2><div class="flourish">${rub()}${rub()}</div>
           <p>إطار عملي لمن يعمل في الاستشارة الأسرية أو يتدرب عليها: مراحل الجلسة، والمهارات، وأخلاقيات المهنة، ومتى تُحيل.</p></div></div>
         <div id="mwAdvisor"><p class="mw-loading">جارٍ التحميل…</p></div>
       </div></section>
     `,
     faq: () => `
       <section class="block" id="mw-faq"><div class="wrap">
-        <div class="sec-head"><div><h2>أسئلة شائعة</h2><div class="flourish">${rub()}${rub()}</div></div></div>
+        <div class="sec-head"><div>${ic('faq')}<h2>أسئلة شائعة</h2><div class="flourish">${rub()}${rub()}</div></div></div>
         <div class="mw-faq">
           ${FAQ.map(f => `<details class="mw-acc"><summary>${esc(f[0])}</summary><div class="mw-acc-b"><p>${esc(f[1])}</p></div></details>`).join('')}
         </div>
@@ -762,7 +763,7 @@
       <section class="block" id="mw-help"><div class="wrap">
         <div class="mw-help">
           <div>
-            <h2>هل تحتاج إلى استشارة؟</h2><div class="flourish">${rub()}${rub()}</div>
+            ${ic('help')}<h2>هل تحتاج إلى استشارة؟</h2><div class="flourish">${rub()}${rub()}</div>
             <p>أرسل طلبك وسنتواصل معك لتحديد موعد مناسب.</p>
             <button type="button" class="btn gold" data-session>اطلب استشارة أسرية</button>
           </div>
@@ -807,15 +808,15 @@
           </div>
         </div></div>
         <div class="mw-nk-sec alt" id="mw-wiz"><div class="wrap">
-          <h3 class="mw-nk-t">الخطوات</h3>
+          <h3 class="mw-nk-t">${ic('steps')}الخطوات</h3>
           <div id="mwWiz"></div>
         </div></div>
         <div class="mw-nk-sec"><div class="wrap">
-          <h3 class="mw-nk-t">رسوم العقد</h3>
+          <h3 class="mw-nk-t">${ic('fee')}رسوم العقد</h3>
           <div class="mw-nk-fee"><strong dir="ltr">150 €</strong><span>رسوم إجراء عقد الزواج وإصدار الشهادة. تُؤكَّد طريقة السداد عند تأكيد الموعد.</span></div>
         </div></div>
         <div class="mw-nk-sec alt"><div class="wrap">
-          <h3 class="mw-nk-t">أسئلة شائعة عن العقد</h3>
+          <h3 class="mw-nk-t">${ic('faq')}أسئلة شائعة عن العقد</h3>
           <div class="mw-nk-faq">
             ${NIKAH_FAQ.map(f => `<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}
           </div>
@@ -952,7 +953,7 @@
       `<a href="#${k === 'home' ? 'mawadda' : 'mawadda-' + k}" data-go="${k === 'home' ? 'mawadda' : 'mawadda-' + k}"${k === page ? ' aria-current="page"' : ''}>${isDe() ? MWP_DE[k] : MWP[k]}</a>`).join('')}</div></nav>`;
     const quick = () => `
       <section class="block alt"><div class="wrap">
-        <div class="sec-head"><div><h2>ماذا تجد في مودة؟</h2><div class="flourish">${rub()}${rub()}</div></div></div>
+        <div class="sec-head"><div>${ic('grid')}<h2>ماذا تجد في مودة؟</h2><div class="flourish">${rub()}${rub()}</div></div></div>
         <div class="mw-cards">
           ${[['services', 'الاستشارات', 'جلسات فردية أو للزوجين في كل مراحل الأسرة.'], ['courses', 'الدورات', 'تسع دورات، لكل منها ورش عمل وكتاب خاص.'], ['nikah', 'عقود الزواج', 'خطوة بخطوة من الوثائق إلى يوم العقد.'], ['library', 'مكتبة المشكلات', 'مشكلات أسرية وحلول عملية، مجانًا.'], ['quiz', 'اعرف نفسك', 'اختبار أسلوبك في التعامل ومقارنة الأنماط.'], ['advisor', 'للمستشار', 'إطار مهني وأخلاقي للعاملين في الاستشارة.'], ['faq', 'أسئلة شائعة', 'إجابات عن أكثر ما يُسأل.']].map(c =>
             `<a class="mw-card" href="#mawadda-${c[0]}" data-go="mawadda-${c[0]}"><h3>${c[1]}</h3><p>${c[2]}</p><span class="mw-go">افتح</span></a>`).join('')}

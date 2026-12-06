@@ -156,8 +156,7 @@
 .mw-nk-btn:hover{filter:brightness(1.12)}
 .mw-nk-btn.gold{background:var(--gold-light);border-color:var(--gold-light);color:#1B1A3A}
 .mw-nk-t{font-family:var(--kufi);font-size:clamp(26px,3.4vw,36px);font-weight:600;margin:0 0 28px;color:var(--accent)}
-.mw-nk-t::before{content:"//";color:var(--gold);margin-inline-end:10px;font-style:italic}
-.mw-nk-t::after{content:".";color:var(--gold)}
+.mw-nk-t .sec-ic{display:inline-block;width:50px;height:50px;margin:0;margin-inline-end:12px;vertical-align:middle}
 .mw-nk-t.gold{color:var(--gold-light)}
 .mw-nk-t.center{text-align:center}
 .mw-nk-steps-band{background:var(--band);color:var(--band-ink);padding:64px 0;background-image:radial-gradient(circle at 20px 20px,rgba(217,185,100,.22) 2px,transparent 3px);background-size:40px 40px;background-repeat:repeat-x;background-position:0 0}
