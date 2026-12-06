@@ -773,6 +773,7 @@ const CHANNELS = ['أم تونيزيا','هداية','الزيتونة','قنا�
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nl = s => esc(s).replace(/\n/g,'<br>');
+function vThumb(v){ if (v.thumb) return v.thumb; const id = ytId(v.url); return id ? 'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg' : ''; }
 function ytId(u){ u=(u||'').trim(); const m = u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/); return m ? m[1] : (/^[\w-]{11}$/.test(u) ? u : ''); }
 let vFilter = 'الكل';
 const safeUrl = u => /^(https?:|mailto:|tel:)/i.test(u||'') ? u : (u ? 'https://' + u : '');
@@ -1063,9 +1064,9 @@ function videosHtml(lim, withFilters, only, prog){
   if (!list.length) return empty('ستُضاف المواد قريبًا.');
   return chips + `<div class="videos${lim===1?' one':''}">${list.map(({x:v,i})=>`
     <article class="video">${ctl('videos',i)}
-      <a class="poster${v.thumb?' has-th':''}" href="https://www.youtube.com/watch?v=${ytId(v.url)}" target="_blank" rel="noopener" aria-label="شاهد «${esc(v.title)}» على يوتيوب">
+      <a class="poster${vThumb(v)?' has-th':''}" href="https://www.youtube.com/watch?v=${ytId(v.url)}" target="_blank" rel="noopener" aria-label="شاهد «${esc(v.title)}» على يوتيوب">
         <svg class="lat" aria-hidden="true"><rect width="100%" height="100%" fill="url(#latFine)"/></svg>
-        ${v.thumb?`<img class="th" src="${v.thumb}" alt="">`:''}
+        ${vThumb(v)?`<img class="th" src="${vThumb(v)}" alt="" loading="lazy" onerror="this.parentNode.classList.remove('has-th');this.remove()">`:''}
         <span class="pt">${esc(v.title)}</span>${markL?`<img class="wm" src="${markL}" alt="">`:''}
         <span class="play">${play}</span></a>
       <h3>${v.id?`<a class="tlink" href="#${v.id}" data-go="${v.id}">${esc(v.title)}</a>`:esc(v.title)}</h3>
@@ -1466,8 +1467,8 @@ function itemPageHtml({kind, i, x}){
   }
   if (kind === 'videos'){
     const v = x, prog = progById(v.program), yid = ytId(v.url), markL = state.profile.markLight || state.profile.mark;
-    media = `<a class="ih-frame ih-video${v.thumb?' has-th':''}" href="https://www.youtube.com/watch?v=${yid}" target="_blank" rel="noopener" aria-label="شاهد «${esc(v.title)}» على يوتيوب">
-      ${v.thumb?`<img src="${v.thumb}" alt="">`:`<span class="ih-vt">${esc(v.title)}</span>${markL?`<img class="wm" src="${markL}" alt="">`:''}`}
+    media = `<a class="ih-frame ih-video${vThumb(v)?' has-th':''}" href="https://www.youtube.com/watch?v=${yid}" target="_blank" rel="noopener" aria-label="شاهد «${esc(v.title)}» على يوتيوب">
+      ${vThumb(v)?`<img src="${vThumb(v)}" alt="" onerror="this.parentNode.classList.remove('has-th');this.remove()">`:`<span class="ih-vt">${esc(v.title)}</span>${markL?`<img class="wm" src="${markL}" alt="">`:''}`}
       <span class="ih-play" aria-hidden="true"></span></a>`;
     text = `<span class="ih-kind">${esc([v.category, prog ? prog.title : '', v.date].filter(Boolean).join(' · '))}</span>
       <h1>${esc(v.title)}</h1><div class="flourish"></div>
