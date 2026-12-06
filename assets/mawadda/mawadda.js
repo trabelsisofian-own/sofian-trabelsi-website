@@ -921,7 +921,7 @@
     const hero = page === 'home' ? `
       <section class="page-hero mw-hero">${lat('latGold', .55)}
         <div class="wrap">
-          <nav class="crumbs" aria-label="مسار الصفحة"><a href="#top" data-go="top">الرئيسية</a>${rub()}<span aria-current="page">مودة</span></nav>
+          <nav class="crumbs" aria-label="مسار الصفحة"><span aria-current="page">مودة</span></nav>
           <h1>مودة للاستشارات الأسرية</h1>
           <div class="flourish">${rub()}${rub()}</div>
           <p class="page-intro">منصة متكاملة لبناء الأسرة السعيدة: استشارات أسرية، ودورات تدريبية مع ورش عمل وكتاب خاص بكل دورة، ومكتبة حلول مجانية.</p>
@@ -938,8 +938,8 @@
       </section>` : `
       <section class="page-hero mw-hero mw-pagehead">${lat('latGold', .55)}
         <div class="wrap">
-          ${nkDe ? `<nav class="crumbs" aria-label="Brotkrumen-Navigation"><a href="#top" data-go="top">Startseite</a>${rub()}<a href="#mawadda" data-go="mawadda">Mawadda</a>${rub()}<span aria-current="page">${MWP_DE[page]}</span></nav>
-          <h1>${MWP_TITLE_DE[page]}</h1>` : `<nav class="crumbs" aria-label="مسار الصفحة"><a href="#top" data-go="top">الرئيسية</a>${rub()}<a href="#mawadda" data-go="mawadda">مودة</a>${rub()}<span aria-current="page">${MWP[page]}</span></nav>
+          ${nkDe ? `<nav class="crumbs" aria-label="Brotkrumen-Navigation"><a href="#mawadda" data-go="mawadda">Mawadda</a>${rub()}<span aria-current="page">${MWP_DE[page]}</span></nav>
+          <h1>${MWP_TITLE_DE[page]}</h1>` : `<nav class="crumbs" aria-label="مسار الصفحة"><a href="#mawadda" data-go="mawadda">مودة</a>${rub()}<span aria-current="page">${MWP[page]}</span></nav>
           <h1>${MWP_TITLE[page]}</h1>`}
           <div class="flourish">${rub()}${rub()}</div>
         </div>

@@ -850,7 +850,7 @@ Object.entries(VCATS).forEach(([k,v]) => { PAGES[k] = {...v, parent:'videos', li
 /* books, lectures and text sermons are not shown on the site */
 delete PAGES.lectures; delete PAGES.sermons;
 const vcatLinks = () => `<div class="vcat-links">${Object.keys(VCATS).map(k=>`<a href="#${k}" data-go="${k}">${PAGES[k].t}</a>`).join('')}${state.contact.youtube?`<a class="yt" href="${esc(safeUrl(state.contact.youtube))}" target="_blank" rel="noopener">القناة على يوتيوب</a>`:''}</div>`;
-let view = 'home';
+let view = 'mawadda';
 const arNum = n => n.toLocaleString('en-US');
 function countLabel(key, n){ const f = PAGES[key].n; if (!f || n<2) return ''; return n===1?f[0]: n===2?f[1]: `${arNum(n)} ${n<=10?f[2]:f[0]}`; }
 function pageCount(key){ if (key==='about') return 0; const c = PAGES[key]?.cats; if (key === 'books') return langBooks().length; return c ? (state.videos||[]).filter(v=>c.includes(v.category)).length : (state[key]||[]).length; }
@@ -1222,7 +1222,7 @@ function videoHeadExtra(){
 }
 
 /* ---------- home ---------- */
-const SITE_TABS = [['top','الرئيسية'],['about','السيرة الذاتية'],['mawadda','مودة'],['hajj','الحج والعمرة'],['books','الكتب'],['videos','الفيديوهات'],['contact','التواصل']];
+const SITE_TABS = [['about','السيرة الذاتية'],['mawadda','مودة'],['hajj','الحج والعمرة'],['books','الكتب'],['videos','الفيديوهات'],['contact','التواصل']];
 function siteBar(active){
   return `<nav class="mw-subnav site-bar" aria-label="أقسام الموقع"><div class="wrap">${SITE_TABS.map(([k,t])=>`<a href="#${k}" data-go="${k}"${k===active?' aria-current="page"':''}>${t}</a>`).join('')}</div></nav>`;
 }
@@ -1329,7 +1329,7 @@ function pageHtml(key){
 function render(){
   const p = state.profile, markL = p.markLight || p.mark, markD = p.mark || p.markLight;
   document.getElementById('brand').innerHTML = (markD?`<img class="m-dk" src="${markD}" alt="">`:'') + (markL?`<img class="m-lt" src="${markL}" alt="">`:'') + `<span>${esc(p.name)}</span>`;
-  if (view!=='home' && view!=='hajj' && view!=='session' && view!=='mawadda' && view!=='contact' && !PAGES[view] && !progById(view) && !findItem(view)) view = view.startsWith('tv-') ? 'tv' : view.startsWith('bk-') ? 'books' : view.startsWith('cr-') ? 'courses' : view.startsWith('vd-') ? 'videos' : 'home';
+  if (view!=='home' && view!=='hajj' && view!=='session' && view!=='mawadda' && view!=='contact' && !PAGES[view] && !progById(view) && !findItem(view)) view = view.startsWith('tv-') ? 'tv' : view.startsWith('bk-') ? 'books' : view.startsWith('cr-') ? 'courses' : view.startsWith('vd-') ? 'videos' : 'mawadda';
   const prog = PAGES[view] ? null : progById(view);
   const item = (PAGES[view] || prog || view==='home' || view==='hajj' || view==='session' || view==='mawadda' || view==='contact') ? null : findItem(view);
   { const TH = {about:'about',lectures:'about',sermons:'about',books:'books',courses:'books',videos:'videos',tv:'videos',contact:'contact',hajj:'hajj',mawadda:'mawadda',session:'mawadda'};
@@ -1489,6 +1489,7 @@ function itemPageHtml({kind, i, x}){
     ${contactHtml()}`;
 }
 function route(token, opts={}){
+  if (token==='' || token==='top') token = 'mawadda';
   if (token==='courses' || token==='join') token = 'mawadda-courses';
   if (token==='mawadda' || token.startsWith('mawadda-')){
     const mp = token==='mawadda' ? 'home' : token.slice(8);
@@ -1497,7 +1498,7 @@ function route(token, opts={}){
   }
   if (isGuideToken(token) && (view === 'hajj' || token !== '')){ if (view !== 'hajj'){ view = 'hajj'; render(); } else if (typeof gcCount === 'function') gcCount(); return; }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (PAGES[token] || progById(token) || findItem(token) || token==='hajj' || token==='session' || token==='mawadda' || token==='contact'){
+  if (PAGES[token] || progById(token) || findItem(token) || token==='hajj' || token==='session' || token==='mawadda' || token==='contact' || token==='home'){
     if (view!==token || !opts.keep){ view = token; vFilter='الكل'; render(); }
     window.scrollTo({top:0, behavior:'instant'});
     return;
