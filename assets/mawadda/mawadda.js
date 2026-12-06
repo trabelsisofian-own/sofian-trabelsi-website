@@ -124,6 +124,16 @@
     ['هل بياناتي محفوظة؟', 'لا يخزّن الموقع بيانات طلبك؛ تُرسَل رسالتك عبر واتساب أو بريدك فقط عند ضغطك «إرسال». التفاصيل في صفحة الخصوصية.'],
     ['هل المحتوى متاح بالألمانية أو الإنجليزية؟', 'حاليًا بالعربية فقط، وستُضاف ترجمات لاحقًا.']
   ];
+  const NIKAH_FAQ = [
+    ['ما الوثائق المطلوبة؟', 'الزوج: جواز السفر أو بطاقة الهوية، شهادة عزوبية، العنوان الحالي، اسم الأب والأم، المهر المتفق عليه. الزوجة: جواز السفر أو بطاقة الهوية، شهادة عزوبية، اسم الأب والأم. الشاهدان: جواز سفر أو بطاقة هوية لكل منهما. وتُؤكَّد القائمة النهائية عند التواصل.'],
+    ['كيف نحصل على موعد وكم ننتظر؟', 'قدّما الطلب هنا، فنراجعه ونتواصل معكما لتأكيد الموعد. ومدة الانتظار تتوقف على المواعيد المتاحة، وتُبلَّغان بها عند التواصل.'],
+    ['ماذا لو لم يكن للزوجة ولي؟', 'هذه مسألة شرعية تختلف فيها الأحوال، فاسألا عالمًا موثوقًا قبل الموعد، واذكراها في طلبكما لنراعيها في الترتيب.'],
+    ['هل يُشترط الزواج المدني قبل العقد؟', 'يختلف الأمر بحسب القانون في بلدكما، فاسألا جهة الأحوال المدنية أو محاميًا مختصًا. ولا تُغني شهادة العقد الدينية عن وثيقة الزواج المدنية.'],
+    ['من يصلح شاهدًا؟', 'شروط الشهادة مسألة شرعية، فاسألا عالمًا موثوقًا. وإن لم تجدا شاهدين فاذكرا ذلك في الطلب وسنبحث معكما في الترتيب.'],
+    ['هل يمكن العقد عبر مكالمة فيديو؟', 'لا نعدكما بذلك. الأصل حضور الزوجين والشاهدين، وأي استثناء يُبحث عند التواصل ويُسأل فيه أهل العلم.'],
+    ['لا نسكن في المدينة نفسها، هل يمكن ذلك؟', 'اذكرا مدينتكما في الطلب، ونتفق معكما على الترتيب المناسب.'],
+    ['بأي لغة يُعقد القران؟', 'اذكرا لغتكما المفضلة في الطلب ونتفق عليها عند التواصل.']
+  ];
   let COURSES = [];
   const COURSES_N = 9;
   const KEYPREFIX = 'mw-code-';
@@ -296,30 +306,56 @@
         </div>
       </div></section>
 
-      <section class="block alt" id="mw-nikah"><div class="wrap">
-        <div class="mw-nikah">
-          <svg class="mw-nk-ic" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"><rect x="22" y="22" width="76" height="76" rx="3"/><rect x="22" y="22" width="76" height="76" rx="3" transform="rotate(45 60 60)"/><circle cx="60" cy="60" r="35" stroke-width="1.5" opacity=".55"/></g><path d="M60 80 C36 64 40 44 52 44 C57 44 60 48 60 51 C60 48 63 44 68 44 C80 44 84 64 60 80Z" fill="var(--gold)"/></svg>
-          <div class="mw-nk-body">
-            <h2>عقد القران</h2><div class="flourish">${rub()}${rub()}</div>
-            <p class="mw-nk-lead">بعد التهيئة والخطوبة الواعية تأتي خطوة العقد. أرسلا طلبكما من هنا، فنتواصل معكما لتنسيق الخطوات وتأكيد ما يلزم قبل الموعد.</p>
-            <ol class="mw-nk-steps">
-              <li><strong>جهّزا الوثائق:</strong> راجعا القائمة أدناه.</li>
-              <li><strong>أرسلا الطلب:</strong> ببيانات قليلة عن الزوجين وموعد مقترح.</li>
-              <li><strong>نتواصل معكما:</strong> لتأكيد التفاصيل والوثائق المطلوبة والموعد.</li>
-              <li><strong>إتمام العقد:</strong> بحضور الزوجين والشاهدين، وفق ما يُتفق عليه.</li>
-            </ol>
-            <div class="mw-nk-docs">
-              <div><h3>الزوج</h3><ul><li>جواز السفر أو بطاقة الهوية</li><li>شهادة عزوبية</li><li>العنوان الحالي</li><li>اسم الأب والأم</li><li>المهر المتفق عليه</li></ul></div>
-              <div><h3>الزوجة</h3><ul><li>جواز السفر أو بطاقة الهوية</li><li>شهادة عزوبية</li><li>اسم الأب والأم</li></ul></div>
-              <div><h3>الشاهدان</h3><ul><li>جواز سفر أو بطاقة هوية لكل شاهد</li></ul></div>
-            </div>
-            <p class="mw-fine">هذه الوثائق هي المعتاد، وتُؤكَّد القائمة النهائية عند التواصل. لا ترسلا صور الهويات في طلبكما ولا بالبريد؛ تُعرض الأصول عند الموعد. وأحكام العقد وشروطه الشرعية والقانونية تُسأل فيها عالمًا موثوقًا وجهة الأحوال المدنية في بلدكما.</p>
-            <div class="mw-nk-actions">
-              <button type="button" class="btn gold" data-mw-nikah>أرسلا طلب عقد القران</button>
-            </div>
+      <section class="mw-nk" id="mw-nikah">
+        <div class="mw-nk-hero"><div class="wrap">
+          <svg class="mw-nk-star" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g fill="none" stroke="var(--gold-light)" stroke-width="2.5" stroke-linejoin="round"><rect x="22" y="22" width="76" height="76" rx="3"/><rect x="22" y="22" width="76" height="76" rx="3" transform="rotate(45 60 60)"/><circle cx="60" cy="60" r="35" stroke-width="1.5" opacity=".55"/></g><path d="M60 80 C36 64 40 44 52 44 C57 44 60 48 60 51 C60 48 63 44 68 44 C80 44 84 64 60 80Z" fill="var(--gold-light)"/></svg>
+          <h2>عقد القران</h2>
+          <div class="flourish">${rub()}${rub()}</div>
+          <p>قدّما طلبكما عبر الإنترنت، وستحصلان على رقم للطلب تتابعان به حالته في أي وقت.</p>
+          <div class="mw-hero-actions">
+            <button type="button" class="btn gold" data-mw-nikah>تقديم الطلب</button>
+            <button type="button" class="btn on-band" data-mw-nikah-status>متابعة الطلب</button>
           </div>
-        </div>
-      </div></section>
+        </div></div>
+
+        <div class="block"><div class="wrap">
+          <h3 class="mw-nk-h">الخطوات</h3>
+          <div class="mw-nk-cards">
+            <div class="mw-card"><span class="mw-stage-n" aria-hidden="true">1</span><h3>تجهيز الوثائق</h3><p>راجعا القائمة أدناه؛ كل بند فيها يُحضَر في موعده.</p></div>
+            <div class="mw-card"><span class="mw-stage-n" aria-hidden="true">2</span><h3>تقديم الطلب</h3><p>ابدآ ببيانات قليلة عن الزوجين، ثم نستكمل التفاصيل معكما (الوالدان والولي والشاهدان والمهر) براحتكما.</p></div>
+            <div class="mw-card"><span class="mw-stage-n" aria-hidden="true">3</span><h3>المراجعة والموعد</h3><p>نراجع الطلب ونتواصل معكما لتأكيد التفاصيل والموعد.</p></div>
+            <div class="mw-card"><span class="mw-stage-n" aria-hidden="true">4</span><h3>إتمام العقد</h3><p>يحضر الزوجان والشاهدان ببطاقات الهوية الأصلية، ثم يُعقد القران.</p></div>
+          </div>
+        </div></div>
+
+        <div class="block alt"><div class="wrap">
+          <h3 class="mw-nk-h">الوثائق المطلوبة</h3>
+          <div class="mw-nk-docs">
+            <div><h3>الزوج</h3><ul><li>جواز السفر أو بطاقة الهوية</li><li>شهادة عزوبية</li><li>العنوان الحالي</li><li>اسم الأب والأم</li><li>المهر المتفق عليه</li></ul></div>
+            <div><h3>الزوجة</h3><ul><li>جواز السفر أو بطاقة الهوية</li><li>شهادة عزوبية</li><li>اسم الأب والأم</li></ul></div>
+            <div><h3>الشاهدان</h3><ul><li>جواز سفر أو بطاقة هوية لكل شاهد</li></ul></div>
+          </div>
+          <p class="mw-fine">أحضرا بطاقات الهوية الأصلية يوم الموعد، ولا ترسلاها بالبريد الإلكتروني ولا بالواتساب. هذه القائمة هي المعتاد، وتُؤكَّد القائمة النهائية عند التواصل.</p>
+        </div></div>
+
+        <div class="block"><div class="wrap">
+          <h3 class="mw-nk-h">الرسوم</h3>
+          <p class="mw-nk-p">تُبلَّغان بالرسوم إن وُجدت عند التواصل، وقبل أي التزام.</p>
+        </div></div>
+
+        <div class="block alt"><div class="wrap">
+          <h3 class="mw-nk-h">أسئلة شائعة</h3>
+          <div class="mw-faq">
+            ${NIKAH_FAQ.map(f => `<details class="mw-acc"><summary>${esc(f[0])}</summary><div class="mw-acc-b"><p>${esc(f[1])}</p></div></details>`).join('')}
+          </div>
+        </div></div>
+
+        <div class="mw-nk-hero mw-nk-end"><div class="wrap">
+          <h2>هل أنتما مستعدان للخطوة التالية؟</h2>
+          <p>قدّما طلبكما عبر الإنترنت، ونرافقكما حتى موعد العقد.</p>
+          <div class="mw-hero-actions"><button type="button" class="btn gold" data-mw-nikah>تقديم الطلب</button></div>
+        </div></div>
+      </section>
 
       <section class="block" id="mw-help"><div class="wrap">
         <div class="mw-help">
@@ -456,9 +492,24 @@
       btns, (how, fd) => {
         const g = (fd.get('groom') || '').trim(), b = (fd.get('bride') || '').trim(), ph = (fd.get('phone') || '').trim();
         if (!g || !b || !ph) { form.querySelector('#dlgErr').textContent = 'أدخلا اسم الزوجين ورقم هاتف للتواصل.'; return; }
-        sendRequest('', [`الزوج: ${g}`, `الزوجة: ${b}`, `الهاتف: ${ph}`, fd.get('city') ? `المدينة: ${fd.get('city')}` : '', fd.get('when') ? `الموعد المقترح: ${fd.get('when')}` : '', fd.get('notes') ? `ملاحظات: ${fd.get('notes')}` : ''].filter(Boolean),
+        const ref = 'MW-' + Array.from(crypto.getRandomValues(new Uint8Array(5)), n => '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'[n % 32]).join('');
+        sendRequest('', [`رقم الطلب: ${ref}`, `الزوج: ${g}`, `الزوجة: ${b}`, `الهاتف: ${ph}`, fd.get('city') ? `المدينة: ${fd.get('city')}` : '', fd.get('when') ? `الموعد المقترح: ${fd.get('when')}` : '', fd.get('notes') ? `ملاحظات: ${fd.get('notes')}` : ''].filter(Boolean),
           'السلام عليكم، نرغب في ترتيب عقد القران.', 'طلب عقد القران', how);
-        dlg.close(); toast('فُتحت رسالة طلبكما، اضغطا «إرسال» لإتمامه.');
+        dlg.close(); toast('رقم طلبكما: ' + ref + '. احتفظا به، واضغطا «إرسال» في الرسالة المفتوحة.');
+      });
+  }
+
+  function openNikahStatus() {
+    const c = state.contact;
+    const btns = (c.whatsapp ? '<button class="btn" value="wa">إرسال عبر واتساب</button>' : '') + (c.email ? '<button class="btn ghost" value="mail">إرسال بالبريد</button>' : '');
+    openDialog('متابعة طلب عقد القران', 'أدخلا رقم طلبكما فنرد عليكما بحالته.',
+      `<label class="field"><span>رقم الطلب *</span><input name="ref" dir="ltr" autocapitalize="characters" placeholder="MW-XXXXX"></label>
+       <label class="field"><span>اسم أحد الزوجين *</span><input name="name"></label>`,
+      btns, (how, fd) => {
+        const r = (fd.get('ref') || '').trim(), n = (fd.get('name') || '').trim();
+        if (!r || !n) { form.querySelector('#dlgErr').textContent = 'أدخلا رقم الطلب والاسم.'; return; }
+        sendRequest('', [`رقم الطلب: ${r}`, `الاسم: ${n}`], 'السلام عليكم، أرغب في متابعة حالة طلب عقد القران.', 'متابعة طلب عقد القران ' + r, how);
+        dlg.close();
       });
   }
 
@@ -651,6 +702,7 @@
 
     root.addEventListener('click', e => {
       const jn = e.target.closest('[data-mw-join]'); if (jn) { openJoin(jn.dataset.mwJoin); return; }
+      const nks = e.target.closest('[data-mw-nikah-status]'); if (nks) { openNikahStatus(); return; }
       const nk = e.target.closest('[data-mw-nikah]'); if (nk) { openNikah(); return; }
       const sm = e.target.closest('[data-mw-sample]'); if (sm) { openSample(sm.dataset.mwSample); return; }
       const un = e.target.closest('[data-mw-unlock]'); if (un) { openUnlock(un.dataset.mwUnlock, true); return; }

@@ -146,3 +146,15 @@
 .mw-nk-docs ul{margin:0;padding-inline-start:18px;line-height:1.9;font-size:14.5px}
 .mw-nk-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 @media (max-width:760px){.mw-nikah{grid-template-columns:1fr;padding:22px 18px}.mw-nk-ic{width:84px;height:84px}.mw-nk-docs{grid-template-columns:1fr}}
+.mw-nk{margin:0}
+.mw-nk-hero{background:var(--band);color:var(--band-ink);text-align:center;padding:64px 0}
+.mw-nk-hero .wrap{display:flex;flex-direction:column;align-items:center}
+.mw-nk-star{width:96px;height:96px;margin-bottom:8px}
+.mw-nk-hero h2{font-family:var(--kufi);font-size:clamp(30px,4.5vw,48px);margin:0;color:var(--band-ink)}
+.mw-nk-hero p{max-width:36em;color:var(--band-muted);line-height:2;margin:14px 0 0}
+.mw-nk-end{padding:48px 0}
+.mw-nk-h{font-family:var(--kufi);font-size:clamp(24px,3vw,32px);color:var(--accent);margin:0 0 20px;font-weight:600}
+.mw-nk-p{line-height:2;margin:0}
+.mw-nk-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.mw-nk-cards .mw-card{cursor:default;background:var(--surface)}
+.mw-nk .mw-faq{margin:0 auto}
