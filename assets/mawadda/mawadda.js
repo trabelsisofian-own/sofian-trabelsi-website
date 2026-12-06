@@ -300,23 +300,22 @@
         <div class="mw-nikah">
           <svg class="mw-nk-ic" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"><rect x="22" y="22" width="76" height="76" rx="3"/><rect x="22" y="22" width="76" height="76" rx="3" transform="rotate(45 60 60)"/><circle cx="60" cy="60" r="35" stroke-width="1.5" opacity=".55"/></g><path d="M60 80 C36 64 40 44 52 44 C57 44 60 48 60 51 C60 48 63 44 68 44 C80 44 84 64 60 80Z" fill="var(--gold)"/></svg>
           <div class="mw-nk-body">
-            <h2>عقد القران في مسجد الأحبة</h2><div class="flourish">${rub()}${rub()}</div>
-            <p class="mw-nk-lead">بعد التهيئة والخطوبة الواعية، تأتي خطوة العقد. يمكنكما تقديم طلب عقد القران في مسجد الأحبة بميونخ عبر الإنترنت، وتحصلان على رقم مرجعي لمتابعة الطلب.</p>
+            <h2>عقد القران</h2><div class="flourish">${rub()}${rub()}</div>
+            <p class="mw-nk-lead">بعد التهيئة والخطوبة الواعية تأتي خطوة العقد. أرسلا طلبكما من هنا، فنتواصل معكما لتنسيق الخطوات وتأكيد ما يلزم قبل الموعد.</p>
             <ol class="mw-nk-steps">
-              <li><strong>تجهيز الوثائق:</strong> راجعا القائمة أدناه.</li>
-              <li><strong>تقديم الطلب:</strong> ببيانات قليلة عن الزوجين، ثم تستكملان الباقي (الوالدان والولي والشاهدان والمهر) براحتكما.</li>
-              <li><strong>المراجعة والموعد:</strong> يراجع المسجد الطلب ويراسلكما بالبريد عند كل تغيّر.</li>
-              <li><strong>الحضور إلى المسجد:</strong> الزوجان والشاهدان ببطاقات الهوية الأصلية، ثم يُعقد القران.</li>
+              <li><strong>جهّزا الوثائق:</strong> راجعا القائمة أدناه.</li>
+              <li><strong>أرسلا الطلب:</strong> ببيانات قليلة عن الزوجين وموعد مقترح.</li>
+              <li><strong>نتواصل معكما:</strong> لتأكيد التفاصيل والوثائق المطلوبة والموعد.</li>
+              <li><strong>إتمام العقد:</strong> بحضور الزوجين والشاهدين، وفق ما يُتفق عليه.</li>
             </ol>
             <div class="mw-nk-docs">
-              <div><h3>الزوج</h3><ul><li>جواز السفر أو بطاقة الهوية</li><li>شهادة عزوبية</li><li>العنوان الحالي</li><li>اسم الأب والأم</li><li>الديانة</li><li>المهر المتفق عليه</li></ul></div>
-              <div><h3>الزوجة</h3><ul><li>جواز السفر أو بطاقة الهوية</li><li>شهادة عزوبية</li><li>اسم الأب والأم</li><li>الديانة</li></ul></div>
+              <div><h3>الزوج</h3><ul><li>جواز السفر أو بطاقة الهوية</li><li>شهادة عزوبية</li><li>العنوان الحالي</li><li>اسم الأب والأم</li><li>المهر المتفق عليه</li></ul></div>
+              <div><h3>الزوجة</h3><ul><li>جواز السفر أو بطاقة الهوية</li><li>شهادة عزوبية</li><li>اسم الأب والأم</li></ul></div>
               <div><h3>الشاهدان</h3><ul><li>جواز سفر أو بطاقة هوية لكل شاهد</li></ul></div>
             </div>
-            <p class="mw-fine">أحضرا بطاقات الهوية الأصلية إلى المسجد، ولا ترسلاها بالبريد الإلكتروني. والرسوم والمواعيد وسائر التفاصيل في صفحة المسجد الرسمية، وهي المرجع إن اختلف شيء عمّا هنا.</p>
+            <p class="mw-fine">هذه الوثائق هي المعتاد، وتُؤكَّد القائمة النهائية عند التواصل. لا ترسلا صور الهويات في طلبكما ولا بالبريد؛ تُعرض الأصول عند الموعد. وأحكام العقد وشروطه الشرعية والقانونية تُسأل فيها عالمًا موثوقًا وجهة الأحوال المدنية في بلدكما.</p>
             <div class="mw-nk-actions">
-              <a class="btn gold" href="https://zawaj.alahibba.de/ar" target="_blank" rel="noopener">قدّما طلب عقد القران</a>
-              <a class="btn small" href="https://zawaj.alahibba.de/ar/status" target="_blank" rel="noopener">متابعة الطلب</a>
+              <button type="button" class="btn gold" data-mw-nikah>أرسلا طلب عقد القران</button>
             </div>
           </div>
         </div>
@@ -442,6 +441,25 @@
     const url = how === 'mail' ? `mailto:${c.email}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(msg)}`
       : `https://wa.me/${String(c.whatsapp).replace(/\D/g, '')}?text=${encodeURIComponent(msg)}`;
     window.open(url, '_blank', 'noopener');
+  }
+
+  function openNikah() {
+    const c = state.contact;
+    const btns = (c.whatsapp ? '<button class="btn" value="wa">إرسال عبر واتساب</button>' : '') + (c.email ? '<button class="btn ghost" value="mail">إرسال بالبريد</button>' : '');
+    openDialog('طلب عقد القران', 'أدخلا بياناتكما الأساسية فقط. لا تكتبا أرقام الوثائق هنا.',
+      `<label class="field"><span>اسم الزوج *</span><input name="groom"></label>
+       <label class="field"><span>اسم الزوجة *</span><input name="bride"></label>
+       <label class="field"><span>رقم الهاتف للتواصل *</span><input name="phone" type="tel" dir="ltr" autocomplete="tel"></label>
+       <label class="field"><span>المدينة والبلد</span><input name="city"></label>
+       <label class="field"><span>الموعد المقترح</span><input name="when"></label>
+       <label class="field"><span>ملاحظات</span><textarea name="notes" style="min-height:70px"></textarea></label>`,
+      btns, (how, fd) => {
+        const g = (fd.get('groom') || '').trim(), b = (fd.get('bride') || '').trim(), ph = (fd.get('phone') || '').trim();
+        if (!g || !b || !ph) { form.querySelector('#dlgErr').textContent = 'أدخلا اسم الزوجين ورقم هاتف للتواصل.'; return; }
+        sendRequest('', [`الزوج: ${g}`, `الزوجة: ${b}`, `الهاتف: ${ph}`, fd.get('city') ? `المدينة: ${fd.get('city')}` : '', fd.get('when') ? `الموعد المقترح: ${fd.get('when')}` : '', fd.get('notes') ? `ملاحظات: ${fd.get('notes')}` : ''].filter(Boolean),
+          'السلام عليكم، نرغب في ترتيب عقد القران.', 'طلب عقد القران', how);
+        dlg.close(); toast('فُتحت رسالة طلبكما، اضغطا «إرسال» لإتمامه.');
+      });
   }
 
   function openJoin(cid) {
@@ -633,6 +651,7 @@
 
     root.addEventListener('click', e => {
       const jn = e.target.closest('[data-mw-join]'); if (jn) { openJoin(jn.dataset.mwJoin); return; }
+      const nk = e.target.closest('[data-mw-nikah]'); if (nk) { openNikah(); return; }
       const sm = e.target.closest('[data-mw-sample]'); if (sm) { openSample(sm.dataset.mwSample); return; }
       const un = e.target.closest('[data-mw-unlock]'); if (un) { openUnlock(un.dataset.mwUnlock, true); return; }
       const go = e.target.closest('[data-mw-go]'); if (go) { scrollToId(go.dataset.mwGo, root); return; }
