@@ -93,7 +93,7 @@ if (cmd === 'keygen') {
     <div class="date">تاريخ الإصدار: ${e(dAr)} <span dir="ltr">${dNum}</span> · رقم الطلب: <b dir="ltr">${e(d.ref)}</b><br><small>Ausstellungsdatum · Date of issue · Düzenleme tarihi &nbsp;|&nbsp; Antragsnr. · Request no. · Başvuru no.</small></div>
     <div class="by">أجرى هذا العقد وشهد عليه: سفيان الطرابلسي
      <small>Diese Eheschließung wurde von Sofian Trabelsi vollzogen und bezeugt. · This marriage contract was conducted and witnessed by Sofian Trabelsi. · Bu nikâh akdi Sofian Trabelsi tarafından yapılmış ve şahitlik edilmiştir.</small></div>
-    <div class="note">لا تُغني عن وثيقة الزواج المدنية حيث يُشترط ذلك. <small>Ersetzt nicht die standesamtliche Eheschließung, wo erforderlich · Does not replace civil registration where required · Gerekli yerlerde resmî nikâhın yerine geçmez</small></div>
+    <div class="note">لا تحلّ هذه الشهادة محلّ وثيقة الزواج المدني؛ يُرجى مراجعة الجهات المختصة لإتمام إجراءاته. <small>Ersetzt nicht die standesamtliche Eheschließung; bitte die zuständigen Behörden kontaktieren. · Does not replace civil marriage registration; please contact the competent authorities. · Resmî nikâhın yerine geçmez; lütfen yetkili makamlara başvurunuz.</small></div>
    </div><div class="seal">مودة<br>للاستشارات<br>الأسرية</div></div>
   </div></div></div></html>`;
   const {chromium} = (await import('module')).createRequire(import.meta.url)('playwright');
