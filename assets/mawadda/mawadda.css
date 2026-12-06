@@ -258,8 +258,12 @@ html[dir="ltr"] .mw-card{text-align:start}
 .home-cards .mw-card:hover,.home-cta:hover{border-color:var(--c);box-shadow:0 10px 26px color-mix(in srgb,var(--c) 22%,transparent)}
 .hc-about{--c:#2B2A78}.hc-mawadda{--c:#A23B63}.hc-hajj{--c:#1E7058}.hc-books{--c:#B8741A}.hc-videos{--c:#1F7490}.hc-contact{--c:#6B4FA6}
 
-/* Mawadda theme: rose (same as its card on the home page) */
-body.view-mawadda{--band-top:#B95475;--accent:#A23B63;--accent-soft:#F8E9EF;--band:#A23B63;--band-deep:#82284B;--band-ink:#FFF8FA;--band-muted:#F3CFDC}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.view-mawadda{--band-top:#4A1C30;--accent:#F0A9C1;--accent-soft:#3A1F2C;--band:#3B1626;--band-deep:#2A0F1B;--band-muted:#D9A9BB}}
-:root[data-theme="dark"] body.view-mawadda{--band-top:#4A1C30;--accent:#F0A9C1;--accent-soft:#3A1F2C;--band:#3B1626;--band-deep:#2A0F1B;--band-muted:#D9A9BB}
-body.view-mawadda .page-hero{background:radial-gradient(50% 90% at 50% 0%,rgba(255,255,255,.14),transparent 70%),linear-gradient(170deg,var(--band-top),var(--band) 55%,var(--band-deep))}
+/* section colours: each page takes the colour of its card on the home page */
+body.theme-about{--th:#2B2A78}body.theme-mawadda{--th:#A23B63}body.theme-hajj{--th:#1E7058}body.theme-books{--th:#B8741A}body.theme-videos{--th:#1F7490}body.theme-contact{--th:#6B4FA6}
+body[class*="theme-"]{--accent:var(--th);--accent-soft:color-mix(in srgb,var(--th) 10%,#fff);--band:var(--th);--band-deep:color-mix(in srgb,var(--th) 72%,#000);--band-top:color-mix(in srgb,var(--th) 80%,#fff);--band-ink:#fff;--band-muted:color-mix(in srgb,var(--th) 25%,#fff)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body[class*="theme-"]{--accent:color-mix(in srgb,var(--th) 45%,#fff);--accent-soft:color-mix(in srgb,var(--th) 22%,#11111F);--band:color-mix(in srgb,var(--th) 28%,#0B0B1D);--band-deep:color-mix(in srgb,var(--th) 18%,#08081A);--band-top:color-mix(in srgb,var(--th) 35%,#0B0B1D);--band-muted:color-mix(in srgb,var(--th) 40%,#fff)}}
+:root[data-theme="dark"] body[class*="theme-"]{--accent:color-mix(in srgb,var(--th) 45%,#fff);--accent-soft:color-mix(in srgb,var(--th) 22%,#11111F);--band:color-mix(in srgb,var(--th) 28%,#0B0B1D);--band-deep:color-mix(in srgb,var(--th) 18%,#08081A);--band-top:color-mix(in srgb,var(--th) 35%,#0B0B1D);--band-muted:color-mix(in srgb,var(--th) 40%,#fff)}
+body[class*="theme-"] .page-hero{background:radial-gradient(50% 90% at 50% 0%,rgba(255,255,255,.14),transparent 70%),linear-gradient(170deg,var(--band-top),var(--band) 55%,var(--band-deep))}
+:root[data-theme="light"] body.theme-hajj .hajj-host{--navy:#1E7058;--navy-soft:#4F8E7B}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) body.theme-hajj .hajj-host{--navy:#1E7058;--navy-soft:#4F8E7B}}
+body.theme-books .page-hero .crumbs [aria-current],body.theme-books .page-hero .page-count{color:#fff}
