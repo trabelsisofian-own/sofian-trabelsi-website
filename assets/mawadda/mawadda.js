@@ -618,8 +618,10 @@
     if (st === 1) {
       body = `<h4>الخطوة الأولى: جهّزا الوثائق</h4><p class="mw-wz-lead">ضعا علامة على ما جهزتماه. القائمة النهائية تُؤكَّد عند التواصل.</p>
         <ul class="mw-wz-list">${WZ_DOCS.map(d => `<li><label><input type="checkbox" data-wz-chk="${d[0]}"${WIZ.checks[d[0]] ? ' checked' : ''}> <span>${esc(d[1])}</span></label></li>`).join('')}</ul>
-        <p class="mw-wz-note">لا تحلّ شهادة العقد الدينية محلّ وثيقة الزواج المدني. يُرجى مراجعة الجهات المختصة لإتمام إجراءات الزواج المدني وفق القانون المعمول به.</p>
-        <div class="mw-wz-act"><button type="button" class="mw-nk-btn solid" data-wz-goto="2">التالي: إملاء البيانات</button></div>`;
+        <div class="mw-wz-act"><button type="button" class="mw-nk-btn solid" data-wz-goto="2">التالي: إملاء البيانات</button></div>
+        <p class="mw-wz-note">لا تحلّ شهادة العقد الدينية محلّ وثيقة الزواج المدني. يُرجى مراجعة الجهات المختصة لإتمام إجراءات الزواج المدني وفق القانون المعمول به.
+          <small class="mw-wz-i18n" dir="ltr">Diese Bescheinigung ersetzt nicht die standesamtliche Eheschließung. Bitte wenden Sie sich zur Durchführung der zivilrechtlichen Eheschließung an die zuständigen Behörden.<br>This certificate does not replace civil marriage registration. Please contact the competent authorities to complete the civil marriage procedures.<br>Bu belge resmî nikâhın yerine geçmez. Resmî evlilik işlemlerinin tamamlanması için lütfen yetkili makamlara başvurunuz.</small></p>
+`;
     } else if (st === 2) {
       body = `<h4>الخطوة الثانية: إملاء بيانات العقد</h4>${certFormInner()}`;
     } else if (st === 3) {
