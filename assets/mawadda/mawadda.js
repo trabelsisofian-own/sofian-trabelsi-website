@@ -533,7 +533,9 @@
         <div class="mw-wz-act"><button type="button" class="mw-nk-btn solid" data-wz-goto="2">التالي: تقديم الطلب</button></div>`;
     } else if (st === 2) {
       const f = WIZ.f, v = k => esc(f[k] || '');
-      body = `<h4>الخطوة الثانية: قدّما طلبكما</h4><p class="mw-wz-lead">أدخلا بياناتكما الأساسية فقط. لا تكتبا أرقام الوثائق هنا.</p>
+      body = `<h4>الخطوة الثانية: قدّما طلبكما</h4><p class="mw-wz-lead">قدّما الطلب عبر صفحة الطلبات الرسمية، أو أرسلا بياناتكما الأساسية هنا عبر واتساب أو البريد. لا تكتبا أرقام الوثائق في الرسائل.</p>
+        <div class="mw-wz-act"><a class="mw-nk-btn solid" href="https://zawaj.alahibba.de/ar/antrag" target="_blank" rel="noopener">فتح صفحة تقديم الطلب</a></div>
+        <p class="mw-wz-lead"><b>أو أرسلا الطلب مباشرة:</b></p>
         <div class="mw-wz-form">
           <label class="mw-wz-f"><span>اسم الزوج *</span><input data-wz-f="groom" value="${v('groom')}" autocomplete="off"></label>
           <label class="mw-wz-f"><span>اسم الزوجة *</span><input data-wz-f="bride" value="${v('bride')}" autocomplete="off"></label>
