@@ -303,8 +303,8 @@
     `,
   };
 
-  const WIZ = {step: 1, ref: '', checks: {}, f: {groom: '', bride: '', gdob: '', bdob: '', email: '', phone: '', city: '', when: '', notes: ''}, err: ''};
-  const WZ_STEPS = ['تجهيز الوثائق', 'تقديم الطلب', 'المراجعة والموعد', 'الحضور وإتمام العقد'];
+  const WIZ = {cfv: {}, step: 1, ref: '', checks: {}, f: {groom: '', bride: '', gdob: '', bdob: '', email: '', phone: '', city: '', when: '', notes: ''}, err: ''};
+  const WZ_STEPS = ['تجهيز الوثائق', 'إملاء البيانات', 'المراجعة والموعد', 'الحضور وإتمام العقد'];
 
   const NIKAH = () => `
       <div class="mw-nk">
@@ -347,14 +347,13 @@
       </div>`;
 
   /* ---------- marriage-contract data form -> encrypted package for the issuer ---------- */
-  const fld = (n, l, o = {}) => `<label class="mw-wz-f${o.full ? ' full' : ''}"><span>${l}${o.opt ? '' : ' *'}</span><input data-cf="${n}" ${o.type ? `type="${o.type}"` : ''} ${o.ltr ? 'dir="ltr"' : ''} ${o.val ? `value="${o.val}"` : ''} autocomplete="off"></label>`;
+  const fld = (n, l, o = {}) => `<label class="mw-wz-f${o.full ? ' full' : ''}"><span>${l}${o.opt ? '' : ' *'}</span><input data-cf="${n}" ${o.type ? `type="${o.type}"` : ''} ${o.ltr ? 'dir="ltr"' : ''} value="${esc((WIZ.cfv && WIZ.cfv[n]) || o.val || '')}" autocomplete="off"></label>`;
   const personFields = (k, t) => `<fieldset class="mw-cf-set"><legend>${t}</legend><div class="mw-wz-form">
       ${fld(k + '.name', 'الاسم واللقب')}${fld(k + '.dob', 'تاريخ الميلاد', {type: 'date', ltr: 1})}
       ${fld(k + '.id', 'رقم الهوية', {ltr: 1})}${fld(k + '.addr', 'العنوان')}
       ${fld(k + '.father', 'اسم الأب')}${fld(k + '.mother', 'اسم الأم')}
       ${fld(k + '.religion', 'الديانة', {val: 'الإسلام'})}</div></fieldset>`;
-  const CERTFORM = () => `
-    <div class="mw-nk-sec"><div class="wrap mw-cf">
+  const certFormInner = () => `<div class="mw-cf">
       <p class="mw-wz-lead">املآ البيانات بدقة، فتُطبع كما هي في شهادة عقد الزواج. تُشفَّر البيانات في جهازك قبل الإرسال، ولا يفتحها إلا مصدِر الشهادة. تُصدَر الشهادة من مودة وحدها بعد إتمام العقد، وتُرسَل إلى الزوجين.</p>
       <div id="mwCf">
         ${personFields('groom', 'بيانات الزوج')}${personFields('bride', 'بيانات الزوجة')}
@@ -370,7 +369,8 @@
         <div class="mw-wz-act"><button type="button" class="mw-nk-btn solid" data-cf-submit>تشفير البيانات وتجهيز الإرسال</button></div>
       </div>
       <div id="mwCfOut" hidden></div>
-    </div></div>`;
+    </div>`;
+  const CERTFORM = () => `<div class="mw-nk-sec"><div class="wrap">${certFormInner()}</div></div>`;
 
   const b64e = u => btoa(String.fromCharCode(...new Uint8Array(u)));
   async function cfEncrypt(obj) {
@@ -407,6 +407,8 @@
         <button type="button" class="mw-nk-btn" data-cf-copy>نسخ</button>
         <button type="button" class="mw-nk-btn" data-cf-dl>تنزيل ملف</button></div></div>`;
     out.dataset.pack = pack; out.dataset.ref = d.ref;
+    WIZ.ref = d.ref; WIZ.f.groom = d.groom.name;
+    if ($('#mwWiz', root)) out.querySelector('.mw-wz-act').insertAdjacentHTML('beforeend', '<button type="button" class="mw-nk-btn solid" data-wz-goto="3">التالي: المراجعة والموعد</button>');
     out.scrollIntoView({behavior: 'smooth', block: 'start'});
   }
 
@@ -595,30 +597,9 @@
       body = `<h4>الخطوة الأولى: جهّزا الوثائق</h4><p class="mw-wz-lead">ضعا علامة على ما جهزتماه. القائمة النهائية تُؤكَّد عند التواصل.</p>
         <ul class="mw-wz-list">${WZ_DOCS.map(d => `<li><label><input type="checkbox" data-wz-chk="${d[0]}"${WIZ.checks[d[0]] ? ' checked' : ''}> <span>${esc(d[1])}</span></label></li>`).join('')}</ul>
         <p class="mw-wz-note">لا تُغني شهادة العقد الدينية عن وثيقة الزواج المدنية حيث يُشترط ذلك، فاسألا الجهة المختصة في بلدكما.</p>
-        <div class="mw-wz-act"><button type="button" class="mw-nk-btn solid" data-wz-goto="2">التالي: تقديم الطلب</button></div>`;
+        <div class="mw-wz-act"><button type="button" class="mw-nk-btn solid" data-wz-goto="2">التالي: إملاء البيانات</button></div>`;
     } else if (st === 2) {
-      const f = WIZ.f, v = k => esc(f[k] || '');
-      body = `<h4>الخطوة الثانية: قدّما طلبكما</h4><p class="mw-wz-lead">املآ بيانات العقد كاملة في الصفحة المخصصة لذلك (تُشفَّر قبل الإرسال)، أو أرسلا بياناتكما الأساسية هنا عبر واتساب أو البريد. لا تكتبا أرقام الوثائق في الرسائل.</p>
-        <div class="mw-wz-act"><a class="mw-nk-btn solid" href="#mawadda-nikahdata" data-go="mawadda-nikahdata">املآ بيانات عقد الزواج</a></div>
-        <p class="mw-wz-lead"><b>أو أرسلا الطلب مباشرة:</b></p>
-        <div class="mw-wz-form">
-          <label class="mw-wz-f"><span>اسم الزوج *</span><input data-wz-f="groom" value="${v('groom')}" autocomplete="off"></label>
-          <label class="mw-wz-f"><span>اسم الزوجة *</span><input data-wz-f="bride" value="${v('bride')}" autocomplete="off"></label>
-          <label class="mw-wz-f"><span>تاريخ ميلاد الزوج</span><input data-wz-f="gdob" type="date" dir="ltr" value="${v('gdob')}"></label>
-          <label class="mw-wz-f"><span>تاريخ ميلاد الزوجة</span><input data-wz-f="bdob" type="date" dir="ltr" value="${v('bdob')}"></label>
-          <label class="mw-wz-f"><span>البريد الإلكتروني</span><input data-wz-f="email" type="email" dir="ltr" value="${v('email')}" autocomplete="email"></label>
-          <label class="mw-wz-f"><span>رقم الهاتف للتواصل *</span><input data-wz-f="phone" type="tel" dir="ltr" value="${v('phone')}" autocomplete="tel"></label>
-          <label class="mw-wz-f"><span>المدينة والبلد</span><input data-wz-f="city" value="${v('city')}"></label>
-          <label class="mw-wz-f"><span>الموعد المقترح</span><input data-wz-f="when" value="${v('when')}"></label>
-          <label class="mw-wz-f full"><span>ملاحظات (اللغة المفضلة، حال الولي، الشهود…)</span><textarea data-wz-f="notes">${v('notes')}</textarea></label>
-        </div>
-        <label class="mw-wz-list"><span style="display:flex;gap:10px;align-items:flex-start;margin-top:10px"><input type="checkbox" data-wz-chk="consent"${WIZ.checks.consent ? ' checked' : ''} style="width:20px;height:20px;flex:none;accent-color:var(--accent)"> <span>أوافق على استخدام هذه البيانات لأجل الطلب، وقد أخذتُ موافقة الشخصين المذكورين.</span></span></label>
-        <p class="mw-wz-err" role="alert">${esc(WIZ.err)}</p>
-        <div class="mw-wz-act">
-          ${c.whatsapp ? '<button type="button" class="mw-nk-btn solid" data-wz-send="wa">إرسال الطلب عبر واتساب</button>' : ''}
-          ${c.email ? '<button type="button" class="mw-nk-btn" data-wz-send="mail">إرسال بالبريد</button>' : ''}
-          <button type="button" class="mw-wz-link" data-wz-goto="1">رجوع</button>
-        </div>`;
+      body = `<h4>الخطوة الثانية: إملاء بيانات العقد</h4>${certFormInner()}`;
     } else if (st === 3) {
       body = `<h4>الخطوة الثالثة: المراجعة والموعد</h4>
         ${WIZ.ref ? `<div class="mw-wz-ref"><span>رقم طلبكما</span><strong dir="ltr">${esc(WIZ.ref)}</strong><small>احتفظا به. الرقم للتنظيم فقط، ويكتمل الطلب بضغط «إرسال» في الرسالة المفتوحة.</small></div>` : '<p class="mw-wz-lead">لم تقدّما طلبًا بعد.</p>'}
@@ -626,7 +607,7 @@
         <div class="mw-wz-act">
           <button type="button" class="mw-nk-btn" data-wz-status="1">متابعة حالة الطلب</button>
           <button type="button" class="mw-nk-btn solid" data-wz-goto="4">التالي: يوم العقد</button>
-          <button type="button" class="mw-wz-link" data-wz-goto="2">تعديل الطلب</button>
+          <button type="button" class="mw-wz-link" data-wz-goto="2">رجوع</button>
         </div>`;
     } else {
       body = `<h4>الخطوة الرابعة: الحضور وإتمام العقد</h4><p class="mw-wz-lead">يوم العقد، تذكّرا:</p>
@@ -635,18 +616,6 @@
         <div class="mw-wz-act"><button type="button" class="mw-nk-btn" data-wz-goto="1">البدء من جديد</button></div>`;
     }
     box.innerHTML = bar + '<div class="mw-wz-card">' + body + '</div>';
-  }
-
-  function wizSend(how, root) {
-    const f = WIZ.f, g = (f.groom || '').trim(), b = (f.bride || '').trim(), ph = (f.phone || '').trim();
-    if (!g || !b || !ph) { WIZ.err = 'أدخلا اسم الزوجين ورقم هاتف للتواصل.'; renderWiz(root); return; }
-    if (!WIZ.checks.consent) { WIZ.err = 'يلزم الموافقة على استخدام البيانات لإرسال الطلب.'; renderWiz(root); return; }
-    WIZ.err = '';
-    if (!WIZ.ref) WIZ.ref = 'MW-' + Array.from(crypto.getRandomValues(new Uint8Array(5)), n => '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'[n % 32]).join('');
-    const docs = WZ_DOCS.filter(d => WIZ.checks[d[0]]).map(d => d[1]);
-    sendRequest('', [`رقم الطلب: ${WIZ.ref}`, `الزوج: ${g}`, `الزوجة: ${b}`, `الهاتف: ${ph}`, f.email ? `البريد: ${f.email}` : '', f.gdob ? `ميلاد الزوج: ${f.gdob}` : '', f.bdob ? `ميلاد الزوجة: ${f.bdob}` : '', f.city ? `المدينة: ${f.city}` : '', f.when ? `الموعد المقترح: ${f.when}` : '', f.notes ? `ملاحظات: ${f.notes}` : '', docs.length ? `وثائق جاهزة: ${docs.length} من ${WZ_DOCS.length}` : ''].filter(Boolean),
-      'السلام عليكم، نرغب في ترتيب عقد القران.', 'طلب عقد القران', how);
-    WIZ.step = 3; renderWiz(root);
   }
 
   function openNikahStatus() {
@@ -851,7 +820,7 @@
     ensureData().then(() => { if (!document.body.contains(root)) return; renderList(root); renderCounts(root); renderAdvisor(root); renderLearn(root); });
 
     root.addEventListener('input', e => {
-      const fi = e.target.closest('[data-wz-f]'); if (fi) { WIZ.f[fi.dataset.wzF] = fi.value; return; }
+      const cf = e.target.closest('[data-cf]'); if (cf) { WIZ.cfv[cf.dataset.cf] = cf.value; return; }
       const ck = e.target.closest('[data-wz-chk]'); if (ck) WIZ.checks[ck.dataset.wzChk] = ck.checked;
     });
     root.addEventListener('click', e => {
@@ -863,7 +832,6 @@
       const jn = e.target.closest('[data-mw-join]'); if (jn) { openJoin(jn.dataset.mwJoin); return; }
       const wg = e.target.closest('[data-wz-goto]');
       if (wg) { WIZ.step = +wg.dataset.wzGoto || 1; WIZ.err = ''; renderWiz(root); scrollToId('mw-wiz', root); return; }
-      const ws = e.target.closest('[data-wz-send]'); if (ws) { wizSend(ws.dataset.wzSend, root); return; }
       if (e.target.closest('[data-wz-status]')) { openNikahStatus(); return; }
       if (e.target.closest('[data-mw-nikah-status]')) { openNikahStatus(); return; }
       if (e.target.closest('[data-mw-nikah]')) { location.hash = 'mawadda-nikah'; return; }
