@@ -307,54 +307,69 @@
       </div></section>
 
       <section class="mw-nk" id="mw-nikah">
-        <div class="mw-nk-hero"><div class="wrap">
-          <svg class="mw-nk-star" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g fill="none" stroke="var(--gold-light)" stroke-width="2.5" stroke-linejoin="round"><rect x="22" y="22" width="76" height="76" rx="3"/><rect x="22" y="22" width="76" height="76" rx="3" transform="rotate(45 60 60)"/><circle cx="60" cy="60" r="35" stroke-width="1.5" opacity=".55"/></g><path d="M60 80 C36 64 40 44 52 44 C57 44 60 48 60 51 C60 48 63 44 68 44 C80 44 84 64 60 80Z" fill="var(--gold-light)"/></svg>
-          <h2>عقد القران</h2>
-          <div class="flourish">${rub()}${rub()}</div>
-          <p>قدّما طلبكما عبر الإنترنت، وستحصلان على رقم للطلب تتابعان به حالته في أي وقت.</p>
-          <div class="mw-hero-actions">
-            <button type="button" class="btn gold" data-mw-nikah>تقديم الطلب</button>
-            <button type="button" class="btn on-band" data-mw-nikah-status>متابعة الطلب</button>
+        <div class="mw-nk-top"><div class="wrap mw-nk-herogrid">
+          <div class="mw-nk-arch" aria-hidden="true">
+            <svg viewBox="0 0 400 560" focusable="false">
+              <defs><linearGradient id="mwArch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B2A78"/><stop offset="1" stop-color="#16154A"/></linearGradient>
+                <pattern id="mwPat" width="60" height="60" patternUnits="userSpaceOnUse"><g fill="none" stroke="#D9B964" stroke-opacity=".28" stroke-width="1.5"><rect x="10" y="10" width="40" height="40"/><rect x="10" y="10" width="40" height="40" transform="rotate(45 30 30)"/></g></pattern></defs>
+              <path d="M10 540V230C10 120 120 50 200 18C280 50 390 120 390 230V540Z" fill="url(#mwArch)"/>
+              <path d="M10 540V230C10 120 120 50 200 18C280 50 390 120 390 230V540Z" fill="url(#mwPat)"/>
+              <g fill="none" stroke="#D9B964" stroke-width="3" stroke-linejoin="round"><rect x="110" y="190" width="180" height="180" rx="6"/><rect x="110" y="190" width="180" height="180" rx="6" transform="rotate(45 200 280)"/><circle cx="200" cy="280" r="84" stroke-width="2" opacity=".55"/></g>
+              <path d="M200 340C150 306 158 262 182 262C193 262 200 270 200 277C200 270 207 262 218 262C242 262 250 306 200 340Z" fill="#D9B964"/>
+              <path d="M200 210a20 20 0 1 0 17 28a16 16 0 1 1-17-28Z" fill="#D9B964" transform="translate(0 -10)"/>
+              <rect x="10" y="540" width="380" height="10" fill="#D9B964"/>
+            </svg>
+          </div>
+          <div class="mw-nk-herotext">
+            <p class="mw-nk-eyebrow">مودة للاستشارات الأسرية</p>
+            <h2>عقد القران</h2>
+            <div class="mw-nk-line" aria-hidden="true"></div>
+            <p>قدّما طلبكما عبر الإنترنت، وستحصلان على رقم للطلب تتابعان به حالته في أي وقت.</p>
+            <div class="mw-nk-btns">
+              <button type="button" class="mw-nk-btn solid" data-mw-nikah>تقديم الطلب</button>
+              <button type="button" class="mw-nk-btn" data-mw-nikah-status>متابعة الطلب</button>
+            </div>
           </div>
         </div></div>
 
-        <div class="block"><div class="wrap">
-          <h3 class="mw-nk-h">الخطوات</h3>
-          <div class="mw-nk-cards">
-            <div class="mw-card"><span class="mw-stage-n" aria-hidden="true">1</span><h3>تجهيز الوثائق</h3><p>راجعا القائمة أدناه؛ كل بند فيها يُحضَر في موعده.</p></div>
-            <div class="mw-card"><span class="mw-stage-n" aria-hidden="true">2</span><h3>تقديم الطلب</h3><p>ابدآ ببيانات قليلة عن الزوجين، ثم نستكمل التفاصيل معكما (الوالدان والولي والشاهدان والمهر) براحتكما.</p></div>
-            <div class="mw-card"><span class="mw-stage-n" aria-hidden="true">3</span><h3>المراجعة والموعد</h3><p>نراجع الطلب ونتواصل معكما لتأكيد التفاصيل والموعد.</p></div>
-            <div class="mw-card"><span class="mw-stage-n" aria-hidden="true">4</span><h3>إتمام العقد</h3><p>يحضر الزوجان والشاهدان ببطاقات الهوية الأصلية، ثم يُعقد القران.</p></div>
-          </div>
+        <div class="mw-nk-steps-band"><div class="wrap">
+          <h3 class="mw-nk-t gold">الخطوات</h3>
+          <ol class="mw-nk-steps4">
+            <li><b>1</b><h4>تجهيز الوثائق</h4><p>راجعا القائمة أدناه؛ كل بيانات الطلب مأخوذة من هذه الوثائق.</p></li>
+            <li><b>2</b><h4>تقديم الطلب</h4><p>ابدآ ببيانات قليلة عن الزوجين وتحصلان فورًا على رقم للطلب، ثم نستكمل معكما الباقي (الوالدان والولي والشاهدان والمهر) براحتكما.</p></li>
+            <li><b>3</b><h4>المراجعة والموعد</h4><p>نراجع الطلب ونتواصل معكما لتأكيد التفاصيل والموعد.</p></li>
+            <li><b>4</b><h4>إتمام العقد</h4><p>يحضر الزوجان والشاهدان ببطاقات الهوية الأصلية، ثم يُعقد القران.</p></li>
+          </ol>
         </div></div>
 
-        <div class="block alt"><div class="wrap">
-          <h3 class="mw-nk-h">الوثائق المطلوبة</h3>
+        <div class="mw-nk-sec alt"><div class="wrap">
+          <h3 class="mw-nk-t">الوثائق المطلوبة</h3>
           <div class="mw-nk-docs">
-            <div><h3>الزوج</h3><ul><li>جواز السفر أو بطاقة الهوية</li><li>شهادة عزوبية</li><li>العنوان الحالي</li><li>اسم الأب والأم</li><li>المهر المتفق عليه</li></ul></div>
-            <div><h3>الزوجة</h3><ul><li>جواز السفر أو بطاقة الهوية</li><li>شهادة عزوبية</li><li>اسم الأب والأم</li></ul></div>
-            <div><h3>الشاهدان</h3><ul><li>جواز سفر أو بطاقة هوية لكل شاهد</li></ul></div>
+            <div><svg class="mw-nk-oct" viewBox="0 0 60 60" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="10" y="10" width="40" height="40" rx="2"/><rect x="10" y="10" width="40" height="40" rx="2" transform="rotate(45 30 30)"/></g><path d="M24 38c0-5 3-7 6-7s6 2 6 7M30 29a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" fill="none" stroke="currentColor" stroke-width="2"/></svg><h3>الزوج</h3><ul><li>جواز السفر أو بطاقة الهوية</li><li>شهادة عزوبية</li><li>العنوان الحالي</li><li>اسم الأب والأم</li><li>المهر المتفق عليه</li></ul></div>
+            <div><svg class="mw-nk-oct" viewBox="0 0 60 60" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="10" y="10" width="40" height="40" rx="2"/><rect x="10" y="10" width="40" height="40" rx="2" transform="rotate(45 30 30)"/></g><path d="M23 40c0-6 3-9 7-9s7 3 7 9M30 29a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" fill="none" stroke="currentColor" stroke-width="2"/></svg><h3>الزوجة</h3><ul><li>جواز السفر أو بطاقة الهوية</li><li>شهادة عزوبية</li><li>اسم الأب والأم</li></ul></div>
+            <div><svg class="mw-nk-oct" viewBox="0 0 60 60" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="10" y="10" width="40" height="40" rx="2"/><rect x="10" y="10" width="40" height="40" rx="2" transform="rotate(45 30 30)"/></g><rect x="20" y="24" width="20" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 29h20" stroke="currentColor" stroke-width="2"/></svg><h3>الشاهدان</h3><ul><li>جواز سفر أو بطاقة هوية لكل شاهد</li></ul></div>
           </div>
-          <p class="mw-fine">أحضرا بطاقات الهوية الأصلية يوم الموعد، ولا ترسلاها بالبريد الإلكتروني ولا بالواتساب. هذه القائمة هي المعتاد، وتُؤكَّد القائمة النهائية عند التواصل.</p>
+          <p class="mw-nk-note">أحضرا بطاقات الهوية الأصلية يوم الموعد، ولا ترسلاها بالبريد الإلكتروني ولا بالواتساب. هذه القائمة هي المعتاد، وتُؤكَّد القائمة النهائية عند التواصل.</p>
         </div></div>
 
-        <div class="block"><div class="wrap">
-          <h3 class="mw-nk-h">الرسوم</h3>
-          <p class="mw-nk-p">تُبلَّغان بالرسوم إن وُجدت عند التواصل، وقبل أي التزام.</p>
+        <div class="mw-nk-sec"><div class="wrap">
+          <h3 class="mw-nk-t">الرسوم</h3>
+          <div class="mw-nk-fee"><strong>عند التواصل</strong><span>تُبلَّغان بالرسوم إن وُجدت قبل أي التزام.</span></div>
         </div></div>
 
-        <div class="block alt"><div class="wrap">
-          <h3 class="mw-nk-h">أسئلة شائعة</h3>
-          <div class="mw-faq">
-            ${NIKAH_FAQ.map(f => `<details class="mw-acc"><summary>${esc(f[0])}</summary><div class="mw-acc-b"><p>${esc(f[1])}</p></div></details>`).join('')}
+        <div class="mw-nk-sec alt"><div class="wrap">
+          <h3 class="mw-nk-t">أسئلة شائعة</h3>
+          <div class="mw-nk-faq">
+            ${NIKAH_FAQ.map(f => `<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}
           </div>
         </div></div>
 
-        <div class="mw-nk-hero mw-nk-end"><div class="wrap">
-          <h2>هل أنتما مستعدان للخطوة التالية؟</h2>
+        <div class="mw-nk-cta"><div class="wrap">
+          <h3 class="mw-nk-t gold center">هل أنتما مستعدان للخطوة التالية؟</h3>
           <p>قدّما طلبكما عبر الإنترنت، ونرافقكما حتى موعد العقد.</p>
-          <div class="mw-hero-actions"><button type="button" class="btn gold" data-mw-nikah>تقديم الطلب</button></div>
+          <button type="button" class="mw-nk-btn solid gold" data-mw-nikah>تقديم الطلب</button>
         </div></div>
+        <div class="mw-nk-frieze" aria-hidden="true"></div>
       </section>
 
       <section class="block" id="mw-help"><div class="wrap">
