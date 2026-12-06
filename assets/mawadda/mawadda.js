@@ -126,6 +126,8 @@
   ];
   /* German strings for the marriage-contract pages (exact Arabic fragment -> German) */
   const DE_MAP = [
+["اسم الولي (إن وُجد)", "Name des Wali (falls vorhanden)"],
+["ملاحظات: المذهب الفقهي للعروسين، حال الولي…", "Anmerkungen: Rechtsschule (Madhhab) von Braut und Bräutigam, Situation des Wali …"],
 ["الزوج: جواز السفر أو بطاقة الهوية، شهادة عزوبية.", "Bräutigam: Reisepass oder Personalausweis, Ledigkeitsbescheinigung."],
 ["الزوجة: جواز السفر أو بطاقة الهوية، شهادة عزوبية.", "Braut: Reisepass oder Personalausweis, Ledigkeitsbescheinigung."],
 ["الشاهدان: جواز سفر أو بطاقة هوية لكل منهما. وتُؤكَّد القائمة النهائية عند التواصل.", "Trauzeugen: Reisepass oder Personalausweis für beide. Die endgültige Liste wird bei der Kontaktaufnahme bestätigt."],
@@ -133,10 +135,7 @@
 "املآ البيانات بدقة، فتُطبع كما هي في شهادة عقد الزواج. تُشفَّر البيانات في جهازك قبل الإرسال، ولا يفتحها إلا مصدِر الشهادة. تُصدَر الشهادة من مودة وحدها بعد إتمام العقد، وتُرسَل إلى الزوجين.",
 "Bitte füllen Sie die Angaben sorgfältig aus; sie werden unverändert in die Eheurkunde übernommen. Die Daten werden vor dem Versand auf Ihrem Gerät verschlüsselt und können nur vom Aussteller der Bescheinigung geöffnet werden. Die Bescheinigung wird ausschließlich von Mawadda nach der Eheschließung ausgestellt und an das Ehepaar gesendet."
 ],
-[
-"يختلف الأمر بحسب القانون في بلدكما، فاسألا جهة الأحوال المدنية أو محاميًا مختصًا. ولا تحلّ شهادة العقد الدينية محلّ وثيقة الزواج المدني، فيُرجى مراجعة الجهات المختصة لإتمام إجراءاته.",
-"Das hängt vom Recht Ihres Landes ab. Fragen Sie das Standesamt oder eine Rechtsanwältin bzw. einen Rechtsanwalt. Die religiöse Bescheinigung ersetzt nicht die standesamtliche Eheschließung; bitte wenden Sie sich an die zuständigen Behörden, um diese abzuschließen."
-],
+["يسمح القانون الألماني بذلك، ولا تحلّ شهادة العقد الدينية محلّ وثيقة الزواج المدني، فيُرجى مراجعة الجهات المختصة لإتمام إجراءاته.", "Das deutsche Recht erlaubt dies. Die religiöse Bescheinigung ersetzt jedoch nicht die standesamtliche Eheschließung; bitte wenden Sie sich an die zuständigen Behörden, um diese abzuschließen."],
 [
 "نراجع طلبكما ونتواصل معكما على الهاتف الذي كتبتماه لتأكيد الموعد والوثائق. رسوم إجراء العقد وإصدار الشهادة 150 يورو، وتُؤكَّد طريقة السداد عند تأكيد الموعد.",
 "Wir prüfen Ihren Antrag und melden uns unter der angegebenen Telefonnummer, um Termin und Unterlagen zu bestätigen. Die Gebühr für die Durchführung und die Ausstellung der Bescheinigung beträgt 150 €; die Zahlungsweise wird bei der Terminbestätigung bestätigt."
@@ -157,10 +156,7 @@
 "شروط الشهادة مسألة شرعية، فاسألا عالمًا موثوقًا. وإن لم تجدا شاهدين فاذكرا ذلك في الطلب وسنبحث معكما في الترتيب.",
 "Die Voraussetzungen für Trauzeugen sind eine religiöse Frage; fragen Sie eine vertrauenswürdige Gelehrte bzw. einen vertrauenswürdigen Gelehrten. Falls Sie keine Zeugen finden, geben Sie dies im Antrag an, und wir suchen gemeinsam eine Lösung."
 ],
-[
-"هذه مسألة شرعية تختلف فيها الأحوال، فاسألا عالمًا موثوقًا قبل الموعد، واذكراها في طلبكما لنراعيها في الترتيب.",
-"Das ist eine religiöse Frage, die vom Einzelfall abhängt. Fragen Sie vor dem Termin eine vertrauenswürdige Gelehrte bzw. einen vertrauenswürdigen Gelehrten und geben Sie es im Antrag an, damit wir es bei der Planung berücksichtigen."
-],
+["تختلف أحكام الولاية في عقد الزواج باختلاف المذهب الفقهي المعتمد لدى الزوجين. لذا يلزم ذكر ذلك عند تقديم الطلب، مع بيان المذهب الفقهي للعروسين، لنرتّب العقد على الوجه الذي يوافقه.", "Die Regelungen zur Vormundschaft (Wali) bei der Eheschließung unterscheiden sich je nach islamischer Rechtsschule (Madhhab) der Eheleute. Bitte geben Sie dies bei der Antragstellung an und nennen Sie die Rechtsschule von Braut und Bräutigam, damit wir die Eheschließung entsprechend vorbereiten können."],
 [
 "لا توجد حالة لهذا الرقم بعد. قد لا يكون طلبكما وصلنا، أو لم تُحدَّث حالته. تأكدا من الرقم، أو تواصلا معنا.",
 "Für diese Nummer liegt noch kein Status vor. Möglicherweise ist Ihr Antrag noch nicht bei uns eingegangen oder der Status wurde noch nicht aktualisiert. Bitte prüfen Sie die Nummer oder kontaktieren Sie uns."
@@ -603,8 +599,8 @@
   const NIKAH_FAQ = [
     ['ما الوثائق المطلوبة؟', 'الزوج: جواز السفر أو بطاقة الهوية، شهادة عزوبية.\nالزوجة: جواز السفر أو بطاقة الهوية، شهادة عزوبية.\nالشاهدان: جواز سفر أو بطاقة هوية لكل منهما. وتُؤكَّد القائمة النهائية عند التواصل.'],
     ['كيف نحصل على موعد وكم ننتظر؟', 'قدّما الطلب هنا، فنراجعه ونتواصل معكما لتأكيد الموعد. ومدة الانتظار تتوقف على المواعيد المتاحة، وتُبلَّغان بها عند التواصل.'],
-    ['ماذا لو لم يكن للزوجة ولي؟', 'هذه مسألة شرعية تختلف فيها الأحوال، فاسألا عالمًا موثوقًا قبل الموعد، واذكراها في طلبكما لنراعيها في الترتيب.'],
-    ['هل يُشترط الزواج المدني قبل العقد؟', 'يختلف الأمر بحسب القانون في بلدكما، فاسألا جهة الأحوال المدنية أو محاميًا مختصًا. ولا تحلّ شهادة العقد الدينية محلّ وثيقة الزواج المدني، فيُرجى مراجعة الجهات المختصة لإتمام إجراءاته.'],
+    ['ماذا لو لم يكن للزوجة ولي؟', 'تختلف أحكام الولاية في عقد الزواج باختلاف المذهب الفقهي المعتمد لدى الزوجين. لذا يلزم ذكر ذلك عند تقديم الطلب، مع بيان المذهب الفقهي للعروسين، لنرتّب العقد على الوجه الذي يوافقه.'],
+    ['هل يُشترط الزواج المدني قبل العقد؟', 'يسمح القانون الألماني بذلك، ولا تحلّ شهادة العقد الدينية محلّ وثيقة الزواج المدني، فيُرجى مراجعة الجهات المختصة لإتمام إجراءاته.'],
     ['من يصلح شاهدًا؟', 'شروط الشهادة مسألة شرعية، فاسألا عالمًا موثوقًا. وإن لم تجدا شاهدين فاذكرا ذلك في الطلب وسنبحث معكما في الترتيب.'],
     ['هل يمكن العقد عبر مكالمة فيديو؟', 'لا نعدكما بذلك. الأصل حضور الزوجين والشاهدين، وأي استثناء يُبحث عند التواصل ويُسأل فيه أهل العلم.'],
     ['لا نسكن في المدينة نفسها، هل يمكن ذلك؟', 'اذكرا مدينتكما في الطلب، ونتفق معكما على الترتيب المناسب.'],
@@ -838,7 +834,7 @@
           ${fld('w1.name', 'الشاهد الأول: الاسم واللقب')}${fld('w1.id', 'الشاهد الأول: رقم الهوية', {ltr: 1})}
           ${fld('w2.name', 'الشاهد الثاني: الاسم واللقب')}${fld('w2.id', 'الشاهد الثاني: رقم الهوية', {ltr: 1})}</div></fieldset>
         <fieldset class="mw-cf-set"><legend>الولي والمهر</legend><div class="mw-wz-form">
-          ${fld('wali', 'اسم الولي')}${fld('mahr', 'المهر')}</div></fieldset>
+          ${fld('wali', 'اسم الولي (إن وُجد)', {opt: 1})}${fld('mahr', 'المهر')}${fld('notes', 'ملاحظات: المذهب الفقهي للعروسين، حال الولي…', {full: 1, opt: 1})}</div></fieldset>
         <fieldset class="mw-cf-set"><legend>لإرسال الشهادة إليكما</legend><div class="mw-wz-form">
           ${fld('email', 'البريد الإلكتروني', {type: 'email', ltr: 1})}${fld('phone', 'رقم الهاتف', {type: 'tel', ltr: 1, opt: 1})}</div></fieldset>
         <label class="mw-wz-list"><span style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" data-cf-consent style="width:20px;height:20px;flex:none;accent-color:var(--accent)"> <span>أوافق على استخدام هذه البيانات لإصدار الشهادة، وقد أخذتُ موافقة جميع الأشخاص المذكورين.</span></span></label>
@@ -868,9 +864,9 @@
     const person = k => ({name: g(k + '.name'), dob: g(k + '.dob'), id: g(k + '.id'), addr: g(k + '.addr'), father: g(k + '.father'), mother: g(k + '.mother'), religion: g(k + '.religion')});
     const d = {ref: 'MW-' + Array.from(crypto.getRandomValues(new Uint8Array(5)), n => '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'[n % 32]).join(''),
       groom: person('groom'), bride: person('bride'), witnesses: [{name: g('w1.name'), id: g('w1.id')}, {name: g('w2.name'), id: g('w2.id')}],
-      wali: g('wali'), mahr: g('mahr'), contact: {email: g('email'), phone: g('phone')}};
+      wali: g('wali'), mahr: g('mahr'), notes: g('notes'), contact: {email: g('email'), phone: g('phone')}};
     const err = $('#mwCfErr', root);
-    const miss = [d.groom, d.bride].some(p => Object.values(p).some(v => !v)) || d.witnesses.some(w => !w.name || !w.id) || !d.wali || !d.mahr || !d.contact.email;
+    const miss = [d.groom, d.bride].some(p => Object.values(p).some(v => !v)) || d.witnesses.some(w => !w.name || !w.id) || !d.mahr || !d.contact.email;
     if (miss) { err.textContent = tr('أكملا جميع الحقول المطلوبة.'); return; }
     if (!$('[data-cf-consent]', root).checked) { err.textContent = tr('يلزم الموافقة على استخدام البيانات.'); return; }
     err.textContent = '';

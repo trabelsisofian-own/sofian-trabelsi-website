@@ -33,7 +33,7 @@ if (cmd === 'keygen') {
   const fields = ['name', 'dob', 'id', 'addr', 'father', 'mother', 'religion'];
   const gr = ['dob'];
   const rows = fields.map(k => `<tr>${lab(k)}<td>${e(d.groom[k])}</td><td>${e(d.bride[k])}</td></tr>`).join('');
-  const rows2 = [['w1', d.witnesses[0].name + ' — ' + d.witnesses[0].id], ['w2', d.witnesses[1].name + ' — ' + d.witnesses[1].id], ['wali', d.wali], ['mahr', d.mahr]]
+  const rows2 = [['w1', d.witnesses[0].name + ' — ' + d.witnesses[0].id], ['w2', d.witnesses[1].name + ' — ' + d.witnesses[1].id], ['wali', d.wali || '—'], ['mahr', d.mahr]]
     .map(r => `<tr>${lab(r[0])}<td colspan="2">${e(r[1])}</td></tr>`).join('');
   const dt = new Date();
   const dAr = dt.toLocaleDateString('ar', {year: 'numeric', month: 'long', day: 'numeric', calendar: 'gregory'});
@@ -101,6 +101,6 @@ if (cmd === 'keygen') {
   const br = await chromium.launch(); const pg = await br.newPage();
   await pg.goto(tmp.href); await pg.evaluate(() => document.fonts.ready);
   await pg.pdf({path: c, format: 'A4', printBackground: true}); await br.close(); fs.unlinkSync(tmp);
-  fs.writeFileSync(c.replace(/\.pdf$/, '') + '.contact.txt', `${d.contact.email}\n${d.contact.phone}\n`);
+  fs.writeFileSync(c.replace(/\.pdf$/, '') + '.contact.txt', `${d.contact.email}\n${d.contact.phone}\nnotes:\n${d.notes || ''}\n`);
   console.log('certificate ->', c, '| send it to:', d.contact.email || d.contact.phone);
 } else console.log('usage: keygen <priv> | issue <priv> <encrypted.txt> <out.pdf>');
