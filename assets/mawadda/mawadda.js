@@ -784,7 +784,7 @@
         <div class="mw-nk-top"><div class="wrap mw-nk-herogrid">
           <div class="mw-nk-arch" aria-hidden="true">
             <svg viewBox="0 0 400 560" focusable="false">
-              <defs><linearGradient id="mwArch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B2A78"/><stop offset="1" stop-color="#16154A"/></linearGradient>
+              <defs><linearGradient id="mwArch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--band)"/><stop offset="1" style="stop-color:var(--band-deep)"/></linearGradient>
                 <pattern id="mwPat" width="60" height="60" patternUnits="userSpaceOnUse"><g fill="none" stroke="#D9B964" stroke-opacity=".28" stroke-width="1.5"><rect x="10" y="10" width="40" height="40"/><rect x="10" y="10" width="40" height="40" transform="rotate(45 30 30)"/></g></pattern></defs>
               <path d="M10 540V230C10 120 120 50 200 18C280 50 390 120 390 230V540Z" fill="url(#mwArch)"/>
               <path d="M10 540V230C10 120 120 50 200 18C280 50 390 120 390 230V540Z" fill="url(#mwPat)"/>

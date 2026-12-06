@@ -1332,6 +1332,7 @@ function render(){
   if (view!=='home' && view!=='hajj' && view!=='session' && view!=='mawadda' && view!=='contact' && !PAGES[view] && !progById(view) && !findItem(view)) view = view.startsWith('tv-') ? 'tv' : view.startsWith('bk-') ? 'books' : view.startsWith('cr-') ? 'courses' : view.startsWith('vd-') ? 'videos' : 'home';
   const prog = PAGES[view] ? null : progById(view);
   const item = (PAGES[view] || prog || view==='home' || view==='hajj' || view==='session' || view==='mawadda' || view==='contact') ? null : findItem(view);
+  document.body.classList.toggle('view-mawadda', view==='mawadda');
   document.title = (view!=='home' ? (view==='hajj' ? 'الحج والعمرة' : view==='session' ? 'جلسة ما قبل الزواج' : view==='contact' ? 'التواصل' : view==='mawadda' ? 'مودة للاستشارات الأسرية' : prog ? prog.title : item ? item.x.title : PAGES[view].t) + ' — ' : '') + p.name;
   document.querySelectorAll('.links a').forEach(a => a.toggleAttribute('aria-current', a.dataset.go===(prog ? 'videos' : item ? item.kind : (PAGES[view]?.parent||view))));
   document.getElementById('app').innerHTML = (view==='hajj' ? hajjHtml() : view==='session' ? sessionPageHtml() : view==='mawadda' ? mawaddaHtml() : view==='contact' ? contactPageHtml() : view==='home' ? homeHtml() : prog ? programPageHtml(view) : item ? itemPageHtml(item) : pageHtml(view)) + (view==='hajj' ? '' : footerHtml());

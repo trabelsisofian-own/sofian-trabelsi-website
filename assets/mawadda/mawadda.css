@@ -257,3 +257,9 @@ html[dir="ltr"] .mw-card{text-align:start}
 .home-cards .mw-card .mw-go,.home-cta .mw-go{color:var(--c)}
 .home-cards .mw-card:hover,.home-cta:hover{border-color:var(--c);box-shadow:0 10px 26px color-mix(in srgb,var(--c) 22%,transparent)}
 .hc-about{--c:#2B2A78}.hc-mawadda{--c:#A23B63}.hc-hajj{--c:#1E7058}.hc-books{--c:#B8741A}.hc-videos{--c:#1F7490}.hc-contact{--c:#6B4FA6}
+
+/* Mawadda theme: rose (same as its card on the home page) */
+body.view-mawadda{--band-top:#B95475;--accent:#A23B63;--accent-soft:#F8E9EF;--band:#A23B63;--band-deep:#82284B;--band-ink:#FFF8FA;--band-muted:#F3CFDC}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.view-mawadda{--band-top:#4A1C30;--accent:#F0A9C1;--accent-soft:#3A1F2C;--band:#3B1626;--band-deep:#2A0F1B;--band-muted:#D9A9BB}}
+:root[data-theme="dark"] body.view-mawadda{--band-top:#4A1C30;--accent:#F0A9C1;--accent-soft:#3A1F2C;--band:#3B1626;--band-deep:#2A0F1B;--band-muted:#D9A9BB}
+body.view-mawadda .page-hero{background:radial-gradient(50% 90% at 50% 0%,rgba(255,255,255,.14),transparent 70%),linear-gradient(170deg,var(--band-top),var(--band) 55%,var(--band-deep))}
