@@ -126,10 +126,9 @@
   ];
   /* German strings for the marriage-contract pages (exact Arabic fragment -> German) */
   const DE_MAP = [
-[
-"الزوج: جواز السفر أو بطاقة الهوية، شهادة عزوبية، العنوان الحالي، اسم الأب والأم، المهر المتفق عليه. الزوجة: جواز السفر أو بطاقة الهوية، شهادة عزوبية، اسم الأب والأم. الشاهدان: جواز سفر أو بطاقة هوية لكل منهما. وتُؤكَّد القائمة النهائية عند التواصل.",
-"Bräutigam: Reisepass oder Personalausweis, Ledigkeitsbescheinigung, aktuelle Anschrift, Namen von Vater und Mutter, vereinbarte Brautgabe (Mahr). Braut: Reisepass oder Personalausweis, Ledigkeitsbescheinigung, Namen von Vater und Mutter. Trauzeugen: Reisepass oder Personalausweis für beide. Die endgültige Liste wird bei der Kontaktaufnahme bestätigt."
-],
+["الزوج: جواز السفر أو بطاقة الهوية، شهادة عزوبية.", "Bräutigam: Reisepass oder Personalausweis, Ledigkeitsbescheinigung."],
+["الزوجة: جواز السفر أو بطاقة الهوية، شهادة عزوبية.", "Braut: Reisepass oder Personalausweis, Ledigkeitsbescheinigung."],
+["الشاهدان: جواز سفر أو بطاقة هوية لكل منهما. وتُؤكَّد القائمة النهائية عند التواصل.", "Trauzeugen: Reisepass oder Personalausweis für beide. Die endgültige Liste wird bei der Kontaktaufnahme bestätigt."],
 [
 "املآ البيانات بدقة، فتُطبع كما هي في شهادة عقد الزواج. تُشفَّر البيانات في جهازك قبل الإرسال، ولا يفتحها إلا مصدِر الشهادة. تُصدَر الشهادة من مودة وحدها بعد إتمام العقد، وتُرسَل إلى الزوجين.",
 "Bitte füllen Sie die Angaben sorgfältig aus; sie werden unverändert in die Eheurkunde übernommen. Die Daten werden vor dem Versand auf Ihrem Gerät verschlüsselt und können nur vom Aussteller der Bescheinigung geöffnet werden. Die Bescheinigung wird ausschließlich von Mawadda nach der Eheschließung ausgestellt und an das Ehepaar gesendet."
@@ -602,7 +601,7 @@
   const MWP_TITLE_DE = {nikah: 'Eheschließung (Nikah)', nikahdata: 'Daten zur Eheschließung', track: 'Antrag verfolgen'};
 
   const NIKAH_FAQ = [
-    ['ما الوثائق المطلوبة؟', 'الزوج: جواز السفر أو بطاقة الهوية، شهادة عزوبية، العنوان الحالي، اسم الأب والأم، المهر المتفق عليه. الزوجة: جواز السفر أو بطاقة الهوية، شهادة عزوبية، اسم الأب والأم. الشاهدان: جواز سفر أو بطاقة هوية لكل منهما. وتُؤكَّد القائمة النهائية عند التواصل.'],
+    ['ما الوثائق المطلوبة؟', 'الزوج: جواز السفر أو بطاقة الهوية، شهادة عزوبية.\nالزوجة: جواز السفر أو بطاقة الهوية، شهادة عزوبية.\nالشاهدان: جواز سفر أو بطاقة هوية لكل منهما. وتُؤكَّد القائمة النهائية عند التواصل.'],
     ['كيف نحصل على موعد وكم ننتظر؟', 'قدّما الطلب هنا، فنراجعه ونتواصل معكما لتأكيد الموعد. ومدة الانتظار تتوقف على المواعيد المتاحة، وتُبلَّغان بها عند التواصل.'],
     ['ماذا لو لم يكن للزوجة ولي؟', 'هذه مسألة شرعية تختلف فيها الأحوال، فاسألا عالمًا موثوقًا قبل الموعد، واذكراها في طلبكما لنراعيها في الترتيب.'],
     ['هل يُشترط الزواج المدني قبل العقد؟', 'يختلف الأمر بحسب القانون في بلدكما، فاسألا جهة الأحوال المدنية أو محاميًا مختصًا. ولا تحلّ شهادة العقد الدينية محلّ وثيقة الزواج المدني، فيُرجى مراجعة الجهات المختصة لإتمام إجراءاته.'],
@@ -818,7 +817,7 @@
         <div class="mw-nk-sec alt"><div class="wrap">
           <h3 class="mw-nk-t">${ic('faq')}أسئلة شائعة عن العقد</h3>
           <div class="mw-nk-faq">
-            ${NIKAH_FAQ.map(f => `<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}
+            ${NIKAH_FAQ.map(f => `<details><summary>${esc(f[0])}</summary><p>${esc(f[1]).replace(/\n/g, '<br>')}</p></details>`).join('')}
           </div>
         </div></div>
         <div class="mw-nk-frieze" aria-hidden="true"></div>
