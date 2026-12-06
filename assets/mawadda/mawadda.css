@@ -224,3 +224,5 @@ a.mw-card:hover{transform:translateY(-2px);border-color:var(--accent)}
 .mw-wz-ref small{color:var(--muted,#555)}
 .mw-wz-dua{color:var(--accent);font-family:var(--kufi);font-size:20px}
 @media (max-width:640px){.mw-wz-bar{grid-template-columns:repeat(2,1fr)}.mw-wz-form{grid-template-columns:1fr}.mw-wz-card{padding:18px}}
+.mw-cf{max-width:820px}.mw-cf-set{border:1px solid var(--line);padding:16px;margin:0 0 16px;background:#fff}.mw-cf-set legend{font-family:var(--kufi);color:var(--accent);font-size:20px;padding:0 8px}
+.mw-cf-pack{width:100%;min-height:120px;font-size:12px;box-sizing:border-box;margin:8px 0}

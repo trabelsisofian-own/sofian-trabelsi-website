@@ -160,8 +160,8 @@
   const stageName = id => (STAGES.find(s => s.id === id) || {}).t || '';
 
   /* ---------- pages: every tab is its own page ---------- */
-  const MWP = {home: 'الرئيسية', services: 'الاستشارات', courses: 'الدورات', library: 'مكتبة المشكلات', quiz: 'اعرف نفسك', advisor: 'للمستشار', faq: 'أسئلة شائعة', nikah: 'عقود الزواج'};
-  const MWP_TITLE = {services: 'الاستشارات الأسرية', courses: 'الدورات التدريبية', library: 'مكتبة المشكلات ورحلة الأسرة', quiz: 'اعرف نفسك: أسلوبك في التعامل', advisor: 'للمستشار الأسري', faq: 'أسئلة شائعة', nikah: 'عقود الزواج'};
+  const MWP = {home: 'الرئيسية', services: 'الاستشارات', courses: 'الدورات', library: 'مكتبة المشكلات', quiz: 'اعرف نفسك', advisor: 'للمستشار', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج'};
+  const MWP_TITLE = {services: 'الاستشارات الأسرية', courses: 'الدورات التدريبية', library: 'مكتبة المشكلات ورحلة الأسرة', quiz: 'اعرف نفسك: أسلوبك في التعامل', advisor: 'للمستشار الأسري', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج'};
   const MWP_GO = {'mw-for': 'home', 'mw-services': 'services', 'mw-courses': 'courses', 'mw-stages': 'library', 'mw-problems': 'library', 'mw-quiz': 'quiz', 'mw-advisor': 'advisor', 'mw-faq': 'faq', 'mw-nikah': 'nikah'};
   let curPage = 'home';
 
@@ -346,6 +346,70 @@
         <div class="mw-nk-frieze" aria-hidden="true"></div>
       </div>`;
 
+  /* ---------- marriage-contract data form -> encrypted package for the issuer ---------- */
+  const fld = (n, l, o = {}) => `<label class="mw-wz-f${o.full ? ' full' : ''}"><span>${l}${o.opt ? '' : ' *'}</span><input data-cf="${n}" ${o.type ? `type="${o.type}"` : ''} ${o.ltr ? 'dir="ltr"' : ''} ${o.val ? `value="${o.val}"` : ''} autocomplete="off"></label>`;
+  const personFields = (k, t) => `<fieldset class="mw-cf-set"><legend>${t}</legend><div class="mw-wz-form">
+      ${fld(k + '.name', 'الاسم واللقب')}${fld(k + '.dob', 'تاريخ الميلاد', {type: 'date', ltr: 1})}
+      ${fld(k + '.id', 'رقم الهوية', {ltr: 1})}${fld(k + '.addr', 'العنوان')}
+      ${fld(k + '.father', 'اسم الأب')}${fld(k + '.mother', 'اسم الأم')}
+      ${fld(k + '.religion', 'الديانة', {val: 'الإسلام'})}</div></fieldset>`;
+  const CERTFORM = () => `
+    <div class="mw-nk-sec"><div class="wrap mw-cf">
+      <p class="mw-wz-lead">املآ البيانات بدقة، فتُطبع كما هي في شهادة عقد الزواج. تُشفَّر البيانات في جهازك قبل الإرسال، ولا يفتحها إلا مصدِر الشهادة. تُصدَر الشهادة من مودة وحدها بعد إتمام العقد، وتُرسَل إلى الزوجين.</p>
+      <div id="mwCf">
+        ${personFields('groom', 'بيانات الزوج')}${personFields('bride', 'بيانات الزوجة')}
+        <fieldset class="mw-cf-set"><legend>الشاهدان</legend><div class="mw-wz-form">
+          ${fld('w1.name', 'الشاهد الأول: الاسم واللقب')}${fld('w1.id', 'الشاهد الأول: رقم الهوية', {ltr: 1})}
+          ${fld('w2.name', 'الشاهد الثاني: الاسم واللقب')}${fld('w2.id', 'الشاهد الثاني: رقم الهوية', {ltr: 1})}</div></fieldset>
+        <fieldset class="mw-cf-set"><legend>الولي والمهر</legend><div class="mw-wz-form">
+          ${fld('wali', 'اسم الولي')}${fld('mahr', 'المهر')}</div></fieldset>
+        <fieldset class="mw-cf-set"><legend>لإرسال الشهادة إليكما</legend><div class="mw-wz-form">
+          ${fld('email', 'البريد الإلكتروني', {type: 'email', ltr: 1})}${fld('phone', 'رقم الهاتف', {type: 'tel', ltr: 1, opt: 1})}</div></fieldset>
+        <label class="mw-wz-list"><span style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" data-cf-consent style="width:20px;height:20px;flex:none;accent-color:var(--accent)"> <span>أوافق على استخدام هذه البيانات لإصدار الشهادة، وقد أخذتُ موافقة جميع الأشخاص المذكورين.</span></span></label>
+        <p class="mw-wz-err" id="mwCfErr" role="alert"></p>
+        <div class="mw-wz-act"><button type="button" class="mw-nk-btn solid" data-cf-submit>تشفير البيانات وتجهيز الإرسال</button></div>
+      </div>
+      <div id="mwCfOut" hidden></div>
+    </div></div>`;
+
+  const b64e = u => btoa(String.fromCharCode(...new Uint8Array(u)));
+  async function cfEncrypt(obj) {
+    if (!window.crypto || !crypto.subtle) throw new Error('nocrypto');
+    const pub = await (await fetch(base + 'cert-pub.json')).json();
+    const rk = await crypto.subtle.importKey('jwk', pub, {name: 'RSA-OAEP', hash: 'SHA-256'}, false, ['encrypt']);
+    const ak = await crypto.subtle.generateKey({name: 'AES-GCM', length: 256}, true, ['encrypt']);
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const c = await crypto.subtle.encrypt({name: 'AES-GCM', iv}, ak, new TextEncoder().encode(JSON.stringify(obj)));
+    const k = await crypto.subtle.encrypt({name: 'RSA-OAEP'}, rk, await crypto.subtle.exportKey('raw', ak));
+    return btoa(JSON.stringify({v: 1, k: b64e(k), iv: b64e(iv), c: b64e(c)}));
+  }
+  async function cfSubmit(root) {
+    const g = n => ((root.querySelector(`[data-cf="${n}"]`) || {}).value || '').trim();
+    const person = k => ({name: g(k + '.name'), dob: g(k + '.dob'), id: g(k + '.id'), addr: g(k + '.addr'), father: g(k + '.father'), mother: g(k + '.mother'), religion: g(k + '.religion')});
+    const d = {ref: 'MW-' + Array.from(crypto.getRandomValues(new Uint8Array(5)), n => '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'[n % 32]).join(''),
+      groom: person('groom'), bride: person('bride'), witnesses: [{name: g('w1.name'), id: g('w1.id')}, {name: g('w2.name'), id: g('w2.id')}],
+      wali: g('wali'), mahr: g('mahr'), contact: {email: g('email'), phone: g('phone')}};
+    const err = $('#mwCfErr', root);
+    const miss = [d.groom, d.bride].some(p => Object.values(p).some(v => !v)) || d.witnesses.some(w => !w.name || !w.id) || !d.wali || !d.mahr || !d.contact.email;
+    if (miss) { err.textContent = 'أكملا جميع الحقول المطلوبة.'; return; }
+    if (!$('[data-cf-consent]', root).checked) { err.textContent = 'يلزم الموافقة على استخدام البيانات.'; return; }
+    err.textContent = '';
+    let pack;
+    try { pack = await cfEncrypt(d); } catch (e) { err.textContent = 'تعذّر التشفير. افتح الصفحة عبر https.'; return; }
+    const out = $('#mwCfOut', root), c = state.contact;
+    out.hidden = false; $('#mwCf', root).hidden = true;
+    out.innerHTML = `<div class="mw-wz-card"><div class="mw-wz-ref"><span>رقم طلبكما</span><strong dir="ltr">${d.ref}</strong><small>احتفظا به. الرسالة أدناه مشفّرة ولا يقرؤها غير مصدِر الشهادة.</small></div>
+      <p class="mw-wz-lead">أرسلا الرسالة المشفّرة، وسنراجعها ونتواصل معكما. وتصلكما الشهادة بعد إتمام العقد.</p>
+      <textarea class="mw-cf-pack" readonly dir="ltr">${pack}</textarea>
+      <div class="mw-wz-act">
+        ${c.email ? '<button type="button" class="mw-nk-btn solid" data-cf-send="mail">إرسال بالبريد</button>' : ''}
+        ${c.whatsapp ? '<button type="button" class="mw-nk-btn" data-cf-send="wa">إرسال عبر واتساب</button>' : ''}
+        <button type="button" class="mw-nk-btn" data-cf-copy>نسخ</button>
+        <button type="button" class="mw-nk-btn" data-cf-dl>تنزيل ملف</button></div></div>`;
+    out.dataset.pack = pack; out.dataset.ref = d.ref;
+    out.scrollIntoView({behavior: 'smooth', block: 'start'});
+  }
+
   window.mawaddaHtml = function () {
     const page = MWP[window.MW_PAGE] ? window.MW_PAGE : 'home';
     curPage = page;
@@ -379,7 +443,7 @@
           <div class="flourish">${rub()}${rub()}</div>
         </div>
       </section>`;
-    const subnav = `<nav class="mw-subnav" aria-label="أقسام المنصة"><div class="wrap">${Object.keys(MWP).map(k =>
+    const subnav = `<nav class="mw-subnav" aria-label="أقسام المنصة"><div class="wrap">${Object.keys(MWP).filter(k => k !== 'nikahdata').map(k =>
       `<a href="#${k === 'home' ? 'mawadda' : 'mawadda-' + k}" data-go="${k === 'home' ? 'mawadda' : 'mawadda-' + k}"${k === page ? ' aria-current="page"' : ''}>${MWP[k]}</a>`).join('')}</div></nav>`;
     const quick = () => `
       <section class="block alt"><div class="wrap">
@@ -397,7 +461,8 @@
       quiz: () => SEC.quiz() + SEC.help(),
       advisor: () => SEC.advisor() + SEC.help(),
       faq: () => SEC.faq() + SEC.help(),
-      nikah: () => NIKAH()
+      nikah: () => NIKAH(),
+      nikahdata: () => CERTFORM()
     };
     return `
     <div class="mw" dir="rtl" lang="ar" data-noi18n="1" data-page="${page}">
@@ -533,8 +598,8 @@
         <div class="mw-wz-act"><button type="button" class="mw-nk-btn solid" data-wz-goto="2">التالي: تقديم الطلب</button></div>`;
     } else if (st === 2) {
       const f = WIZ.f, v = k => esc(f[k] || '');
-      body = `<h4>الخطوة الثانية: قدّما طلبكما</h4><p class="mw-wz-lead">قدّما الطلب عبر صفحة الطلبات الرسمية، أو أرسلا بياناتكما الأساسية هنا عبر واتساب أو البريد. لا تكتبا أرقام الوثائق في الرسائل.</p>
-        <div class="mw-wz-act"><a class="mw-nk-btn solid" href="https://zawaj.alahibba.de/ar/antrag" target="_blank" rel="noopener">فتح صفحة تقديم الطلب</a></div>
+      body = `<h4>الخطوة الثانية: قدّما طلبكما</h4><p class="mw-wz-lead">املآ بيانات العقد كاملة في الصفحة المخصصة لذلك (تُشفَّر قبل الإرسال)، أو أرسلا بياناتكما الأساسية هنا عبر واتساب أو البريد. لا تكتبا أرقام الوثائق في الرسائل.</p>
+        <div class="mw-wz-act"><a class="mw-nk-btn solid" href="#mawadda-nikahdata" data-go="mawadda-nikahdata">املآ بيانات عقد الزواج</a></div>
         <p class="mw-wz-lead"><b>أو أرسلا الطلب مباشرة:</b></p>
         <div class="mw-wz-form">
           <label class="mw-wz-f"><span>اسم الزوج *</span><input data-wz-f="groom" value="${v('groom')}" autocomplete="off"></label>
@@ -790,6 +855,11 @@
       const ck = e.target.closest('[data-wz-chk]'); if (ck) WIZ.checks[ck.dataset.wzChk] = ck.checked;
     });
     root.addEventListener('click', e => {
+      if (e.target.closest('[data-cf-submit]')) { cfSubmit(root); return; }
+      const out = $('#mwCfOut', root), cs = e.target.closest('[data-cf-send]');
+      if (cs && out) { sendRequest('', ['رقم الطلب: ' + out.dataset.ref, 'بيانات عقد الزواج (مشفّرة):', out.dataset.pack], 'السلام عليكم، هذه بيانات عقد الزواج.', 'بيانات عقد الزواج ' + out.dataset.ref, cs.dataset.cfSend); return; }
+      if (e.target.closest('[data-cf-copy]') && out) { (navigator.clipboard ? navigator.clipboard.writeText(out.dataset.pack) : Promise.reject()).then(() => toast('تم النسخ'), () => toast('تعذّر النسخ، حدّد النص وانسخه')); return; }
+      if (e.target.closest('[data-cf-dl]') && out) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([out.dataset.pack], {type: 'text/plain'})); a.download = out.dataset.ref + '.txt'; a.click(); return; }
       const jn = e.target.closest('[data-mw-join]'); if (jn) { openJoin(jn.dataset.mwJoin); return; }
       const wg = e.target.closest('[data-wz-goto]');
       if (wg) { WIZ.step = +wg.dataset.wzGoto || 1; WIZ.err = ''; renderWiz(root); scrollToId('mw-wiz', root); return; }
