@@ -303,7 +303,7 @@
     `,
   };
 
-  const WIZ = {step: 1, ref: '', checks: {}, f: {groom: '', bride: '', phone: '', city: '', when: '', notes: ''}, err: ''};
+  const WIZ = {step: 1, ref: '', checks: {}, f: {groom: '', bride: '', gdob: '', bdob: '', email: '', phone: '', city: '', when: '', notes: ''}, err: ''};
   const WZ_STEPS = ['تجهيز الوثائق', 'تقديم الطلب', 'المراجعة والموعد', 'الحضور وإتمام العقد'];
 
   const NIKAH = () => `
@@ -539,11 +539,15 @@
         <div class="mw-wz-form">
           <label class="mw-wz-f"><span>اسم الزوج *</span><input data-wz-f="groom" value="${v('groom')}" autocomplete="off"></label>
           <label class="mw-wz-f"><span>اسم الزوجة *</span><input data-wz-f="bride" value="${v('bride')}" autocomplete="off"></label>
+          <label class="mw-wz-f"><span>تاريخ ميلاد الزوج</span><input data-wz-f="gdob" type="date" dir="ltr" value="${v('gdob')}"></label>
+          <label class="mw-wz-f"><span>تاريخ ميلاد الزوجة</span><input data-wz-f="bdob" type="date" dir="ltr" value="${v('bdob')}"></label>
+          <label class="mw-wz-f"><span>البريد الإلكتروني</span><input data-wz-f="email" type="email" dir="ltr" value="${v('email')}" autocomplete="email"></label>
           <label class="mw-wz-f"><span>رقم الهاتف للتواصل *</span><input data-wz-f="phone" type="tel" dir="ltr" value="${v('phone')}" autocomplete="tel"></label>
           <label class="mw-wz-f"><span>المدينة والبلد</span><input data-wz-f="city" value="${v('city')}"></label>
           <label class="mw-wz-f"><span>الموعد المقترح</span><input data-wz-f="when" value="${v('when')}"></label>
           <label class="mw-wz-f full"><span>ملاحظات (اللغة المفضلة، حال الولي، الشهود…)</span><textarea data-wz-f="notes">${v('notes')}</textarea></label>
         </div>
+        <label class="mw-wz-list"><span style="display:flex;gap:10px;align-items:flex-start;margin-top:10px"><input type="checkbox" data-wz-chk="consent"${WIZ.checks.consent ? ' checked' : ''} style="width:20px;height:20px;flex:none;accent-color:var(--accent)"> <span>أوافق على استخدام هذه البيانات لأجل الطلب، وقد أخذتُ موافقة الشخصين المذكورين.</span></span></label>
         <p class="mw-wz-err" role="alert">${esc(WIZ.err)}</p>
         <div class="mw-wz-act">
           ${c.whatsapp ? '<button type="button" class="mw-nk-btn solid" data-wz-send="wa">إرسال الطلب عبر واتساب</button>' : ''}
@@ -571,10 +575,11 @@
   function wizSend(how, root) {
     const f = WIZ.f, g = (f.groom || '').trim(), b = (f.bride || '').trim(), ph = (f.phone || '').trim();
     if (!g || !b || !ph) { WIZ.err = 'أدخلا اسم الزوجين ورقم هاتف للتواصل.'; renderWiz(root); return; }
+    if (!WIZ.checks.consent) { WIZ.err = 'يلزم الموافقة على استخدام البيانات لإرسال الطلب.'; renderWiz(root); return; }
     WIZ.err = '';
     if (!WIZ.ref) WIZ.ref = 'MW-' + Array.from(crypto.getRandomValues(new Uint8Array(5)), n => '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'[n % 32]).join('');
     const docs = WZ_DOCS.filter(d => WIZ.checks[d[0]]).map(d => d[1]);
-    sendRequest('', [`رقم الطلب: ${WIZ.ref}`, `الزوج: ${g}`, `الزوجة: ${b}`, `الهاتف: ${ph}`, f.city ? `المدينة: ${f.city}` : '', f.when ? `الموعد المقترح: ${f.when}` : '', f.notes ? `ملاحظات: ${f.notes}` : '', docs.length ? `وثائق جاهزة: ${docs.length} من ${WZ_DOCS.length}` : ''].filter(Boolean),
+    sendRequest('', [`رقم الطلب: ${WIZ.ref}`, `الزوج: ${g}`, `الزوجة: ${b}`, `الهاتف: ${ph}`, f.email ? `البريد: ${f.email}` : '', f.gdob ? `ميلاد الزوج: ${f.gdob}` : '', f.bdob ? `ميلاد الزوجة: ${f.bdob}` : '', f.city ? `المدينة: ${f.city}` : '', f.when ? `الموعد المقترح: ${f.when}` : '', f.notes ? `ملاحظات: ${f.notes}` : '', docs.length ? `وثائق جاهزة: ${docs.length} من ${WZ_DOCS.length}` : ''].filter(Boolean),
       'السلام عليكم، نرغب في ترتيب عقد القران.', 'طلب عقد القران', how);
     WIZ.step = 3; renderWiz(root);
   }
