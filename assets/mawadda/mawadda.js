@@ -334,8 +334,8 @@
           <div id="mwWiz"></div>
         </div></div>
         <div class="mw-nk-sec"><div class="wrap">
-          <h3 class="mw-nk-t">الرسوم</h3>
-          <div class="mw-nk-fee"><strong>عند التواصل</strong><span>تُبلَّغان بالرسوم إن وُجدت قبل أي التزام.</span></div>
+          <h3 class="mw-nk-t">رسوم العقد</h3>
+          <div class="mw-nk-fee"><strong dir="ltr">150 €</strong><span>رسوم إجراء عقد الزواج وإصدار الشهادة. تُؤكَّد طريقة السداد عند تأكيد الموعد.</span></div>
         </div></div>
         <div class="mw-nk-sec alt"><div class="wrap">
           <h3 class="mw-nk-t">أسئلة شائعة عن العقد</h3>
@@ -619,15 +619,14 @@
       body = `<h4>الخطوة الأولى: جهّزا الوثائق</h4><p class="mw-wz-lead">ضعا علامة على ما جهزتماه. القائمة النهائية تُؤكَّد عند التواصل.</p>
         <ul class="mw-wz-list">${WZ_DOCS.map(d => `<li><label><input type="checkbox" data-wz-chk="${d[0]}"${WIZ.checks[d[0]] ? ' checked' : ''}> <span>${esc(d[1])}</span></label></li>`).join('')}</ul>
         <div class="mw-wz-act"><button type="button" class="mw-nk-btn solid" data-wz-goto="2">التالي: إملاء البيانات</button></div>
-        <p class="mw-wz-note">لا تحلّ شهادة العقد الدينية محلّ وثيقة الزواج المدني. يُرجى مراجعة الجهات المختصة لإتمام إجراءات الزواج المدني وفق القانون المعمول به.
-          <small class="mw-wz-i18n" dir="ltr">Diese Bescheinigung ersetzt nicht die standesamtliche Eheschließung. Bitte wenden Sie sich zur Durchführung der zivilrechtlichen Eheschließung an die zuständigen Behörden.<br>This certificate does not replace civil marriage registration. Please contact the competent authorities to complete the civil marriage procedures.<br>Bu belge resmî nikâhın yerine geçmez. Resmî evlilik işlemlerinin tamamlanması için lütfen yetkili makamlara başvurunuz.</small></p>
+        <p class="mw-wz-note">لا تحلّ شهادة العقد الدينية محلّ وثيقة الزواج المدني. يُرجى مراجعة الجهات المختصة لإتمام إجراءات الزواج المدني وفق القانون المعمول به. </p>
 `;
     } else if (st === 2) {
       body = `<h4>الخطوة الثانية: إملاء بيانات العقد</h4>${certFormInner()}`;
     } else if (st === 3) {
       body = `<h4>الخطوة الثالثة: المراجعة والموعد</h4>
         ${WIZ.ref ? `<div class="mw-wz-ref"><span>رقم طلبكما</span><strong dir="ltr">${esc(WIZ.ref)}</strong><small>احتفظا به. الرقم للتنظيم فقط، ويكتمل الطلب بضغط «إرسال» في الرسالة المفتوحة.</small></div>` : '<p class="mw-wz-lead">لم تقدّما طلبًا بعد.</p>'}
-        <p class="mw-wz-lead">نراجع طلبكما ونتواصل معكما على الهاتف الذي كتبتماه لتأكيد الموعد والوثائق. تُبلَّغان بالرسوم إن وُجدت قبل أي التزام.</p>
+        <p class="mw-wz-lead">نراجع طلبكما ونتواصل معكما على الهاتف الذي كتبتماه لتأكيد الموعد والوثائق. رسوم إجراء العقد وإصدار الشهادة 150 يورو، وتُؤكَّد طريقة السداد عند تأكيد الموعد.</p>
         <div class="mw-wz-act">
           <button type="button" class="mw-nk-btn" data-wz-status="1">متابعة حالة الطلب</button>
           <button type="button" class="mw-nk-btn solid" data-wz-goto="4">التالي: يوم العقد</button>
