@@ -184,6 +184,7 @@
         <button type="button" data-mw-go="mw-quiz">اعرف نفسك</button>
         <button type="button" data-mw-go="mw-advisor">للمستشار الأسري</button>
         <button type="button" data-mw-go="mw-faq">أسئلة شائعة</button>
+        <button type="button" data-mw-go="mw-nikah">عقد القران</button>
       </div></nav>
 
 
@@ -295,7 +296,33 @@
         </div>
       </div></section>
 
-      <section class="block alt" id="mw-help"><div class="wrap">
+      <section class="block alt" id="mw-nikah"><div class="wrap">
+        <div class="mw-nikah">
+          <svg class="mw-nk-ic" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"><rect x="22" y="22" width="76" height="76" rx="3"/><rect x="22" y="22" width="76" height="76" rx="3" transform="rotate(45 60 60)"/><circle cx="60" cy="60" r="35" stroke-width="1.5" opacity=".55"/></g><path d="M60 80 C36 64 40 44 52 44 C57 44 60 48 60 51 C60 48 63 44 68 44 C80 44 84 64 60 80Z" fill="var(--gold)"/></svg>
+          <div class="mw-nk-body">
+            <h2>عقد القران في مسجد الأحبة</h2><div class="flourish">${rub()}${rub()}</div>
+            <p class="mw-nk-lead">بعد التهيئة والخطوبة الواعية، تأتي خطوة العقد. يمكنكما تقديم طلب عقد القران في مسجد الأحبة بميونخ عبر الإنترنت، وتحصلان على رقم مرجعي لمتابعة الطلب.</p>
+            <ol class="mw-nk-steps">
+              <li><strong>تجهيز الوثائق:</strong> راجعا القائمة أدناه.</li>
+              <li><strong>تقديم الطلب:</strong> ببيانات قليلة عن الزوجين، ثم تستكملان الباقي (الوالدان والولي والشاهدان والمهر) براحتكما.</li>
+              <li><strong>المراجعة والموعد:</strong> يراجع المسجد الطلب ويراسلكما بالبريد عند كل تغيّر.</li>
+              <li><strong>الحضور إلى المسجد:</strong> الزوجان والشاهدان ببطاقات الهوية الأصلية، ثم يُعقد القران.</li>
+            </ol>
+            <div class="mw-nk-docs">
+              <div><h3>الزوج</h3><ul><li>جواز السفر أو بطاقة الهوية</li><li>شهادة عزوبية</li><li>العنوان الحالي</li><li>اسم الأب والأم</li><li>الديانة</li><li>المهر المتفق عليه</li></ul></div>
+              <div><h3>الزوجة</h3><ul><li>جواز السفر أو بطاقة الهوية</li><li>شهادة عزوبية</li><li>اسم الأب والأم</li><li>الديانة</li></ul></div>
+              <div><h3>الشاهدان</h3><ul><li>جواز سفر أو بطاقة هوية لكل شاهد</li></ul></div>
+            </div>
+            <p class="mw-fine">أحضرا بطاقات الهوية الأصلية إلى المسجد، ولا ترسلاها بالبريد الإلكتروني. والرسوم والمواعيد وسائر التفاصيل في صفحة المسجد الرسمية، وهي المرجع إن اختلف شيء عمّا هنا.</p>
+            <div class="mw-nk-actions">
+              <a class="btn gold" href="https://zawaj.alahibba.de/ar" target="_blank" rel="noopener">قدّما طلب عقد القران</a>
+              <a class="btn small" href="https://zawaj.alahibba.de/ar/status" target="_blank" rel="noopener">متابعة الطلب</a>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="block" id="mw-help"><div class="wrap">
         <div class="mw-help">
           <div>
             <h2>هل تحتاج إلى استشارة؟</h2><div class="flourish">${rub()}${rub()}</div>
