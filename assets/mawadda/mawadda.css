@@ -238,3 +238,6 @@ a.mw-card:hover{transform:translateY(-2px);border-color:var(--accent)}
 .mw-wz-i18n{display:block;margin-top:8px;font-size:12.5px;line-height:1.6;color:#555a86;text-align:left;border-top:1px solid var(--line);padding-top:8px}
 .mw-wz-note{margin-top:16px}
 .mw-nk-btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;box-sizing:border-box}
+.mw-nk-fee{display:flex;align-items:center;text-align:center;width:fit-content;max-width:100%;margin-inline:auto}
+.mw-nk-fee strong{display:block;width:100%;text-align:center}
+.mw-nk-fee+*,.mw-nk-sec:has(.mw-nk-fee) .mw-nk-t{text-align:center}
