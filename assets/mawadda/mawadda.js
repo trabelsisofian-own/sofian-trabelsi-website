@@ -160,8 +160,8 @@
   const stageName = id => (STAGES.find(s => s.id === id) || {}).t || '';
 
   /* ---------- pages: every tab is its own page ---------- */
-  const MWP = {home: 'الرئيسية', services: 'الاستشارات', courses: 'الدورات', library: 'مكتبة المشكلات', quiz: 'اعرف نفسك', advisor: 'للمستشار', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج'};
-  const MWP_TITLE = {services: 'الاستشارات الأسرية', courses: 'الدورات التدريبية', library: 'مكتبة المشكلات ورحلة الأسرة', quiz: 'اعرف نفسك: أسلوبك في التعامل', advisor: 'للمستشار الأسري', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج'};
+  const MWP = {home: 'الرئيسية', services: 'الاستشارات', courses: 'الدورات', library: 'مكتبة المشكلات', quiz: 'اعرف نفسك', advisor: 'للمستشار', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب'};
+  const MWP_TITLE = {services: 'الاستشارات الأسرية', courses: 'الدورات التدريبية', library: 'مكتبة المشكلات ورحلة الأسرة', quiz: 'اعرف نفسك: أسلوبك في التعامل', advisor: 'للمستشار الأسري', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب'};
   const MWP_GO = {'mw-for': 'home', 'mw-services': 'services', 'mw-courses': 'courses', 'mw-stages': 'library', 'mw-problems': 'library', 'mw-quiz': 'quiz', 'mw-advisor': 'advisor', 'mw-faq': 'faq', 'mw-nikah': 'nikah'};
   let curPage = 'home';
 
@@ -326,7 +326,7 @@
             <h2>عقود الزواج</h2>
             <div class="mw-nk-line" aria-hidden="true"></div>
             <p>أربع خطوات واضحة من تجهيز الوثائق إلى يوم العقد. قدّما طلبكما، وستحصلان على رقم للطلب تتابعان به حالته في أي وقت.</p>
-            <div class="mw-nk-btns"><button type="button" class="mw-nk-btn solid" data-wz-goto="1">ابدآ الخطوات</button></div>
+            <div class="mw-nk-btns"><button type="button" class="mw-nk-btn solid" data-wz-goto="1">ابدآ الخطوات</button><a class="mw-nk-btn" href="#mawadda-track" data-go="mawadda-track">تتبّع طلبك</a></div>
           </div>
         </div></div>
         <div class="mw-nk-sec alt" id="mw-wiz"><div class="wrap">
@@ -412,6 +412,27 @@
     out.scrollIntoView({behavior: 'smooth', block: 'start'});
   }
 
+  const TRK_STEPS = [['received', 'تم استلام الطلب'], ['review', 'قيد المراجعة'], ['confirmed', 'تم تأكيد الموعد'], ['issued', 'صدرت الشهادة']];
+  const TRK_MSG = {received: 'تم استلام طلبكما. سنراجعه قريبًا.', review: 'طلبكما قيد المراجعة.', need: 'نحتاج إلى معلومات إضافية منكما، وسنتواصل معكما.', confirmed: 'تم تأكيد موعد العقد.', issued: 'صدرت الشهادة وأُرسلت إلى بريدكما.'};
+  const TRACK = () => `<div class="mw-nk-sec"><div class="wrap mw-cf">
+      <p class="mw-wz-lead">اكتبا رقم طلبكما (مثل <b dir="ltr">MW-XXXXX</b>) لتعرفا حالته. تُحدَّث الحالة يدويًا، فقد تتأخر قليلًا عن الواقع.</p>
+      <div class="mw-wz-card"><div class="mw-wz-form"><label class="mw-wz-f full"><span>رقم الطلب</span><input id="mwTrkRef" dir="ltr" autocapitalize="characters" placeholder="MW-XXXXX" value="${esc(WIZ.ref || '')}"></label></div>
+      <div class="mw-wz-act"><button type="button" class="mw-nk-btn solid" data-trk-go>عرض الحالة</button></div>
+      <div id="mwTrkOut" aria-live="polite"></div></div></div></div>`;
+  async function trkCheck(root) {
+    const out = $('#mwTrkOut', root), ref = (($('#mwTrkRef', root) || {}).value || '').replace(/[\s-]/g, '').toUpperCase();
+    if (!ref) { out.innerHTML = '<p class="mw-wz-err">اكتبا رقم الطلب.</p>'; return; }
+    try {
+      const db = await (await fetch(base + 'status.json', {cache: 'no-cache'})).json();
+      const h = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ref))), b => b.toString(16).padStart(2, '0')).join('');
+      const r = db[h];
+      if (!r) { out.innerHTML = '<p class="mw-wz-lead">لا توجد حالة لهذا الرقم بعد. قد لا يكون طلبكما وصلنا، أو لم تُحدَّث حالته. تأكدا من الرقم، أو تواصلا معنا.</p>'; return; }
+      const idx = TRK_STEPS.findIndex(x => x[0] === r.s);
+      out.innerHTML = `<ol class="mw-wz-bar">${TRK_STEPS.map((t, i) => `<li class="${i < idx ? 'done' : i === idx ? 'on' : ''}"><button type="button" disabled><b>${i <= idx ? '✓' : i + 1}</b><span>${t[1]}</span></button></li>`).join('')}</ol>
+        <p class="mw-wz-lead"><b>${esc(TRK_MSG[r.s] || '')}</b>${r.n ? '<br>' + esc(r.n) : ''}<br><small>آخر تحديث: ${esc(r.d || '')}</small></p>`;
+    } catch (e) { out.innerHTML = '<p class="mw-wz-err">تعذّر تحميل الحالة الآن. حاولا لاحقًا.</p>'; }
+  }
+
   window.mawaddaHtml = function () {
     const page = MWP[window.MW_PAGE] ? window.MW_PAGE : 'home';
     curPage = page;
@@ -445,7 +466,7 @@
           <div class="flourish">${rub()}${rub()}</div>
         </div>
       </section>`;
-    const subnav = `<nav class="mw-subnav" aria-label="أقسام المنصة"><div class="wrap">${Object.keys(MWP).filter(k => k !== 'nikahdata').map(k =>
+    const subnav = `<nav class="mw-subnav" aria-label="أقسام المنصة"><div class="wrap">${Object.keys(MWP).filter(k => k !== 'nikahdata' && k !== 'track').map(k =>
       `<a href="#${k === 'home' ? 'mawadda' : 'mawadda-' + k}" data-go="${k === 'home' ? 'mawadda' : 'mawadda-' + k}"${k === page ? ' aria-current="page"' : ''}>${MWP[k]}</a>`).join('')}</div></nav>`;
     const quick = () => `
       <section class="block alt"><div class="wrap">
@@ -464,7 +485,8 @@
       advisor: () => SEC.advisor() + SEC.help(),
       faq: () => SEC.faq() + SEC.help(),
       nikah: () => NIKAH(),
-      nikahdata: () => CERTFORM()
+      nikahdata: () => CERTFORM(),
+      track: () => TRACK()
     };
     return `
     <div class="mw" dir="rtl" lang="ar" data-noi18n="1" data-page="${page}">
@@ -832,7 +854,8 @@
       const jn = e.target.closest('[data-mw-join]'); if (jn) { openJoin(jn.dataset.mwJoin); return; }
       const wg = e.target.closest('[data-wz-goto]');
       if (wg) { WIZ.step = +wg.dataset.wzGoto || 1; WIZ.err = ''; renderWiz(root); scrollToId('mw-wiz', root); return; }
-      if (e.target.closest('[data-wz-status]')) { openNikahStatus(); return; }
+      if (e.target.closest('[data-wz-status]')) { location.hash = 'mawadda-track'; return; }
+      if (e.target.closest('[data-trk-go]')) { trkCheck(root); return; }
       if (e.target.closest('[data-mw-nikah-status]')) { openNikahStatus(); return; }
       if (e.target.closest('[data-mw-nikah]')) { location.hash = 'mawadda-nikah'; return; }
       const sm = e.target.closest('[data-mw-sample]'); if (sm) { openSample(sm.dataset.mwSample); return; }
