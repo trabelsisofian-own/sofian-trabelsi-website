@@ -1256,10 +1256,8 @@ function homeHtml(){
     <div class="sec-head"><div>${secIcon('grid')}<h2>ماذا تجد في هذا الموقع؟</h2><div class="flourish">${RUB}${RUB}</div></div></div>
     <div class="mw-cards home-cards">${cards.map(c=>`<a class="mw-card hc-${c[0]}" href="#${c[0]}" data-go="${c[0]}">${secIcon(c[0]==='mawadda'?'help':c[0])}<h3>${c[1]}</h3><p>${c[2]}</p><span class="mw-go">افتح</span></a>`).join('')}</div>
   </div></section>
-  <section class="block alt"><div class="wrap" style="text-align:center">
-    ${secIcon('contact')}<h2>هل لديك استفسار أو دعوة؟</h2><div class="flourish" style="justify-content:center">${RUB}${RUB}</div>
-    <p style="color:var(--muted);margin:10px auto 18px;max-width:34em">للدعوة إلى المحاضرات والخطب والدورات، أو للاستفسار والتعاون.</p>
-    <a class="btn gold" href="#contact" data-go="contact">تواصل معي</a>
+  <section class="block"><div class="wrap">
+    <a class="mw-card hc-contact home-cta" href="#contact" data-go="contact">${secIcon('contact')}<h3>هل لديك استفسار أو دعوة؟</h3><p>للدعوة إلى المحاضرات والخطب والدورات، أو للاستفسار والتعاون.</p><span class="mw-go">تواصل معي</span></a>
   </div></section>`;
 }
 function contactPageHtml(){

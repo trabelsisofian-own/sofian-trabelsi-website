@@ -251,9 +251,9 @@ html[dir="ltr"] .mw-card{text-align:start}
 @media (max-width:560px){.home-cards{grid-template-columns:1fr}}
 
 /* home cards: one colour per topic */
-.home-cards .mw-card{--gold:var(--c);border-top:4px solid var(--c);background:color-mix(in srgb,var(--c) 7%,#fff);border-color:color-mix(in srgb,var(--c) 28%,#fff);border-top-color:var(--c)}
-.home-cards .mw-card .sec-ic{width:64px;height:64px;margin:0 0 12px}
-.home-cards .mw-card h3{color:var(--c)}
-.home-cards .mw-card .mw-go{color:var(--c)}
-.home-cards .mw-card:hover{border-color:var(--c);box-shadow:0 10px 26px color-mix(in srgb,var(--c) 22%,transparent)}
+.home-cards .mw-card,.home-cta{--gold:var(--c);border-top:4px solid var(--c);background:color-mix(in srgb,var(--c) 7%,#fff);border-color:color-mix(in srgb,var(--c) 28%,#fff);border-top-color:var(--c)}
+.home-cards .mw-card .sec-ic,.home-cta .sec-ic{width:64px;height:64px;margin:0 0 12px}
+.home-cards .mw-card h3,.home-cta h3{color:var(--c)}
+.home-cards .mw-card .mw-go,.home-cta .mw-go{color:var(--c)}
+.home-cards .mw-card:hover,.home-cta:hover{border-color:var(--c);box-shadow:0 10px 26px color-mix(in srgb,var(--c) 22%,transparent)}
 .hc-about{--c:#2B2A78}.hc-mawadda{--c:#A23B63}.hc-hajj{--c:#1E7058}.hc-books{--c:#B8741A}.hc-videos{--c:#1F7490}.hc-contact{--c:#6B4FA6}
