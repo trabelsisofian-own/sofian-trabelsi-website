@@ -1487,7 +1487,12 @@ function itemPageHtml({kind, i, x}){
     ${contactHtml()}`;
 }
 function route(token, opts={}){
-  if (token==='courses' || token==='join') token = 'mawadda';
+  if (token==='courses' || token==='join') token = 'mawadda-courses';
+  if (token==='mawadda' || token.startsWith('mawadda-')){
+    const mp = token==='mawadda' ? 'home' : token.slice(8);
+    const changed = window.MW_PAGE !== mp; window.MW_PAGE = mp; token = 'mawadda';
+    if (changed && view==='mawadda') view = '';
+  }
   if (isGuideToken(token) && (view === 'hajj' || token !== '')){ if (view !== 'hajj'){ view = 'hajj'; render(); } else if (typeof gcCount === 'function') gcCount(); return; }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (PAGES[token] || progById(token) || findItem(token) || token==='hajj' || token==='session' || token==='mawadda'){
@@ -1523,6 +1528,7 @@ var gcLast = null, gcTotal = null;
 function gcPath(){
   const t = location.hash.slice(1);
   if (!t || t === 'top') return '/';
+  if (t.startsWith('mawadda-')) return '/' + t;
   if (t === 'hajj' || isGuideToken(t)) return '/hajj' + (t === 'hajj' ? '' : '/' + t);
   if (PAGES[t] || progById(t) || findItem(t) || t === 'session' || t === 'mawadda') return '/' + t;
   return '/';

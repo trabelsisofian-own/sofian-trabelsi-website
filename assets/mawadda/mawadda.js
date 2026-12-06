@@ -159,45 +159,14 @@
   const rub = () => (typeof RUB === 'string' ? RUB : '');
   const stageName = id => (STAGES.find(s => s.id === id) || {}).t || '';
 
-  /* ---------- page ---------- */
-  window.mawaddaHtml = function () {
-    const ltr = typeof LANG !== 'undefined' && LANG !== 'ar';
-    const note = ltr
-      ? `<p class="mw-langnote" dir="ltr" lang="${LANG}" data-noi18n="1">${LANG === 'de'
-        ? 'Dieser Bereich („Mawadda – Familienberatung“) ist vorerst nur auf Arabisch verfügbar. Übersetzungen folgen.'
-        : 'This section (“Mawadda – Family Counseling”) is currently available in Arabic only. Translations will follow.'}</p>` : '';
-    return `
-    <div class="mw" dir="rtl" lang="ar" data-noi18n="1">
-      <section class="page-hero mw-hero">${lat('latGold', .55)}
-        <div class="wrap">
-          <nav class="crumbs" aria-label="مسار الصفحة"><a href="#top" data-go="top">الرئيسية</a>${rub()}<span aria-current="page">مودة</span></nav>
-          <h1>مودة للاستشارات الأسرية</h1>
-          <div class="flourish">${rub()}${rub()}</div>
-          <p class="page-intro">منصة متكاملة لبناء الأسرة السعيدة: استشارات أسرية، ودورات تدريبية مع ورش عمل وكتاب خاص بكل دورة، ومكتبة حلول مجانية.</p>
-          <div class="mw-hero-actions">
-            <button type="button" class="btn gold" data-mw-go="mw-courses">استعرض الدورات</button>
-            <button type="button" class="btn on-band" data-session>احجز استشارة</button>
-            <button type="button" class="btn on-band" data-mw-go="mw-quiz">اعرف نمطك مجانًا</button>
-          </div>
-          <ul class="mw-trust">
-            <li>جلسات فردية وللزوجين</li><li>${COURSES_N} دورات تدريبية</li><li>ورش عمل وكتاب لكل دورة</li><li>مكتبة وأدوات مجانية</li>
-          </ul>
-        </div>
-      </section>
-      ${note}
-      <nav class="mw-subnav" aria-label="أقسام المنصة"><div class="wrap">
-        <button type="button" data-mw-go="mw-for">لمن مودة؟</button>
-        <button type="button" data-mw-go="mw-services">الاستشارات</button>
-        <button type="button" data-mw-go="mw-courses">الدورات</button>
-        <button type="button" data-mw-go="mw-stages">رحلة الأسرة</button>
-        <button type="button" data-mw-go="mw-problems">مكتبة المشكلات</button>
-        <button type="button" data-mw-go="mw-quiz">اعرف نفسك</button>
-        <button type="button" data-mw-go="mw-advisor">للمستشار الأسري</button>
-        <button type="button" data-mw-go="mw-faq">أسئلة شائعة</button>
-        <button type="button" data-mw-go="mw-nikah">عقد القران</button>
-      </div></nav>
+  /* ---------- pages: every tab is its own page ---------- */
+  const MWP = {home: 'الرئيسية', services: 'الاستشارات', courses: 'الدورات', library: 'مكتبة المشكلات', quiz: 'اعرف نفسك', advisor: 'للمستشار', faq: 'أسئلة شائعة', nikah: 'عقود الزواج'};
+  const MWP_TITLE = {services: 'الاستشارات الأسرية', courses: 'الدورات التدريبية', library: 'مكتبة المشكلات ورحلة الأسرة', quiz: 'اعرف نفسك: أسلوبك في التعامل', advisor: 'للمستشار الأسري', faq: 'أسئلة شائعة', nikah: 'عقود الزواج'};
+  const MWP_GO = {'mw-for': 'home', 'mw-services': 'services', 'mw-courses': 'courses', 'mw-stages': 'library', 'mw-problems': 'library', 'mw-quiz': 'quiz', 'mw-advisor': 'advisor', 'mw-faq': 'faq', 'mw-nikah': 'nikah'};
+  let curPage = 'home';
 
-
+  const SEC = {
+    for: () => `
       <section class="block" id="mw-for"><div class="wrap">
         <div class="sec-head"><div><h2>لمن مودة؟</h2><div class="flourish">${rub()}${rub()}</div>
           <p>لكل مرحلة من مراحل الأسرة طريق واضح، ولكل سؤال جهة تجيب عنه.</p></div></div>
@@ -209,7 +178,8 @@
           <div class="mw-card"><h3>المستشارون والمدربون</h3><p>إطار مهني وأخلاقي وأدوات تدريب عملية.</p></div>
         </div>
       </div></section>
-
+    `,
+    services: () => `
       <section class="block alt" id="mw-services"><div class="wrap">
         <div class="sec-head"><div><h2>الاستشارات الأسرية</h2><div class="flourish">${rub()}${rub()}</div>
           <p>جلسات فردية أو للزوجين، يُتفق على شكلها وموعدها عند التواصل. يُرسَل الطلب عبر واتساب أو البريد.</p></div></div>
@@ -218,7 +188,8 @@
             <button type="button" class="btn small" data-session data-topic="${esc(v[2])}">اطلب هذه الاستشارة</button></div>`).join('')}
         </div>
       </div></section>
-
+    `,
+    courses: () => `
       <section class="block" id="mw-courses"><div class="wrap">
         <div class="sec-head"><div><h2>الدورات التدريبية</h2><div class="flourish">${rub()}${rub()}</div>
           <p>لكل دورة وحدات تدريبية، وورش عمل تطبيقية، وكتاب خاص بها. المحتوى مغلق ولا يُفتح إلا للمشتركين برمز الدخول.</p></div></div>
@@ -233,7 +204,8 @@
           <button type="button" class="btn small" data-mw-unlock="">لدي رمز دخول</button>
         </div>
       </div></section>
-
+    `,
+    stages: () => `
       <section class="block alt" id="mw-stages"><div class="wrap">
         <div class="sec-head"><div><h2>رحلة الأسرة (مجانًا)</h2><div class="flourish">${rub()}${rub()}</div>
           <p>خمس مراحل تمرّ بها كل أسرة، ولكل مرحلة تحدياتها وأدواتها. اختر مرحلتك لتصل إلى مشكلاتها وحلولها.</p></div></div>
@@ -245,7 +217,8 @@
             <span class="mw-stage-c" data-mw-count="${s.id}"></span></button>`).join('')}
         </div>
       </div></section>
-
+    `,
+    problems: () => `
       <section class="block" id="mw-problems"><div class="wrap">
         <div class="sec-head"><div><h2>مكتبة المشكلات الأسرية</h2><div class="flourish">${rub()}${rub()}</div>
           <p>لكل مشكلة: كيف تظهر، وما أسبابها، وخطوات عملية للحل، وما يجب تجنّبه، ومتى تطلب مختصًا.</p></div></div>
@@ -260,7 +233,8 @@
         <p class="mw-count" id="mwCount" aria-live="polite"></p>
         <div class="mw-list" id="mwList"><p class="mw-loading">جارٍ تحميل المكتبة…</p></div>
       </div></section>
-
+    `,
+    quiz: () => `
       <section class="block" id="mw-quiz"><div class="wrap">
         <div class="sec-head"><div><h2>اعرف نفسك: أسلوبك في التعامل</h2><div class="flourish">${rub()}${rub()}</div>
           <p>اثنا عشر سؤالًا قصيرًا تكشف أسلوبك الغالب بين أربعة أساليب، وما تحتاجه، وما قد يتعبك ويتعب شريكك، وكيف تتفاهم مع من يختلف عنك.</p></div></div>
@@ -291,87 +265,23 @@
           </div>
         </div>
       </div></section>
-
-
+    `,
+    advisor: () => `
       <section class="block" id="mw-advisor"><div class="wrap">
         <div class="sec-head"><div><h2>للمستشار الأسري</h2><div class="flourish">${rub()}${rub()}</div>
           <p>إطار عملي لمن يعمل في الاستشارة الأسرية أو يتدرب عليها: مراحل الجلسة، والمهارات، وأخلاقيات المهنة، ومتى تُحيل.</p></div></div>
         <div id="mwAdvisor"><p class="mw-loading">جارٍ التحميل…</p></div>
       </div></section>
-
+    `,
+    faq: () => `
       <section class="block" id="mw-faq"><div class="wrap">
         <div class="sec-head"><div><h2>أسئلة شائعة</h2><div class="flourish">${rub()}${rub()}</div></div></div>
         <div class="mw-faq">
           ${FAQ.map(f => `<details class="mw-acc"><summary>${esc(f[0])}</summary><div class="mw-acc-b"><p>${esc(f[1])}</p></div></details>`).join('')}
         </div>
       </div></section>
-
-      <section class="mw-nk" id="mw-nikah">
-        <div class="mw-nk-top"><div class="wrap mw-nk-herogrid">
-          <div class="mw-nk-arch" aria-hidden="true">
-            <svg viewBox="0 0 400 560" focusable="false">
-              <defs><linearGradient id="mwArch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B2A78"/><stop offset="1" stop-color="#16154A"/></linearGradient>
-                <pattern id="mwPat" width="60" height="60" patternUnits="userSpaceOnUse"><g fill="none" stroke="#D9B964" stroke-opacity=".28" stroke-width="1.5"><rect x="10" y="10" width="40" height="40"/><rect x="10" y="10" width="40" height="40" transform="rotate(45 30 30)"/></g></pattern></defs>
-              <path d="M10 540V230C10 120 120 50 200 18C280 50 390 120 390 230V540Z" fill="url(#mwArch)"/>
-              <path d="M10 540V230C10 120 120 50 200 18C280 50 390 120 390 230V540Z" fill="url(#mwPat)"/>
-              <g fill="none" stroke="#D9B964" stroke-width="3" stroke-linejoin="round"><rect x="110" y="190" width="180" height="180" rx="6"/><rect x="110" y="190" width="180" height="180" rx="6" transform="rotate(45 200 280)"/><circle cx="200" cy="280" r="84" stroke-width="2" opacity=".55"/></g>
-              <path d="M200 340C150 306 158 262 182 262C193 262 200 270 200 277C200 270 207 262 218 262C242 262 250 306 200 340Z" fill="#D9B964"/>
-              <path d="M200 210a20 20 0 1 0 17 28a16 16 0 1 1-17-28Z" fill="#D9B964" transform="translate(0 -10)"/>
-              <rect x="10" y="540" width="380" height="10" fill="#D9B964"/>
-            </svg>
-          </div>
-          <div class="mw-nk-herotext">
-            <p class="mw-nk-eyebrow">مودة للاستشارات الأسرية</p>
-            <h2>عقد القران</h2>
-            <div class="mw-nk-line" aria-hidden="true"></div>
-            <p>قدّما طلبكما عبر الإنترنت، وستحصلان على رقم للطلب تتابعان به حالته في أي وقت.</p>
-            <div class="mw-nk-btns">
-              <button type="button" class="mw-nk-btn solid" data-mw-nikah>تقديم الطلب</button>
-              <button type="button" class="mw-nk-btn" data-mw-nikah-status>متابعة الطلب</button>
-            </div>
-          </div>
-        </div></div>
-
-        <div class="mw-nk-steps-band"><div class="wrap">
-          <h3 class="mw-nk-t gold">الخطوات</h3>
-          <ol class="mw-nk-steps4">
-            <li><b>1</b><h4>تجهيز الوثائق</h4><p>راجعا القائمة أدناه؛ كل بيانات الطلب مأخوذة من هذه الوثائق.</p></li>
-            <li><b>2</b><h4>تقديم الطلب</h4><p>ابدآ ببيانات قليلة عن الزوجين وتحصلان فورًا على رقم للطلب، ثم نستكمل معكما الباقي (الوالدان والولي والشاهدان والمهر) براحتكما.</p></li>
-            <li><b>3</b><h4>المراجعة والموعد</h4><p>نراجع الطلب ونتواصل معكما لتأكيد التفاصيل والموعد.</p></li>
-            <li><b>4</b><h4>إتمام العقد</h4><p>يحضر الزوجان والشاهدان ببطاقات الهوية الأصلية، ثم يُعقد القران.</p></li>
-          </ol>
-        </div></div>
-
-        <div class="mw-nk-sec alt"><div class="wrap">
-          <h3 class="mw-nk-t">الوثائق المطلوبة</h3>
-          <div class="mw-nk-docs">
-            <div><svg class="mw-nk-oct" viewBox="0 0 60 60" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="10" y="10" width="40" height="40" rx="2"/><rect x="10" y="10" width="40" height="40" rx="2" transform="rotate(45 30 30)"/></g><path d="M24 38c0-5 3-7 6-7s6 2 6 7M30 29a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" fill="none" stroke="currentColor" stroke-width="2"/></svg><h3>الزوج</h3><ul><li>جواز السفر أو بطاقة الهوية</li><li>شهادة عزوبية</li><li>العنوان الحالي</li><li>اسم الأب والأم</li><li>المهر المتفق عليه</li></ul></div>
-            <div><svg class="mw-nk-oct" viewBox="0 0 60 60" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="10" y="10" width="40" height="40" rx="2"/><rect x="10" y="10" width="40" height="40" rx="2" transform="rotate(45 30 30)"/></g><path d="M23 40c0-6 3-9 7-9s7 3 7 9M30 29a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" fill="none" stroke="currentColor" stroke-width="2"/></svg><h3>الزوجة</h3><ul><li>جواز السفر أو بطاقة الهوية</li><li>شهادة عزوبية</li><li>اسم الأب والأم</li></ul></div>
-            <div><svg class="mw-nk-oct" viewBox="0 0 60 60" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="10" y="10" width="40" height="40" rx="2"/><rect x="10" y="10" width="40" height="40" rx="2" transform="rotate(45 30 30)"/></g><rect x="20" y="24" width="20" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 29h20" stroke="currentColor" stroke-width="2"/></svg><h3>الشاهدان</h3><ul><li>جواز سفر أو بطاقة هوية لكل شاهد</li></ul></div>
-          </div>
-          <p class="mw-nk-note">أحضرا بطاقات الهوية الأصلية يوم الموعد، ولا ترسلاها بالبريد الإلكتروني ولا بالواتساب. هذه القائمة هي المعتاد، وتُؤكَّد القائمة النهائية عند التواصل.</p>
-        </div></div>
-
-        <div class="mw-nk-sec"><div class="wrap">
-          <h3 class="mw-nk-t">الرسوم</h3>
-          <div class="mw-nk-fee"><strong>عند التواصل</strong><span>تُبلَّغان بالرسوم إن وُجدت قبل أي التزام.</span></div>
-        </div></div>
-
-        <div class="mw-nk-sec alt"><div class="wrap">
-          <h3 class="mw-nk-t">أسئلة شائعة</h3>
-          <div class="mw-nk-faq">
-            ${NIKAH_FAQ.map(f => `<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}
-          </div>
-        </div></div>
-
-        <div class="mw-nk-cta"><div class="wrap">
-          <h3 class="mw-nk-t gold center">هل أنتما مستعدان للخطوة التالية؟</h3>
-          <p>قدّما طلبكما عبر الإنترنت، ونرافقكما حتى موعد العقد.</p>
-          <button type="button" class="mw-nk-btn solid gold" data-mw-nikah>تقديم الطلب</button>
-        </div></div>
-        <div class="mw-nk-frieze" aria-hidden="true"></div>
-      </section>
-
+    `,
+    help: () => `
       <section class="block" id="mw-help"><div class="wrap">
         <div class="mw-help">
           <div>
@@ -390,6 +300,111 @@
           </div>
         </div>
       </div></section>
+    `,
+  };
+
+  const WIZ = {step: 1, ref: '', checks: {}, f: {groom: '', bride: '', phone: '', city: '', when: '', notes: ''}, err: ''};
+  const WZ_STEPS = ['تجهيز الوثائق', 'تقديم الطلب', 'المراجعة والموعد', 'الحضور وإتمام العقد'];
+
+  const NIKAH = () => `
+      <div class="mw-nk">
+        <div class="mw-nk-top"><div class="wrap mw-nk-herogrid">
+          <div class="mw-nk-arch" aria-hidden="true">
+            <svg viewBox="0 0 400 560" focusable="false">
+              <defs><linearGradient id="mwArch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B2A78"/><stop offset="1" stop-color="#16154A"/></linearGradient>
+                <pattern id="mwPat" width="60" height="60" patternUnits="userSpaceOnUse"><g fill="none" stroke="#D9B964" stroke-opacity=".28" stroke-width="1.5"><rect x="10" y="10" width="40" height="40"/><rect x="10" y="10" width="40" height="40" transform="rotate(45 30 30)"/></g></pattern></defs>
+              <path d="M10 540V230C10 120 120 50 200 18C280 50 390 120 390 230V540Z" fill="url(#mwArch)"/>
+              <path d="M10 540V230C10 120 120 50 200 18C280 50 390 120 390 230V540Z" fill="url(#mwPat)"/>
+              <g fill="none" stroke="#D9B964" stroke-width="3" stroke-linejoin="round"><rect x="110" y="190" width="180" height="180" rx="6"/><rect x="110" y="190" width="180" height="180" rx="6" transform="rotate(45 200 280)"/><circle cx="200" cy="280" r="84" stroke-width="2" opacity=".55"/></g>
+              <path d="M200 340C150 306 158 262 182 262C193 262 200 270 200 277C200 270 207 262 218 262C242 262 250 306 200 340Z" fill="#D9B964"/>
+              <path d="M200 210a20 20 0 1 0 17 28a16 16 0 1 1-17-28Z" fill="#D9B964" transform="translate(0 -10)"/>
+              <rect x="10" y="540" width="380" height="10" fill="#D9B964"/>
+            </svg>
+          </div>
+          <div class="mw-nk-herotext">
+            <p class="mw-nk-eyebrow">مودة للاستشارات الأسرية</p>
+            <h2>عقود الزواج</h2>
+            <div class="mw-nk-line" aria-hidden="true"></div>
+            <p>أربع خطوات واضحة من تجهيز الوثائق إلى يوم العقد. قدّما طلبكما، وستحصلان على رقم للطلب تتابعان به حالته في أي وقت.</p>
+            <div class="mw-nk-btns"><button type="button" class="mw-nk-btn solid" data-wz-goto="1">ابدآ الخطوات</button></div>
+          </div>
+        </div></div>
+        <div class="mw-nk-sec alt" id="mw-wiz"><div class="wrap">
+          <h3 class="mw-nk-t">الخطوات</h3>
+          <div id="mwWiz"></div>
+        </div></div>
+        <div class="mw-nk-sec"><div class="wrap">
+          <h3 class="mw-nk-t">الرسوم</h3>
+          <div class="mw-nk-fee"><strong>عند التواصل</strong><span>تُبلَّغان بالرسوم إن وُجدت قبل أي التزام.</span></div>
+        </div></div>
+        <div class="mw-nk-sec alt"><div class="wrap">
+          <h3 class="mw-nk-t">أسئلة شائعة عن العقد</h3>
+          <div class="mw-nk-faq">
+            ${NIKAH_FAQ.map(f => `<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}
+          </div>
+        </div></div>
+        <div class="mw-nk-frieze" aria-hidden="true"></div>
+      </div>`;
+
+  window.mawaddaHtml = function () {
+    const page = MWP[window.MW_PAGE] ? window.MW_PAGE : 'home';
+    curPage = page;
+    const ltr = typeof LANG !== 'undefined' && LANG !== 'ar';
+    const note = ltr
+      ? `<p class="mw-langnote" dir="ltr" lang="${LANG}" data-noi18n="1">${LANG === 'de'
+        ? 'Dieser Bereich („Mawadda – Familienberatung“) ist vorerst nur auf Arabisch verfügbar. Übersetzungen folgen.'
+        : 'This section (“Mawadda – Family Counseling”) is currently available in Arabic only. Translations will follow.'}</p>` : '';
+    const hero = page === 'home' ? `
+      <section class="page-hero mw-hero">${lat('latGold', .55)}
+        <div class="wrap">
+          <nav class="crumbs" aria-label="مسار الصفحة"><a href="#top" data-go="top">الرئيسية</a>${rub()}<span aria-current="page">مودة</span></nav>
+          <h1>مودة للاستشارات الأسرية</h1>
+          <div class="flourish">${rub()}${rub()}</div>
+          <p class="page-intro">منصة متكاملة لبناء الأسرة السعيدة: استشارات أسرية، ودورات تدريبية مع ورش عمل وكتاب خاص بكل دورة، ومكتبة حلول مجانية.</p>
+          <div class="mw-hero-actions">
+            <a class="btn gold" href="#mawadda-courses" data-go="mawadda-courses">استعرض الدورات</a>
+            <button type="button" class="btn on-band" data-session>احجز استشارة</button>
+            <a class="btn on-band" href="#mawadda-nikah" data-go="mawadda-nikah">عقود الزواج</a>
+            <a class="btn on-band" href="#mawadda-quiz" data-go="mawadda-quiz">اعرف نمطك مجانًا</a>
+          </div>
+          <ul class="mw-trust">
+            <li>جلسات فردية وللزوجين</li><li>${COURSES_N} دورات تدريبية</li><li>ورش عمل وكتاب لكل دورة</li><li>مكتبة وأدوات مجانية</li>
+          </ul>
+        </div>
+      </section>` : `
+      <section class="page-hero mw-hero mw-pagehead">${lat('latGold', .55)}
+        <div class="wrap">
+          <nav class="crumbs" aria-label="مسار الصفحة"><a href="#top" data-go="top">الرئيسية</a>${rub()}<a href="#mawadda" data-go="mawadda">مودة</a>${rub()}<span aria-current="page">${MWP[page]}</span></nav>
+          <h1>${MWP_TITLE[page]}</h1>
+          <div class="flourish">${rub()}${rub()}</div>
+        </div>
+      </section>`;
+    const subnav = `<nav class="mw-subnav" aria-label="أقسام المنصة"><div class="wrap">${Object.keys(MWP).map(k =>
+      `<a href="#${k === 'home' ? 'mawadda' : 'mawadda-' + k}" data-go="${k === 'home' ? 'mawadda' : 'mawadda-' + k}"${k === page ? ' aria-current="page"' : ''}>${MWP[k]}</a>`).join('')}</div></nav>`;
+    const quick = () => `
+      <section class="block alt"><div class="wrap">
+        <div class="sec-head"><div><h2>ماذا تجد في مودة؟</h2><div class="flourish">${rub()}${rub()}</div></div></div>
+        <div class="mw-cards">
+          ${[['services', 'الاستشارات', 'جلسات فردية أو للزوجين في كل مراحل الأسرة.'], ['courses', 'الدورات', 'تسع دورات، لكل منها ورش عمل وكتاب خاص.'], ['nikah', 'عقود الزواج', 'خطوة بخطوة من الوثائق إلى يوم العقد.'], ['library', 'مكتبة المشكلات', 'مشكلات أسرية وحلول عملية، مجانًا.'], ['quiz', 'اعرف نفسك', 'اختبار أسلوبك في التعامل ومقارنة الأنماط.'], ['advisor', 'للمستشار', 'إطار مهني وأخلاقي للعاملين في الاستشارة.'], ['faq', 'أسئلة شائعة', 'إجابات عن أكثر ما يُسأل.']].map(c =>
+            `<a class="mw-card" href="#mawadda-${c[0]}" data-go="mawadda-${c[0]}"><h3>${c[1]}</h3><p>${c[2]}</p><span class="mw-go">افتح</span></a>`).join('')}
+        </div>
+      </div></section>`;
+    const bodies = {
+      home: () => SEC.for() + quick() + SEC.help(),
+      services: () => SEC.services() + SEC.help(),
+      courses: () => SEC.courses() + SEC.help(),
+      library: () => SEC.stages() + SEC.problems() + SEC.help(),
+      quiz: () => SEC.quiz() + SEC.help(),
+      advisor: () => SEC.advisor() + SEC.help(),
+      faq: () => SEC.faq() + SEC.help(),
+      nikah: () => NIKAH()
+    };
+    return `
+    <div class="mw" dir="rtl" lang="ar" data-noi18n="1" data-page="${page}">
+      ${hero}
+      ${note}
+      ${subnav}
+      ${bodies[page]()}
     </div>`;
   };
 
@@ -494,32 +509,80 @@
     window.open(url, '_blank', 'noopener');
   }
 
-  function openNikah() {
-    const c = state.contact;
-    const btns = (c.whatsapp ? '<button class="btn" value="wa">إرسال عبر واتساب</button>' : '') + (c.email ? '<button class="btn ghost" value="mail">إرسال بالبريد</button>' : '');
-    openDialog('طلب عقد القران', 'أدخلا بياناتكما الأساسية فقط. لا تكتبا أرقام الوثائق هنا.',
-      `<label class="field"><span>اسم الزوج *</span><input name="groom"></label>
-       <label class="field"><span>اسم الزوجة *</span><input name="bride"></label>
-       <label class="field"><span>رقم الهاتف للتواصل *</span><input name="phone" type="tel" dir="ltr" autocomplete="tel"></label>
-       <label class="field"><span>المدينة والبلد</span><input name="city"></label>
-       <label class="field"><span>الموعد المقترح</span><input name="when"></label>
-       <label class="field"><span>ملاحظات</span><textarea name="notes" style="min-height:70px"></textarea></label>`,
-      btns, (how, fd) => {
-        const g = (fd.get('groom') || '').trim(), b = (fd.get('bride') || '').trim(), ph = (fd.get('phone') || '').trim();
-        if (!g || !b || !ph) { form.querySelector('#dlgErr').textContent = 'أدخلا اسم الزوجين ورقم هاتف للتواصل.'; return; }
-        const ref = 'MW-' + Array.from(crypto.getRandomValues(new Uint8Array(5)), n => '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'[n % 32]).join('');
-        sendRequest('', [`رقم الطلب: ${ref}`, `الزوج: ${g}`, `الزوجة: ${b}`, `الهاتف: ${ph}`, fd.get('city') ? `المدينة: ${fd.get('city')}` : '', fd.get('when') ? `الموعد المقترح: ${fd.get('when')}` : '', fd.get('notes') ? `ملاحظات: ${fd.get('notes')}` : ''].filter(Boolean),
-          'السلام عليكم، نرغب في ترتيب عقد القران.', 'طلب عقد القران', how);
-        dlg.close(); toast('رقم طلبكما: ' + ref + '. احتفظا به، واضغطا «إرسال» في الرسالة المفتوحة.');
-      });
+  /* ---------- marriage contract: step-by-step wizard ---------- */
+  const WZ_DOCS = [
+    ['id', 'جواز السفر أو بطاقة الهوية لكل من الزوجين'],
+    ['single', 'شهادة العزوبية (أو وثيقة الطلاق/الوفاة إن سبق الزواج)'],
+    ['parents', 'اسما الأب والأم للزوجين'],
+    ['addr', 'العنوان الحالي للزوجين'],
+    ['mahr', 'المهر المتفق عليه'],
+    ['wali', 'الاتفاق مع ولي الزوجة (وإن تعذّر فاسألا عالمًا موثوقًا قبل الموعد)'],
+    ['wit', 'شاهدان: هويتهما أو جواز سفرهما']
+  ];
+  const WZ_DAY = ['الحضور قبل الموعد بربع ساعة', 'إحضار الوثائق الأصلية', 'حضور الزوجين والشاهدين (وولي الزوجة)', 'سؤال ما يشكل من الأحكام قبل إتمام العقد'];
+
+  function renderWiz(root) {
+    const box = $('#mwWiz', root); if (!box) return;
+    const st = WIZ.step, c = state.contact;
+    const bar = `<ol class="mw-wz-bar">${WZ_STEPS.map((t, i) => `<li class="${i + 1 === st ? 'on' : i + 1 < st ? 'done' : ''}"><button type="button" data-wz-goto="${i + 1}"${i + 1 > 2 && !WIZ.ref ? ' disabled' : ''}><b>${i + 1 < st ? '✓' : i + 1}</b><span>${t}</span></button></li>`).join('')}</ol>`;
+    let body = '';
+    if (st === 1) {
+      body = `<h4>الخطوة الأولى: جهّزا الوثائق</h4><p class="mw-wz-lead">ضعا علامة على ما جهزتماه. القائمة النهائية تُؤكَّد عند التواصل.</p>
+        <ul class="mw-wz-list">${WZ_DOCS.map(d => `<li><label><input type="checkbox" data-wz-chk="${d[0]}"${WIZ.checks[d[0]] ? ' checked' : ''}> <span>${esc(d[1])}</span></label></li>`).join('')}</ul>
+        <p class="mw-wz-note">لا تُغني شهادة العقد الدينية عن وثيقة الزواج المدنية حيث يُشترط ذلك، فاسألا الجهة المختصة في بلدكما.</p>
+        <div class="mw-wz-act"><button type="button" class="mw-nk-btn solid" data-wz-goto="2">التالي: تقديم الطلب</button></div>`;
+    } else if (st === 2) {
+      const f = WIZ.f, v = k => esc(f[k] || '');
+      body = `<h4>الخطوة الثانية: قدّما طلبكما</h4><p class="mw-wz-lead">أدخلا بياناتكما الأساسية فقط. لا تكتبا أرقام الوثائق هنا.</p>
+        <div class="mw-wz-form">
+          <label class="mw-wz-f"><span>اسم الزوج *</span><input data-wz-f="groom" value="${v('groom')}" autocomplete="off"></label>
+          <label class="mw-wz-f"><span>اسم الزوجة *</span><input data-wz-f="bride" value="${v('bride')}" autocomplete="off"></label>
+          <label class="mw-wz-f"><span>رقم الهاتف للتواصل *</span><input data-wz-f="phone" type="tel" dir="ltr" value="${v('phone')}" autocomplete="tel"></label>
+          <label class="mw-wz-f"><span>المدينة والبلد</span><input data-wz-f="city" value="${v('city')}"></label>
+          <label class="mw-wz-f"><span>الموعد المقترح</span><input data-wz-f="when" value="${v('when')}"></label>
+          <label class="mw-wz-f full"><span>ملاحظات (اللغة المفضلة، حال الولي، الشهود…)</span><textarea data-wz-f="notes">${v('notes')}</textarea></label>
+        </div>
+        <p class="mw-wz-err" role="alert">${esc(WIZ.err)}</p>
+        <div class="mw-wz-act">
+          ${c.whatsapp ? '<button type="button" class="mw-nk-btn solid" data-wz-send="wa">إرسال الطلب عبر واتساب</button>' : ''}
+          ${c.email ? '<button type="button" class="mw-nk-btn" data-wz-send="mail">إرسال بالبريد</button>' : ''}
+          <button type="button" class="mw-wz-link" data-wz-goto="1">رجوع</button>
+        </div>`;
+    } else if (st === 3) {
+      body = `<h4>الخطوة الثالثة: المراجعة والموعد</h4>
+        ${WIZ.ref ? `<div class="mw-wz-ref"><span>رقم طلبكما</span><strong dir="ltr">${esc(WIZ.ref)}</strong><small>احتفظا به. الرقم للتنظيم فقط، ويكتمل الطلب بضغط «إرسال» في الرسالة المفتوحة.</small></div>` : '<p class="mw-wz-lead">لم تقدّما طلبًا بعد.</p>'}
+        <p class="mw-wz-lead">نراجع طلبكما ونتواصل معكما على الهاتف الذي كتبتماه لتأكيد الموعد والوثائق. تُبلَّغان بالرسوم إن وُجدت قبل أي التزام.</p>
+        <div class="mw-wz-act">
+          <button type="button" class="mw-nk-btn" data-wz-status="1">متابعة حالة الطلب</button>
+          <button type="button" class="mw-nk-btn solid" data-wz-goto="4">التالي: يوم العقد</button>
+          <button type="button" class="mw-wz-link" data-wz-goto="2">تعديل الطلب</button>
+        </div>`;
+    } else {
+      body = `<h4>الخطوة الرابعة: الحضور وإتمام العقد</h4><p class="mw-wz-lead">يوم العقد، تذكّرا:</p>
+        <ul class="mw-wz-list plain">${WZ_DAY.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+        <p class="mw-wz-lead mw-wz-dua">بارك الله لكما وبارك عليكما وجمع بينكما في خير.</p>
+        <div class="mw-wz-act"><button type="button" class="mw-nk-btn" data-wz-goto="1">البدء من جديد</button></div>`;
+    }
+    box.innerHTML = bar + '<div class="mw-wz-card">' + body + '</div>';
+  }
+
+  function wizSend(how, root) {
+    const f = WIZ.f, g = (f.groom || '').trim(), b = (f.bride || '').trim(), ph = (f.phone || '').trim();
+    if (!g || !b || !ph) { WIZ.err = 'أدخلا اسم الزوجين ورقم هاتف للتواصل.'; renderWiz(root); return; }
+    WIZ.err = '';
+    if (!WIZ.ref) WIZ.ref = 'MW-' + Array.from(crypto.getRandomValues(new Uint8Array(5)), n => '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'[n % 32]).join('');
+    const docs = WZ_DOCS.filter(d => WIZ.checks[d[0]]).map(d => d[1]);
+    sendRequest('', [`رقم الطلب: ${WIZ.ref}`, `الزوج: ${g}`, `الزوجة: ${b}`, `الهاتف: ${ph}`, f.city ? `المدينة: ${f.city}` : '', f.when ? `الموعد المقترح: ${f.when}` : '', f.notes ? `ملاحظات: ${f.notes}` : '', docs.length ? `وثائق جاهزة: ${docs.length} من ${WZ_DOCS.length}` : ''].filter(Boolean),
+      'السلام عليكم، نرغب في ترتيب عقد القران.', 'طلب عقد القران', how);
+    WIZ.step = 3; renderWiz(root);
   }
 
   function openNikahStatus() {
     const c = state.contact;
     const btns = (c.whatsapp ? '<button class="btn" value="wa">إرسال عبر واتساب</button>' : '') + (c.email ? '<button class="btn ghost" value="mail">إرسال بالبريد</button>' : '');
     openDialog('متابعة طلب عقد القران', 'أدخلا رقم طلبكما فنرد عليكما بحالته.',
-      `<label class="field"><span>رقم الطلب *</span><input name="ref" dir="ltr" autocapitalize="characters" placeholder="MW-XXXXX"></label>
-       <label class="field"><span>اسم أحد الزوجين *</span><input name="name"></label>`,
+      `<label class="field"><span>رقم الطلب *</span><input name="ref" dir="ltr" autocapitalize="characters" value="${esc(WIZ.ref)}" placeholder="MW-XXXXX"></label>
+       <label class="field"><span>اسم أحد الزوجين *</span><input name="name" value="${esc(WIZ.f.groom || '')}"></label>`,
       btns, (how, fd) => {
         const r = (fd.get('ref') || '').trim(), n = (fd.get('name') || '').trim();
         if (!r || !n) { form.querySelector('#dlgErr').textContent = 'أدخلا رقم الطلب والاسم.'; return; }
@@ -712,17 +775,26 @@
     if (!root) return;
     flt.stage = 'all'; flt.q = '';
     quiz.i = 0; quiz.answers = []; quiz.done = false; quiz.order = []; quiz.started = false;
-    renderQuiz(root); renderPair(root);
+    renderQuiz(root); renderPair(root); renderWiz(root);
     ensureData().then(() => { if (!document.body.contains(root)) return; renderList(root); renderCounts(root); renderAdvisor(root); renderLearn(root); });
 
+    root.addEventListener('input', e => {
+      const fi = e.target.closest('[data-wz-f]'); if (fi) { WIZ.f[fi.dataset.wzF] = fi.value; return; }
+      const ck = e.target.closest('[data-wz-chk]'); if (ck) WIZ.checks[ck.dataset.wzChk] = ck.checked;
+    });
     root.addEventListener('click', e => {
       const jn = e.target.closest('[data-mw-join]'); if (jn) { openJoin(jn.dataset.mwJoin); return; }
-      const nks = e.target.closest('[data-mw-nikah-status]'); if (nks) { openNikahStatus(); return; }
-      const nk = e.target.closest('[data-mw-nikah]'); if (nk) { openNikah(); return; }
+      const wg = e.target.closest('[data-wz-goto]');
+      if (wg) { WIZ.step = +wg.dataset.wzGoto || 1; WIZ.err = ''; renderWiz(root); scrollToId('mw-wiz', root); return; }
+      const ws = e.target.closest('[data-wz-send]'); if (ws) { wizSend(ws.dataset.wzSend, root); return; }
+      if (e.target.closest('[data-wz-status]')) { openNikahStatus(); return; }
+      if (e.target.closest('[data-mw-nikah-status]')) { openNikahStatus(); return; }
+      if (e.target.closest('[data-mw-nikah]')) { location.hash = 'mawadda-nikah'; return; }
       const sm = e.target.closest('[data-mw-sample]'); if (sm) { openSample(sm.dataset.mwSample); return; }
       const un = e.target.closest('[data-mw-unlock]'); if (un) { openUnlock(un.dataset.mwUnlock, true); return; }
-      const go = e.target.closest('[data-mw-go]'); if (go) { scrollToId(go.dataset.mwGo, root); return; }
-      const st = e.target.closest('[data-mw-stage]'); if (st) { flt.stage = st.dataset.mwStage; flt.q = ''; const s = $('#mwSearch', root); if (s) s.value = ''; renderList(root); scrollToId('mw-problems', root); return; }
+      const go = e.target.closest('[data-mw-go]');
+      if (go) { const pg = MWP_GO[go.dataset.mwGo]; if (pg && pg !== curPage) location.hash = pg === 'home' ? 'mawadda' : 'mawadda-' + pg; else scrollToId(go.dataset.mwGo, root); return; }
+      const st = e.target.closest('[data-mw-stage]'); if (st && curPage === 'library') { flt.stage = st.dataset.mwStage; flt.q = ''; const s = $('#mwSearch', root); if (s) s.value = ''; renderList(root); scrollToId('mw-problems', root); return; }
       const fl = e.target.closest('[data-mw-filter]'); if (fl) { flt.stage = fl.dataset.mwFilter; renderList(root); return; }
       const op = e.target.closest('[data-mw-open]'); if (op) { openProblem(op.dataset.mwOpen, root); return; }
       const qa = e.target.closest('[data-mw-ans]');
