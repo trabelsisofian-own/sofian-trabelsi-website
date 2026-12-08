@@ -1209,7 +1209,6 @@ function socialRail(){
 function footerHtml(){
   const p = state.profile, logoL = p.logoLight || p.logo;
   return `<footer class="site-foot">${LAT('latGold',.35)}<div class="wrap">
-    ${view==='mawadda'?`<img class="mw-foot-logo" src="assets/mawadda/logo-family.svg?v=2" alt="شعار مودة" width="72" height="72" style="display:block;margin:0 auto 12px">`:''}
     ${logoL?`<img class="logo" src="${logoL}" alt="شعار ${esc(p.name)}">`:''}
     ${DIVIDER}
     <small>© ${new Date().getFullYear()} ${esc(p.name)}</small>
