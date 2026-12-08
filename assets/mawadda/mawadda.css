@@ -277,3 +277,6 @@ body.theme-books .page-hero .crumbs [aria-current],body.theme-books .page-hero .
 .mw-promo-cta h2{margin:0 0 8px}
 .mw-promo-cta p{margin:0 0 20px;color:var(--muted,#666)}
 .mw-card h3 small{font-weight:400;opacity:.7;font-size:.75em}
+
+.mw-logo{display:block;margin:0 auto 14px;width:112px;height:112px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.28))}
+.mw-logo.sm{width:84px;height:84px}
