@@ -620,7 +620,9 @@ dialog::backdrop{background:rgba(12,12,36,.6)}
 .field.invalid input{border-color:var(--danger)}
 .err{color:var(--danger);font-size:14px;min-height:1.4em;margin:0 0 8px}
 .dlg-actions{display:flex;gap:8px;flex-wrap:nowrap;margin-top:8px}
-.dlg-actions .btn{flex:1 1 0;min-width:0;padding-inline:10px;white-space:nowrap;text-align:center;justify-content:center}
+.dlg-actions .btn{flex:1 1 0;min-width:0;padding:11px 6px;font-size:14px;white-space:nowrap;text-align:center;justify-content:center}
+.dlg-actions .btn:not(.ghost):first-child{flex:1.7 1 0}
+@media(min-width:520px){.dlg-actions .btn{font-size:15px;padding:12px 14px}}
 .thumb{width:72px;height:72px;object-fit:contain;margin-top:8px;border:1px solid var(--line);background:#fff}
 .toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:var(--band);color:var(--band-ink);border:1px solid var(--gold);padding:10px 22px;z-index:30;display:none}
 
