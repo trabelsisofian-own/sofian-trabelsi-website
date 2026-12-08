@@ -336,3 +336,29 @@ body.theme-books .page-hero .crumbs [aria-current],body.theme-books .page-hero .
 
 .mw-prof-exp{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--gold);border-radius:999px;padding:5px 16px;font-weight:600;font-size:15px}
 .mw-prof-exp b{font-size:20px}
+
+/* booking calendar */
+.mw-bk{max-width:900px;margin:0 auto}
+.mw-bk-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.mw-bk-cal,.mw-bk-side{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px}
+.mw-bk-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.mw-bk-nav b{color:var(--accent);font-size:18px}
+.mw-bk-nav button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font-size:22px;cursor:pointer;color:var(--accent)}
+.mw-bk-wd,.mw-bk-days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.mw-bk-wd span{font-size:12px;opacity:.7;padding:4px 0}
+.mw-bk-days .e{display:block}
+.mw-bk-days .d{aspect-ratio:1;border-radius:10px;border:1px solid var(--line);background:var(--paper);font:inherit;cursor:pointer;color:var(--ink)}
+.mw-bk-days .d:not(.off){background:var(--accent-soft);border-color:var(--gold);font-weight:700;color:var(--accent)}
+.mw-bk-days .d.off{opacity:.35;cursor:default}
+.mw-bk-days .d.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.mw-bk-side h3{margin:0 0 12px;font-size:16px;color:var(--accent)}
+.mw-bk-times{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.mw-bk-times button,.mw-bk-mode button{padding:9px 16px;border-radius:999px;border:1px solid var(--gold);background:var(--paper);cursor:pointer;font:inherit;color:var(--ink)}
+.mw-bk-times button.on,.mw-bk-mode button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.mw-bk-mode{display:flex;gap:8px;margin:6px 0 12px}
+.mw-bk-f{display:grid;gap:5px;font-weight:600;margin-bottom:10px;font-size:14.5px}
+.mw-bk-f input,.mw-bk-f select,.mw-bk-f textarea{font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.mw-bk-side .btn.dim{opacity:.55}
+.mw-bk-done{text-align:center;background:var(--paper);border:1px solid var(--gold);border-radius:16px;padding:30px;line-height:2}
+.mw-bk-done h3{color:var(--accent)}
+@media(max-width:760px){.mw-bk-grid{grid-template-columns:1fr}}

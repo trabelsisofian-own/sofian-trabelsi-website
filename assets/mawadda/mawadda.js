@@ -593,7 +593,7 @@
   const isDe = () => typeof LANG !== 'undefined' && LANG === 'de';
   const tr = s => { if (!isDe()) return s; let o = String(s); for (const [a, b] of DE_MAP) o = o.split(a).join(b); return o; };
   const NK_PAGES = {nikah: 1, nikahdata: 1, track: 1};
-  const MWP_DE = {home: 'Startseite', about: 'Über den Berater', services: 'Beratung', courses: 'Kurse', library: 'Problembibliothek', quiz: 'Lerne dich kennen', advisor: 'Für Berater', faq: 'Häufige Fragen', nikah: 'Eheschließung', nikahdata: 'Daten zur Eheschließung', track: 'Antrag verfolgen'};
+  const MWP_DE = {home: 'Startseite', book: 'Termin buchen', about: 'Über den Berater', services: 'Beratung', courses: 'Kurse', library: 'Problembibliothek', quiz: 'Lerne dich kennen', advisor: 'Für Berater', faq: 'Häufige Fragen', nikah: 'Eheschließung', nikahdata: 'Daten zur Eheschließung', track: 'Antrag verfolgen'};
   const MWP_TITLE_DE = {nikah: 'Eheschließung (Nikah)', nikahdata: 'Daten zur Eheschließung', track: 'Antrag verfolgen'};
 
   const NIKAH_FAQ = [
@@ -633,8 +633,8 @@
   const stageName = id => (STAGES.find(s => s.id === id) || {}).t || '';
 
   /* ---------- pages: every tab is its own page ---------- */
-  const MWP = {home: 'الرئيسية', about: 'عن المستشار', services: 'الاستشارات', courses: 'الدورات', library: 'مكتبة المشكلات', quiz: 'اعرف نفسك', advisor: 'للمستشار', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب', discover: 'اكتشف نمط شخصيتك', survey: 'استبيان الاحتياجات'};
-  const MWP_TITLE = {about: 'عن المستشار', services: 'الاستشارات الأسرية', courses: 'الدورات التدريبية', library: 'مكتبة المشكلات ورحلة الأسرة', quiz: 'اعرف نفسك: أسلوبك في التعامل', advisor: 'للمستشار الأسري', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب', discover: 'اكتشف نمط شخصيتك', survey: 'استبيان الاحتياجات: ما الذي يحتاجه كل منا؟'};
+  const MWP = {home: 'الرئيسية', about: 'عن المستشار', book: 'احجز موعدًا', services: 'الاستشارات', courses: 'الدورات', library: 'مكتبة المشكلات', quiz: 'اعرف نفسك', advisor: 'للمستشار', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب', discover: 'اكتشف نمط شخصيتك', survey: 'استبيان الاحتياجات'};
+  const MWP_TITLE = {about: 'عن المستشار', book: 'احجز موعد استشارتك', services: 'الاستشارات الأسرية', courses: 'الدورات التدريبية', library: 'مكتبة المشكلات ورحلة الأسرة', quiz: 'اعرف نفسك: أسلوبك في التعامل', advisor: 'للمستشار الأسري', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب', discover: 'اكتشف نمط شخصيتك', survey: 'استبيان الاحتياجات: ما الذي يحتاجه كل منا؟'};
   const MWP_GO = {'mw-for': 'home', 'mw-about': 'about', 'mw-services': 'services', 'mw-courses': 'courses', 'mw-stages': 'library', 'mw-problems': 'library', 'mw-quiz': 'quiz', 'mw-advisor': 'advisor', 'mw-faq': 'faq', 'mw-nikah': 'nikah'};
   let curPage = 'home';
 
@@ -990,6 +990,101 @@
     SV.step = +to; renderSurvey(root); return true;
   }
 
+  /* ---------- booking calendar ---------- */
+  const BK = {cfg: null, month: null, date: '', time: '', topic: '', mode: 'online', f: {name: '', phone: '', city: '', notes: ''}, sent: false};
+  const BK_TOPICS = ['التعارف واختيار الشريك', 'الخطوبة', 'الحياة الزوجية', 'الحمل والإنجاب', 'تربية الأطفال', 'تحليل نمط الشخصية', 'جلسة ما قبل الزواج', 'موضوع آخر'];
+  const BK_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  const BK_DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  const BOOK = () => `
+    <section class="block"><div class="wrap">
+      <div class="sec-head"><div>${ic('services')}<h2>احجز موعد استشارتك</h2><div class="flourish">${rub()}${rub()}</div>
+        <p>الاستشارة الأولى مجانية. اختر الموضوع واليوم والوقت، ثم أرسل طلبك، ونؤكد لك الموعد.</p></div></div>
+      <div class="mw-bk" id="mwBook"><p class="mw-loading">جارٍ تحميل المواعيد…</p></div>
+    </div></section>`;
+  const bkPad = n => String(n).padStart(2, '0');
+  const bkNow = () => { const p = new Date().toLocaleString('sv-SE', {timeZone: (BK.cfg && BK.cfg.tz) || 'Europe/Berlin'}); return p.slice(0, 16); };
+  const bkYmd = d => `${d.getFullYear()}-${bkPad(d.getMonth() + 1)}-${bkPad(d.getDate())}`;
+  function bkSlots(ymd) {
+    const c = BK.cfg; if (!c || (c.blockedDates || []).includes(ymd)) return [];
+    const now = bkNow(), nd = new Date(now.replace(' ', 'T') + ':00Z'); nd.setUTCHours(nd.getUTCHours() + (c.minNoticeHours || 0));
+    const min = nd.toISOString().slice(0, 16).replace('T', ' ');
+    const last = new Date(now.slice(0, 10) + 'T00:00:00Z'); last.setUTCDate(last.getUTCDate() + (c.advanceDays || 30));
+    if (ymd > last.toISOString().slice(0, 10)) return [];
+    const wd = new Date(ymd + 'T00:00:00Z').getUTCDay();
+    return ((c.weekly || {})[wd] || []).filter(t => (ymd + ' ' + t) >= min && !(c.booked || []).includes(ymd + ' ' + t));
+  }
+  function renderBook(root) {
+    const box = $('#mwBook', root); if (!box || !BK.cfg) return;
+    if (!BK.month) { const t = bkNow(); BK.month = new Date(+t.slice(0, 4), +t.slice(5, 7) - 1, 1); }
+    const y = BK.month.getFullYear(), m = BK.month.getMonth(), first = new Date(y, m, 1).getDay(), dim = new Date(y, m + 1, 0).getDate();
+    if (BK.sent) {
+      box.innerHTML = `<div class="mw-bk-done"><h3>تم تجهيز طلبك ✓</h3><p>موعدك المطلوب: <b>${BK_DAYS[new Date(BK.date + 'T00:00:00').getDay()]} ${BK.date} الساعة ${BK.time}</b> ${esc(BK.cfg.tzLabel)}.<br>سنتواصل معك لتأكيد الموعد. إن لم تُرسل الرسالة، اضغط الزر مرة أخرى.</p>
+        <div class="mw-q-nav"><button type="button" class="btn small" data-bk-send="wa">أرسل عبر واتساب</button><button type="button" class="btn small" data-bk-send="mail">أرسل بالبريد</button><button type="button" class="btn small" data-bk-ics>أضِف إلى تقويمي</button></div>
+        <p><button type="button" class="btn small" data-bk-again>حجز موعد آخر</button></p></div>`; return;
+    }
+    let cells = ''; for (let i = 0; i < first; i++) cells += '<span class="e"></span>';
+    for (let d = 1; d <= dim; d++) {
+      const ymd = `${y}-${bkPad(m + 1)}-${bkPad(d)}`, n = bkSlots(ymd).length;
+      cells += `<button type="button" class="d${n ? '' : ' off'}${BK.date === ymd ? ' on' : ''}" ${n ? `data-bk-day="${ymd}"` : 'disabled'}>${d}</button>`;
+    }
+    const times = BK.date ? bkSlots(BK.date) : [];
+    const canSend = BK.date && BK.time && BK.f.name.trim() && BK.f.phone.trim();
+    box.innerHTML = `
+      <div class="mw-bk-grid">
+        <div class="mw-bk-cal">
+          <div class="mw-bk-nav"><button type="button" data-bk-m="-1" aria-label="الشهر السابق">›</button><b>${BK_MONTHS[m]} ${y}</b><button type="button" data-bk-m="1" aria-label="الشهر التالي">‹</button></div>
+          <div class="mw-bk-wd">${['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'].map(d => `<span>${d}</span>`).join('')}</div>
+          <div class="mw-bk-days">${cells}</div>
+          <p class="mw-sv-note">${esc(BK.cfg.tzLabel)}. الأيام المظللة متاحة.</p>
+        </div>
+        <div class="mw-bk-side">
+          <h3>${BK.date ? 'الأوقات المتاحة يوم ' + BK_DAYS[new Date(BK.date + 'T00:00:00').getDay()] + ' ' + BK.date : 'اختر يومًا من التقويم'}</h3>
+          <div class="mw-bk-times">${BK.date ? (times.length ? times.map(t => `<button type="button" class="${BK.time === t ? 'on' : ''}" data-bk-time="${t}">${t}</button>`).join('') : '<p class="mw-loading">لا أوقات متاحة في هذا اليوم.</p>') : ''}</div>
+          <label class="mw-bk-f">الموضوع<select data-bk-f="topic"><option value="">اختر الموضوع (اختياري)</option>${BK_TOPICS.map(t => `<option${BK.topic === t ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
+          <div class="mw-bk-mode"><button type="button" class="${BK.mode === 'online' ? 'on' : ''}" data-bk-mode="online">عن بُعد</button><button type="button" class="${BK.mode === 'in' ? 'on' : ''}" data-bk-mode="in">حضوري</button></div>
+          <label class="mw-bk-f">الاسم الكامل *<input data-bk-f="name" value="${esc(BK.f.name)}" autocomplete="name"></label>
+          <label class="mw-bk-f">رقم الهاتف *<input data-bk-f="phone" type="tel" dir="ltr" value="${esc(BK.f.phone)}" autocomplete="tel"></label>
+          <label class="mw-bk-f">المدينة والبلد<input data-bk-f="city" value="${esc(BK.f.city)}"></label>
+          <label class="mw-bk-f">ملاحظات<textarea data-bk-f="notes" rows="2">${esc(BK.f.notes)}</textarea></label>
+          <p class="mw-wz-err" id="mwBkErr" role="alert"></p>
+          <button type="button" class="btn gold mw-big${canSend ? '' : ' dim'}" data-bk-go>أرسل طلب الموعد</button>
+        </div>
+      </div>`;
+  }
+  function bkMsg() {
+    return ['السلام عليكم، أرغب في حجز موعد استشارة أسرية (الاستشارة الأولى مجانية).', 'الموعد المطلوب: ' + BK.date + ' الساعة ' + BK.time + ' ' + BK.cfg.tzLabel, 'الصيغة: ' + (BK.mode === 'online' ? 'عن بُعد' : 'حضوري'),
+      BK.topic ? 'الموضوع: ' + BK.topic : '', 'الاسم: ' + BK.f.name, 'الهاتف: ' + BK.f.phone, BK.f.city ? 'المدينة: ' + BK.f.city : '', BK.f.notes ? 'ملاحظات: ' + BK.f.notes : ''].filter(Boolean);
+  }
+  function bkIcs() {
+    const d = BK.date.replace(/-/g, ''), t = BK.time.replace(':', '') + '00', e = bkPad(+BK.time.slice(0, 2) + 1) + BK.time.slice(3) + '00';
+    const txt = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Mawadda//AR', 'BEGIN:VEVENT', 'UID:' + d + t + '@mawadda', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]|\.\d{3}/g, ''), `DTSTART;TZID=${BK.cfg.tz}:${d}T${t}`, `DTEND;TZID=${BK.cfg.tz}:${d}T${e}`, 'SUMMARY:استشارة أسرية - مودة', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], {type: 'text/calendar'})); a.download = 'mawadda-appointment.ics'; document.body.appendChild(a); a.click(); a.remove();
+  }
+  function bkLoad(root) {
+    if (BK.cfg) { renderBook(root); return; }
+    fetch('assets/mawadda/booking.json', {cache: 'no-cache'}).then(r => r.json()).then(c => { BK.cfg = c; if (document.body.contains(root)) renderBook(root); })
+      .catch(() => { const b = $('#mwBook', root); if (b) b.innerHTML = '<p class="mw-loading">تعذّر تحميل المواعيد الآن. تواصل معنا عبر واتساب.</p>'; });
+  }
+  function bkClick(e, root) {
+    if (!$('#mwBook', root)) return false;
+    const g = sel => e.target.closest(sel);
+    let el;
+    if ((el = g('[data-bk-m]'))) { BK.month = new Date(BK.month.getFullYear(), BK.month.getMonth() + (+el.dataset.bkM), 1); renderBook(root); return true; }
+    if ((el = g('[data-bk-day]'))) { BK.date = el.dataset.bkDay; BK.time = ''; renderBook(root); return true; }
+    if ((el = g('[data-bk-time]'))) { BK.time = el.dataset.bkTime; renderBook(root); return true; }
+    if ((el = g('[data-bk-mode]'))) { BK.mode = el.dataset.bkMode; renderBook(root); return true; }
+    if (g('[data-bk-ics]')) { bkIcs(); return true; }
+    if (g('[data-bk-again]')) { BK.sent = false; BK.date = ''; BK.time = ''; renderBook(root); return true; }
+    if ((el = g('[data-bk-send]'))) { sendRequest('', bkMsg(), '', 'حجز موعد استشارة – مودة', el.dataset.bkSend); return true; }
+    if (g('[data-bk-go]')) {
+      const er = $('#mwBkErr', root);
+      if (!BK.date || !BK.time) { er.textContent = 'اختر اليوم والوقت من التقويم.'; return true; }
+      if (!BK.f.name.trim() || !BK.f.phone.trim()) { er.textContent = 'أدخل اسمك ورقم هاتفك.'; return true; }
+      BK.sent = true; renderBook(root); sendRequest('', bkMsg(), '', 'حجز موعد استشارة – مودة', 'wa'); return true;
+    }
+    return false;
+  }
+
   /* ---------- about the counselor ---------- */
   const ABOUT = () => {
     const pr = (state && state.profile) || {};
@@ -1115,7 +1210,8 @@
       track: () => TRACK(),
       discover: () => PROMO(),
       survey: () => SURVEY(),
-      about: () => ABOUT()
+      about: () => ABOUT(),
+      book: () => BOOK()
     };
     return `
     <div class="mw" dir="${nkDe ? 'ltr' : 'rtl'}" lang="${nkDe ? 'de' : 'ar'}" data-noi18n="1" data-page="${page}">
@@ -1470,16 +1566,17 @@
     flt.stage = 'all'; flt.q = '';
     quiz.i = 0; quiz.answers = []; quiz.done = false; quiz.order = []; quiz.started = false;
     SV.step = 0; SV.role = ''; SV.own = ['', '', '']; SV.picks = []; SV.res = null;
-    renderQuiz(root); renderPair(root); renderWiz(root); renderSurvey(root);
+    renderQuiz(root); renderPair(root); renderWiz(root); renderSurvey(root); if (window.MW_TOPIC) { BK.topic = window.MW_TOPIC; window.MW_TOPIC = ''; } if ($('#mwBook', root)) bkLoad(root);
     ensureData().then(() => { if (!document.body.contains(root)) return; renderList(root); renderCounts(root); renderAdvisor(root); renderLearn(root);  if (window.MW_OPEN) openProblem(window.MW_OPEN, root); });
 
     root.addEventListener('input', e => {
+      const bf = e.target.closest('[data-bk-f]'); if (bf) { const k = bf.dataset.bkF; if (k === 'topic') BK.topic = bf.value; else BK.f[k] = bf.value; return; }
       const so = e.target.closest('[data-sv-own]'); if (so) { SV.own[+so.dataset.svOwn] = so.value; return; }
       const cf = e.target.closest('[data-cf]'); if (cf) { WIZ.cfv[cf.dataset.cf] = cf.value; return; }
       const ck = e.target.closest('[data-wz-chk]'); if (ck) WIZ.checks[ck.dataset.wzChk] = ck.checked;
     });
     root.addEventListener('click', e => {
-      if (svClick(e, root)) return;
+      if (svClick(e, root) || bkClick(e, root)) return;
       if (e.target.closest('[data-cf-submit]')) { cfSubmit(root); return; }
       const out = $('#mwCfOut', root), cs = e.target.closest('[data-cf-send]');
       if (cs && out) { sendRequest('', [tr('رقم الطلب') + ': ' + out.dataset.ref, tr('بيانات عقد الزواج (مشفّرة):'), out.dataset.pack], tr('السلام عليكم، هذه بيانات عقد الزواج.'), tr('بيانات عقد الزواج ') + out.dataset.ref, cs.dataset.cfSend); return; }
