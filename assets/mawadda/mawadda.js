@@ -919,7 +919,8 @@
   const SURVEY = () => `
     <section class="block"><div class="wrap">
       <div class="sec-head"><div>${ic('quiz')}<h2>استبيان الاحتياجات</h2><div class="flourish">${rub()}${rub()}</div>
-        <p>ثلاث خطوات قصيرة، بلا اسم ولا تسجيل. اكتب أهم ما تحتاجه من شريكك، ثم صوّت على ما يقترحه فريق مودة، وشاهد النتيجة في النهاية.</p></div></div>
+        <p>ثلاث خطوات قصيرة. اكتب أهم ما تحتاجه من شريكك، ثم صوّت على ما يقترحه فريق مودة، وشاهد النتيجة في النهاية.</p></div></div>
+      <p class="mw-sv-anon">🔒 مجهول الهوية (Anonym): لا اسم، لا بريد، لا تسجيل، ولا نربط تصويتك بك.</p>
       <div class="mw-sv" id="mwSurvey"></div>
     </div></section>`;
   function svBar() {
@@ -950,7 +951,8 @@
         ${res === null ? '<p class="mw-loading">جارٍ تحميل النتيجة…</p>' : tot > 0 ? `<ol class="mw-sv-res">${list.map((t, i) => ({t, i, v: res[i]})).sort((a, b) => b.v - a.v).map(r => `<li class="${SV.picks.includes(r.i) ? 'mine' : ''}"><span class="mw-sv-t">${esc(r.t)}${SV.picks.includes(r.i) ? ' <em>اختيارك</em>' : ''}</span><span class="mw-sv-bar"><i style="width:${Math.round(r.v * 100 / tot)}%"></i></span><b>${Math.round(r.v * 100 / tot)}%</b></li>`).join('')}</ol>
           <p class="mw-sv-note">النسبة هي حصة كل احتياج من مجموع الأصوات (لكل مشارك ثلاثة أصوات).</p>`
         : `<p class="mw-sv-note">اختياراتك: ${SV.picks.map(i => '«' + esc(list[i]) + '»').join('، ')}.<br>تظهر النسب الإجمالية حين يصل عدد كافٍ من الأصوات، فعُد لاحقًا.</p>`}
-        <div class="mw-q-nav"><button type="button" class="btn small" data-sv-go="send">أرسل إجاباتي لفريق مودة</button><button type="button" class="btn small" data-sv-go="again">ابدأ من جديد</button></div>
+        <div class="mw-q-nav"><button type="button" class="btn small" data-sv-go="send">أرسل إجاباتي لفريق مودة (اختياري)</button><button type="button" class="btn small" data-sv-go="again">ابدأ من جديد</button></div>
+        <p class="mw-sv-note">تصويتك أعلاه مجهول تمامًا. أما الإرسال عبر واتساب فاختياري، وسيظهر لنا رقمك عندها.</p>
         <div class="mw-sv-cta"><p>تعرّف على نمط شخصيتك أيضًا، مجانًا:</p><a class="btn" href="#mawadda-quiz" data-go="mawadda-quiz">اعرف نفسك</a></div>`;
     }
     box.innerHTML = h;

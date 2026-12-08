@@ -314,3 +314,5 @@ body.theme-books .page-hero .crumbs [aria-current],body.theme-books .page-hero .
 .mw-sv-cta{margin-top:26px;padding:18px;border:1px dashed var(--gold);border-radius:14px;text-align:center}
 .mw-sv-cta p{margin:0 0 10px}
 @media(max-width:520px){.mw-sv-roles{grid-template-columns:1fr}}
+
+.mw-sv-anon{max-width:760px;margin:0 auto 18px;text-align:center;background:var(--accent-soft);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:14.5px;color:var(--accent);font-weight:600}
