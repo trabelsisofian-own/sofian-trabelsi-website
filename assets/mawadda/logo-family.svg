@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="مودة للاستشارات الأسرية">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dc92"/><stop offset="1" stop-color="#b8891c"/></linearGradient>
+    <linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9688c"/><stop offset="1" stop-color="#8a2b52"/></linearGradient>
+  </defs>
+  <path d="M120 218 C38 162 12 112 32 68 C50 30 104 28 120 68 C136 28 190 30 208 68 C228 112 202 162 120 218 Z" fill="url(#h)" stroke="url(#g)" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M120 206 C48 156 26 112 42 76" fill="none" stroke="#fffaf2" stroke-opacity=".25" stroke-width="2" stroke-linecap="round"/>
+  <path transform="translate(0 -10)" d="M68 124 L120 84 L172 124" fill="none" stroke="#fffaf2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="146" y="78" width="9" height="20" rx="2" fill="#fffaf2"/>
+  <g transform="translate(-12 -12) scale(1.1)">
+  <circle cx="92" cy="126" r="8" fill="#fff4e3"/>
+  <path d="M82 171 L82 143 Q82 136 89 136 L95 136 Q102 136 102 143 L102 171 Z" fill="#fffaf2"/>
+  <circle cx="111" cy="146" r="5.6" fill="#fff4e3"/><path d="M104.5 171 L104.5 158 Q104.5 153 109 153 L113 153 Q117.5 153 117.5 171 Z" fill="#fffaf2"/>
+  <path d="M122 156 C122 138 125 139 129 139 C133 139 136 138 136 156 Z" fill="url(#g)"/><circle cx="129" cy="147" r="4.4" fill="#fff4e3"/><path d="M122.5 171 L122.5 158 Q122.5 153 127 153 L131 153 Q135.5 153 135.5 171 Z" fill="#fffaf2"/>
+  <path d="M136 150 C136 124 142 118 150 118 C158 118 164 124 164 150 Z" fill="url(#g)"/>
+  <circle cx="150" cy="129" r="6.6" fill="#fff4e3"/>
+  <path d="M139 148 L161 148 L164 171 L136 171 Z" fill="#fffaf2"/>
+  <path d="M74 174 L166 174" stroke="url(#g)" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>
