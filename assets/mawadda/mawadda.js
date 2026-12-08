@@ -1339,6 +1339,7 @@
   }
 
   function openProblem(id, root) {
+    if (!$('#mwSearch', root)) { window.MW_OPEN = id; setTimeout(() => { window.MW_OPEN = null; }, 4000); location.hash = 'mawadda-library'; return; }
     ensureData().then(() => {
       const p = LIB && LIB.find(x => x.id === id);
       if (!p) return;
@@ -1355,7 +1356,7 @@
     flt.stage = 'all'; flt.q = '';
     quiz.i = 0; quiz.answers = []; quiz.done = false; quiz.order = []; quiz.started = false;
     renderQuiz(root); renderPair(root); renderWiz(root);
-    ensureData().then(() => { if (!document.body.contains(root)) return; renderList(root); renderCounts(root); renderAdvisor(root); renderLearn(root); });
+    ensureData().then(() => { if (!document.body.contains(root)) return; renderList(root); renderCounts(root); renderAdvisor(root); renderLearn(root);  if (window.MW_OPEN) openProblem(window.MW_OPEN, root); });
 
     root.addEventListener('input', e => {
       const cf = e.target.closest('[data-cf]'); if (cf) { WIZ.cfv[cf.dataset.cf] = cf.value; return; }
