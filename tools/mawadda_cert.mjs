@@ -19,6 +19,7 @@ if (cmd === 'keygen') {
   const d = JSON.parse(new TextDecoder().decode(await subtle.decrypt({name: 'AES-GCM', iv: b64(pack.iv)}, key, b64(pack.c))));
   const e = s => String(s ?? '').replace(/[&<>"]/g, m => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[m]));
   const F = n => new URL('../assets/fonts/' + n, import.meta.url).href;
+  const mwlogo = 'data:image/svg+xml;base64,' + fs.readFileSync(new URL('../assets/mawadda/logo-family.svg', import.meta.url)).toString('base64');
   const logo = 'data:image/png;base64,' + fs.readFileSync(new URL('../assets/logo.png', import.meta.url)).toString('base64');
   // [arabic, german, english, turkish]
   const L = {
@@ -57,7 +58,7 @@ if (cmd === 'keygen') {
   .inner{position:relative;height:100%;border:.35mm solid #b8963c;padding:5mm 10mm 4mm;display:flex;flex-direction:column}
   .orn{position:absolute;width:19mm;height:19mm}.orn.tl{top:.8mm;left:.8mm}.orn.tr{top:.8mm;right:.8mm;transform:scaleX(-1)}.orn.bl{bottom:.8mm;left:.8mm;transform:scaleY(-1)}.orn.br{bottom:.8mm;right:.8mm;transform:scale(-1,-1)}
   .wm{position:absolute;left:50%;top:54%;width:135mm;transform:translate(-50%,-50%);opacity:.05}
-  .top{text-align:center;position:relative}.top img{height:20mm}
+  .top{text-align:center;position:relative}.top img{height:20mm}.top img.mwl{position:absolute;left:2mm;top:0;height:17mm}
   .bism{font-size:15px;color:#8a6d22;margin:.5mm 0 0}
   h1{font-family:Kufi;font-weight:600;font-size:31px;margin:1mm 0 0;line-height:1.3}
   .sub{font-family:Plex;font-size:10.5px;letter-spacing:.4px;color:#555a86;margin:0}
@@ -80,7 +81,7 @@ if (cmd === 'keygen') {
   .seal{flex:none;width:20mm;height:20mm;border-radius:50%;border:.5mm double #b8963c;display:grid;place-items:center;text-align:center;color:#8a6d22;font-family:Kufi;font-size:11px;line-height:1.35;transform:rotate(-8deg)}
   </style><div class="page"><div class="frame"><div class="inner">${orn('tl')}${orn('tr')}${orn('bl')}${orn('br')}
   <img class="wm" src="${logo}" alt="">
-  <div class="top"><img src="${logo}" alt=""><p class="bism">بسم الله الرحمن الرحيم</p><h1>شهادة عقد زواج</h1>
+  <div class="top"><img class="mwl" src="${mwlogo}" alt=""><img src="${logo}" alt=""><p class="bism">بسم الله الرحمن الرحيم</p><h1>شهادة عقد زواج</h1>
   <p class="sub">Heiratsurkunde · Marriage Certificate · Evlilik Belgesi</p>
   <div class="rule"><i></i>${star(11, 1)}<i></i></div></div>
   <p class="lead">تشهد «مودة للاستشارات الأسرية» بأنه جرى عقد الزواج بين الطرفين المذكورين أدناه.
