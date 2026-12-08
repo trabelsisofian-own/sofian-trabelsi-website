@@ -593,7 +593,7 @@
   const isDe = () => typeof LANG !== 'undefined' && LANG === 'de';
   const tr = s => { if (!isDe()) return s; let o = String(s); for (const [a, b] of DE_MAP) o = o.split(a).join(b); return o; };
   const NK_PAGES = {nikah: 1, nikahdata: 1, track: 1};
-  const MWP_DE = {home: 'Startseite', services: 'Beratung', courses: 'Kurse', library: 'Problembibliothek', quiz: 'Lerne dich kennen', advisor: 'Für Berater', faq: 'Häufige Fragen', nikah: 'Eheschließung', nikahdata: 'Daten zur Eheschließung', track: 'Antrag verfolgen'};
+  const MWP_DE = {home: 'Startseite', about: 'Über den Berater', services: 'Beratung', courses: 'Kurse', library: 'Problembibliothek', quiz: 'Lerne dich kennen', advisor: 'Für Berater', faq: 'Häufige Fragen', nikah: 'Eheschließung', nikahdata: 'Daten zur Eheschließung', track: 'Antrag verfolgen'};
   const MWP_TITLE_DE = {nikah: 'Eheschließung (Nikah)', nikahdata: 'Daten zur Eheschließung', track: 'Antrag verfolgen'};
 
   const NIKAH_FAQ = [
@@ -633,9 +633,9 @@
   const stageName = id => (STAGES.find(s => s.id === id) || {}).t || '';
 
   /* ---------- pages: every tab is its own page ---------- */
-  const MWP = {home: 'الرئيسية', services: 'الاستشارات', courses: 'الدورات', library: 'مكتبة المشكلات', quiz: 'اعرف نفسك', advisor: 'للمستشار', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب', discover: 'اكتشف نمط شخصيتك', survey: 'استبيان الاحتياجات'};
-  const MWP_TITLE = {services: 'الاستشارات الأسرية', courses: 'الدورات التدريبية', library: 'مكتبة المشكلات ورحلة الأسرة', quiz: 'اعرف نفسك: أسلوبك في التعامل', advisor: 'للمستشار الأسري', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب', discover: 'اكتشف نمط شخصيتك', survey: 'استبيان الاحتياجات: ما الذي يحتاجه كل منا؟'};
-  const MWP_GO = {'mw-for': 'home', 'mw-services': 'services', 'mw-courses': 'courses', 'mw-stages': 'library', 'mw-problems': 'library', 'mw-quiz': 'quiz', 'mw-advisor': 'advisor', 'mw-faq': 'faq', 'mw-nikah': 'nikah'};
+  const MWP = {home: 'الرئيسية', about: 'عن المستشار', services: 'الاستشارات', courses: 'الدورات', library: 'مكتبة المشكلات', quiz: 'اعرف نفسك', advisor: 'للمستشار', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب', discover: 'اكتشف نمط شخصيتك', survey: 'استبيان الاحتياجات'};
+  const MWP_TITLE = {about: 'عن المستشار', services: 'الاستشارات الأسرية', courses: 'الدورات التدريبية', library: 'مكتبة المشكلات ورحلة الأسرة', quiz: 'اعرف نفسك: أسلوبك في التعامل', advisor: 'للمستشار الأسري', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب', discover: 'اكتشف نمط شخصيتك', survey: 'استبيان الاحتياجات: ما الذي يحتاجه كل منا؟'};
+  const MWP_GO = {'mw-for': 'home', 'mw-about': 'about', 'mw-services': 'services', 'mw-courses': 'courses', 'mw-stages': 'library', 'mw-problems': 'library', 'mw-quiz': 'quiz', 'mw-advisor': 'advisor', 'mw-faq': 'faq', 'mw-nikah': 'nikah'};
   let curPage = 'home';
 
   const SEC = {
@@ -990,6 +990,36 @@
     SV.step = +to; renderSurvey(root); return true;
   }
 
+  /* ---------- about the counselor ---------- */
+  const ABOUT = () => {
+    const pr = (state && state.profile) || {};
+    const li = a => `<ul class="mw-ab-list">${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+    const blk = (icon, title, body) => `<section class="mw-ab-blk"><h3>${ic(icon)}${title}</h3>${body}</section>`;
+    return `
+    <section class="block"><div class="wrap">
+      <div class="mw-prof">
+        ${pr.photo ? `<img class="mw-prof-ph" src="${esc(pr.photo)}" alt="سفيان الطرابلسي" width="170" height="170">` : ''}
+        <div class="mw-prof-tx">
+          <h2>سفيان الطرابلسي</h2>
+          <p class="mw-prof-role">مستشار أسري ومدرب معتمد في التنمية الذاتية ومهارات القيادة</p>
+          <p class="mw-prof-q">«أوقفتُ نفسي لإعادة تشكيل عقل الإنسان وقلبه: عقله ليتحرر من الوهم والجهل، وقلبه ليتحرر من الخوف واليأس.»</p>
+          <div class="mw-hero-actions" style="justify-content:flex-start"><button type="button" class="btn" data-session>احجز استشارتك الأولى مجانًا</button></div>
+        </div>
+      </div>
+      <div class="mw-ab-grid">
+        ${blk('people', 'في الإصلاح والإرشاد الأسري', `<p>يجمع في عمله مع الأسر بين التأصيل الشرعي والمهارات التدريبية الحديثة. يرافق الأزواج والمقبلين على الزواج في ألمانيا وتونس، ويعمل على الإصلاح بين الزوجين، والإرشاد قبل الزواج، وفهم الشخصيات وأساليب التعامل، وبناء الحوار والاحترام داخل البيت.</p>
+          <p>وقد قدّم دورة «فن السعادة الزوجية» وغيرها من الدورات في تونس وألمانيا وسويسرا.</p>`)}
+        ${blk('courses', 'الدورات التدريبية', li(['فن السعادة الزوجية', 'خماسية النجاح', 'المفاتيح السبعة للتغيير', 'كن مبادرًا', 'التخطيط الاستراتيجي', 'فن الإلقاء الرائع', 'ألف كتابك الأول']) + '<p class="mw-ab-note">قُدّمت في تونس وألمانيا وسويسرا.</p>')}
+        ${blk('library', 'المؤهلات العلمية', li(['إجازة تطبيقية في الشريعة وأصول الدين', 'دراسة في معهد الشريعة وأصول الدين بالمعهد الأوروبي للعلوم الإنسانية بباريس', 'مدرّب معتمد في التنمية الذاتية', 'مدرّب معتمد في مهارات القيادة']))}
+        ${blk('quiz', 'الإجازات في الحديث الشريف', li(['صحيح البخاري', 'صحيح مسلم', 'سنن أبي داود', 'الشمائل المحمدية', 'الأربعون النووية']))}
+        ${blk('services', 'المسيرة المهنية والمجتمعية', li(['مؤسس جمعية «واحة الشباب»', 'مؤسس ومدير «منتدى المسلمين الثقافي»', 'مؤسس ومدير المدرسة العربية «الأحبة»', 'نائب مدير المركز الإسلامي (سابقًا)', 'مدير المكتب الإعلامي بهيئة العلماء (سابقًا)', 'خطيب مسجد الأحبة، ومحاضر في الجمعيات والمساجد']))}
+        ${blk('help', 'الإعلام والبرامج', li(['مقدّم ومعدّ برامج على قنوات «أم تونيزيا» و«هداية» و«الزيتونة»', 'من برامجه: «من وصايا الحبيب»، «مع الله»، «كان قرآنًا يمشي»، «نجوم المبدعين»، «رحلة حاج»، «الإيمان والحياة»، «التشكيلة»']))}
+      </div>
+      <div class="mw-ab-cta"><p>سرّية الجلسات مبدأ أساسي: ما يُعرض فيها يبقى بين المستشار وأصحابه.</p>
+        <button type="button" class="btn gold" data-session>احجز استشارتك الأولى مجانًا</button></div>
+    </div></section>`;
+  };
+
   const PROMO = () => `
     <section class="block"><div class="wrap">
       <div class="sec-head"><div>${ic('quiz')}<h2>لماذا تعرف نفسك أولًا؟</h2><div class="flourish">${rub()}${rub()}</div></div></div>
@@ -1067,7 +1097,7 @@
       <section class="block alt"><div class="wrap">
         <div class="sec-head"><div>${ic('grid')}<h2>ماذا تجد في مودة؟</h2><div class="flourish">${rub()}${rub()}</div></div></div>
         <div class="mw-cards">
-          ${[['services', 'الاستشارات', 'جلسات فردية أو للزوجين في كل مراحل الأسرة.'], ['courses', 'الدورات', 'تسع دورات، لكل منها ورش عمل وكتاب خاص.'], ['nikah', 'عقود الزواج', 'خطوة بخطوة من الوثائق إلى يوم العقد.'], ['library', 'مكتبة المشكلات', 'مشكلات أسرية وحلول عملية، مجانًا.'], ['quiz', 'اعرف نفسك', 'اختبار أسلوبك في التعامل ومقارنة الأنماط.'], ['survey', 'استبيان الاحتياجات', 'اذكر أهم احتياجاتك وصوّت، مجهول الهوية.'], ['advisor', 'للمستشار', 'إطار مهني وأخلاقي للعاملين في الاستشارة.'], ['faq', 'أسئلة شائعة', 'إجابات عن أكثر ما يُسأل.']].map(c =>
+          ${[['about', 'عن المستشار', 'سفيان الطرابلسي: خبرته ومؤهلاته ومسيرته في الإرشاد الأسري.'], ['services', 'الاستشارات', 'جلسات فردية أو للزوجين في كل مراحل الأسرة.'], ['courses', 'الدورات', 'تسع دورات، لكل منها ورش عمل وكتاب خاص.'], ['nikah', 'عقود الزواج', 'خطوة بخطوة من الوثائق إلى يوم العقد.'], ['library', 'مكتبة المشكلات', 'مشكلات أسرية وحلول عملية، مجانًا.'], ['quiz', 'اعرف نفسك', 'اختبار أسلوبك في التعامل ومقارنة الأنماط.'], ['survey', 'استبيان الاحتياجات', 'اذكر أهم احتياجاتك وصوّت، مجهول الهوية.'], ['advisor', 'للمستشار', 'إطار مهني وأخلاقي للعاملين في الاستشارة.'], ['faq', 'أسئلة شائعة', 'إجابات عن أكثر ما يُسأل.']].map(c =>
             `<a class="mw-card" href="#mawadda-${c[0]}" data-go="mawadda-${c[0]}"><h3>${c[1]}</h3><p>${c[2]}</p><span class="mw-go">افتح</span></a>`).join('')}
         </div>
       </div></section>`;
@@ -1083,7 +1113,8 @@
       nikahdata: () => CERTFORM(),
       track: () => TRACK(),
       discover: () => PROMO(),
-      survey: () => SURVEY()
+      survey: () => SURVEY(),
+      about: () => ABOUT()
     };
     return `
     <div class="mw" dir="${nkDe ? 'ltr' : 'rtl'}" lang="${nkDe ? 'de' : 'ar'}" data-noi18n="1" data-page="${page}">
