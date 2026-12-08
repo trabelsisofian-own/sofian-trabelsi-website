@@ -633,8 +633,8 @@
   const stageName = id => (STAGES.find(s => s.id === id) || {}).t || '';
 
   /* ---------- pages: every tab is its own page ---------- */
-  const MWP = {home: 'الرئيسية', services: 'الاستشارات', courses: 'الدورات', library: 'مكتبة المشكلات', quiz: 'اعرف نفسك', advisor: 'للمستشار', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب'};
-  const MWP_TITLE = {services: 'الاستشارات الأسرية', courses: 'الدورات التدريبية', library: 'مكتبة المشكلات ورحلة الأسرة', quiz: 'اعرف نفسك: أسلوبك في التعامل', advisor: 'للمستشار الأسري', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب'};
+  const MWP = {home: 'الرئيسية', services: 'الاستشارات', courses: 'الدورات', library: 'مكتبة المشكلات', quiz: 'اعرف نفسك', advisor: 'للمستشار', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب', discover: 'اكتشف نمط شخصيتك'};
+  const MWP_TITLE = {services: 'الاستشارات الأسرية', courses: 'الدورات التدريبية', library: 'مكتبة المشكلات ورحلة الأسرة', quiz: 'اعرف نفسك: أسلوبك في التعامل', advisor: 'للمستشار الأسري', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب', discover: 'اكتشف نمط شخصيتك'};
   const MWP_GO = {'mw-for': 'home', 'mw-services': 'services', 'mw-courses': 'courses', 'mw-stages': 'library', 'mw-problems': 'library', 'mw-quiz': 'quiz', 'mw-advisor': 'advisor', 'mw-faq': 'faq', 'mw-nikah': 'nikah'};
   let curPage = 'home';
 
@@ -909,6 +909,27 @@
     } catch (e) { out.innerHTML = tr('<p class="mw-wz-err">تعذّر تحميل الحالة الآن. حاولا لاحقًا.</p>'); }
   }
 
+  const PROMO = () => `
+    <section class="block"><div class="wrap">
+      <div class="sec-head"><div>${ic('quiz')}<h2>لماذا تعرف نفسك أولًا؟</h2><div class="flourish">${rub()}${rub()}</div></div></div>
+      <div class="mw-cards">
+        <div class="mw-card"><h3>تفهم طبعك</h3><p>تعرف كيف تتصرف تحت الضغط، وكيف تُحب وتُعبّر، وما الذي يُغضبك.</p></div>
+        <div class="mw-card"><h3>تعرف ما تحتاجه</h3><p>تحدد الصفات التي تناسبك في شريك الحياة، فتختار عن وعي لا عن انطباع عابر.</p></div>
+        <div class="mw-card"><h3>تتجنب الخلافات</h3><p>تعرف مواضع ضعفك مسبقًا فتعالجها قبل أن تتحول إلى مشكلات في الزواج.</p></div>
+      </div>
+    </div></section>
+    <section class="block alt"><div class="wrap">
+      <div class="sec-head"><div>${ic('people')}<h2>أي نمط أنت؟</h2><div class="flourish">${rub()}${rub()}</div></div></div>
+      <div class="mw-cards">
+        ${STYLE_KEYS.map(k => `<div class="mw-card"><h3>${esc(STYLES[k].name)} <small>· ${esc(STYLES[k].sub)}</small></h3><p>${esc(STYLES[k].traits)}</p></div>`).join('')}
+      </div>
+    </div></section>
+    <section class="block"><div class="wrap mw-promo-cta">
+      <h2>ابدأ رحلتك بمعرفة نفسك</h2>
+      <p>الاختبار مجاني ونتيجته تصلك فورًا، مع نصائح عملية تناسب نمطك.</p>
+      <a class="btn mw-big" href="#mawadda-quiz" data-go="mawadda-quiz">اكتشف نمط شخصيتك مجانًا</a>
+    </div></section>`;
+
   window.mawaddaHtml = function () {
     const page = MWP[window.MW_PAGE] ? window.MW_PAGE : 'home';
     curPage = page;
@@ -918,7 +939,20 @@
       ? `<p class="mw-langnote" dir="ltr" lang="${LANG}" data-noi18n="1">${LANG === 'de'
         ? 'Dieser Bereich („Mawadda – Familienberatung“) ist vorerst nur auf Arabisch verfügbar. Übersetzungen folgen.'
         : 'This section (“Mawadda – Family Counseling”) is currently available in Arabic only. Translations will follow.'}</p>` : '';
-    const hero = page === 'home' ? `
+    const hero = page === 'discover' ? `
+      <section class="page-hero mw-hero mw-promo">${lat('latGold', .55)}
+        <div class="wrap">
+          <span class="mw-free-badge">✦ مجاني بالكامل ✦</span>
+          <h1>اكتشف نمط شخصيتك</h1>
+          <div class="flourish">${rub()}${rub()}</div>
+          <p class="mw-promo-line">اعرف نفسك قبل أن تعرف زوجك المستقبلي</p>
+          <p class="page-intro">اختبار قصير من ${QUESTIONS.length} سؤالًا يكشف أسلوبك في التعامل، وما تحتاجه من شريك حياتك، وما قد يُتعبك في العلاقة. بلا تسجيل، وبلا رسوم، ونتيجتك فورية.</p>
+          <div class="mw-hero-actions">
+            <a class="btn gold mw-big" href="#mawadda-quiz" data-go="mawadda-quiz">ابدأ الاختبار المجاني الآن</a>
+          </div>
+          <ul class="mw-trust"><li>مجاني تمامًا</li><li>دون تسجيل</li><li>نتيجة فورية</li><li>يستغرق دقائق</li></ul>
+        </div>
+      </section>` : page === 'home' ? `
       <section class="page-hero mw-hero">${lat('latGold', .55)}
         <div class="wrap">
           <nav class="crumbs" aria-label="مسار الصفحة"><span aria-current="page">مودة</span></nav>
@@ -944,7 +978,7 @@
           <div class="flourish">${rub()}${rub()}</div>
         </div>
       </section>`;
-    const subnav = `<nav class="mw-subnav" aria-label="${isDe() ? 'Bereiche der Plattform' : 'أقسام المنصة'}"><div class="wrap">${Object.keys(MWP).filter(k => k !== 'nikahdata' && k !== 'track').map(k =>
+    const subnav = `<nav class="mw-subnav" aria-label="${isDe() ? 'Bereiche der Plattform' : 'أقسام المنصة'}"><div class="wrap">${Object.keys(MWP).filter(k => k !== 'nikahdata' && k !== 'track' && k !== 'discover').map(k =>
       `<a href="#${k === 'home' ? 'mawadda' : 'mawadda-' + k}" data-go="${k === 'home' ? 'mawadda' : 'mawadda-' + k}"${k === page ? ' aria-current="page"' : ''}>${isDe() ? MWP_DE[k] : MWP[k]}</a>`).join('')}</div></nav>`;
     const quick = () => `
       <section class="block alt"><div class="wrap">
@@ -964,13 +998,14 @@
       faq: () => SEC.faq() + SEC.help(),
       nikah: () => NIKAH(),
       nikahdata: () => CERTFORM(),
-      track: () => TRACK()
+      track: () => TRACK(),
+      discover: () => PROMO()
     };
     return `
     <div class="mw" dir="${nkDe ? 'ltr' : 'rtl'}" lang="${nkDe ? 'de' : 'ar'}" data-noi18n="1" data-page="${page}">
       ${hero}
       ${note}
-      ${subnav}
+      ${page === 'discover' ? '' : subnav}
       ${bodies[page]()}
     </div>`;
   };

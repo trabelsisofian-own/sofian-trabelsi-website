@@ -267,3 +267,13 @@ body[class*="theme-"] .page-hero{background:radial-gradient(50% 90% at 50% 0%,rg
 :root[data-theme="light"] body.theme-hajj .hajj-host{--navy:#1E7058;--navy-soft:#4F8E7B}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]) body.theme-hajj .hajj-host{--navy:#1E7058;--navy-soft:#4F8E7B}}
 body.theme-books .page-hero .crumbs [aria-current],body.theme-books .page-hero .page-count{color:#fff}
+
+/* promo page */
+.mw-free-badge{display:inline-block;background:var(--gold-light,#e8c872);color:#3a2a05;font-weight:700;padding:6px 18px;border-radius:999px;font-size:14.5px;margin-bottom:14px;letter-spacing:.02em}
+.mw-promo h1{font-size:clamp(34px,7vw,56px)}
+.mw-promo-line{font-size:clamp(20px,4vw,28px);font-weight:600;margin:6px 0 14px;color:var(--gold-light,#e8c872)}
+.mw-big{font-size:18px;padding:15px 34px}
+.mw-promo-cta{text-align:center;padding:10px 0}
+.mw-promo-cta h2{margin:0 0 8px}
+.mw-promo-cta p{margin:0 0 20px;color:var(--muted,#666)}
+.mw-card h3 small{font-weight:400;opacity:.7;font-size:.75em}
