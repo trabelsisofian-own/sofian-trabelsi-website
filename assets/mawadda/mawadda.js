@@ -956,7 +956,7 @@
       <section class="page-hero mw-hero">${lat('latGold', .55)}
         <div class="wrap">
           <nav class="crumbs" aria-label="مسار الصفحة"><span aria-current="page">مودة</span></nav>
-          <img class="mw-logo" src="assets/mawadda/logo-family.svg?v=2" alt="شعار مودة" width="120" height="120">
+          <img class="mw-logo" src="assets/mawadda/logo-family.svg?v=2" alt="شعار مودة" width="168" height="168">
           <h1>مودة للاستشارات الأسرية</h1>
           <div class="flourish">${rub()}${rub()}</div>
           <p class="page-intro">منصة متكاملة لبناء الأسرة السعيدة: استشارات أسرية، ودورات تدريبية مع ورش عمل وكتاب خاص بكل دورة، ومكتبة حلول مجانية.</p>
@@ -973,6 +973,7 @@
       </section>` : `
       <section class="page-hero mw-hero mw-pagehead">${lat('latGold', .55)}
         <div class="wrap">
+          <img class="mw-logo md" src="assets/mawadda/logo-family.svg?v=2" alt="${nkDe ? 'Mawadda Logo' : 'شعار مودة'}" width="104" height="104">
           ${nkDe ? `<nav class="crumbs" aria-label="Brotkrumen-Navigation"><a href="#mawadda" data-go="mawadda">Mawadda</a>${rub()}<span aria-current="page">${MWP_DE[page]}</span></nav>
           <h1>${MWP_TITLE_DE[page]}</h1>` : `<nav class="crumbs" aria-label="مسار الصفحة"><a href="#mawadda" data-go="mawadda">مودة</a>${rub()}<span aria-current="page">${MWP[page]}</span></nav>
           <h1>${MWP_TITLE[page]}</h1>`}
