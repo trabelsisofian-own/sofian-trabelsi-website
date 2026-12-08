@@ -633,8 +633,8 @@
   const stageName = id => (STAGES.find(s => s.id === id) || {}).t || '';
 
   /* ---------- pages: every tab is its own page ---------- */
-  const MWP = {home: 'الرئيسية', services: 'الاستشارات', courses: 'الدورات', library: 'مكتبة المشكلات', quiz: 'اعرف نفسك', advisor: 'للمستشار', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب', discover: 'اكتشف نمط شخصيتك'};
-  const MWP_TITLE = {services: 'الاستشارات الأسرية', courses: 'الدورات التدريبية', library: 'مكتبة المشكلات ورحلة الأسرة', quiz: 'اعرف نفسك: أسلوبك في التعامل', advisor: 'للمستشار الأسري', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب', discover: 'اكتشف نمط شخصيتك'};
+  const MWP = {home: 'الرئيسية', services: 'الاستشارات', courses: 'الدورات', library: 'مكتبة المشكلات', quiz: 'اعرف نفسك', advisor: 'للمستشار', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب', discover: 'اكتشف نمط شخصيتك', survey: 'استبيان الاحتياجات'};
+  const MWP_TITLE = {services: 'الاستشارات الأسرية', courses: 'الدورات التدريبية', library: 'مكتبة المشكلات ورحلة الأسرة', quiz: 'اعرف نفسك: أسلوبك في التعامل', advisor: 'للمستشار الأسري', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب', discover: 'اكتشف نمط شخصيتك', survey: 'استبيان الاحتياجات: ما الذي يحتاجه كل منا؟'};
   const MWP_GO = {'mw-for': 'home', 'mw-services': 'services', 'mw-courses': 'courses', 'mw-stages': 'library', 'mw-problems': 'library', 'mw-quiz': 'quiz', 'mw-advisor': 'advisor', 'mw-faq': 'faq', 'mw-nikah': 'nikah'};
   let curPage = 'home';
 
@@ -909,6 +909,85 @@
     } catch (e) { out.innerHTML = tr('<p class="mw-wz-err">تعذّر تحميل الحالة الآن. حاولا لاحقًا.</p>'); }
   }
 
+  /* ---------- needs survey (men / women) ---------- */
+  const SV_NEEDS = {
+    m: ['الاحترام والتقدير', 'الثناء والتشجيع على جهدي', 'السكينة والراحة في البيت', 'الثقة والدعم في قراراتي', 'القرب العاطفي والحميمية', 'وقت خاص بي دون ضغط', 'الصدق والوضوح بيننا', 'تفهّم ضغوط العمل والمسؤولية', 'المشاركة في تدبير شؤون البيت', 'الاحتواء عند الغضب أو الخطأ'],
+    f: ['الاحترام والتقدير', 'الأمان العاطفي والطمأنينة', 'الاستماع والاهتمام بما أقول', 'الكلمة الطيبة والعبارات الحانية', 'المشاركة في القرارات', 'الاستقرار المادي والنفقة', 'وقت خاص نقضيه معًا', 'العون في البيت وتربية الأبناء', 'الصدق والوضوح بيننا', 'الاحتواء والصبر عند الخلاف']
+  };
+  const SV = {step: 0, role: '', own: ['', '', ''], picks: [], res: null};
+  const SV_CODE = r => 'sv-' + r + '-';
+  const SURVEY = () => `
+    <section class="block"><div class="wrap">
+      <div class="sec-head"><div>${ic('quiz')}<h2>استبيان الاحتياجات</h2><div class="flourish">${rub()}${rub()}</div>
+        <p>ثلاث خطوات قصيرة، بلا اسم ولا تسجيل. اكتب أهم ما تحتاجه من شريكك، ثم صوّت على ما يقترحه فريق مودة، وشاهد النتيجة في النهاية.</p></div></div>
+      <div class="mw-sv" id="mwSurvey"></div>
+    </div></section>`;
+  function svBar() {
+    return `<ol class="mw-wz-bar">${['من أنت؟', 'احتياجاتك', 'التصويت', 'النتيجة'].map((t, i) => `<li class="${i < SV.step ? 'done' : i === SV.step ? 'on' : ''}"><button type="button" disabled><b>${i < SV.step ? '✓' : i + 1}</b><span>${t}</span></button></li>`).join('')}</ol>`;
+  }
+  function renderSurvey(root) {
+    const box = $('#mwSurvey', root); if (!box) return;
+    const list = SV_NEEDS[SV.role] || [];
+    let h = svBar();
+    if (SV.step === 0) {
+      h += `<p class="mw-wz-lead">اختر ما ينطبق عليك لنعرض عليك الاحتياجات المناسبة.</p>
+        <div class="mw-sv-roles"><button type="button" class="mw-opt" data-sv-role="m"><b>أنا رجل</b><span>ما الذي أحتاجه من زوجتي؟</span></button>
+        <button type="button" class="mw-opt" data-sv-role="f"><b>أنا امرأة</b><span>ما الذي أحتاجه من زوجي؟</span></button></div>`;
+    } else if (SV.step === 1) {
+      h += `<p class="mw-wz-lead">اذكر <b>أهم ثلاث احتياجات</b> لك من شريك الحياة، بكلماتك أنت.</p>
+        <div class="mw-sv-own">${[0, 1, 2].map(i => `<label>الاحتياج ${['الأول', 'الثاني', 'الثالث'][i]}<input type="text" maxlength="90" data-sv-own="${i}" value="${esc(SV.own[i])}" placeholder="مثال: أن أشعر بالاحترام"></label>`).join('')}</div>
+        <p class="mw-wz-err" id="mwSvErr" role="alert"></p>
+        <div class="mw-q-nav"><button type="button" class="btn small" data-sv-go="0">السابق</button><button type="button" class="btn" data-sv-go="2">التالي: التصويت</button></div>`;
+    } else if (SV.step === 2) {
+      h += `<p class="mw-wz-lead">هذه <b>عشرة احتياجات</b> يقترحها فريق مودة. اختر <b>ثلاثة</b> منها تراها الأهم لك (<span id="mwSvCnt">${SV.picks.length}</span>/3).</p>
+        <div class="mw-sv-list">${list.map((t, i) => `<button type="button" class="mw-opt${SV.picks.includes(i) ? ' on' : ''}" data-sv-pick="${i}" aria-pressed="${SV.picks.includes(i)}"><span class="mw-sv-n">${i + 1}</span>${esc(t)}</button>`).join('')}</div>
+        <div class="mw-q-nav"><button type="button" class="btn small" data-sv-go="1">السابق</button><button type="button" class="btn" data-sv-go="3"${SV.picks.length === 3 ? '' : ' disabled'}>أرسل صوتي وأرِني النتيجة</button></div>`;
+    } else {
+      const res = SV.res, tot = res ? res.reduce((a, b) => a + b, 0) : 0;
+      h += `<p class="mw-wz-lead">شكرًا لمشاركتك. هذه نتيجتك ونتيجة المشاركين ${SV.role === 'm' ? 'من الرجال' : 'من النساء'}.</p>
+        <h3 class="mw-sv-h">احتياجاتك التي كتبتها</h3><ul class="mw-sv-mine">${SV.own.filter(Boolean).map(t => `<li>${esc(t)}</li>`).join('') || '<li>لم تكتب احتياجات.</li>'}</ul>
+        <h3 class="mw-sv-h">نتيجة التصويت</h3>
+        ${res === null ? '<p class="mw-loading">جارٍ تحميل النتيجة…</p>' : tot > 0 ? `<ol class="mw-sv-res">${list.map((t, i) => ({t, i, v: res[i]})).sort((a, b) => b.v - a.v).map(r => `<li class="${SV.picks.includes(r.i) ? 'mine' : ''}"><span class="mw-sv-t">${esc(r.t)}${SV.picks.includes(r.i) ? ' <em>اختيارك</em>' : ''}</span><span class="mw-sv-bar"><i style="width:${Math.round(r.v * 100 / tot)}%"></i></span><b>${Math.round(r.v * 100 / tot)}%</b></li>`).join('')}</ol>
+          <p class="mw-sv-note">النسبة هي حصة كل احتياج من مجموع الأصوات (لكل مشارك ثلاثة أصوات).</p>`
+        : `<p class="mw-sv-note">اختياراتك: ${SV.picks.map(i => '«' + esc(list[i]) + '»').join('، ')}.<br>تظهر النسب الإجمالية حين يصل عدد كافٍ من الأصوات، فعُد لاحقًا.</p>`}
+        <div class="mw-q-nav"><button type="button" class="btn small" data-sv-go="send">أرسل إجاباتي لفريق مودة</button><button type="button" class="btn small" data-sv-go="again">ابدأ من جديد</button></div>
+        <div class="mw-sv-cta"><p>تعرّف على نمط شخصيتك أيضًا، مجانًا:</p><a class="btn" href="#mawadda-quiz" data-go="mawadda-quiz">اعرف نفسك</a></div>`;
+    }
+    box.innerHTML = h;
+  }
+  function svVote() {
+    const role = SV.role, key = 'mw_sv_' + role;
+    let done = false; try { done = localStorage.getItem(key) === '1'; } catch (e) {}
+    if (!done && window.goatcounter && window.goatcounter.count) {
+      SV.picks.forEach(i => { try { window.goatcounter.count({path: SV_CODE(role) + i, title: 'Mawadda survey', event: true}); } catch (e) {} });
+      try { localStorage.setItem(key, '1'); } catch (e) {}
+    }
+  }
+  function svLoad(root) {
+    const role = SV.role; SV.res = null;
+    const code = typeof GC_CODE !== 'undefined' ? GC_CODE : '';
+    if (!code) { SV.res = SV_NEEDS[role].map(() => 0); renderSurvey(root); return; }
+    setTimeout(() => {
+      Promise.all(SV_NEEDS[role].map((_, i) => fetch(`https://${code}.goatcounter.com/counter/${SV_CODE(role)}${i}.json`).then(r => r.ok ? r.json() : null).then(d => d ? parseInt(String(d.count).replace(/\D/g, ''), 10) || 0 : 0).catch(() => 0)))
+        .then(a => { SV.res = a; if (SV.step === 3 && document.body.contains(root)) renderSurvey(root); });
+    }, 1500);
+  }
+  function svClick(e, root) {
+    const r = e.target.closest('[data-sv-role]'); if (r) { SV.role = r.dataset.svRole; SV.picks = []; SV.step = 1; renderSurvey(root); return true; }
+    const pk = e.target.closest('[data-sv-pick]');
+    if (pk) { const i = +pk.dataset.svPick, k = SV.picks.indexOf(i); if (k >= 0) SV.picks.splice(k, 1); else if (SV.picks.length < 3) SV.picks.push(i); renderSurvey(root); return true; }
+    const g = e.target.closest('[data-sv-go]'); if (!g) return false;
+    const to = g.dataset.svGo;
+    if (to === 'again') { SV.step = 0; SV.role = ''; SV.own = ['', '', '']; SV.picks = []; SV.res = null; renderSurvey(root); return true; }
+    if (to === 'send') {
+      const l = SV_NEEDS[SV.role];
+      sendRequest('', ['استبيان الاحتياجات (' + (SV.role === 'm' ? 'رجل' : 'امرأة') + ')', 'احتياجاتي بكلماتي: ' + (SV.own.filter(Boolean).join(' / ') || '—'), 'اخترت من القائمة: ' + SV.picks.map(i => l[i]).join(' / ')], 'السلام عليكم، هذه إجاباتي في استبيان الاحتياجات على منصة مودة.', 'استبيان الاحتياجات – مودة', 'wa'); return true;
+    }
+    if (to === '2' && SV.own.filter(x => x.trim()).length < 1) { const er = $('#mwSvErr', root); if (er) er.textContent = 'اكتب احتياجًا واحدًا على الأقل للمتابعة.'; return true; }
+    if (to === '3') { if (SV.picks.length !== 3) return true; svVote(); SV.step = 3; renderSurvey(root); svLoad(root); window.scrollTo({top: 0, behavior: 'smooth'}); return true; }
+    SV.step = +to; renderSurvey(root); return true;
+  }
+
   const PROMO = () => `
     <section class="block"><div class="wrap">
       <div class="sec-head"><div>${ic('quiz')}<h2>لماذا تعرف نفسك أولًا؟</h2><div class="flourish">${rub()}${rub()}</div></div></div>
@@ -1001,7 +1080,8 @@
       nikah: () => NIKAH(),
       nikahdata: () => CERTFORM(),
       track: () => TRACK(),
-      discover: () => PROMO()
+      discover: () => PROMO(),
+      survey: () => SURVEY()
     };
     return `
     <div class="mw" dir="${nkDe ? 'ltr' : 'rtl'}" lang="${nkDe ? 'de' : 'ar'}" data-noi18n="1" data-page="${page}">
@@ -1355,14 +1435,17 @@
     if (!root) return;
     flt.stage = 'all'; flt.q = '';
     quiz.i = 0; quiz.answers = []; quiz.done = false; quiz.order = []; quiz.started = false;
-    renderQuiz(root); renderPair(root); renderWiz(root);
+    SV.step = 0; SV.role = ''; SV.own = ['', '', '']; SV.picks = []; SV.res = null;
+    renderQuiz(root); renderPair(root); renderWiz(root); renderSurvey(root);
     ensureData().then(() => { if (!document.body.contains(root)) return; renderList(root); renderCounts(root); renderAdvisor(root); renderLearn(root);  if (window.MW_OPEN) openProblem(window.MW_OPEN, root); });
 
     root.addEventListener('input', e => {
+      const so = e.target.closest('[data-sv-own]'); if (so) { SV.own[+so.dataset.svOwn] = so.value; return; }
       const cf = e.target.closest('[data-cf]'); if (cf) { WIZ.cfv[cf.dataset.cf] = cf.value; return; }
       const ck = e.target.closest('[data-wz-chk]'); if (ck) WIZ.checks[ck.dataset.wzChk] = ck.checked;
     });
     root.addEventListener('click', e => {
+      if (svClick(e, root)) return;
       if (e.target.closest('[data-cf-submit]')) { cfSubmit(root); return; }
       const out = $('#mwCfOut', root), cs = e.target.closest('[data-cf-send]');
       if (cs && out) { sendRequest('', [tr('رقم الطلب') + ': ' + out.dataset.ref, tr('بيانات عقد الزواج (مشفّرة):'), out.dataset.pack], tr('السلام عليكم، هذه بيانات عقد الزواج.'), tr('بيانات عقد الزواج ') + out.dataset.ref, cs.dataset.cfSend); return; }
