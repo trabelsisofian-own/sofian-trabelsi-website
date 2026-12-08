@@ -1198,9 +1198,7 @@ function socialRail(){
              de:{yt:'YouTube',wa:'WhatsApp',fb:'Facebook',ig:'Instagram',mail:'E-Mail',nav:'Soziale Medien und Kontakt'},
              en:{yt:'YouTube',wa:'WhatsApp',fb:'Facebook',ig:'Instagram',mail:'Email',nav:'Social media and contact'}}[L] || {};
   const items = [
-    c.whatsapp && ['wa', 'https://wa.me/' + c.whatsapp.replace(/\D/g,'')],
-    c.email && ['mail', 'mailto:' + c.email]
-  ].filter(Boolean);
+  ];  /* side icons removed on request */
   let el = document.getElementById('socialRail');
   if (!el){ el = document.createElement('nav'); el.id = 'socialRail'; el.className = 'social-rail'; el.dataset.noi18n = '1'; document.body.appendChild(el); }
   el.setAttribute('aria-label', T.nav || '');
