@@ -942,7 +942,7 @@
     const hero = page === 'discover' ? `
       <section class="page-hero mw-hero mw-promo">${lat('latGold', .55)}
         <div class="wrap">
-          <img class="mw-logo sm" src="assets/mawadda/logo-family.svg" alt="شعار مودة" width="96" height="96"><br><span class="mw-free-badge">✦ مجاني بالكامل ✦</span>
+          <img class="mw-logo sm" src="assets/mawadda/logo-family.svg?v=2" alt="شعار مودة" width="96" height="96"><br><span class="mw-free-badge">✦ مجاني بالكامل ✦</span>
           <h1>اكتشف نمط شخصيتك</h1>
           <div class="flourish">${rub()}${rub()}</div>
           <p class="mw-promo-line">اعرف نفسك قبل أن تعرف زوجك المستقبلي</p>
@@ -956,7 +956,7 @@
       <section class="page-hero mw-hero">${lat('latGold', .55)}
         <div class="wrap">
           <nav class="crumbs" aria-label="مسار الصفحة"><span aria-current="page">مودة</span></nav>
-          <img class="mw-logo" src="assets/mawadda/logo-family.svg" alt="شعار مودة" width="132" height="132">
+          <img class="mw-logo" src="assets/mawadda/logo-family.svg?v=2" alt="شعار مودة" width="132" height="132">
           <h1>مودة للاستشارات الأسرية</h1>
           <div class="flourish">${rub()}${rub()}</div>
           <p class="page-intro">منصة متكاملة لبناء الأسرة السعيدة: استشارات أسرية، ودورات تدريبية مع ورش عمل وكتاب خاص بكل دورة، ومكتبة حلول مجانية.</p>

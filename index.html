@@ -706,7 +706,7 @@ dialog::backdrop{background:rgba(12,12,36,.6)}
 .session-open .btn{padding:14px 32px;font-size:18px}
 .session-note{text-align:center;color:var(--muted);margin:0;font-size:15px}
 @media (max-width:640px){.session-open .btn{width:100%}}</style>
-<link rel="stylesheet" href="assets/mawadda/mawadda.css">
+<link rel="stylesheet" href="assets/mawadda/mawadda.css?v=20261208">
 </head>
 <body>
 <svg class="pat-defs" aria-hidden="true" focusable="false">
@@ -748,7 +748,7 @@ dialog::backdrop{background:rgba(12,12,36,.6)}
 <dialog id="dlg"><form method="dialog" class="dlg" id="dlgForm" novalidate=""></form></dialog>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="assets/mawadda/mawadda.js"></script>
+<script src="assets/mawadda/mawadda.js?v=20261208"></script>
 <script>
 /* Source of the page for saving: a clean copy, without anything the viewer injects at load time. */
 const PRISTINE = (() => {
@@ -1209,7 +1209,7 @@ function socialRail(){
 function footerHtml(){
   const p = state.profile, logoL = p.logoLight || p.logo;
   return `<footer class="site-foot">${LAT('latGold',.35)}<div class="wrap">
-    ${view==='mawadda'?`<img class="mw-foot-logo" src="assets/mawadda/logo-family.svg" alt="شعار مودة" width="72" height="72" style="display:block;margin:0 auto 12px">`:''}
+    ${view==='mawadda'?`<img class="mw-foot-logo" src="assets/mawadda/logo-family.svg?v=2" alt="شعار مودة" width="72" height="72" style="display:block;margin:0 auto 12px">`:''}
     ${logoL?`<img class="logo" src="${logoL}" alt="شعار ${esc(p.name)}">`:''}
     ${DIVIDER}
     <small>© ${new Date().getFullYear()} ${esc(p.name)}</small>
