@@ -371,3 +371,24 @@ body.theme-books .page-hero .crumbs [aria-current],body.theme-books .page-hero .
 .mw-pk-meta{margin:0 0 10px;font-size:14px;opacity:.75}
 .mw-pk-for{margin:0 0 10px;font-weight:600}
 .mw-pk ul{margin:0 0 18px;padding-inline-start:20px;line-height:2;flex:1}
+
+/* personal-site band on the Mawadda home */
+.mw-person-sec{padding-block:36px}
+.mw-person{display:flex;gap:28px;align-items:center;background:radial-gradient(circle at 80% 0,#3a3f9c 0%,#1d1f66 55%,#0c0d33 100%);color:#fff;border-radius:24px;padding:34px 36px;box-shadow:0 22px 50px -26px rgba(12,13,51,.8);position:relative;overflow:hidden}
+.mw-person:before{content:"";position:absolute;inset:0;opacity:.09;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1'%3E%3Cpath d='M32 4l7 17 17-7-7 17 17 7-17 7 7 17-17-7-7 17-7-17-17 7 7-17-17-7 17-7-7-17 17 7z'/%3E%3C/g%3E%3C/svg%3E");background-size:64px;pointer-events:none}
+.mw-person>*{position:relative}
+.mw-person-ph{flex:none;width:176px;height:176px;border-radius:50%;padding:6px;background:rgba(255,255,255,.08);box-shadow:0 0 0 2px #e6c872,0 0 0 10px rgba(230,200,114,.14)}
+.mw-person-ph img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.mw-person-tx{min-width:0;flex:1}
+.mw-person-eyebrow{display:inline-block;font-size:13.5px;color:#e6c872;border:1px solid rgba(230,200,114,.55);border-radius:999px;padding:2px 14px;margin-bottom:8px}
+.mw-person h2{margin:0;font-family:'Reem Kufi','Amiri',serif;font-size:clamp(28px,4vw,40px);color:#fff}
+.mw-person-role{margin:2px 0 8px;color:#f3dfa4;font-size:17px}
+.mw-person p{margin:0 0 10px;line-height:1.9;opacity:.94}
+.mw-person-links{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.mw-person-links a{color:#fff;text-decoration:none;font-size:14px;padding:4px 14px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24)}
+.mw-person-links a:hover{background:rgba(255,255,255,.22)}
+.mw-person-act{display:flex;flex-wrap:wrap;gap:10px}
+.mw-person-act .btn{display:inline-flex;align-items:center;gap:8px}
+.mw-person-act .on-band{background:#fff;color:#15174f;border-color:#fff}
+.mw-subnav a.mw-sn-ext{margin-inline-start:auto;color:var(--accent);border:1px solid var(--gold)}
+@media (max-width:760px){.mw-person{flex-direction:column;text-align:center;padding:28px 20px}.mw-person-links,.mw-person-act{justify-content:center}.mw-person-ph{width:140px;height:140px}}

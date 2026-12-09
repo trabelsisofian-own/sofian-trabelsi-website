@@ -1280,7 +1280,27 @@
         </div>
       </section>`;
     const subnav = `<nav class="mw-subnav" aria-label="${isDe() ? 'Bereiche der Plattform' : 'أقسام المنصة'}"><div class="wrap">${Object.keys(MWP).filter(k => k !== 'nikahdata' && k !== 'track' && k !== 'discover').map(k =>
-      `<a href="#${k === 'home' ? 'mawadda' : 'mawadda-' + k}" data-go="${k === 'home' ? 'mawadda' : 'mawadda-' + k}"${k === page ? ' aria-current="page"' : ''}>${isDe() ? MWP_DE[k] : MWP[k]}</a>`).join('')}</div></nav>`;
+      `<a href="#${k === 'home' ? 'mawadda' : 'mawadda-' + k}" data-go="${k === 'home' ? 'mawadda' : 'mawadda-' + k}"${k === page ? ' aria-current="page"' : ''}>${isDe() ? MWP_DE[k] : MWP[k]}</a>`).join('')}<a class="mw-sn-ext" href="#home" data-go="home">${isDe() ? 'Persönliche Website' : 'الموقع الشخصي'} ↗</a></div></nav>`;
+    const PERSON = () => {
+      const pr = (state && state.profile) || {};
+      const ar = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      const links = [['about', 'السيرة الذاتية'], ['hajj', 'الحج والعمرة'], ['books', 'الكتب'], ['videos', 'الفيديوهات'], ['friday', 'خطب الجمعة'], ['contact', 'التواصل']];
+      return `
+      <section class="block mw-person-sec"><div class="wrap">
+        <div class="mw-person">
+          ${pr.photo ? `<span class="mw-person-ph"><img src="${esc(pr.photo)}" alt="سفيان الطرابلسي" width="150" height="150" loading="lazy"></span>` : ''}
+          <div class="mw-person-tx">
+            <span class="mw-person-eyebrow">المستشار</span>
+            <h2>سفيان الطرابلسي</h2>
+            <p class="mw-person-role">مستشار أسري ومدرب معتمد · باحث في السيرة النبوية</p>
+            <p>أكثر من عشرين سنة في الإرشاد الأسري، ودورات في تونس وألمانيا وسويسرا. ومن موقعه الشخصي: السيرة والمؤلفات، ودليل الحج والعمرة، والمحاضرات والخطب المصوّرة.</p>
+            <div class="mw-person-links">${links.map(l => `<a href="#${l[0]}" data-go="${l[0]}">${l[1]}</a>`).join('')}</div>
+            <div class="mw-person-act"><a class="btn gold" href="#mawadda-about" data-go="mawadda-about">تعرّف على المستشار</a>
+              <a class="btn on-band" href="#home" data-go="home">الموقع الشخصي ${ar}</a></div>
+          </div>
+        </div>
+      </div></section>`;
+    };
     const quick = () => `
       <section class="block alt"><div class="wrap">
         <div class="sec-head"><div>${ic('grid')}<h2>ماذا تجد في مودة؟</h2><div class="flourish">${rub()}${rub()}</div></div></div>
@@ -1290,7 +1310,7 @@
         </div>
       </div></section>`;
     const bodies = {
-      home: () => SEC.for() + quick() + SEC.help(),
+      home: () => SEC.for() + quick() + PERSON() + SEC.help(),
       services: () => SEC.services() + SEC.help(),
       courses: () => SEC.courses() + SEC.help(),
       library: () => SEC.stages() + SEC.problems() + SEC.help(),
