@@ -688,7 +688,7 @@ dialog::backdrop{background:rgba(12,12,36,.6)}
   .nav .wrap{height:62px;padding:0 14px 0 18px;gap:10px}
   .menu-btn{display:flex;margin-inline-start:auto}
   .brand span{display:inline;font-size:20px}
-  .links{display:none;position:absolute;top:calc(100% + 8px);inset-inline:0;flex-direction:column;gap:0;flex:none;overflow:visible;justify-content:flex-start;background:var(--nav-bg);border:1px solid rgba(178,139,46,.2);border-radius:14px;padding:8px;box-shadow:0 18px 40px -14px rgba(8,8,40,.55)}
+  .links{display:none;position:absolute;top:calc(100% + 8px);inset-inline:0;flex-direction:column;gap:0;flex:none;overflow-y:auto;overflow-x:hidden;max-height:calc(100dvh - 96px);overscroll-behavior:contain;justify-content:flex-start;background:var(--nav-bg);border:1px solid rgba(178,139,46,.2);border-radius:14px;padding:8px;box-shadow:0 18px 40px -14px rgba(8,8,40,.55)}
   .nav.open .links{display:flex}
   .links a{padding:14px 16px;font-size:17px;border-bottom:1px solid rgba(138,105,25,.16)}
   .links a::after{display:none}
@@ -715,7 +715,9 @@ dialog::backdrop{background:rgba(12,12,36,.6)}
 .session-open{display:flex;flex-direction:column;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:48px 24px;box-shadow:0 14px 34px -24px rgba(30,29,88,.4)}
 .session-open .btn{padding:14px 32px;font-size:18px}
 .session-note{text-align:center;color:var(--muted);margin:0;font-size:15px}
-@media (max-width:640px){.session-open .btn{width:100%}}</style>
+@media (max-width:640px){.session-open .btn{width:100%}}.links a.nav-ext{color:var(--gold-light,#d9b45b)}
+@media (min-width:1001px){.links a.nav-more{display:none}}
+</style>
 <link rel="stylesheet" href="assets/mawadda/mawadda.css?v=20261226">
 </head>
 <body>
@@ -1354,7 +1356,14 @@ function render(){
     const th = TH[view] || (PAGES[view]?.parent && TH[PAGES[view].parent]) || (prog ? 'videos' : item ? TH[item.kind] : '') || '';
     document.body.className = document.body.className.replace(/\btheme-\w+/g,'').trim(); if (th) document.body.classList.add('theme-'+th); }
   document.title = (view!=='home' ? (view==='hajj' ? 'الحج والعمرة' : view==='session' ? 'جلسة ما قبل الزواج' : view==='contact' ? 'التواصل' : view==='mawadda' ? 'مودة للاستشارات الأسرية' : prog ? prog.title : item ? item.x.title : PAGES[view].t) + ' — ' : '') + p.name;
-  document.querySelectorAll('.links a').forEach(a => a.toggleAttribute('aria-current', a.dataset.go===(prog ? 'videos' : item ? item.kind : (PAGES[view]?.parent||view))));
+  { const inMw = view==='mawadda' || view==='session', nl = document.getElementById('navLinks'), mp = window.MW_PAGE || 'home';
+    const MWL = [['mawadda','الرئيسية',1,'home'],['mawadda-services','الاستشارات',1,'services'],['mawadda-courses','الدورات',1,'courses'],['mawadda-library','مكتبة المشكلات',0,'library'],['mawadda-quiz','اعرف نفسك',0,'quiz'],['mawadda-survey','استبيان الاحتياجات',0,'survey'],['mawadda-nikah','عقود الزواج',0,'nikah'],['mawadda-session','كيف تتم الجلسة',0,'session'],['mawadda-packages','الباقات',1,'packages'],['mawadda-tools','أدوات مجانية',0,'tools'],['mawadda-method','منهجنا',0,'method'],['mawadda-limits','ما لا نقدمه',0,'limits'],['mawadda-faq','أسئلة شائعة',0,'faq'],['mawadda-about','عن المستشار',1,'about'],['mawadda-book','احجز موعدًا',1,'book'],['mawadda-advisor','للمستشار',0,'advisor']];
+    const cur = prog ? 'videos' : item ? item.kind : (PAGES[view]?.parent||view);
+    const A = (go,t,more,on,ext) => `<a href="#${go}" data-go="${go}"${more?' class="nav-more"':''}${ext?' class="nav-ext"':''}${on?' aria-current="page"':''}>${t}</a>`;
+    nl.querySelectorAll(':scope > a').forEach(a => a.remove());
+    nl.insertAdjacentHTML('afterbegin', inMw
+      ? MWL.map(([go,t,core,k]) => A(go,t,!core,k===mp)).join('') + A('home','سفيان الطرابلسي',0,false,1)
+      : [['home','سفيان الطرابلسي'],['about','السيرة الذاتية'],['hajj','الحج والعمرة'],['books','الكتب'],['videos','الفيديوهات'],['contact','التواصل']].map(([go,t]) => A(go,t,0,go===cur)).join('') + A('mawadda','مودة للاستشارات الأسرية',0,false,1)); }
   document.getElementById('app').innerHTML = (view==='hajj' ? hajjHtml() : view==='session' ? sessionPageHtml() : view==='mawadda' ? mawaddaHtml() : view==='contact' ? contactPageHtml() : view==='home' ? homeHtml() : prog ? programPageHtml(view) : item ? itemPageHtml(item) : pageHtml(view)) + (view==='hajj' ? '' : footerHtml());
   if (view==='hajj') loadHajj();
   if (view==='mawadda') mawaddaMount();
