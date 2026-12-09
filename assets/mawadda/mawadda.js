@@ -591,6 +591,8 @@
 ]
 ];
   const isDe = () => typeof LANG !== 'undefined' && LANG === 'de';
+  /* section names / page titles in the current site language (de, en, fr) via the site's translation table; Arabic when none */
+  const nm = a => (typeof LANG !== 'undefined' && LANG !== 'ar' && typeof look === 'function' && look(a)) || a;
   const tr = s => { if (!isDe()) return s; let o = String(s); for (const [a, b] of DE_MAP) o = o.split(a).join(b); return o; };
   const NK_PAGES = {nikah: 1, nikahdata: 1, track: 1};
   const MWP_DE = {home: 'Startseite', session: 'Ablauf der Sitzung', packages: 'Pakete', book: 'Termin buchen', limits: 'Was wir nicht anbieten', tools: 'Kostenlose Hilfsmittel', method: 'Unser Ansatz', about: 'Über den Berater', services: 'Beratung', courses: 'Kurse', library: 'Problembibliothek', quiz: 'Lerne dich kennen', advisor: 'Für Berater', faq: 'Häufige Fragen', nikah: 'Eheschließung', nikahdata: 'Daten zur Eheschließung', track: 'Antrag verfolgen'};
@@ -1237,6 +1239,7 @@
     const note = ltr && !nkDe
       ? `<p class="mw-langnote" dir="ltr" lang="${LANG}" data-noi18n="1">${LANG === 'de'
         ? 'Dieser Bereich („Mawadda – Familienberatung“) ist vorerst nur auf Arabisch verfügbar. Übersetzungen folgen.'
+        : LANG === 'fr' ? 'Cette section (« Mawadda – Conseil familial ») n’est pour l’instant disponible qu’en arabe. Les traductions suivront.'
         : 'This section (“Mawadda – Family Counseling”) is currently available in Arabic only. Translations will follow.'}</p>` : '';
     const hero = page === 'discover' ? `
       <section class="page-hero mw-hero mw-promo">${lat('latGold', .55)}
@@ -1254,9 +1257,9 @@
       </section>` : page === 'home' ? `
       <section class="page-hero mw-hero">${lat('latGold', .55)}
         <div class="wrap">
-          <nav class="crumbs" aria-label="مسار الصفحة"><span aria-current="page">مودة</span></nav>
+          <nav class="crumbs" aria-label="مسار الصفحة"><span aria-current="page">${nm('مودة')}</span></nav>
           <img class="mw-logo" src="assets/mawadda/logo-family.svg?v=2" alt="شعار مودة" width="168" height="168">
-          <h1>مودة للاستشارات الأسرية</h1>
+          <h1>${nm('مودة للاستشارات الأسرية')}</h1>
           <div class="flourish">${rub()}${rub()}</div>
           <p class="page-intro">منصة متكاملة لبناء الأسرة السعيدة: استشارات أسرية، ودورات تدريبية مع ورش عمل وكتاب خاص بكل دورة، ومكتبة حلول مجانية.</p>
           <div class="mw-hero-actions">
@@ -1274,13 +1277,13 @@
         <div class="wrap">
           <img class="mw-logo md" src="assets/mawadda/logo-family.svg?v=2" alt="${nkDe ? 'Mawadda Logo' : 'شعار مودة'}" width="104" height="104">
           ${nkDe ? `<nav class="crumbs" aria-label="Brotkrumen-Navigation"><a href="#mawadda" data-go="mawadda">Mawadda</a>${rub()}<span aria-current="page">${MWP_DE[page]}</span></nav>
-          <h1>${MWP_TITLE_DE[page]}</h1>` : `<nav class="crumbs" aria-label="مسار الصفحة"><a href="#mawadda" data-go="mawadda">مودة</a>${rub()}<span aria-current="page">${MWP[page]}</span></nav>
-          <h1>${MWP_TITLE[page]}</h1>`}
+          <h1>${MWP_TITLE_DE[page]}</h1>` : `<nav class="crumbs" aria-label="مسار الصفحة"><a href="#mawadda" data-go="mawadda">${nm('مودة')}</a>${rub()}<span aria-current="page">${nm(MWP[page])}</span></nav>
+          <h1>${nm(MWP_TITLE[page])}</h1>`}
           <div class="flourish">${rub()}${rub()}</div>
         </div>
       </section>`;
-    const subnav = `<nav class="mw-subnav" aria-label="${isDe() ? 'Bereiche der Plattform' : 'أقسام المنصة'}"><div class="wrap">${Object.keys(MWP).filter(k => k !== 'nikahdata' && k !== 'track' && k !== 'discover').map(k =>
-      `<a href="#${k === 'home' ? 'mawadda' : 'mawadda-' + k}" data-go="${k === 'home' ? 'mawadda' : 'mawadda-' + k}"${k === page ? ' aria-current="page"' : ''}>${isDe() ? MWP_DE[k] : MWP[k]}</a>`).join('')}<a class="mw-sn-ext" href="#home" data-go="home">${isDe() ? 'Persönliche Website' : 'الموقع الشخصي'} ↗</a></div></nav>`;
+    const subnav = `<nav class="mw-subnav" aria-label="${isDe() ? 'Bereiche der Plattform' : LANG === 'en' ? 'Platform sections' : LANG === 'fr' ? 'Rubriques de la plateforme' : 'أقسام المنصة'}"><div class="wrap">${Object.keys(MWP).filter(k => k !== 'nikahdata' && k !== 'track' && k !== 'discover').map(k =>
+      `<a href="#${k === 'home' ? 'mawadda' : 'mawadda-' + k}" data-go="${k === 'home' ? 'mawadda' : 'mawadda-' + k}"${k === page ? ' aria-current="page"' : ''}>${isDe() ? MWP_DE[k] : nm(MWP[k])}</a>`).join('')}<a class="mw-sn-ext" href="#home" data-go="home">${nm('الموقع الشخصي')} ↗</a></div></nav>`;
     const PERSON = () => {
       const pr = (state && state.profile) || {};
       const ar = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
