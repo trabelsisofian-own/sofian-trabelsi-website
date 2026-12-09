@@ -593,7 +593,7 @@
   const isDe = () => typeof LANG !== 'undefined' && LANG === 'de';
   const tr = s => { if (!isDe()) return s; let o = String(s); for (const [a, b] of DE_MAP) o = o.split(a).join(b); return o; };
   const NK_PAGES = {nikah: 1, nikahdata: 1, track: 1};
-  const MWP_DE = {home: 'Startseite', book: 'Termin buchen', limits: 'Was wir nicht anbieten', about: 'Über den Berater', services: 'Beratung', courses: 'Kurse', library: 'Problembibliothek', quiz: 'Lerne dich kennen', advisor: 'Für Berater', faq: 'Häufige Fragen', nikah: 'Eheschließung', nikahdata: 'Daten zur Eheschließung', track: 'Antrag verfolgen'};
+  const MWP_DE = {home: 'Startseite', session: 'Ablauf der Sitzung', packages: 'Pakete', book: 'Termin buchen', limits: 'Was wir nicht anbieten', about: 'Über den Berater', services: 'Beratung', courses: 'Kurse', library: 'Problembibliothek', quiz: 'Lerne dich kennen', advisor: 'Für Berater', faq: 'Häufige Fragen', nikah: 'Eheschließung', nikahdata: 'Daten zur Eheschließung', track: 'Antrag verfolgen'};
   const MWP_TITLE_DE = {nikah: 'Eheschließung (Nikah)', nikahdata: 'Daten zur Eheschließung', track: 'Antrag verfolgen'};
 
   const NIKAH_FAQ = [
@@ -633,8 +633,8 @@
   const stageName = id => (STAGES.find(s => s.id === id) || {}).t || '';
 
   /* ---------- pages: every tab is its own page ---------- */
-  const MWP = {home: 'الرئيسية', about: 'عن المستشار', book: 'احجز موعدًا', limits: 'ما لا نقدمه', services: 'الاستشارات', courses: 'الدورات', library: 'مكتبة المشكلات', quiz: 'اعرف نفسك', advisor: 'للمستشار', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب', discover: 'اكتشف نمط شخصيتك', survey: 'استبيان الاحتياجات'};
-  const MWP_TITLE = {about: 'عن المستشار', book: 'احجز موعد استشارتك', limits: 'ما لا نقدمه', services: 'الاستشارات الأسرية', courses: 'الدورات التدريبية', library: 'مكتبة المشكلات ورحلة الأسرة', quiz: 'اعرف نفسك: أسلوبك في التعامل', advisor: 'للمستشار الأسري', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب', discover: 'اكتشف نمط شخصيتك', survey: 'استبيان الاحتياجات: ما الذي يحتاجه كل منا؟'};
+  const MWP = {home: 'الرئيسية', about: 'عن المستشار', session: 'كيف تتم الجلسة', packages: 'الباقات', book: 'احجز موعدًا', limits: 'ما لا نقدمه', services: 'الاستشارات', courses: 'الدورات', library: 'مكتبة المشكلات', quiz: 'اعرف نفسك', advisor: 'للمستشار', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب', discover: 'اكتشف نمط شخصيتك', survey: 'استبيان الاحتياجات'};
+  const MWP_TITLE = {about: 'عن المستشار', session: 'كيف تتم الجلسة؟', packages: 'الباقات والأسعار', book: 'احجز موعد استشارتك', limits: 'ما لا نقدمه', services: 'الاستشارات الأسرية', courses: 'الدورات التدريبية', library: 'مكتبة المشكلات ورحلة الأسرة', quiz: 'اعرف نفسك: أسلوبك في التعامل', advisor: 'للمستشار الأسري', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب', discover: 'اكتشف نمط شخصيتك', survey: 'استبيان الاحتياجات: ما الذي يحتاجه كل منا؟'};
   const MWP_GO = {'mw-for': 'home', 'mw-about': 'about', 'mw-services': 'services', 'mw-courses': 'courses', 'mw-stages': 'library', 'mw-problems': 'library', 'mw-quiz': 'quiz', 'mw-advisor': 'advisor', 'mw-faq': 'faq', 'mw-nikah': 'nikah'};
   let curPage = 'home';
 
@@ -990,6 +990,59 @@
     SV.step = +to; renderSurvey(root); return true;
   }
 
+  /* ---------- how a session works ---------- */
+  const SESSION = () => {
+    const steps = [
+      ['1', 'الحجز', 'تختار يومًا ووقتًا من التقويم وتذكر الموضوع بإيجاز، ثم نؤكد لك الموعد.'],
+      ['2', 'قبل الجلسة', 'نرسل لك تذكيرًا بالموعد ورابط الجلسة إن كانت عن بُعد. جهّز ما تريد قوله، ولا حاجة لأي تحضير آخر.'],
+      ['3', 'الجلسة (45 دقيقة)', 'استقبال وتعريف بالسرية، ثم الإصغاء إليك وتوضيح الصورة، ثم تحديد الأولويات، ثم خطة عملية قصيرة.'],
+      ['4', 'بعد الجلسة', 'تخرج بخطوات محددة تطبقها، ويمكنك حجز جلسة متابعة أو الانتقال إلى باقة تناسب حالتك.']
+    ];
+    const faq = [
+      ['كم تستغرق الجلسة؟', '45 دقيقة، يليها وقت راحة قبل الجلسة التالية.'],
+      ['عن بُعد أم حضوري؟', 'تختار عند الحجز. الصيغتان متاحتان بحسب المواعيد.'],
+      ['هل يجب أن يحضر الزوجان معًا؟', 'ليس شرطًا. تُقدَّم جلسات فردية وجلسات للزوجين، ونقترح ما يناسب حالتك.'],
+      ['هل أسجّل الجلسة أو تُسجَّل؟', 'لا تُسجَّل الجلسات دون موافقة صريحة منك.'],
+      ['ماذا لو تعذّر حضوري؟', 'أبلغنا مسبقًا لنؤجّل الموعد أو نخصصه لغيرك.']
+    ];
+    return `
+    <section class="block"><div class="wrap">
+      <div class="sec-head"><div>${ic('steps')}<h2>رحلتك في أربع خطوات</h2><div class="flourish">${rub()}${rub()}</div></div></div>
+      <ol class="mw-wz-bar mw-ss-steps">${steps.map(x => `<li class="on"><button type="button" disabled><b>${x[0]}</b><span>${x[1]}</span></button></li>`).join('')}</ol>
+      <div class="mw-cards">${steps.map(x => `<div class="mw-card"><h3>${x[0]}. ${x[1]}</h3><p>${x[2]}</p></div>`).join('')}</div>
+    </div></section>
+    <section class="block alt"><div class="wrap">
+      <div class="sec-head"><div>${ic('help')}<h2>أسئلة عن الجلسة</h2><div class="flourish">${rub()}${rub()}</div></div></div>
+      <div class="mw-faq">${faq.map(q => `<details class="mw-prob"><summary><h3>${q[0]}</h3><span class="mw-more" aria-hidden="true"></span></summary><div class="mw-body"><p>${q[1]}</p></div></details>`).join('')}</div>
+      <div class="mw-ab-cta"><p>سرّية ما يُعرض في الجلسة مبدأ أساسي. وللاطلاع على حدود الخدمة: <a href="#mawadda-limits" data-go="mawadda-limits">ما لا نقدمه</a>.</p>
+        <button type="button" class="btn gold" data-session>احجز استشارتك الأولى مجانًا</button></div>
+    </div></section>`;
+  };
+
+  /* ---------- packages ---------- */
+  const PACKAGES = () => `
+    <section class="block"><div class="wrap">
+      <div class="sec-head"><div>${ic('fee')}<h2>اختر ما يناسبك</h2><div class="flourish">${rub()}${rub()}</div>
+        <p>نبدأ دائمًا بجلسة تعريفية مجانية، ثم نقترح الباقة الأنسب لحالتك. لا التزام قبل أن تطمئن.</p></div></div>
+      <div class="mw-pk-grid" id="mwPkg"><p class="mw-loading">جارٍ تحميل الباقات…</p></div>
+      <p class="mw-sv-note" id="mwPkgNote"></p>
+      <div class="mw-ab-cta"><p>تريد أيضًا: <a href="#mawadda-nikah" data-go="mawadda-nikah">خدمة عقد الزواج</a> (150 €) أو <a href="#mawadda-courses" data-go="mawadda-courses">الدورات التدريبية</a>.</p>
+        <button type="button" class="btn gold" data-session>ابدأ بالجلسة التعريفية المجانية</button></div>
+    </div></section>`;
+  function renderPackages(root) {
+    const box = $('#mwPkg', root); if (!box) return;
+    fetch('assets/mawadda/packages.json', {cache: 'no-cache'}).then(r => r.json()).then(d => {
+      if (!document.body.contains(root)) return;
+      const fmt = p => p.price === 0 ? 'مجانًا' : p.price == null ? 'السعر عند الحجز' : p.price + ' ' + (d.currency || '€');
+      box.innerHTML = d.packages.map(p => `<article class="mw-pk${p.tag ? ' hot' : ''}${p.price === 0 ? ' free' : ''}">${p.tag ? `<span class="mw-pk-tag">${esc(p.tag)}</span>` : ''}
+        <h3>${esc(p.name)}</h3><p class="mw-pk-price${p.price == null ? ' tbd' : ''}">${fmt(p)}</p>
+        <p class="mw-pk-meta">${p.sessions > 1 ? p.sessions + ' جلسات' : 'جلسة واحدة'} · ${p.minutes} دقيقة للجلسة</p>
+        <p class="mw-pk-for">${esc(p.for || '')}</p><ul>${(p.points || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        <button type="button" class="btn${p.price === 0 ? ' gold' : ''}" data-session data-topic="${p.id === 'premarital' ? 'جلسة ما قبل الزواج' : ''}">${p.price === 0 ? 'احجز مجانًا' : 'احجز وسنوضح لك التفاصيل'}</button></article>`).join('');
+      const n = $('#mwPkgNote', root); if (n) n.textContent = 'الأسعار تُحدَّد معكم عند الحجز بحسب الباقة.';
+    }).catch(() => { box.innerHTML = '<p class="mw-loading">تعذّر تحميل الباقات الآن. تواصل معنا وسنوافيك بالتفاصيل.</p>'; });
+  }
+
   /* ---------- what we do not offer ---------- */
   const LIMITS = () => {
     const items = [
@@ -1214,7 +1267,7 @@
       <section class="block alt"><div class="wrap">
         <div class="sec-head"><div>${ic('grid')}<h2>ماذا تجد في مودة؟</h2><div class="flourish">${rub()}${rub()}</div></div></div>
         <div class="mw-cards">
-          ${[['about', 'عن المستشار', 'سفيان الطرابلسي: خبرته ومؤهلاته ومسيرته في الإرشاد الأسري.'], ['services', 'الاستشارات', 'جلسات فردية أو للزوجين في كل مراحل الأسرة.'], ['courses', 'الدورات', 'تسع دورات، لكل منها ورش عمل وكتاب خاص.'], ['nikah', 'عقود الزواج', 'خطوة بخطوة من الوثائق إلى يوم العقد.'], ['library', 'مكتبة المشكلات', 'مشكلات أسرية وحلول عملية، مجانًا.'], ['quiz', 'اعرف نفسك', 'اختبار أسلوبك في التعامل ومقارنة الأنماط.'], ['survey', 'استبيان الاحتياجات', 'اذكر أهم احتياجاتك وصوّت، مجهول الهوية.'], ['limits', 'ما لا نقدمه', 'حدود الخدمة بوضوح، وإلى من تتجه في كل حالة.'], ['advisor', 'للمستشار', 'إطار مهني وأخلاقي للعاملين في الاستشارة.'], ['faq', 'أسئلة شائعة', 'إجابات عن أكثر ما يُسأل.']].map(c =>
+          ${[['about', 'عن المستشار', 'سفيان الطرابلسي: خبرته ومؤهلاته ومسيرته في الإرشاد الأسري.'], ['services', 'الاستشارات', 'جلسات فردية أو للزوجين في كل مراحل الأسرة.'], ['courses', 'الدورات', 'تسع دورات، لكل منها ورش عمل وكتاب خاص.'], ['nikah', 'عقود الزواج', 'خطوة بخطوة من الوثائق إلى يوم العقد.'], ['library', 'مكتبة المشكلات', 'مشكلات أسرية وحلول عملية، مجانًا.'], ['quiz', 'اعرف نفسك', 'اختبار أسلوبك في التعامل ومقارنة الأنماط.'], ['survey', 'استبيان الاحتياجات', 'اذكر أهم احتياجاتك وصوّت، مجهول الهوية.'], ['session', 'كيف تتم الجلسة', 'أربع خطوات واضحة من الحجز إلى المتابعة.'], ['packages', 'الباقات', 'من الجلسة التعريفية المجانية إلى برامج المتابعة.'], ['limits', 'ما لا نقدمه', 'حدود الخدمة بوضوح، وإلى من تتجه في كل حالة.'], ['advisor', 'للمستشار', 'إطار مهني وأخلاقي للعاملين في الاستشارة.'], ['faq', 'أسئلة شائعة', 'إجابات عن أكثر ما يُسأل.']].map(c =>
             `<a class="mw-card" href="#mawadda-${c[0]}" data-go="mawadda-${c[0]}"><h3>${c[1]}</h3><p>${c[2]}</p><span class="mw-go">افتح</span></a>`).join('')}
         </div>
       </div></section>`;
@@ -1233,7 +1286,9 @@
       survey: () => SURVEY(),
       about: () => ABOUT(),
       book: () => BOOK(),
-      limits: () => LIMITS()
+      limits: () => LIMITS(),
+      session: () => SESSION(),
+      packages: () => PACKAGES()
     };
     return `
     <div class="mw" dir="${nkDe ? 'ltr' : 'rtl'}" lang="${nkDe ? 'de' : 'ar'}" data-noi18n="1" data-page="${page}">
@@ -1588,7 +1643,7 @@
     flt.stage = 'all'; flt.q = '';
     quiz.i = 0; quiz.answers = []; quiz.done = false; quiz.order = []; quiz.started = false;
     SV.step = 0; SV.role = ''; SV.own = ['', '', '']; SV.picks = []; SV.res = null;
-    renderQuiz(root); renderPair(root); renderWiz(root); renderSurvey(root); if (window.MW_TOPIC) { BK.topic = window.MW_TOPIC; window.MW_TOPIC = ''; } if ($('#mwBook', root)) bkLoad(root);
+    renderQuiz(root); renderPair(root); renderWiz(root); renderSurvey(root); if (window.MW_TOPIC) { BK.topic = window.MW_TOPIC; window.MW_TOPIC = ''; } if ($('#mwBook', root)) bkLoad(root); renderPackages(root);
     ensureData().then(() => { if (!document.body.contains(root)) return; renderList(root); renderCounts(root); renderAdvisor(root); renderLearn(root);  if (window.MW_OPEN) openProblem(window.MW_OPEN, root); });
 
     root.addEventListener('input', e => {
