@@ -1271,12 +1271,6 @@
           <h1>${nm('مودة للاستشارات الأسرية')}</h1>
           <div class="flourish">${rub()}${rub()}</div>
           <p class="page-intro">منصة متكاملة لبناء الأسرة السعيدة: استشارات أسرية، ودورات تدريبية مع ورش عمل وكتاب خاص بكل دورة، ومكتبة حلول مجانية.</p>
-          <div class="mw-hero-actions">
-            <a class="btn gold" href="#mawadda-courses" data-go="mawadda-courses">استعرض الدورات</a>
-            <button type="button" class="btn on-band" data-session>احجز استشارتك الأولى مجانًا</button>
-            <a class="btn on-band" href="#mawadda-nikah" data-go="mawadda-nikah">عقود الزواج</a>
-            <a class="btn on-band" href="#mawadda-quiz" data-go="mawadda-quiz">اعرف نمطك مجانًا</a>
-          </div>
           <ul class="mw-trust">
             <li>جلسات فردية وللزوجين</li><li>${COURSES_N} دورات تدريبية</li><li>ورش عمل وكتاب لكل دورة</li><li>مكتبة وأدوات مجانية</li>
           </ul>
