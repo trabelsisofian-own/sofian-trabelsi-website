@@ -392,3 +392,19 @@ body.theme-books .page-hero .crumbs [aria-current],body.theme-books .page-hero .
 .mw-person-act .on-band{background:#fff;color:#15174f;border-color:#fff}
 .mw-subnav a.mw-sn-ext{margin-inline-start:auto;color:var(--accent);border:1px solid var(--gold)}
 @media (max-width:760px){.mw-person{flex-direction:column;text-align:center;padding:28px 20px}.mw-person-links,.mw-person-act{justify-content:center}.mw-person-ph{width:140px;height:140px}}
+
+/* two-level Mawadda navigation: main bar + sub-pages of the current section */
+.mw-subnav.mw-main .wrap{justify-content:center}
+.mw-subnav a.mw-sn-cta{background:var(--gold,#b28b2e);color:#1d1f66;font-weight:700}
+.mw-subnav a.mw-sn-cta:hover{background:#c49a35;color:#1d1f66}
+.mw-subnav a.mw-sn-cta[aria-current=page]{background:var(--accent);color:#fff}
+.mw-subnav a.mw-sn-ext{margin-inline-start:0}
+.mw-subnav.mw-sub2{position:static;box-shadow:none;background:var(--accent-soft,#f6e8ee);border-bottom:1px solid var(--line)}
+.mw-subnav.mw-sub2 a{font-size:14px;padding:6px 14px}
+.mw-subnav.mw-sub2 a[aria-current=page]{background:#fff;color:var(--accent);box-shadow:0 1px 0 var(--accent) inset,0 0 0 1px var(--accent)}
+@media (max-width:760px){
+  .mw-subnav.mw-main .wrap{grid-template-columns:repeat(3,1fr)}
+  .mw-subnav.mw-sub2 .wrap{grid-template-columns:repeat(3,1fr)}
+  .mw-subnav.mw-sub2 a{font-size:13px;border:0;background:rgba(255,255,255,.7)}
+  .mw-subnav.mw-sub2 a[aria-current=page]{background:#fff;border:1px solid var(--accent)}
+}

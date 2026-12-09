@@ -638,6 +638,15 @@
   const MWP = {home: 'الرئيسية', about: 'عن المستشار', session: 'كيف تتم الجلسة', packages: 'الباقات', book: 'احجز موعدًا', limits: 'ما لا نقدمه', tools: 'أدوات مجانية', method: 'منهجنا', services: 'الاستشارات', courses: 'الدورات', library: 'مكتبة المشكلات', quiz: 'اعرف نفسك', advisor: 'للمستشار', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب', discover: 'اكتشف نمط شخصيتك', survey: 'استبيان الاحتياجات'};
   const MWP_TITLE = {about: 'عن المستشار', session: 'كيف تتم الجلسة؟', packages: 'الباقات والأسعار', book: 'احجز موعد استشارتك', limits: 'ما لا نقدمه', tools: 'أدوات أسرية مجانية للتحميل', method: 'منهجنا في الإرشاد الأسري', services: 'الاستشارات الأسرية', courses: 'الدورات التدريبية', library: 'مكتبة المشكلات ورحلة الأسرة', quiz: 'اعرف نفسك: أسلوبك في التعامل', advisor: 'للمستشار الأسري', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب', discover: 'اكتشف نمط شخصيتك', survey: 'استبيان الاحتياجات: ما الذي يحتاجه كل منا؟'};
   const MWP_GO = {'mw-for': 'home', 'mw-about': 'about', 'mw-services': 'services', 'mw-courses': 'courses', 'mw-stages': 'library', 'mw-problems': 'library', 'mw-quiz': 'quiz', 'mw-advisor': 'advisor', 'mw-faq': 'faq', 'mw-nikah': 'nikah'};
+  /* two-level navigation: a few main sections, each with its own sub-pages */
+  const MW_GROUPS = [
+    {id: 'services', t: 'الخدمات', pages: ['services', 'packages', 'courses', 'nikah']},
+    {id: 'tools', t: 'اختبارات وأدوات', pages: ['quiz', 'survey', 'library', 'tools']},
+    {id: 'about', t: 'عن مودة', pages: ['about', 'method', 'session', 'limits', 'faq', 'advisor']}
+  ];
+  const MW_EXTRA_GROUP = {nikahdata: 'services', track: 'services'};
+  const mwGroupOf = pg => { const g = MW_GROUPS.find(x => x.pages.includes(pg)); return g ? g.id : (MW_EXTRA_GROUP[pg] || ''); };
+  window.MW_NAV = {groups: MW_GROUPS, groupOf: mwGroupOf, hash: k => (k === 'home' ? 'mawadda' : 'mawadda-' + k)};
   let curPage = 'home';
 
   const SEC = {
@@ -1282,8 +1291,11 @@
           <div class="flourish">${rub()}${rub()}</div>
         </div>
       </section>`;
-    const subnav = `<nav class="mw-subnav" aria-label="${isDe() ? 'Bereiche der Plattform' : LANG === 'en' ? 'Platform sections' : LANG === 'fr' ? 'Rubriques de la plateforme' : 'أقسام المنصة'}"><div class="wrap">${Object.keys(MWP).filter(k => k !== 'nikahdata' && k !== 'track' && k !== 'discover').map(k =>
-      `<a href="#${k === 'home' ? 'mawadda' : 'mawadda-' + k}" data-go="${k === 'home' ? 'mawadda' : 'mawadda-' + k}"${k === page ? ' aria-current="page"' : ''}>${isDe() ? MWP_DE[k] : nm(MWP[k])}</a>`).join('')}<a class="mw-sn-ext" href="#home" data-go="home">${nm('الموقع الشخصي')} ↗</a></div></nav>`;
+    const pname = k => (isDe() ? MWP_DE[k] : nm(MWP[k]));
+    const lnk = (k, label, on, cls) => `<a href="#${k === 'home' ? 'mawadda' : 'mawadda-' + k}" data-go="${k === 'home' ? 'mawadda' : 'mawadda-' + k}"${cls ? ` class="${cls}"` : ''}${on ? ' aria-current="page"' : ''}>${label}</a>`;
+    const grp = mwGroupOf(page), sect = isDe() ? 'Bereiche der Plattform' : LANG === 'en' ? 'Platform sections' : LANG === 'fr' ? 'Rubriques de la plateforme' : 'أقسام المنصة';
+    const subnav = `<nav class="mw-subnav mw-main" aria-label="${sect}"><div class="wrap">${lnk('home', pname('home'), page === 'home')}${MW_GROUPS.map(g => lnk(g.pages[0], nm(g.t), g.id === grp)).join('')}${lnk('book', pname('book'), page === 'book', 'mw-sn-cta')}<a class="mw-sn-ext" href="#home" data-go="home">${nm('الموقع الشخصي')} ↗</a></div></nav>`
+      + (grp ? `<nav class="mw-subnav mw-sub2" aria-label="${nm(MW_GROUPS.find(g => g.id === grp).t)}"><div class="wrap">${MW_GROUPS.find(g => g.id === grp).pages.map(k => lnk(k, pname(k), k === page || (k === 'nikah' && (page === 'nikahdata' || page === 'track')))).join('')}</div></nav>` : '');
     const PERSON = () => {
       const pr = (state && state.profile) || {};
       const ar = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
