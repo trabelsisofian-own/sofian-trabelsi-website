@@ -593,7 +593,7 @@
   const isDe = () => typeof LANG !== 'undefined' && LANG === 'de';
   const tr = s => { if (!isDe()) return s; let o = String(s); for (const [a, b] of DE_MAP) o = o.split(a).join(b); return o; };
   const NK_PAGES = {nikah: 1, nikahdata: 1, track: 1};
-  const MWP_DE = {home: 'Startseite', session: 'Ablauf der Sitzung', packages: 'Pakete', book: 'Termin buchen', limits: 'Was wir nicht anbieten', about: 'Über den Berater', services: 'Beratung', courses: 'Kurse', library: 'Problembibliothek', quiz: 'Lerne dich kennen', advisor: 'Für Berater', faq: 'Häufige Fragen', nikah: 'Eheschließung', nikahdata: 'Daten zur Eheschließung', track: 'Antrag verfolgen'};
+  const MWP_DE = {home: 'Startseite', session: 'Ablauf der Sitzung', packages: 'Pakete', book: 'Termin buchen', limits: 'Was wir nicht anbieten', tools: 'Kostenlose Hilfsmittel', method: 'Unser Ansatz', about: 'Über den Berater', services: 'Beratung', courses: 'Kurse', library: 'Problembibliothek', quiz: 'Lerne dich kennen', advisor: 'Für Berater', faq: 'Häufige Fragen', nikah: 'Eheschließung', nikahdata: 'Daten zur Eheschließung', track: 'Antrag verfolgen'};
   const MWP_TITLE_DE = {nikah: 'Eheschließung (Nikah)', nikahdata: 'Daten zur Eheschließung', track: 'Antrag verfolgen'};
 
   const NIKAH_FAQ = [
@@ -633,8 +633,8 @@
   const stageName = id => (STAGES.find(s => s.id === id) || {}).t || '';
 
   /* ---------- pages: every tab is its own page ---------- */
-  const MWP = {home: 'الرئيسية', about: 'عن المستشار', session: 'كيف تتم الجلسة', packages: 'الباقات', book: 'احجز موعدًا', limits: 'ما لا نقدمه', services: 'الاستشارات', courses: 'الدورات', library: 'مكتبة المشكلات', quiz: 'اعرف نفسك', advisor: 'للمستشار', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب', discover: 'اكتشف نمط شخصيتك', survey: 'استبيان الاحتياجات'};
-  const MWP_TITLE = {about: 'عن المستشار', session: 'كيف تتم الجلسة؟', packages: 'الباقات والأسعار', book: 'احجز موعد استشارتك', limits: 'ما لا نقدمه', services: 'الاستشارات الأسرية', courses: 'الدورات التدريبية', library: 'مكتبة المشكلات ورحلة الأسرة', quiz: 'اعرف نفسك: أسلوبك في التعامل', advisor: 'للمستشار الأسري', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب', discover: 'اكتشف نمط شخصيتك', survey: 'استبيان الاحتياجات: ما الذي يحتاجه كل منا؟'};
+  const MWP = {home: 'الرئيسية', about: 'عن المستشار', session: 'كيف تتم الجلسة', packages: 'الباقات', book: 'احجز موعدًا', limits: 'ما لا نقدمه', tools: 'أدوات مجانية', method: 'منهجنا', services: 'الاستشارات', courses: 'الدورات', library: 'مكتبة المشكلات', quiz: 'اعرف نفسك', advisor: 'للمستشار', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب', discover: 'اكتشف نمط شخصيتك', survey: 'استبيان الاحتياجات'};
+  const MWP_TITLE = {about: 'عن المستشار', session: 'كيف تتم الجلسة؟', packages: 'الباقات والأسعار', book: 'احجز موعد استشارتك', limits: 'ما لا نقدمه', tools: 'أدوات أسرية مجانية للتحميل', method: 'منهجنا في الإرشاد الأسري', services: 'الاستشارات الأسرية', courses: 'الدورات التدريبية', library: 'مكتبة المشكلات ورحلة الأسرة', quiz: 'اعرف نفسك: أسلوبك في التعامل', advisor: 'للمستشار الأسري', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب', discover: 'اكتشف نمط شخصيتك', survey: 'استبيان الاحتياجات: ما الذي يحتاجه كل منا؟'};
   const MWP_GO = {'mw-for': 'home', 'mw-about': 'about', 'mw-services': 'services', 'mw-courses': 'courses', 'mw-stages': 'library', 'mw-problems': 'library', 'mw-quiz': 'quiz', 'mw-advisor': 'advisor', 'mw-faq': 'faq', 'mw-nikah': 'nikah'};
   let curPage = 'home';
 
@@ -1064,6 +1064,53 @@
     </div></section>`;
   };
 
+  /* ---------- free tools + methodology ---------- */
+  const TOOL_LIST = [
+    ['dialogue-agreement', 'اتفاقية الحوار بيننا', 'ثماني قواعد يتفق عليها الزوجان لتبقى الخلافات حوارًا لا جرحًا، مع كلمة سرية للاستراحة وتوقيع الطرفين.', 'للزوجين'],
+    ['premarital-questions', 'أسئلة أساسية قبل الاتفاق', 'ستة محاور (القيم، التواصل، المال، الأهل، الأسرة والعمل، الصحة) تُقرأ بصدق مع من تفكر في الارتباط به.', 'للمقبلين على الزواج'],
+    ['family-budget', 'خطة الميزانية الأسرية', 'جدول للدخل والمصاريف الشهرية وثلاثة أسئلة يتحاور فيها الزوجان حول المال والادخار.', 'للزوجين'],
+    ['needs-expectations', 'احتياجاتي وتوقعاتي', 'ورقة تكتب فيها أهم احتياجاتك وما لا تتنازل عنه وما تستطيع المرونة فيه، ثم تتبادلها مع شريكك.', 'للفرد وللزوجين']
+  ];
+  const TOOLS = () => `
+    <section class="block"><div class="wrap">
+      <div class="sec-head"><div>${ic('book')}<h2>أدوات أسرية مجانية</h2><div class="flourish">${rub()}${rub()}</div>
+        <p>أوراق عملية بصيغة PDF، حمّلها واطبعها واستعملها في بيتك. بلا تسجيل ولا رسوم.</p></div></div>
+      <div class="mw-pk-grid">${TOOL_LIST.map(t => `<article class="mw-pk free"><span class="mw-pk-tag">${t[3]}</span><h3>${t[1]}</h3><p>${t[2]}</p>
+        <a class="btn gold" href="assets/mawadda/tools/${t[0]}.pdf" download>تحميل الورقة (PDF)</a></article>`).join('')}</div>
+      <div class="mw-ab-cta"><p>الأوراق وسيلة تساعد على الحوار، ولا تغني عن جلسة مع مستشار حين تحتاج إليها. وللاطلاع على حدود الخدمة: <a href="#mawadda-limits" data-go="mawadda-limits">ما لا نقدمه</a>.</p>
+        <button type="button" class="btn gold" data-session>احجز استشارتك الأولى مجانًا</button></div>
+    </div></section>`;
+
+  const METHOD = () => {
+    const steps = [
+      ['1', 'اعرف نفسك', 'نبدأ بك أنت: طبعك، وأسلوبك في الحوار، وما تحتاجه وما تخافه. وفي الموقع اختبار مجاني لأنماط الشخصية الأربعة.', 'quiz', 'ابدأ الاختبار'],
+      ['2', 'افهم شريكك', 'لكل إنسان نمط واحتياجات مختلفة. نتعلم قراءة ما يحتاجه الآخر بدل أن نفترض أنه مثلنا.', 'survey', 'استبيان الاحتياجات'],
+      ['3', 'تحاورا بأدب', 'مهارات عملية: الإصغاء، والتعبير عن الشعور بدل الاتهام، والاستراحة عند الغضب، والاتفاق على قواعد الحوار.', 'tools', 'أدوات مجانية'],
+      ['4', 'خطة عملية', 'نخرج من الجلسة بخطوات صغيرة محددة تطبقونها في بيتكم، لا بكلام عام يُنسى.', 'session', 'كيف تتم الجلسة'],
+      ['5', 'متابعة وثبات', 'نراجع ما تغيّر ونعدّل الخطة، ونبني العادات الجيدة حتى تثبت.', 'packages', 'الباقات']
+    ];
+    const principles = [
+      ['help', 'أصل الأسرة المودة والرحمة', 'ننطلق من قوله تعالى: «وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً». فهدفنا بيت تسوده السكينة، لا ربح جولة في خلاف.'],
+      ['people', 'الشخصية تُفهم ولا تُحارَب', 'الاختلاف بين الزوجين طبيعي. نتعلم كيف نستثمره بدل أن نحاول تغيير الآخر ليشبهنا.'],
+      ['steps', 'السلوك لا الأشخاص', 'نعالج ما يحدث ويتكرر بين الطرفين، ولا نحكم على أحد بأنه «سيئ».'],
+      ['quiz', 'خطوات صغيرة قابلة للتطبيق', 'التغيير الدائم يأتي من عادات صغيرة تتكرر، لا من وعود كبيرة.'],
+      ['faq', 'السرية والاحترام', 'ما يُعرض في الجلسة يبقى بين المستشار وأصحابه، ونحترم قرار كل أسرة.']
+    ];
+    return `
+    <section class="block"><div class="wrap">
+      <div class="sec-head"><div>${ic('steps')}<h2>طريقتنا في خمس خطوات</h2><div class="flourish">${rub()}${rub()}</div>
+        <p>منهج بسيط يمشي بالأسرة من فهم النفس إلى حوار هادئ وخطة تُطبَّق.</p></div></div>
+      <ol class="mw-wz-bar mw-ss-steps">${steps.map(x => `<li class="on"><button type="button" disabled><b>${x[0]}</b><span>${x[1]}</span></button></li>`).join('')}</ol>
+      <div class="mw-cards">${steps.map(x => `<a class="mw-card" href="#mawadda-${x[3]}" data-go="mawadda-${x[3]}"><h3>${x[0]}. ${x[1]}</h3><p>${x[2]}</p><span class="mw-go">${x[4]}</span></a>`).join('')}</div>
+    </div></section>
+    <section class="block alt"><div class="wrap">
+      <div class="sec-head"><div>${ic('help')}<h2>المبادئ التي نعمل بها</h2><div class="flourish">${rub()}${rub()}</div></div></div>
+      <div class="mw-lim-grid">${principles.map(([i, t, d]) => `<article class="mw-lim"><h3>${ic(i)}${t}</h3><p>${d}</p></article>`).join('')}</div>
+      <div class="mw-ab-cta"><p>للتعرف على المستشار وخبرته: <a href="#mawadda-about" data-go="mawadda-about">عن المستشار</a>. ولحدود الخدمة: <a href="#mawadda-limits" data-go="mawadda-limits">ما لا نقدمه</a>.</p>
+        <button type="button" class="btn gold" data-session>احجز استشارتك الأولى مجانًا</button></div>
+    </div></section>`;
+  };
+
   /* ---------- booking calendar ---------- */
   const BK = {cfg: null, month: null, date: '', time: '', topic: '', mode: 'online', f: {name: '', phone: '', city: '', notes: ''}, sent: false};
   const BK_TOPICS = ['التعارف واختيار الشريك', 'الخطوبة', 'الحياة الزوجية', 'الحمل والإنجاب', 'تربية الأطفال', 'تحليل نمط الشخصية', 'جلسة ما قبل الزواج', 'موضوع آخر'];
@@ -1267,7 +1314,7 @@
       <section class="block alt"><div class="wrap">
         <div class="sec-head"><div>${ic('grid')}<h2>ماذا تجد في مودة؟</h2><div class="flourish">${rub()}${rub()}</div></div></div>
         <div class="mw-cards">
-          ${[['about', 'عن المستشار', 'سفيان الطرابلسي: خبرته ومؤهلاته ومسيرته في الإرشاد الأسري.'], ['services', 'الاستشارات', 'جلسات فردية أو للزوجين في كل مراحل الأسرة.'], ['courses', 'الدورات', 'تسع دورات، لكل منها ورش عمل وكتاب خاص.'], ['nikah', 'عقود الزواج', 'خطوة بخطوة من الوثائق إلى يوم العقد.'], ['library', 'مكتبة المشكلات', 'مشكلات أسرية وحلول عملية، مجانًا.'], ['quiz', 'اعرف نفسك', 'اختبار أسلوبك في التعامل ومقارنة الأنماط.'], ['survey', 'استبيان الاحتياجات', 'اذكر أهم احتياجاتك وصوّت، مجهول الهوية.'], ['session', 'كيف تتم الجلسة', 'أربع خطوات واضحة من الحجز إلى المتابعة.'], ['packages', 'الباقات', 'من الجلسة التعريفية المجانية إلى برامج المتابعة.'], ['limits', 'ما لا نقدمه', 'حدود الخدمة بوضوح، وإلى من تتجه في كل حالة.'], ['advisor', 'للمستشار', 'إطار مهني وأخلاقي للعاملين في الاستشارة.'], ['faq', 'أسئلة شائعة', 'إجابات عن أكثر ما يُسأل.']].map(c =>
+          ${[['about', 'عن المستشار', 'سفيان الطرابلسي: خبرته ومؤهلاته ومسيرته في الإرشاد الأسري.'], ['services', 'الاستشارات', 'جلسات فردية أو للزوجين في كل مراحل الأسرة.'], ['courses', 'الدورات', 'تسع دورات، لكل منها ورش عمل وكتاب خاص.'], ['nikah', 'عقود الزواج', 'خطوة بخطوة من الوثائق إلى يوم العقد.'], ['library', 'مكتبة المشكلات', 'مشكلات أسرية وحلول عملية، مجانًا.'], ['quiz', 'اعرف نفسك', 'اختبار أسلوبك في التعامل ومقارنة الأنماط.'], ['survey', 'استبيان الاحتياجات', 'اذكر أهم احتياجاتك وصوّت، مجهول الهوية.'], ['session', 'كيف تتم الجلسة', 'أربع خطوات واضحة من الحجز إلى المتابعة.'], ['packages', 'الباقات', 'من الجلسة التعريفية المجانية إلى برامج المتابعة.'], ['limits', 'ما لا نقدمه', 'حدود الخدمة بوضوح، وإلى من تتجه في كل حالة.'], ['method', 'منهجنا', 'كيف نعمل: من معرفة النفس إلى خطة عملية ومتابعة.'], ['tools', 'أدوات مجانية', 'أوراق جاهزة للتحميل والطباعة: اتفاقية الحوار، أسئلة قبل الاتفاق، الميزانية.'], ['advisor', 'للمستشار', 'إطار مهني وأخلاقي للعاملين في الاستشارة.'], ['faq', 'أسئلة شائعة', 'إجابات عن أكثر ما يُسأل.']].map(c =>
             `<a class="mw-card" href="#mawadda-${c[0]}" data-go="mawadda-${c[0]}"><h3>${c[1]}</h3><p>${c[2]}</p><span class="mw-go">افتح</span></a>`).join('')}
         </div>
       </div></section>`;
@@ -1287,6 +1334,8 @@
       about: () => ABOUT(),
       book: () => BOOK(),
       limits: () => LIMITS(),
+      tools: () => TOOLS(),
+      method: () => METHOD(),
       session: () => SESSION(),
       packages: () => PACKAGES()
     };
