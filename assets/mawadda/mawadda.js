@@ -593,7 +593,7 @@
   const isDe = () => typeof LANG !== 'undefined' && LANG === 'de';
   const tr = s => { if (!isDe()) return s; let o = String(s); for (const [a, b] of DE_MAP) o = o.split(a).join(b); return o; };
   const NK_PAGES = {nikah: 1, nikahdata: 1, track: 1};
-  const MWP_DE = {home: 'Startseite', book: 'Termin buchen', about: 'Über den Berater', services: 'Beratung', courses: 'Kurse', library: 'Problembibliothek', quiz: 'Lerne dich kennen', advisor: 'Für Berater', faq: 'Häufige Fragen', nikah: 'Eheschließung', nikahdata: 'Daten zur Eheschließung', track: 'Antrag verfolgen'};
+  const MWP_DE = {home: 'Startseite', book: 'Termin buchen', limits: 'Was wir nicht anbieten', about: 'Über den Berater', services: 'Beratung', courses: 'Kurse', library: 'Problembibliothek', quiz: 'Lerne dich kennen', advisor: 'Für Berater', faq: 'Häufige Fragen', nikah: 'Eheschließung', nikahdata: 'Daten zur Eheschließung', track: 'Antrag verfolgen'};
   const MWP_TITLE_DE = {nikah: 'Eheschließung (Nikah)', nikahdata: 'Daten zur Eheschließung', track: 'Antrag verfolgen'};
 
   const NIKAH_FAQ = [
@@ -633,8 +633,8 @@
   const stageName = id => (STAGES.find(s => s.id === id) || {}).t || '';
 
   /* ---------- pages: every tab is its own page ---------- */
-  const MWP = {home: 'الرئيسية', about: 'عن المستشار', book: 'احجز موعدًا', services: 'الاستشارات', courses: 'الدورات', library: 'مكتبة المشكلات', quiz: 'اعرف نفسك', advisor: 'للمستشار', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب', discover: 'اكتشف نمط شخصيتك', survey: 'استبيان الاحتياجات'};
-  const MWP_TITLE = {about: 'عن المستشار', book: 'احجز موعد استشارتك', services: 'الاستشارات الأسرية', courses: 'الدورات التدريبية', library: 'مكتبة المشكلات ورحلة الأسرة', quiz: 'اعرف نفسك: أسلوبك في التعامل', advisor: 'للمستشار الأسري', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب', discover: 'اكتشف نمط شخصيتك', survey: 'استبيان الاحتياجات: ما الذي يحتاجه كل منا؟'};
+  const MWP = {home: 'الرئيسية', about: 'عن المستشار', book: 'احجز موعدًا', limits: 'ما لا نقدمه', services: 'الاستشارات', courses: 'الدورات', library: 'مكتبة المشكلات', quiz: 'اعرف نفسك', advisor: 'للمستشار', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب', discover: 'اكتشف نمط شخصيتك', survey: 'استبيان الاحتياجات'};
+  const MWP_TITLE = {about: 'عن المستشار', book: 'احجز موعد استشارتك', limits: 'ما لا نقدمه', services: 'الاستشارات الأسرية', courses: 'الدورات التدريبية', library: 'مكتبة المشكلات ورحلة الأسرة', quiz: 'اعرف نفسك: أسلوبك في التعامل', advisor: 'للمستشار الأسري', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب', discover: 'اكتشف نمط شخصيتك', survey: 'استبيان الاحتياجات: ما الذي يحتاجه كل منا؟'};
   const MWP_GO = {'mw-for': 'home', 'mw-about': 'about', 'mw-services': 'services', 'mw-courses': 'courses', 'mw-stages': 'library', 'mw-problems': 'library', 'mw-quiz': 'quiz', 'mw-advisor': 'advisor', 'mw-faq': 'faq', 'mw-nikah': 'nikah'};
   let curPage = 'home';
 
@@ -766,7 +766,7 @@
             <h3>سلامتك أولًا</h3>
             <p>هذه المنصة تثقيفية وتدريبية، ولا تغني عن استشارة مختص أسري أو نفسي أو طبي أو قانوني أو شرعي.</p>
             <ul>
-              <li>إن كنت تتعرض لعنف أو تهديد، أو تخاف على سلامتك أو سلامة أطفالك، فاتصل فورًا برقم الطوارئ في بلدك. في ألمانيا: <bdi dir="ltr">110</bdi> أو <bdi dir="ltr">112</bdi>، وخط مساعدة النساء المعنّفات <bdi dir="ltr">116 016</bdi> (على مدار الساعة).</li>
+              <li>إن كنت تتعرض لعنف أو تهديد، أو تخاف على سلامتك أو سلامة أطفالك، فاتصل فورًا برقم الطوارئ في بلدك. في ألمانيا: <bdi dir="ltr">110</bdi> أو <bdi dir="ltr">112</bdi>، وخط مساعدة النساء المعنّفات <bdi dir="ltr"><bdi dir="ltr">116 016</bdi></bdi> (على مدار الساعة).</li>
               <li>إن راودتك أفكار بإيذاء نفسك، فاطلب مساعدة فورية من الطوارئ أو من شخص تثق به.</li>
               <li>للأحكام الشرعية (الطلاق، الحضانة، النفقة…) راجع عالمًا موثوقًا.</li>
             </ul>
@@ -990,6 +990,27 @@
     SV.step = +to; renderSurvey(root); return true;
   }
 
+  /* ---------- what we do not offer ---------- */
+  const LIMITS = () => {
+    const items = [
+      ['help', 'ليست علاجًا نفسيًا ولا تشخيصًا طبيًا', 'الاستشارة الأسرية إرشاد وتوجيه وبناء مهارات. لا نشخّص اضطرابات نفسية ولا نصف أدوية ولا نقدّم علاجًا.', 'عند الاكتئاب أو القلق الشديد أو الأفكار المؤذية: الطبيب أو المعالج النفسي، وفي ألمانيا «Telefonseelsorge» مجانًا على <bdi dir="ltr">0800 111 0 111</bdi>.'],
+      ['library', 'ليست فتوى شرعية ملزمة', 'نتناول الجانب التربوي والأخلاقي والعملي للمشكلة، ونشير إلى الأصول الشرعية العامة. أما الفتوى في واقعة محددة فلا تصدر في جلسة الاستشارة.', 'للفتوى: عالم أو جهة إفتاء موثوقة في بلدك.'],
+      ['faq', 'ليست استشارة قانونية ولا تمثيلًا أمام الجهات', 'لا نقدّم مشورة في الطلاق والحضانة والنفقة والإقامة من الناحية القانونية، ولا نمثّل أحدًا أمام المحاكم أو الدوائر.', 'للمسائل القانونية: محامٍ مختص أو مركز استشارة قانونية.'],
+      ['nikah', 'شهادة العقد لا تغني عن الزواج المدني', 'خدمة عقود الزواج تُنظّم العقد الديني وتصدر شهادة به. ولا نصدر وثيقة زواج رسمية، ولا تحلّ شهادتنا محلّ الزواج المدني.', 'للزواج المدني: الجهة المختصة (Standesamt) في بلدكما.'],
+      ['people', 'لا نتعامل مع حالات العنف والخطر الفوري', 'إن كان أحد في خطر على سلامته الجسدية أو يتعرض للعنف أو التهديد، فالأولوية للحماية قبل أي جلسة.', 'في ألمانيا: الشرطة <bdi dir="ltr">110</bdi>، الإسعاف <bdi dir="ltr">112</bdi>، و«Hilfetelefon» لضحايا العنف على <bdi dir="ltr">116 016</bdi> (مجاني وبعدة لغات).'],
+      ['services', 'لا ننحاز لطرف ولا نحكم من المخطئ', 'نستمع للطرفين بإنصاف ونساعد على الحوار والحل. ولا نتواصل مع الطرف الآخر دون علمه وموافقته.', ''],
+      ['quiz', 'لا نعد بنتائج مضمونة', 'نقدّم الأدوات والتوجيه بأمانة، وتبقى النتيجة رهن التزام الطرفين وجهدهما.', '']
+    ];
+    return `
+    <section class="block"><div class="wrap">
+      <div class="sec-head"><div>${ic('help')}<h2>حدود خدمتنا بوضوح</h2><div class="flourish">${rub()}${rub()}</div>
+        <p>الشفافية من الاحترافية. نذكر لك ما لا نقدمه، وإلى من تتجه فيه، حتى تحصل على المساعدة المناسبة.</p></div></div>
+      <div class="mw-lim-grid">${items.map(([i, t, d, r]) => `<article class="mw-lim"><h3>${ic(i)}${t}</h3><p>${d}</p>${r ? `<p class="mw-lim-ref"><b>إلى من تتجه؟</b> ${r}</p>` : ''}</article>`).join('')}</div>
+      <div class="mw-ab-cta"><p>ما نقدّمه: إرشاد أسري، ومرافقة قبل الزواج وبعده، وتدريب على مهارات الحوار والتعامل، وتوجيه أخلاقي وتربوي.</p>
+        <button type="button" class="btn gold" data-session>احجز استشارتك الأولى مجانًا</button></div>
+    </div></section>`;
+  };
+
   /* ---------- booking calendar ---------- */
   const BK = {cfg: null, month: null, date: '', time: '', topic: '', mode: 'online', f: {name: '', phone: '', city: '', notes: ''}, sent: false};
   const BK_TOPICS = ['التعارف واختيار الشريك', 'الخطوبة', 'الحياة الزوجية', 'الحمل والإنجاب', 'تربية الأطفال', 'تحليل نمط الشخصية', 'جلسة ما قبل الزواج', 'موضوع آخر'];
@@ -1193,7 +1214,7 @@
       <section class="block alt"><div class="wrap">
         <div class="sec-head"><div>${ic('grid')}<h2>ماذا تجد في مودة؟</h2><div class="flourish">${rub()}${rub()}</div></div></div>
         <div class="mw-cards">
-          ${[['about', 'عن المستشار', 'سفيان الطرابلسي: خبرته ومؤهلاته ومسيرته في الإرشاد الأسري.'], ['services', 'الاستشارات', 'جلسات فردية أو للزوجين في كل مراحل الأسرة.'], ['courses', 'الدورات', 'تسع دورات، لكل منها ورش عمل وكتاب خاص.'], ['nikah', 'عقود الزواج', 'خطوة بخطوة من الوثائق إلى يوم العقد.'], ['library', 'مكتبة المشكلات', 'مشكلات أسرية وحلول عملية، مجانًا.'], ['quiz', 'اعرف نفسك', 'اختبار أسلوبك في التعامل ومقارنة الأنماط.'], ['survey', 'استبيان الاحتياجات', 'اذكر أهم احتياجاتك وصوّت، مجهول الهوية.'], ['advisor', 'للمستشار', 'إطار مهني وأخلاقي للعاملين في الاستشارة.'], ['faq', 'أسئلة شائعة', 'إجابات عن أكثر ما يُسأل.']].map(c =>
+          ${[['about', 'عن المستشار', 'سفيان الطرابلسي: خبرته ومؤهلاته ومسيرته في الإرشاد الأسري.'], ['services', 'الاستشارات', 'جلسات فردية أو للزوجين في كل مراحل الأسرة.'], ['courses', 'الدورات', 'تسع دورات، لكل منها ورش عمل وكتاب خاص.'], ['nikah', 'عقود الزواج', 'خطوة بخطوة من الوثائق إلى يوم العقد.'], ['library', 'مكتبة المشكلات', 'مشكلات أسرية وحلول عملية، مجانًا.'], ['quiz', 'اعرف نفسك', 'اختبار أسلوبك في التعامل ومقارنة الأنماط.'], ['survey', 'استبيان الاحتياجات', 'اذكر أهم احتياجاتك وصوّت، مجهول الهوية.'], ['limits', 'ما لا نقدمه', 'حدود الخدمة بوضوح، وإلى من تتجه في كل حالة.'], ['advisor', 'للمستشار', 'إطار مهني وأخلاقي للعاملين في الاستشارة.'], ['faq', 'أسئلة شائعة', 'إجابات عن أكثر ما يُسأل.']].map(c =>
             `<a class="mw-card" href="#mawadda-${c[0]}" data-go="mawadda-${c[0]}"><h3>${c[1]}</h3><p>${c[2]}</p><span class="mw-go">افتح</span></a>`).join('')}
         </div>
       </div></section>`;
@@ -1211,7 +1232,8 @@
       discover: () => PROMO(),
       survey: () => SURVEY(),
       about: () => ABOUT(),
-      book: () => BOOK()
+      book: () => BOOK(),
+      limits: () => LIMITS()
     };
     return `
     <div class="mw" dir="${nkDe ? 'ltr' : 'rtl'}" lang="${nkDe ? 'de' : 'ar'}" data-noi18n="1" data-page="${page}">
