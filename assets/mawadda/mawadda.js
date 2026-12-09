@@ -1288,7 +1288,7 @@
     const pname = k => (isDe() ? MWP_DE[k] : nm(MWP[k]));
     const lnk = (k, label, on, cls) => `<a href="#${k === 'home' ? 'mawadda' : 'mawadda-' + k}" data-go="${k === 'home' ? 'mawadda' : 'mawadda-' + k}"${cls ? ` class="${cls}"` : ''}${on ? ' aria-current="page"' : ''}>${label}</a>`;
     const grp = mwGroupOf(page), sect = isDe() ? 'Bereiche der Plattform' : LANG === 'en' ? 'Platform sections' : LANG === 'fr' ? 'Rubriques de la plateforme' : 'أقسام المنصة';
-    const subnav = `<nav class="mw-subnav mw-main" aria-label="${sect}"><div class="wrap">${lnk('home', pname('home'), page === 'home')}${MW_GROUPS.map(g => lnk(g.pages[0], nm(g.t), g.id === grp)).join('')}${lnk('book', pname('book'), page === 'book', 'mw-sn-cta')}<a class="mw-sn-ext" href="#home" data-go="home">${nm('الموقع الشخصي')} ↗</a></div></nav>`
+    const subnav = `<nav class="mw-subnav mw-main" aria-label="${sect}"><div class="wrap">${lnk('home', pname('home'), page === 'home')}${MW_GROUPS.map(g => lnk(g.pages[0], nm(g.t), g.id === grp)).join('')}${lnk('book', pname('book'), page === 'book', 'mw-sn-cta')}<a class="mw-sn-ext" href="#home" data-go="home">${nm('الموقع الشخصي')}<svg class="mw-ext-ar" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l6-6M6 5h5v5"/></svg></a></div></nav>`
       + (grp ? `<nav class="mw-subnav mw-sub2" aria-label="${nm(MW_GROUPS.find(g => g.id === grp).t)}"><div class="wrap">${MW_GROUPS.find(g => g.id === grp).pages.map(k => lnk(k, pname(k), k === page || (k === 'nikah' && (page === 'nikahdata' || page === 'track')))).join('')}</div></nav>` : '');
     const PERSON = () => {
       const pr = (state && state.profile) || {};

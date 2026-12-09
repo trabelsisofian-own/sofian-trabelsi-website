@@ -422,3 +422,4 @@ body.theme-books .page-hero .crumbs [aria-current],body.theme-books .page-hero .
 /* audience cards: one icon each */
 .mw-ic{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:16px;background:var(--accent-soft,#f6e8ee);color:var(--accent);border:1px solid rgba(178,139,46,.45);margin-bottom:6px;flex:none;transition:transform .2s,background .2s}
 .mw-for .mw-card:hover .mw-ic{transform:translateY(-2px);background:#fff}
+.mw-subnav a.mw-sn-ext{display:inline-flex;align-items:center;gap:6px}
