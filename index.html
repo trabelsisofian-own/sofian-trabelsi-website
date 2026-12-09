@@ -78,6 +78,7 @@ header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;height:0;o
 .nav .wrap{position:relative;top:12px;display:flex;align-items:center;gap:20px;height:64px;padding:0 22px;width:calc(100% - 24px);max-width:1160px;background:var(--nav-bg,#F9F6EE);border:1px solid rgba(178,139,46,.2);border-radius:14px;box-shadow:0 10px 28px -12px rgba(8,8,40,.55)}
 .brand{display:flex;align-items:center;gap:12px;font-family:var(--kufi);font-size:22px;font-weight:600;text-decoration:none;color:var(--band-ink);white-space:nowrap}
 .brand img{height:40px;width:auto}
+.brand .brand-mw{height:44px;width:44px;display:block!important;filter:drop-shadow(0 2px 4px rgba(0,0,0,.18))}
 .links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:center}
 .links::-webkit-scrollbar{display:none}
 .links a{text-decoration:none;color:var(--band-muted);padding:6px 12px;white-space:nowrap;font-size:15px;position:relative}
@@ -729,6 +730,7 @@ dialog::backdrop{background:rgba(12,12,36,.6)}
   <div class="wrap">
     <a class="brand" href="#top" data-go="top" id="brand"></a>
     <nav class="links" id="navLinks" aria-label="أقسام الموقع">
+      <a href="#home" data-go="home">سفيان الطرابلسي</a>
       <a href="#about" data-go="about">السيرة الذاتية</a>
       <a href="#mawadda" data-go="mawadda">مودة</a>
       <a href="#hajj" data-go="hajj">الحج والعمرة</a>
@@ -1339,7 +1341,7 @@ function pageHtml(key){
 
 function render(){
   const p = state.profile, markL = p.markLight || p.mark, markD = p.mark || p.markLight;
-  document.getElementById('brand').innerHTML = (markD?`<img class="m-dk" src="${markD}" alt="">`:'') + (markL?`<img class="m-lt" src="${markL}" alt="">`:'') + `<span>${esc(p.name)}</span>`;
+  document.getElementById('brand').innerHTML = `<img class="brand-mw" src="assets/mawadda/logo-family.svg?v=2" alt="" width="44" height="44"><span>مودة</span>`;
   if (view!=='home' && view!=='hajj' && view!=='session' && view!=='mawadda' && view!=='contact' && !PAGES[view] && !progById(view) && !findItem(view)) view = view.startsWith('tv-') ? 'tv' : view.startsWith('bk-') ? 'books' : view.startsWith('cr-') ? 'courses' : view.startsWith('vd-') ? 'videos' : 'mawadda';
   const prog = PAGES[view] ? null : progById(view);
   const item = (PAGES[view] || prog || view==='home' || view==='hajj' || view==='session' || view==='mawadda' || view==='contact') ? null : findItem(view);
