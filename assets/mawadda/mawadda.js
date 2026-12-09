@@ -849,9 +849,9 @@
   const CERTFORM = () => `<div class="mw-nk-sec"><div class="wrap">${certFormInner()}</div></div>`;
 
   const b64e = u => btoa(String.fromCharCode(...new Uint8Array(u)));
-  async function cfEncrypt(obj, keyFile) {
+  async function cfEncrypt(obj) {
     if (!window.crypto || !crypto.subtle) throw new Error('nocrypto');
-    const pub = await (await fetch(base + (keyFile || 'cert-pub.json'))).json();
+    const pub = await (await fetch(base + 'cert-pub.json')).json();
     const rk = await crypto.subtle.importKey('jwk', pub, {name: 'RSA-OAEP', hash: 'SHA-256'}, false, ['encrypt']);
     const ak = await crypto.subtle.generateKey({name: 'AES-GCM', length: 256}, true, ['encrypt']);
     const iv = crypto.getRandomValues(new Uint8Array(12));
@@ -993,7 +993,7 @@
   /* ---------- how a session works ---------- */
   const SESSION = () => {
     const steps = [
-      ['1', 'الحجز', 'تختار يومًا ووقتًا من التقويم وتذكر الموضوع بإيجاز، ثم نؤكد لك الموعد.'],
+      ['1', 'الحجز', 'تقترح الموعد الذي يناسبك وتذكر الموضوع بإيجاز، ثم نردّ عليك قريبًا ونؤكد الموعد.'],
       ['2', 'قبل الجلسة', 'نرسل لك تذكيرًا بالموعد ورابط الجلسة إن كانت عن بُعد. جهّز ما تريد قوله، ولا حاجة لأي تحضير آخر.'],
       ['3', 'الجلسة (45 دقيقة)', 'استقبال وتعريف بالسرية، ثم الإصغاء إليك وتوضيح الصورة، ثم تحديد الأولويات، ثم خطة عملية قصيرة.'],
       ['4', 'بعد الجلسة', 'تخرج بخطوات محددة تطبقها، ويمكنك حجز جلسة متابعة أو الانتقال إلى باقة تناسب حالتك.']
@@ -1111,124 +1111,68 @@
     </div></section>`;
   };
 
-  /* ---------- booking calendar ---------- */
-  const BK = {cfg: null, month: null, date: '', time: '', topic: '', mode: 'online', f: {name: '', phone: '', city: '', notes: ''}, sent: false, busy: [], auto: false, hp: ''};
+  /* ---------- booking request ---------- */
+  const BK = {topic: '', mode: 'online', f: {name: '', phone: '', city: '', notes: '', date: '', part: '', alt: ''}, sent: false};
   const BK_TOPICS = ['التعارف واختيار الشريك', 'الخطوبة', 'الحياة الزوجية', 'الحمل والإنجاب', 'تربية الأطفال', 'تحليل نمط الشخصية', 'جلسة ما قبل الزواج', 'موضوع آخر'];
-  const BK_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
   const BK_DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  const BK_PARTS = ['صباحًا (10:00 إلى 12:00)', 'ظهرًا (12:00 إلى 14:00)', 'بعد الظهر (14:00 إلى 16:00)', 'مساءً (16:00 إلى 18:00)', 'أي وقت يناسبكم'];
   const BOOK = () => `
     <section class="block"><div class="wrap">
-      <div class="sec-head"><div>${ic('services')}<h2>احجز موعد استشارتك</h2><div class="flourish">${rub()}${rub()}</div>
-        <p>الاستشارة الأولى مجانية ومدة الجلسة 45 دقيقة. اختر الموضوع واليوم والوقت، ثم أرسل طلبك، ونؤكد لك الموعد.</p></div></div>
-      <div class="mw-bk" id="mwBook"><p class="mw-loading">جارٍ تحميل المواعيد…</p></div>
+      <div class="sec-head"><div>${ic('services')}<h2>احجز استشارتك الأولى مجانًا</h2><div class="flourish">${rub()}${rub()}</div>
+        <p>اقترح الموعد الذي يناسبك، وسنردّ عليك قريبًا لتأكيده. مدة الجلسة 45 دقيقة.</p></div></div>
+      <div class="mw-bk" id="mwBook"></div>
     </div></section>`;
-  const bkPad = n => String(n).padStart(2, '0');
-  const bkNow = () => { const p = new Date().toLocaleString('sv-SE', {timeZone: (BK.cfg && BK.cfg.tz) || 'Europe/Berlin'}); return p.slice(0, 16); };
-  const bkYmd = d => `${d.getFullYear()}-${bkPad(d.getMonth() + 1)}-${bkPad(d.getDate())}`;
-  const bkMin = str => Date.UTC(+str.slice(0, 4), +str.slice(5, 7) - 1, +str.slice(8, 10), +str.slice(11, 13), +str.slice(14, 16)) / 60000;
-  function bkBusy(ymd, t) {
-    if (!BK.busy || !BK.busy.length) return false;
-    const a = bkMin(ymd + ' ' + t), b = a + ((BK.cfg && BK.cfg.slotMinutes) || 60);
-    return BK.busy.some(x => a < bkMin(x[1]) && b > bkMin(x[0]));
-  }
-  async function bkFetchBusy() {
-    const ep = BK.cfg && BK.cfg.endpoint; if (!ep) return;
-    try { const r = await (await fetch(ep + (ep.includes('?') ? '&' : '?') + 'action=busy', {cache: 'no-store'})).json(); if (r && r.ok && Array.isArray(r.busy)) BK.busy = r.busy; } catch (e) {}
-  }
-  async function bkAutoBook() {
-    const ep = BK.cfg.endpoint;
-    const pack = await cfEncrypt({name: BK.f.name.trim(), phone: BK.f.phone.trim(), city: BK.f.city.trim(), notes: BK.f.notes.trim()}, 'booking-pub.json');
-    const r = await fetch(ep, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({date: BK.date, time: BK.time, mode: BK.mode, topic: BK.topic, pack, hp: BK.f.hp || ''})});
-    return r.json();
-  }
-  function bkSlots(ymd) {
-    const c = BK.cfg; if (!c || (c.blockedDates || []).includes(ymd)) return [];
-    const now = bkNow(), nd = new Date(now.replace(' ', 'T') + ':00Z'); nd.setUTCHours(nd.getUTCHours() + (c.minNoticeHours || 0));
-    const min = nd.toISOString().slice(0, 16).replace('T', ' ');
-    const last = new Date(now.slice(0, 10) + 'T00:00:00Z'); last.setUTCDate(last.getUTCDate() + (c.advanceDays || 30));
-    if (ymd > last.toISOString().slice(0, 10)) return [];
-    const wd = new Date(ymd + 'T00:00:00Z').getUTCDay();
-    return ((c.weekly || {})[wd] || []).filter(t => (ymd + ' ' + t) >= min && !(c.booked || []).includes(ymd + ' ' + t) && !bkBusy(ymd, t));
-  }
-  function renderBook(root) {
-    const box = $('#mwBook', root); if (!box || !BK.cfg) return;
-    if (!BK.month) { const t = bkNow(); BK.month = new Date(+t.slice(0, 4), +t.slice(5, 7) - 1, 1); }
-    const y = BK.month.getFullYear(), m = BK.month.getMonth(), first = new Date(y, m, 1).getDay(), dim = new Date(y, m + 1, 0).getDate();
-    if (BK.sent) {
-      box.innerHTML = BK.auto ? `<div class="mw-bk-done"><h3>تم تسجيل موعدك ✓</h3><p>موعدك: <b>${BK_DAYS[new Date(BK.date + 'T00:00:00').getDay()]} ${BK.date} الساعة ${BK.time}</b> ${esc(BK.cfg.tzLabel)}.<br>حُجز الوقت لك في تقويمنا، وبياناتك محفوظة مشفّرة. سنتواصل معك لتأكيد الموعد. وإن أحببت، أرسل لنا رسالة تأكيد.</p><div class="mw-q-nav"><button type="button" class="btn small" data-bk-send="wa">أرسل تأكيدًا عبر واتساب</button><button type="button" class="btn small" data-bk-ics>أضِف إلى تقويمي</button></div><p><button type="button" class="btn small" data-bk-again>حجز موعد آخر</button></p></div>` : `<div class="mw-bk-done"><h3>تم تجهيز طلبك ✓</h3><p>موعدك المطلوب: <b>${BK_DAYS[new Date(BK.date + 'T00:00:00').getDay()]} ${BK.date} الساعة ${BK.time}</b> ${esc(BK.cfg.tzLabel)}.<br>سنتواصل معك لتأكيد الموعد. إن لم تُرسل الرسالة، اضغط الزر مرة أخرى.</p>
-        <div class="mw-q-nav"><button type="button" class="btn small" data-bk-send="wa">أرسل عبر واتساب</button><button type="button" class="btn small" data-bk-send="mail">أرسل بالبريد</button><button type="button" class="btn small" data-bk-ics>أضِف إلى تقويمي</button></div>
-        <p><button type="button" class="btn small" data-bk-again>حجز موعد آخر</button></p></div>`; return;
-    }
-    let cells = ''; for (let i = 0; i < first; i++) cells += '<span class="e"></span>';
-    for (let d = 1; d <= dim; d++) {
-      const ymd = `${y}-${bkPad(m + 1)}-${bkPad(d)}`, n = bkSlots(ymd).length;
-      cells += `<button type="button" class="d${n ? '' : ' off'}${BK.date === ymd ? ' on' : ''}" ${n ? `data-bk-day="${ymd}"` : 'disabled'}>${d}</button>`;
-    }
-    const times = BK.date ? bkSlots(BK.date) : [];
-    const canSend = BK.date && BK.time && BK.f.name.trim() && BK.f.phone.trim();
-    box.innerHTML = `
-      <div class="mw-bk-grid">
-        <div class="mw-bk-cal">
-          <div class="mw-bk-nav"><button type="button" data-bk-m="-1" aria-label="الشهر السابق">›</button><b>${BK_MONTHS[m]} ${y}</b><button type="button" data-bk-m="1" aria-label="الشهر التالي">‹</button></div>
-          <div class="mw-bk-wd">${['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'].map(d => `<span>${d}</span>`).join('')}</div>
-          <div class="mw-bk-days">${cells}</div>
-          <p class="mw-sv-note">${esc(BK.cfg.tzLabel)}. الأيام المظللة متاحة.</p>
-        </div>
-        <div class="mw-bk-side">
-          <h3>${BK.date ? 'الأوقات المتاحة يوم ' + BK_DAYS[new Date(BK.date + 'T00:00:00').getDay()] + ' ' + BK.date : 'اختر يومًا من التقويم'}</h3>
-          <div class="mw-bk-times">${BK.date ? (times.length ? times.map(t => `<button type="button" class="${BK.time === t ? 'on' : ''}" data-bk-time="${t}">${t}</button>`).join('') : '<p class="mw-loading">لا أوقات متاحة في هذا اليوم.</p>') : ''}</div>
-          <label class="mw-bk-f">الموضوع<select data-bk-f="topic"><option value="">اختر الموضوع (اختياري)</option>${BK_TOPICS.map(t => `<option${BK.topic === t ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
-          <div class="mw-bk-mode"><button type="button" class="${BK.mode === 'online' ? 'on' : ''}" data-bk-mode="online">عن بُعد</button><button type="button" class="${BK.mode === 'in' ? 'on' : ''}" data-bk-mode="in">حضوري</button></div>
-          <label class="mw-bk-f">الاسم الكامل *<input data-bk-f="name" value="${esc(BK.f.name)}" autocomplete="name"></label>
-          <label class="mw-bk-f">رقم الهاتف *<input data-bk-f="phone" type="tel" dir="ltr" value="${esc(BK.f.phone)}" autocomplete="tel"></label>
-          <label class="mw-bk-f">المدينة والبلد<input data-bk-f="city" value="${esc(BK.f.city)}"></label>
-          <label class="mw-bk-f">ملاحظات<textarea data-bk-f="notes" rows="2">${esc(BK.f.notes)}</textarea></label>
-          <input data-bk-f="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-          <p class="mw-wz-err" id="mwBkErr" role="alert"></p>
-          <button type="button" class="btn gold mw-big${canSend ? '' : ' dim'}" data-bk-go>أرسل طلب الموعد</button>
-        </div>
-      </div>`;
-  }
+  const bkWhen = () => {
+    const f = BK.f, out = [];
+    if (f.date) out.push(BK_DAYS[new Date(f.date + 'T00:00:00').getDay()] + ' ' + f.date + (f.part ? ' (' + f.part + ')' : ''));
+    if (f.alt.trim()) out.push(f.alt.trim());
+    return out;
+  };
   function bkMsg() {
-    return ['السلام عليكم، أرغب في حجز موعد استشارة أسرية (الاستشارة الأولى مجانية).', 'الموعد المطلوب: ' + BK.date + ' الساعة ' + BK.time + ' ' + BK.cfg.tzLabel, 'الصيغة: ' + (BK.mode === 'online' ? 'عن بُعد' : 'حضوري'),
+    const w = bkWhen();
+    return ['السلام عليكم، أرغب في حجز استشارة أسرية (الاستشارة الأولى مجانية).', 'الموعد المقترح: ' + w.join(' / '), 'الجلسة: ' + (BK.mode === 'in' ? 'حضورية' : 'عن بُعد'),
       BK.topic ? 'الموضوع: ' + BK.topic : '', 'الاسم: ' + BK.f.name, 'الهاتف: ' + BK.f.phone, BK.f.city ? 'المدينة: ' + BK.f.city : '', BK.f.notes ? 'ملاحظات: ' + BK.f.notes : ''].filter(Boolean);
   }
-  function bkIcs() {
-    const d = BK.date.replace(/-/g, ''), t = BK.time.replace(':', '') + '00', em = +BK.time.slice(0, 2) * 60 + +BK.time.slice(3) + (BK.cfg.slotMinutes || 60), e = bkPad(Math.floor(em / 60)) + bkPad(em % 60) + '00';
-    const txt = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Mawadda//AR', 'BEGIN:VEVENT', 'UID:' + d + t + '@mawadda', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]|\.\d{3}/g, ''), `DTSTART;TZID=${BK.cfg.tz}:${d}T${t}`, `DTEND;TZID=${BK.cfg.tz}:${d}T${e}`, 'SUMMARY:استشارة أسرية - مودة', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], {type: 'text/calendar'})); a.download = 'mawadda-appointment.ics'; document.body.appendChild(a); a.click(); a.remove();
-  }
-  function bkLoad(root) {
-    if (BK.cfg) { renderBook(root); return; }
-    fetch('assets/mawadda/booking.json', {cache: 'no-cache'}).then(r => r.json()).then(c => { BK.cfg = c; if (document.body.contains(root)) renderBook(root); return bkFetchBusy().then(() => { if (BK.busy.length && document.body.contains(root) && !BK.sent) renderBook(root); }); })
-      .catch(() => { const b = $('#mwBook', root); if (b) b.innerHTML = '<p class="mw-loading">تعذّر تحميل المواعيد الآن. تواصل معنا عبر واتساب.</p>'; });
+  function renderBook(root) {
+    const box = $('#mwBook', root); if (!box) return;
+    if (BK.sent) {
+      box.innerHTML = `<div class="mw-bk-done"><h3>تم تجهيز طلبك ✓</h3><p>موعدك المقترح: <b>${esc(bkWhen().join(' / '))}</b> (بتوقيت برلين).<br>سنردّ عليك قريبًا لتأكيد الموعد. إن لم تُرسل الرسالة، اضغط أحد الزرين.</p>
+        <div class="mw-q-nav"><button type="button" class="btn small" data-bk-send="wa">أرسل عبر واتساب</button><button type="button" class="btn small" data-bk-send="mail">أرسل بالبريد</button></div>
+        <p><button type="button" class="btn small" data-bk-again>إرسال طلب آخر</button></p></div>`; return;
+    }
+    const t = new Date(new Date().toLocaleString('en-US', {timeZone: 'Europe/Berlin'})); t.setDate(t.getDate() + 1);
+    const min = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+    box.innerHTML = `
+      <div class="mw-bk-side mw-bk-one">
+        <p class="mw-sv-note">مواعيد العمل بتوقيت برلين: الاثنين إلى الخميس من 10:00 إلى 18:00، والسبت والأحد من 10:00 إلى 13:00. الجمعة عطلة.</p>
+        <label class="mw-bk-f">الموضوع<select data-bk-f="topic"><option value="">اختر الموضوع (اختياري)</option>${BK_TOPICS.map(x => `<option${BK.topic === x ? ' selected' : ''}>${x}</option>`).join('')}</select></label>
+        <div class="mw-bk-mode"><button type="button" class="${BK.mode === 'online' ? 'on' : ''}" data-bk-mode="online">عن بُعد</button><button type="button" class="${BK.mode === 'in' ? 'on' : ''}" data-bk-mode="in">حضوري</button></div>
+        <h3>الموعد الذي يناسبك</h3>
+        <label class="mw-bk-f">اليوم المقترح<input data-bk-f="date" type="date" min="${min}" value="${esc(BK.f.date)}"></label>
+        <label class="mw-bk-f">الوقت المناسب<select data-bk-f="part"><option value="">اختر الفترة</option>${BK_PARTS.map(x => `<option${BK.f.part === x ? ' selected' : ''}>${x}</option>`).join('')}</select></label>
+        <label class="mw-bk-f">أيام أو أوقات أخرى تناسبك (اختياري)<textarea data-bk-f="alt" rows="2" placeholder="مثال: أي مساء من الأسبوع القادم">${esc(BK.f.alt)}</textarea></label>
+        <h3>بياناتك</h3>
+        <label class="mw-bk-f">الاسم الكامل *<input data-bk-f="name" value="${esc(BK.f.name)}" autocomplete="name"></label>
+        <label class="mw-bk-f">رقم الهاتف (واتساب) *<input data-bk-f="phone" type="tel" dir="ltr" value="${esc(BK.f.phone)}" autocomplete="tel"></label>
+        <label class="mw-bk-f">المدينة والبلد<input data-bk-f="city" value="${esc(BK.f.city)}"></label>
+        <label class="mw-bk-f">ملاحظات<textarea data-bk-f="notes" rows="2">${esc(BK.f.notes)}</textarea></label>
+        <p class="mw-wz-err" id="mwBkErr" role="alert"></p>
+        <button type="button" class="btn gold mw-big" data-bk-go>أرسل طلب الموعد</button>
+        <p class="mw-sv-note">سنردّ عليك قريبًا لتأكيد الموعد أو لنقترح عليك وقتًا قريبًا منه. الاستشارة الأولى مجانية.</p>
+      </div>`;
   }
   function bkClick(e, root) {
     if (!$('#mwBook', root)) return false;
     const g = sel => e.target.closest(sel);
     let el;
-    if ((el = g('[data-bk-m]'))) { BK.month = new Date(BK.month.getFullYear(), BK.month.getMonth() + (+el.dataset.bkM), 1); renderBook(root); return true; }
-    if ((el = g('[data-bk-day]'))) { BK.date = el.dataset.bkDay; BK.time = ''; renderBook(root); return true; }
-    if ((el = g('[data-bk-time]'))) { BK.time = el.dataset.bkTime; renderBook(root); return true; }
     if ((el = g('[data-bk-mode]'))) { BK.mode = el.dataset.bkMode; renderBook(root); return true; }
-    if (g('[data-bk-ics]')) { bkIcs(); return true; }
-    if (g('[data-bk-again]')) { BK.sent = false; BK.date = ''; BK.time = ''; renderBook(root); return true; }
+    if (g('[data-bk-again]')) { BK.sent = false; BK.f.date = ''; BK.f.part = ''; BK.f.alt = ''; renderBook(root); return true; }
     if ((el = g('[data-bk-send]'))) { sendRequest('', bkMsg(), '', 'حجز موعد استشارة – مودة', el.dataset.bkSend); return true; }
     if (g('[data-bk-go]')) {
       const er = $('#mwBkErr', root);
-      if (!BK.date || !BK.time) { er.textContent = 'اختر اليوم والوقت من التقويم.'; return true; }
+      if (!bkWhen().length) { er.textContent = 'اقترح يومًا أو وقتًا يناسبك.'; return true; }
       if (!BK.f.name.trim() || !BK.f.phone.trim()) { er.textContent = 'أدخل اسمك ورقم هاتفك.'; return true; }
-      if (BK.cfg.endpoint && !BK.busyBook) {
-        BK.busyBook = true; er.textContent = 'جارٍ حجز الموعد…';
-        bkAutoBook().then(r => {
-          BK.busyBook = false;
-          if (r && r.ok) { BK.auto = true; BK.sent = true; renderBook(root); }
-          else if (r && r.error === 'taken') { er.textContent = 'عذرًا، حُجز هذا الوقت للتو. اختر وقتًا آخر.'; bkFetchBusy().then(() => { BK.time = ''; renderBook(root); const e2 = $('#mwBkErr', root); if (e2) e2.textContent = 'عذرًا، حُجز هذا الوقت للتو. اختر وقتًا آخر.'; }); }
-          else throw new Error('fail');
-        }).catch(() => { BK.busyBook = false; BK.auto = false; BK.sent = true; renderBook(root); sendRequest('', bkMsg(), '', 'حجز موعد استشارة – مودة', 'wa'); });
-        return true;
-      }
-      BK.auto = false; BK.sent = true; renderBook(root); sendRequest('', bkMsg(), '', 'حجز موعد استشارة – مودة', 'wa'); return true;
+      BK.sent = true; renderBook(root); sendRequest('', bkMsg(), '', 'حجز موعد استشارة – مودة', 'wa'); return true;
     }
     return false;
   }
@@ -1719,7 +1663,7 @@
     flt.stage = 'all'; flt.q = '';
     quiz.i = 0; quiz.answers = []; quiz.done = false; quiz.order = []; quiz.started = false;
     SV.step = 0; SV.role = ''; SV.own = ['', '', '']; SV.picks = []; SV.res = null;
-    renderQuiz(root); renderPair(root); renderWiz(root); renderSurvey(root); if (window.MW_TOPIC) { BK.topic = window.MW_TOPIC; window.MW_TOPIC = ''; } if ($('#mwBook', root)) bkLoad(root); renderPackages(root);
+    renderQuiz(root); renderPair(root); renderWiz(root); renderSurvey(root); if (window.MW_TOPIC) { BK.topic = window.MW_TOPIC; window.MW_TOPIC = ''; } if ($('#mwBook', root)) renderBook(root); renderPackages(root);
     ensureData().then(() => { if (!document.body.contains(root)) return; renderList(root); renderCounts(root); renderAdvisor(root); renderLearn(root);  if (window.MW_OPEN) openProblem(window.MW_OPEN, root); });
 
     root.addEventListener('input', e => {

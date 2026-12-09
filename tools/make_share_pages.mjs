@@ -15,7 +15,7 @@ const PAGES = [
   {slug: 'survey', hash: 'mawadda-survey', title: 'استبيان الاحتياجات', sub: 'ما الذي يحتاجه كل منا من شريك الحياة؟', badge: 'مجهول الهوية',
    desc: 'استبيان مجهول الهوية للرجال والنساء: اذكر أهم ثلاث احتياجات لك من شريك الحياة، وصوّت على اقتراحات مودة، وشاهد النتيجة في النهاية.'},
   {slug: 'book', hash: 'mawadda-book', title: 'احجز موعد استشارتك', sub: 'الاستشارة الأولى مجانية، عن بُعد أو حضوري', badge: 'الأولى مجانية',
-   desc: 'احجز موعدك للاستشارة الأسرية مع سفيان الطرابلسي من التقويم: جلسة 45 دقيقة، عن بُعد أو حضوري. الاستشارة الأولى مجانية.'},
+   desc: 'احجز موعدك للاستشارة الأسرية مع سفيان الطرابلسي واقترح الموعد الذي يناسبك: جلسة 45 دقيقة، عن بُعد أو حضوري. الاستشارة الأولى مجانية.'},
   {slug: 'about-counselor', hash: 'mawadda-about', title: 'عن المستشار سفيان الطرابلسي', sub: 'أكثر من 20 سنة من الخبرة في الإرشاد الأسري', badge: 'مدرب معتمد',
    desc: 'سفيان الطرابلسي: مستشار أسري ومدرب معتمد في الإصلاح والإرشاد الأسري والتنمية الذاتية، بخبرة تزيد على عشرين سنة، ودورات في تونس وألمانيا وسويسرا.'},
   {slug: 'free-tools', hash: 'mawadda-tools', title: 'أدوات أسرية مجانية', sub: 'اتفاقية الحوار، أسئلة قبل الاتفاق، الميزانية', badge: 'تحميل مجاني',
@@ -67,5 +67,5 @@ await browser.close();
 const today = new Date().toISOString().slice(0, 10);
 const urls = [BASE + '/', ...PAGES.map(p => `${BASE}/${p.slug}/`), BASE + '/impressum.html', BASE + '/datenschutz.html'];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u, i) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod><priority>${i === 0 ? '1.0' : '0.8'}</priority></url>`).join('\n')}\n</urlset>\n`);
-fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /decrypt/\n\nSitemap: ${BASE}/sitemap.xml\n`);
+fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
 console.log('done', PAGES.length);
