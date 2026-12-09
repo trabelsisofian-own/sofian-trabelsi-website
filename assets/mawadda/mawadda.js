@@ -655,11 +655,11 @@
         <div class="sec-head"><div>${ic('people')}<h2>لمن مودة؟</h2><div class="flourish">${rub()}${rub()}</div>
           <p>لكل مرحلة من مراحل الأسرة طريق واضح، ولكل سؤال جهة تجيب عنه.</p></div></div>
         <div class="mw-cards mw-for">
-          <div class="mw-card"><h3>المقبلون على الزواج</h3><p>اعرف نفسك، وحدّد معاييرك، وتعلّم كيف تختار بوعي.</p></div>
-          <div class="mw-card"><h3>المخطوبون</h3><p>اتفقا على التوقعات والحدود قبل العقد، لا بعده.</p></div>
-          <div class="mw-card"><h3>الأزواج</h3><p>تواصل أفضل، وخلاف أهدأ، ومودة تتجدد.</p></div>
-          <div class="mw-card"><h3>الآباء والأمهات</h3><p>من الحمل إلى المراهقة: تربية بحزم ودفء، في الوطن وفي المهجر.</p></div>
-          <div class="mw-card"><h3>المستشارون والمدربون</h3><p>إطار مهني وأخلاقي وأدوات تدريب عملية.</p></div>
+          <div class="mw-card"><span class="mw-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2.2 5.2-5.2 2.2 2.2-5.2z"/><circle cx="12" cy="12" r=".6"/></svg></span><h3>المقبلون على الزواج</h3><p>اعرف نفسك، وحدّد معاييرك، وتعلّم كيف تختار بوعي.</p></div>
+          <div class="mw-card"><span class="mw-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="5.6"/><path d="M8.6 5.2l1.5-2.2h3.8l1.5 2.2-3.4 3.4z"/><path d="M8.6 5.2h6.8"/></svg></span><h3>المخطوبون</h3><p>اتفقا على التوقعات والحدود قبل العقد، لا بعده.</p></div>
+          <div class="mw-card"><span class="mw-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10.4A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.5 2.5c0 5.8-7.5 10.4-7.5 10.4z"/></svg></span><h3>الأزواج</h3><p>تواصل أفضل، وخلاف أهدأ، ومودة تتجدد.</p></div>
+          <div class="mw-card"><span class="mw-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.6" cy="6.4" r="2.1"/><path d="M2.6 19.5v-4.4a3 3 0 0 1 6 0v4.4"/><circle cx="18.4" cy="6.4" r="2.1"/><path d="M15.4 19.5v-4.4a3 3 0 0 1 6 0v4.4"/><circle cx="12" cy="12.4" r="1.6"/><path d="M10.2 19.5v-2.1a1.8 1.8 0 0 1 3.6 0v2.1"/></svg></span><h3>الآباء والأمهات</h3><p>من الحمل إلى المراهقة: تربية بحزم ودفء، في الوطن وفي المهجر.</p></div>
+          <div class="mw-card"><span class="mw-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12.5" rx="2.2"/><path d="M9 7.5V5.6A1.6 1.6 0 0 1 10.6 4h2.8A1.6 1.6 0 0 1 15 5.6v1.9"/><path d="M3 13.2h18"/><path d="M10.5 13.2v1.6h3v-1.6"/></svg></span><h3>المستشارون والمدربون</h3><p>إطار مهني وأخلاقي وأدوات تدريب عملية.</p></div>
         </div>
       </div></section>
     `,
