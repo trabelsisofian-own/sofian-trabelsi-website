@@ -595,7 +595,7 @@
   const nm = a => (typeof LANG !== 'undefined' && LANG !== 'ar' && typeof look === 'function' && look(a)) || a;
   const tr = s => { if (!isDe()) return s; let o = String(s); for (const [a, b] of DE_MAP) o = o.split(a).join(b); return o; };
   const NK_PAGES = {nikah: 1, nikahdata: 1, track: 1};
-  const MWP_DE = {home: 'Startseite', session: 'Ablauf der Sitzung', packages: 'Pakete', book: 'Termin buchen', limits: 'Was wir nicht anbieten', tools: 'Kostenlose Hilfsmittel', method: 'Unser Ansatz', about: 'Über den Berater', services: 'Beratung', courses: 'Kurse', library: 'Problembibliothek', quiz: 'Lerne dich kennen', advisor: 'Für Berater', faq: 'Häufige Fragen', nikah: 'Eheschließung', nikahdata: 'Daten zur Eheschließung', track: 'Antrag verfolgen'};
+  const MWP_DE = {home: 'Startseite', session: 'Ablauf der Sitzung', packages: 'Pakete', book: 'Termin buchen', limits: 'Was wir nicht anbieten', tools: 'Kostenlose Hilfsmittel', method: 'Unser Ansatz', about: 'Über den Berater', services: 'Beratung', courses: 'Kurse', library: 'Problembibliothek', quiz: 'Lerne dich kennen', advisor: 'Für Berater', faq: 'Häufige Fragen', nikah: 'Eheschließung', nikahdata: 'Daten zur Eheschließung', track: 'Antrag verfolgen', survey: 'Bedürfnis-Umfrage', discover: 'Entdecke deinen Persönlichkeitstyp'};
   const MWP_TITLE_DE = {nikah: 'Eheschließung (Nikah)', nikahdata: 'Daten zur Eheschließung', track: 'Antrag verfolgen'};
 
   const NIKAH_FAQ = [
@@ -1319,9 +1319,12 @@
     const quick = () => `
       <section class="block alt"><div class="wrap">
         <div class="sec-head"><div>${ic('grid')}<h2>ماذا تجد في مودة؟</h2><div class="flourish">${rub()}${rub()}</div></div></div>
-        <div class="mw-cards">
-          ${[['about', 'عن المستشار', 'سفيان الطرابلسي: خبرته ومؤهلاته ومسيرته في الإرشاد الأسري.'], ['services', 'الاستشارات', 'جلسات فردية أو للزوجين في كل مراحل الأسرة.'], ['courses', 'الدورات', 'تسع دورات، لكل منها ورش عمل وكتاب خاص.'], ['nikah', 'عقود الزواج', 'خطوة بخطوة من الوثائق إلى يوم العقد.'], ['library', 'مكتبة المشكلات', 'مشكلات أسرية وحلول عملية، مجانًا.'], ['quiz', 'اعرف نفسك', 'اختبار أسلوبك في التعامل ومقارنة الأنماط.'], ['survey', 'استبيان الاحتياجات', 'اذكر أهم احتياجاتك وصوّت، مجهول الهوية.'], ['session', 'كيف تتم الجلسة', 'أربع خطوات واضحة من الحجز إلى المتابعة.'], ['packages', 'الباقات', 'من الجلسة التعريفية المجانية إلى برامج المتابعة.'], ['limits', 'ما لا نقدمه', 'حدود الخدمة بوضوح، وإلى من تتجه في كل حالة.'], ['method', 'منهجنا', 'كيف نعمل: من معرفة النفس إلى خطة عملية ومتابعة.'], ['tools', 'أدوات مجانية', 'أوراق جاهزة للتحميل والطباعة: اتفاقية الحوار، أسئلة قبل الاتفاق، الميزانية.'], ['advisor', 'للمستشار', 'إطار مهني وأخلاقي للعاملين في الاستشارة.'], ['faq', 'أسئلة شائعة', 'إجابات عن أكثر ما يُسأل.']].map(c =>
-            `<a class="mw-card" href="#mawadda-${c[0]}" data-go="mawadda-${c[0]}"><h3>${c[1]}</h3><p>${c[2]}</p><span class="mw-go">افتح</span></a>`).join('')}
+        <div class="mw-cards mw-grps">
+          ${[['services', 'جلسات فردية أو للزوجين في كل مراحل الأسرة، وبرامج متابعة ودورات تدريبية، وخدمة عقود الزواج.'], ['tools', 'اعرف نفسك وعبّر عن احتياجاتك، وتعلّم من مشكلات أسرية وحلول عملية، وحمّل أوراقًا جاهزة مجانًا.'], ['about', 'من المستشار؟ وكيف نعمل؟ وكيف تتم الجلسة؟ وما حدود الخدمة؟ وأجوبة الأسئلة الشائعة.']].map(([gid, desc]) => {
+            const g = MW_GROUPS.find(x => x.id === gid);
+            return `<div class="mw-card mw-grp"><h3><a href="#mawadda-${g.pages[0]}" data-go="mawadda-${g.pages[0]}">${nm(g.t)}</a></h3><p>${desc}</p>
+              <div class="mw-chips">${g.pages.map(k => `<a href="#mawadda-${k}" data-go="mawadda-${k}">${pname(k)}</a>`).join('')}</div>
+              <a class="mw-go" href="#mawadda-${g.pages[0]}" data-go="mawadda-${g.pages[0]}">افتح</a></div>`; }).join('')}
         </div>
       </div></section>`;
     const bodies = {
