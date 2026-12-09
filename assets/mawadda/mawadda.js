@@ -998,7 +998,7 @@
   const BOOK = () => `
     <section class="block"><div class="wrap">
       <div class="sec-head"><div>${ic('services')}<h2>احجز موعد استشارتك</h2><div class="flourish">${rub()}${rub()}</div>
-        <p>الاستشارة الأولى مجانية. اختر الموضوع واليوم والوقت، ثم أرسل طلبك، ونؤكد لك الموعد.</p></div></div>
+        <p>الاستشارة الأولى مجانية ومدة الجلسة 45 دقيقة. اختر الموضوع واليوم والوقت، ثم أرسل طلبك، ونؤكد لك الموعد.</p></div></div>
       <div class="mw-bk" id="mwBook"><p class="mw-loading">جارٍ تحميل المواعيد…</p></div>
     </div></section>`;
   const bkPad = n => String(n).padStart(2, '0');
@@ -1056,7 +1056,7 @@
       BK.topic ? 'الموضوع: ' + BK.topic : '', 'الاسم: ' + BK.f.name, 'الهاتف: ' + BK.f.phone, BK.f.city ? 'المدينة: ' + BK.f.city : '', BK.f.notes ? 'ملاحظات: ' + BK.f.notes : ''].filter(Boolean);
   }
   function bkIcs() {
-    const d = BK.date.replace(/-/g, ''), t = BK.time.replace(':', '') + '00', e = bkPad(+BK.time.slice(0, 2) + 1) + BK.time.slice(3) + '00';
+    const d = BK.date.replace(/-/g, ''), t = BK.time.replace(':', '') + '00', em = +BK.time.slice(0, 2) * 60 + +BK.time.slice(3) + (BK.cfg.slotMinutes || 60), e = bkPad(Math.floor(em / 60)) + bkPad(em % 60) + '00';
     const txt = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Mawadda//AR', 'BEGIN:VEVENT', 'UID:' + d + t + '@mawadda', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]|\.\d{3}/g, ''), `DTSTART;TZID=${BK.cfg.tz}:${d}T${t}`, `DTEND;TZID=${BK.cfg.tz}:${d}T${e}`, 'SUMMARY:استشارة أسرية - مودة', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], {type: 'text/calendar'})); a.download = 'mawadda-appointment.ics'; document.body.appendChild(a); a.click(); a.remove();
   }
