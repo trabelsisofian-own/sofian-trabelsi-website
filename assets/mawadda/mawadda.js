@@ -104,6 +104,50 @@
   };
   const pairKey = (a, b) => STYLE_KEYS.indexOf(a) <= STYLE_KEYS.indexOf(b) ? a + '+' + b : b + '+' + a;
 
+  /* ---------- profile cards for the four styles (shown on the «اعرف نفسك» page) ---------- */
+  const TYPE_META = {
+    hazim: {color: '#b3374f', icon: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/>'},
+    mutafael: {color: '#c98a1b', icon: '<path d="M12 3l2.1 5.6 5.9.5-4.5 3.8 1.4 5.8L12 15.6 7.1 18.7l1.4-5.8L4 9.1l5.9-.5z"/>'},
+    mutaawin: {color: '#3d8a64', icon: '<path d="M12 20s-7-4.3-7-9.7A4 4 0 0 1 12 7.6a4 4 0 0 1 7 2.7C19 15.7 12 20 12 20z"/><path d="M8.6 12.4l2.4 2.2 4.2-4.4"/>'},
+    mudaqqiq: {color: '#3a5ca8', icon: '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/><path d="M8 10.5h5M10.5 8v5" />'}
+  };
+  /* easier pairings and pairings that need awareness, with the reason taken from PAIRS (kept consistent with the compare tool) */
+  const TYPE_FIT = {
+    hazim: {ease: ['mutaawin', 'mutafael'], care: ['hazim', 'mudaqqiq']},
+    mutafael: {ease: ['mutaawin', 'mudaqqiq'], care: ['mutafael', 'hazim']},
+    mutaawin: {ease: ['mutafael', 'mudaqqiq'], care: ['mutaawin', 'hazim']},
+    mudaqqiq: {ease: ['mutaawin', 'mutafael'], care: ['mudaqqiq', 'hazim']}
+  };
+  const TYPES_HTML = () => `
+        <div class="mw-types-wrap" id="mwTypes">
+          <h3>تعرّف على الأنماط الأربعة</h3>
+          <p class="mw-types-lead">لكل نمط ما يميّزه وما يتعبه، ولا يوجد نمط «أفضل». المهم أن تعرف نمطك ونمط شريكك فتتفاهما بوعي.</p>
+          <div class="mw-types">
+            ${STYLE_KEYS.map(k => { const S = STYLES[k], M = TYPE_META[k], F = TYPE_FIT[k];
+              const rows = (list, field) => list.map(o => `<li><strong>مع ${esc(STYLES[o].name)}:</strong> ${esc(PAIRS[pairKey(k, o)][field])}</li>`).join('');
+              return `<article class="mw-type" style="--tc:${M.color}">
+              <header><span class="mw-type-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${M.icon}</svg></span>
+                <div><h4>${esc(S.name)}</h4><span class="mw-type-sub">${esc(S.sub)}</span></div></header>
+              <p class="mw-type-def">${esc(S.traits)} يحتاج إلى: ${esc(S.need)}</p>
+              <div class="mw-type-cols">
+                <div class="mw-pos"><h5>الإيجابيات</h5><ul>${S.strengths.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+                <div class="mw-neg"><h5>السلبيات التي ينتبه لها</h5><ul>${S.struggles.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+              </div>
+              <div class="mw-type-fit">
+                <h5>ينسجم بسهولة أكبر مع</h5>
+                <div class="mw-type-chips">${F.ease.map(o => `<span>${esc(STYLES[o].name)}</span>`).join('')}</div>
+                <ul>${rows(F.ease, 's')}</ul>
+                <h5>يحتاج وعيًا أكبر مع</h5>
+                <div class="mw-type-chips care">${F.care.map(o => `<span>${esc(STYLES[o].name)}</span>`).join('')}</div>
+                <ul>${rows(F.care, 'c')}</ul>
+              </div>
+              <p class="mw-type-with"><strong>كيف تتعامل معه؟</strong> ${esc(S.withHim)}</p>
+              <button type="button" class="btn small" data-mw-setpair="${k}">قارن هذا النمط بنمط آخر</button>
+            </article>`; }).join('')}
+          </div>
+          <p class="mw-fine">«ينسجم بسهولة» لا يعني أن العلاقة ناجحة تلقائيًا، و«يحتاج وعيًا» لا يعني أنها فاشلة. فنجاح الزواج يعتمد على كيفية التعامل مع الاختلاف أكثر من اتفاق الطباع.</p>
+        </div>`;
+
   const SERVICES = [
     ['استشارة ما قبل الزواج', 'جلسة للمقبلين على الزواج: المعايير، والتوقعات، وأسئلة لا بد أن تُطرح.', 'جلسة ما قبل الزواج'],
     ['استشارة الأزواج', 'للأزواج الذين يريدون تحسين التواصل أو الخروج من دائرة الخلاف المتكرر.', 'الحياة الزوجية'],
@@ -724,6 +768,8 @@
           <p>اثنا عشر سؤالًا قصيرًا تكشف أسلوبك الغالب بين أربعة أساليب، وما تحتاجه، وما قد يتعبك ويتعب شريكك، وكيف تتفاهم مع من يختلف عنك.</p></div></div>
         <div class="mw-quiz" id="mwQuiz"></div>
         <div class="mw-note"><strong>تنبيه:</strong> هذا الاختبار أداة تدريبية مبسّطة مأخوذة من فصل «أنماط الشخصيات» في كتاب «فن إدارة الحياة الزوجية»، وليس تشخيصًا علميًا. هو للفهم لا للحكم؛ فلا تضع نفسك أو شريكك في خانة وتغلق الباب، فالناس أعقد من أي تصنيف.</div>
+
+        ${TYPES_HTML()}
 
         <div class="mw-pair" id="mwPair">
           <h3>قارن بين نمطين</h3>
