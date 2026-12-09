@@ -723,6 +723,24 @@ dialog::backdrop{background:rgba(12,12,36,.6)}
 .mw-promo-ph{background:rgba(255,255,255,.92)!important;padding:14px!important}
 .mw-promo-ph img{border-radius:0!important;object-fit:contain!important}
 .mw-promo-sec{padding-block:30px}
+
+.links a.nav-ext{color:var(--gold-light,#d9b45b)}
+.nav-grp{position:relative;display:flex;flex-direction:column}
+.nav-sub{display:none}
+@media (min-width:1001px){
+  .links{overflow:visible}
+  .nav-sub{position:absolute;top:100%;inset-inline-start:0;z-index:60;min-width:190px;flex-direction:column;background:var(--nav-bg,#fffaf2);border:1px solid rgba(178,139,46,.28);border-radius:12px;padding:6px;box-shadow:0 16px 34px -14px rgba(8,8,40,.45)}
+  .nav-grp:hover .nav-sub,.nav-grp:focus-within .nav-sub{display:flex}
+  .nav-sub a{padding:8px 12px;font-size:14.5px}
+  .nav-sub a::after{display:none}
+  .nav-sub a:hover{background:rgba(178,139,46,.12);border-radius:8px}
+}
+@media (max-width:1000px){
+  .nav-grp{display:block}
+  .nav-sub{display:block;padding-inline-start:18px;border-inline-start:2px solid rgba(178,139,46,.35);margin:0 6px 6px}
+  .nav-sub a{display:block;white-space:normal;font-size:14px;padding:9px 10px;opacity:.92;border:0}
+  .nav-sub{display:flex;flex-direction:column}
+}
 </style>
 <link rel="stylesheet" href="assets/mawadda/mawadda.css?v=20261236">
 </head>
@@ -767,7 +785,7 @@ dialog::backdrop{background:rgba(12,12,36,.6)}
 <dialog id="dlg"><form method="dialog" class="dlg" id="dlgForm" novalidate=""></form></dialog>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="assets/mawadda/mawadda.js?v=20261236"></script>
+<script src="assets/mawadda/mawadda.js?v=20261237"></script>
 <script>
 /* Source of the page for saving: a clean copy, without anything the viewer injects at load time. */
 const PRISTINE = (() => {
@@ -1261,10 +1279,6 @@ function videoHeadExtra(){
 }
 
 /* ---------- home ---------- */
-const SITE_TABS = [['home','سفيان الطرابلسي'],['about','السيرة الذاتية'],['hajj','الحج والعمرة'],['books','الكتب'],['videos','الفيديوهات'],['contact','التواصل']];
-function siteBar(active){
-  return `<nav class="mw-subnav site-bar" aria-label="أقسام الموقع"><div class="wrap">${SITE_TABS.map(([k,t])=>`<a href="#${k}" data-go="${k}"${k===active?' aria-current="page"':''}>${t}</a>`).join('')}</div></nav>`;
-}
 function homeHtml(){
   const p = state.profile;
   const cards = [
@@ -1289,7 +1303,6 @@ function homeHtml(){
       <span class="ctl"><button type="button" class="icon-btn" data-profile>تعديل البيانات الشخصية</button></span>
     </div>
   </section>
-  ${siteBar('home')}
   <section class="block alt"><div class="wrap">
     <div class="sec-head"><div>${secIcon('grid')}<h2>ماذا تجد في هذا الموقع؟</h2><div class="flourish">${RUB}${RUB}</div></div></div>
     <div class="mw-cards home-cards">${cards.map(c=>`<a class="mw-card hc-${c[0]}" href="#${c[0]}" data-go="${c[0]}">${secIcon(c[0]==='mawadda'?'help':c[0])}<h3>${c[1]}</h3><p>${c[2]}</p><span class="mw-go">افتح</span></a>`).join('')}</div>
@@ -1304,7 +1317,6 @@ function contactPageHtml(){
       <div class="flourish">${RUB}${RUB}</div>
     </div>
   </section>
-  ${siteBar('contact')}
   ${contactHtml()}`;
 }
 
@@ -1351,7 +1363,6 @@ function pageHtml(key){
       <span class="ctl"><button type="button" class="icon-btn" data-intro="${key}">تعديل مقدمة الصفحة</button></span>
     </div>
   </section>
-  ${siteBar(SITE_TABS.some(t=>t[0]===(P.parent||key))?(P.parent||key):'')}
   <section class="block page-body"><div class="wrap">${body}</div></section>
   ${key==='courses'?stepsBand():''}
   <section class="block alt other-pages"><div class="wrap">
@@ -1377,12 +1388,13 @@ function render(){
     document.body.className = document.body.className.replace(/\btheme-\w+/g,'').trim(); if (th) document.body.classList.add('theme-'+th); }
   document.title = (view!=='home' ? (view==='hajj' ? 'الحج والعمرة' : view==='session' ? 'جلسة ما قبل الزواج' : view==='contact' ? 'التواصل' : view==='mawadda' ? 'مودة للاستشارات الأسرية' : prog ? prog.title : item ? item.x.title : PAGES[view].t) + ' — ' : '') + p.name;
   { const inMw = view==='mawadda' || view==='session', nl = document.getElementById('navLinks'), mp = window.MW_PAGE || 'home';
-    const NV = window.MW_NAV, MWL = [['mawadda','الرئيسية','home'], ...NV.groups.map(g => [NV.hash(g.pages[0]), g.t, g.id]), ['mawadda-book','احجز موعدًا','book']], mg = NV.groupOf(mp);
+    const NV = window.MW_NAV, MWN = {services:['services','packages','courses','nikah'],tools:['quiz','survey','library','tools'],about:['about','method','session','limits','faq','advisor']};
+    const MWT = {home:'الرئيسية',services:'الاستشارات',packages:'الباقات',courses:'الدورات',nikah:'عقود الزواج',quiz:'اعرف نفسك',survey:'استبيان الاحتياجات',library:'مكتبة المشكلات',tools:'أدوات مجانية',about:'عن المستشار',method:'منهجنا',session:'كيف تتم الجلسة',limits:'ما لا نقدمه',faq:'أسئلة شائعة',advisor:'للمستشار',book:'احجز موعدًا'}, mg = NV.groupOf(mp);
     const cur = prog ? 'videos' : item ? item.kind : (PAGES[view]?.parent||view);
     const A = (go,t,more,on,ext) => `<a href="#${go}" data-go="${go}"${more?' class="nav-more"':''}${ext?' class="nav-ext"':''}${on?' aria-current="page"':''}>${t}</a>`;
-    nl.querySelectorAll(':scope > a').forEach(a => a.remove());
+    nl.querySelectorAll(':scope > a, :scope > .nav-grp').forEach(a => a.remove());
     nl.insertAdjacentHTML('afterbegin', inMw
-      ? MWL.map(([go,t,k]) => A(go,t,0,k===mp || k===mg)).join('') + A('home','سفيان الطرابلسي',0,false,1)
+      ? A('mawadda',MWT.home,0,mp==='home') + NV.groups.map(g => `<div class="nav-grp">${A(NV.hash(g.pages[0]),g.t,0,g.id===mg)}<div class="nav-sub">${g.pages.map(k => A(NV.hash(k),MWT[k],0,k===mp)).join('')}</div></div>`).join('') + A('mawadda-book',MWT.book,0,mp==='book') + A('home','سفيان الطرابلسي',0,false,1)
       : [['home','سفيان الطرابلسي'],['about','السيرة الذاتية'],['hajj','الحج والعمرة'],['books','الكتب'],['videos','الفيديوهات'],['contact','التواصل']].map(([go,t]) => A(go,t,0,go===cur)).join('') + A('mawadda','مودة للاستشارات الأسرية',0,false,1)); }
   document.getElementById('app').innerHTML = (view==='hajj' ? hajjHtml() : view==='session' ? sessionPageHtml() : view==='mawadda' ? mawaddaHtml() : view==='contact' ? contactPageHtml() : view==='home' ? homeHtml() : prog ? programPageHtml(view) : item ? itemPageHtml(item) : pageHtml(view)) + ((view==='hajj' || view==='mawadda' || view==='session') ? '' : mawaddaBandHtml()) + (view==='hajj' ? '' : footerHtml());
   if (view==='hajj') loadHajj();
