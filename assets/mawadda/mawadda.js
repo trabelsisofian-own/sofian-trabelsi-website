@@ -1152,7 +1152,7 @@
         <label class="mw-bk-f">الوقت المناسب<select data-bk-f="part"><option value="">اختر الفترة</option>${BK_PARTS.map(x => `<option${BK.f.part === x ? ' selected' : ''}>${x}</option>`).join('')}</select></label>
         <label class="mw-bk-f">أيام أو أوقات أخرى تناسبك (اختياري)<textarea data-bk-f="alt" rows="2" placeholder="مثال: أي مساء من الأسبوع القادم">${esc(BK.f.alt)}</textarea></label>
         <h3>بياناتك</h3>
-        <label class="mw-bk-f">الاسم الكامل *<input data-bk-f="name" value="${esc(BK.f.name)}" autocomplete="name"></label>
+        <label class="mw-bk-f">الاسم الأول فقط (دون اللقب) *<input data-bk-f="name" value="${esc(BK.f.name)}" autocomplete="name"></label>
         <label class="mw-bk-f">رقم الهاتف (واتساب) *<input data-bk-f="phone" type="tel" dir="ltr" value="${esc(BK.f.phone)}" autocomplete="tel"></label>
         <label class="mw-bk-f">المدينة والبلد<input data-bk-f="city" value="${esc(BK.f.city)}"></label>
         <label class="mw-bk-f">ملاحظات<textarea data-bk-f="notes" rows="2">${esc(BK.f.notes)}</textarea></label>
@@ -1171,7 +1171,7 @@
     if (g('[data-bk-go]')) {
       const er = $('#mwBkErr', root);
       if (!bkWhen().length) { er.textContent = 'اقترح يومًا أو وقتًا يناسبك.'; return true; }
-      if (!BK.f.name.trim() || !BK.f.phone.trim()) { er.textContent = 'أدخل اسمك ورقم هاتفك.'; return true; }
+      if (!BK.f.name.trim() || !BK.f.phone.trim()) { er.textContent = 'أدخل اسمك الأول ورقم هاتفك.'; return true; }
       BK.sent = true; renderBook(root); sendRequest('', bkMsg(), '', 'حجز موعد استشارة – مودة', 'wa'); return true;
     }
     return false;
