@@ -971,7 +971,7 @@
     m: ['الاحترام والتقدير', 'الثناء والتشجيع على جهدي', 'السكينة والراحة في البيت', 'الثقة والدعم في قراراتي', 'القرب العاطفي والحميمية', 'وقت خاص بي دون ضغط', 'الصدق والوضوح بيننا', 'تفهّم ضغوط العمل والمسؤولية', 'المشاركة في تدبير شؤون البيت', 'الاحتواء عند الغضب أو الخطأ'],
     f: ['الاحترام والتقدير', 'الأمان العاطفي والطمأنينة', 'الاستماع والاهتمام بما أقول', 'الكلمة الطيبة والعبارات الحانية', 'المشاركة في القرارات', 'الاستقرار المادي والنفقة', 'وقت خاص نقضيه معًا', 'العون في البيت وتربية الأبناء', 'الصدق والوضوح بيننا', 'الاحتواء والصبر عند الخلاف']
   };
-  const SV = {step: 0, role: '', own: ['', '', ''], picks: [], res: null};
+  const SV = {step: 0, role: '', own: ['', '', ''], picks: [], res: null, cnt: null};
   const SV_CODE = r => 'sv-' + r + '-';
   const SURVEY = () => `
     <section class="block"><div class="wrap">
@@ -983,10 +983,24 @@
   function svBar() {
     return `<ol class="mw-wz-bar">${['من أنت؟', 'احتياجاتك', 'التصويت', 'النتيجة'].map((t, i) => `<li class="${i < SV.step ? 'done' : i === SV.step ? 'on' : ''}"><button type="button" disabled><b>${i < SV.step ? '✓' : i + 1}</b><span>${t}</span></button></li>`).join('')}</ol>`;
   }
+  /* participants = votes / 3 (every participant casts exactly three votes) */
+  const svPeople = n => Math.round((n || 0) / 3);
+  const svCountHtml = () => {
+    const c = SV.cnt; if (!c) return '';
+    const tot = (c.m || 0) + (c.f || 0); if (tot < 1) return '';
+    return `<p class="mw-sv-count" role="status"><span class="mw-sv-count-n">${tot}</span><span class="mw-sv-count-t">${tot === 1 ? 'مشارك' : 'مشاركين'} في الاستبيان حتى الآن<small>${c.m || 0} من الرجال · ${c.f || 0} من النساء</small></span></p>`;
+  };
+  function svCounts(root) {
+    if (SV.cnt && SV.cnt.at && Date.now() - SV.cnt.at < 60000) return;
+    const code = typeof GC_CODE !== 'undefined' ? GC_CODE : ''; if (!code) return;
+    const one = (r, i) => fetch(`https://${code}.goatcounter.com/counter/${SV_CODE(r)}${i}.json`).then(x => x.ok ? x.json() : null).then(d => d ? parseInt(String(d.count).replace(/\D/g, ''), 10) || 0 : 0).catch(() => 0);
+    Promise.all(['m', 'f'].map(r => Promise.all(SV_NEEDS[r].map((_, i) => one(r, i))).then(a => svPeople(a.reduce((x, y) => x + y, 0)))))
+      .then(([m, f]) => { SV.cnt = {m, f, at: Date.now()}; if (document.body.contains(root) && (SV.step === 0 || SV.step === 3)) renderSurvey(root); });
+  }
   function renderSurvey(root) {
     const box = $('#mwSurvey', root); if (!box) return;
     const list = SV_NEEDS[SV.role] || [];
-    let h = svBar();
+    let h = svBar() + svCountHtml();
     if (SV.step === 0) {
       h += `<p class="mw-wz-lead">اختر ما ينطبق عليك لنعرض عليك الاحتياجات المناسبة.</p>
         <div class="mw-sv-roles"><button type="button" class="mw-opt" data-sv-role="m"><b>أنا رجل</b><span>ما الذي أحتاجه من زوجتي؟</span></button>
@@ -1028,7 +1042,7 @@
     if (!code) { SV.res = SV_NEEDS[role].map(() => 0); renderSurvey(root); return; }
     setTimeout(() => {
       Promise.all(SV_NEEDS[role].map((_, i) => fetch(`https://${code}.goatcounter.com/counter/${SV_CODE(role)}${i}.json`).then(r => r.ok ? r.json() : null).then(d => d ? parseInt(String(d.count).replace(/\D/g, ''), 10) || 0 : 0).catch(() => 0)))
-        .then(a => { SV.res = a; if (SV.step === 3 && document.body.contains(root)) renderSurvey(root); });
+        .then(a => { SV.res = a; SV.cnt = Object.assign({}, SV.cnt || {}, {[role]: svPeople(a.reduce((x, y) => x + y, 0))}); SV.cnt.at = 0; if (!('m' in SV.cnt)) SV.cnt.m = 0; if (!('f' in SV.cnt)) SV.cnt.f = 0; if (SV.step === 3 && document.body.contains(root)) renderSurvey(root); svCounts(root); });
     }, 1500);
   }
   function svClick(e, root) {
@@ -1736,7 +1750,7 @@
     flt.stage = 'all'; flt.q = '';
     quiz.i = 0; quiz.answers = []; quiz.done = false; quiz.order = []; quiz.started = false;
     SV.step = 0; SV.role = ''; SV.own = ['', '', '']; SV.picks = []; SV.res = null;
-    renderQuiz(root); renderPair(root); renderWiz(root); renderSurvey(root); if (window.MW_TOPIC) { BK.topic = window.MW_TOPIC; window.MW_TOPIC = ''; } if ($('#mwBook', root)) renderBook(root); renderPackages(root);
+    renderQuiz(root); renderPair(root); renderWiz(root); renderSurvey(root); svCounts(root); if (window.MW_TOPIC) { BK.topic = window.MW_TOPIC; window.MW_TOPIC = ''; } if ($('#mwBook', root)) renderBook(root); renderPackages(root);
     ensureData().then(() => { if (!document.body.contains(root)) return; renderList(root); renderCounts(root); renderAdvisor(root); renderLearn(root);  if (window.MW_OPEN) openProblem(window.MW_OPEN, root); });
 
     root.addEventListener('input', e => {

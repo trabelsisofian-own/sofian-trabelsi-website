@@ -450,3 +450,9 @@ body.theme-books .page-hero .crumbs [aria-current],body.theme-books .page-hero .
 @media (max-width:560px){.mw-type-cols{grid-template-columns:1fr}}
 @media (min-width:900px){.mw-types{grid-template-columns:repeat(2,1fr);gap:22px}}
 @media (max-width:899px){.mw-types{grid-template-columns:1fr}}
+
+/* survey: participant counter */
+.mw-sv-count{display:flex;align-items:center;gap:14px;margin:0 0 18px;padding:12px 16px;border-radius:14px;background:var(--accent-soft,#f6e8ee);border:1px solid rgba(178,139,46,.4)}
+.mw-sv-count-n{flex:none;min-width:54px;height:54px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;border-radius:14px;background:var(--accent);color:#fff;font-family:var(--kufi);font-size:26px;line-height:1}
+.mw-sv-count-t{display:flex;flex-direction:column;font-weight:600;color:var(--ink);line-height:1.5}
+.mw-sv-count-t small{font-weight:400;color:var(--muted);font-size:13.5px}
