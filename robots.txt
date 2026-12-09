@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /decrypt/
 
 Sitemap: https://www.sofian-trabelsi.de/sitemap.xml

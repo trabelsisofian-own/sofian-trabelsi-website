@@ -67,5 +67,5 @@ await browser.close();
 const today = new Date().toISOString().slice(0, 10);
 const urls = [BASE + '/', ...PAGES.map(p => `${BASE}/${p.slug}/`), BASE + '/impressum.html', BASE + '/datenschutz.html'];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u, i) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod><priority>${i === 0 ? '1.0' : '0.8'}</priority></url>`).join('\n')}\n</urlset>\n`);
-fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
+fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /decrypt/\n\nSitemap: ${BASE}/sitemap.xml\n`);
 console.log('done', PAGES.length);

@@ -59,5 +59,6 @@
   },
   "blockedDates": [],
   "booked": [],
-  "breakMinutes": 15
+  "breakMinutes": 15,
+  "endpoint": ""
 }
