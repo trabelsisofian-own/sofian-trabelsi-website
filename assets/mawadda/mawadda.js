@@ -1063,19 +1063,19 @@
   }
 
   /* ---------- how a session works ---------- */
-  const SESSION = () => {
-    const steps = [
-      ['1', 'الحجز', 'تقترح الموعد الذي يناسبك وتذكر الموضوع بإيجاز، ثم نردّ عليك قريبًا ونؤكد الموعد.'],
-      ['2', 'قبل الجلسة', 'نرسل لك تذكيرًا بالموعد ورابط الجلسة إن كانت عن بُعد. جهّز ما تريد قوله، ولا حاجة لأي تحضير آخر.'],
-      ['3', 'الجلسة (45 دقيقة)', 'استقبال وتعريف بالسرية، ثم الإصغاء إليك وتوضيح الصورة، ثم تحديد الأولويات، ثم خطة عملية قصيرة.'],
-      ['4', 'بعد الجلسة', 'تخرج بخطوات محددة تطبقها، ويمكنك حجز جلسة متابعة أو الانتقال إلى باقة تناسب حالتك.']
-    ];
-    const faq = [
+  const SESSION_QA = [
       ['كم تستغرق الجلسة؟', '45 دقيقة، يليها وقت راحة قبل الجلسة التالية.'],
       ['عن بُعد أم حضوري؟', 'تختار عند الحجز. الصيغتان متاحتان بحسب المواعيد.'],
       ['هل يجب أن يحضر الزوجان معًا؟', 'ليس شرطًا. تُقدَّم جلسات فردية وجلسات للزوجين، ونقترح ما يناسب حالتك.'],
       ['هل أسجّل الجلسة أو تُسجَّل؟', 'لا تُسجَّل الجلسات دون موافقة صريحة منك.'],
       ['ماذا لو تعذّر حضوري؟', 'أبلغنا مسبقًا لنؤجّل الموعد أو نخصصه لغيرك.']
+  ];
+  const SESSION = (withQa) => {
+    const steps = [
+      ['1', 'الحجز', 'تقترح الموعد الذي يناسبك وتذكر الموضوع بإيجاز، ثم نردّ عليك قريبًا ونؤكد الموعد.'],
+      ['2', 'قبل الجلسة', 'نرسل لك تذكيرًا بالموعد ورابط الجلسة إن كانت عن بُعد. جهّز ما تريد قوله، ولا حاجة لأي تحضير آخر.'],
+      ['3', 'الجلسة (45 دقيقة)', 'استقبال وتعريف بالسرية، ثم الإصغاء إليك وتوضيح الصورة، ثم تحديد الأولويات، ثم خطة عملية قصيرة.'],
+      ['4', 'بعد الجلسة', 'تخرج بخطوات محددة تطبقها، ويمكنك حجز جلسة متابعة أو الانتقال إلى باقة تناسب حالتك.']
     ];
     return `
     <section class="block"><div class="wrap">
@@ -1083,13 +1083,20 @@
       <ol class="mw-wz-bar mw-ss-steps">${steps.map(x => `<li class="on"><button type="button" disabled><b>${x[0]}</b><span>${x[1]}</span></button></li>`).join('')}</ol>
       <div class="mw-cards">${steps.map(x => `<div class="mw-card"><h3>${x[0]}. ${x[1]}</h3><p>${x[2]}</p></div>`).join('')}</div>
     </div></section>
-    <section class="block alt"><div class="wrap">
+    ${withQa === false ? '' : `<section class="block alt"><div class="wrap">
       <div class="sec-head"><div>${ic('help')}<h2>أسئلة عن الجلسة</h2><div class="flourish">${rub()}${rub()}</div></div></div>
-      <div class="mw-faq">${faq.map(q => `<details class="mw-prob"><summary><h3>${q[0]}</h3><span class="mw-more" aria-hidden="true"></span></summary><div class="mw-body"><p>${q[1]}</p></div></details>`).join('')}</div>
+      <div class="mw-faq">${SESSION_QA.map(q => `<details class="mw-prob"><summary><h3>${q[0]}</h3><span class="mw-more" aria-hidden="true"></span></summary><div class="mw-body"><p>${q[1]}</p></div></details>`).join('')}</div>
+      <div class="mw-ab-cta"><p>سرّية ما يُعرض في الجلسة مبدأ أساسي. وللاطلاع على حدود الخدمة: <a href="#mawadda-limits" data-go="mawadda-limits">ما لا نقدمه</a>.</p>
+        <button type="button" class="btn gold" data-session>احجز استشارتك الأولى مجانًا</button></div>
+    </div></section>`}`;
+  };
+  const FAQ_ALL = () => `
+    <section class="block"><div class="wrap">
+      <div class="sec-head"><div>${ic('faq')}<h2>أسئلة شائعة</h2><div class="flourish">${rub()}${rub()}</div></div></div>
+      <div class="mw-faq">${SESSION_QA.concat(FAQ).map(f => `<details class="mw-acc"><summary>${esc(f[0])}</summary><div class="mw-acc-b"><p>${esc(f[1])}</p></div></details>`).join('')}</div>
       <div class="mw-ab-cta"><p>سرّية ما يُعرض في الجلسة مبدأ أساسي. وللاطلاع على حدود الخدمة: <a href="#mawadda-limits" data-go="mawadda-limits">ما لا نقدمه</a>.</p>
         <button type="button" class="btn gold" data-session>احجز استشارتك الأولى مجانًا</button></div>
     </div></section>`;
-  };
 
   /* ---------- packages ---------- */
   const PACKAGES = () => `
@@ -1401,7 +1408,7 @@
       survey: () => SURVEY(),
       about: () => jump([['mw-about', 'المستشار'], ['mw-method', 'منهجنا']]) + `<div id="mw-about">${ABOUT()}</div><div id="mw-method">${METHOD()}</div>`,
       book: () => BOOK(),
-      how: () => jump([['mw-session', 'كيف تتم الجلسة'], ['mw-limits', 'ما لا نقدمه'], ['mw-faq', 'أسئلة شائعة']]) + fold('mw-session', 'كيف تتم الجلسة', SESSION()) + fold('mw-limits', 'ما لا نقدمه', LIMITS()) + fold('mw-faq', 'أسئلة شائعة', SEC.faq().replace('id="mw-faq"', '')) + SEC.help(),
+      how: () => jump([['mw-session', 'كيف تتم الجلسة'], ['mw-limits', 'ما لا نقدمه'], ['mw-faq', 'أسئلة شائعة']]) + fold('mw-session', 'كيف تتم الجلسة', SESSION(false)) + fold('mw-limits', 'ما لا نقدمه', LIMITS()) + fold('mw-faq', 'أسئلة شائعة', FAQ_ALL()) + SEC.help(),
       limits: () => LIMITS(),
       tools: () => TOOLS(),
       method: () => METHOD(),

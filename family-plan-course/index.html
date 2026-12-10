@@ -86,6 +86,12 @@ header.sn{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;height:0;o
 .sn-links{display:flex;gap:2px;flex:1;justify-content:center}
 .sn-links a{text-decoration:none;color:var(--sn-muted);padding:6px 9px;white-space:nowrap;font-size:14.5px}
 .sn-links a:hover,.sn-links a[aria-current]{color:var(--sn-gold)}
+:root{--sn-main:#5A1230}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--sn-main:#F4CBDA}}
+:root[data-theme=dark]{--sn-main:#F4CBDA}
+.sn-links>a,.sn-links>.sn-grp>a{color:var(--sn-main);font-weight:800}
+.sn-links>a:hover,.sn-links>.sn-grp>a:hover,.sn-links>a[aria-current],.sn-links>.sn-grp>a[aria-current]{color:var(--sn-main)}
+.sn-links>a:hover,.sn-links>.sn-grp>a:hover{color:var(--sn-gold)}
 .sn-links a.sn-ext{color:var(--sn-gold);font-weight:700}
 .sn-grp{position:relative;display:flex;flex-direction:column}
 .sn-sub{display:none}
