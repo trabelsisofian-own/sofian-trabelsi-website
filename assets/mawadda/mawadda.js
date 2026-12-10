@@ -963,16 +963,16 @@
           <ul class="mw-trust"><li>مجاني تمامًا</li><li>دون تسجيل</li><li>نتيجة فورية</li><li>يستغرق دقائق</li></ul>
         </div>
       </section>` : page === 'home' ? `
-      <section class="page-hero mw-hero">${lat('latGold', .55)}
+      <section class="page-hero mw-hero mw-ap-hero">${lat('latGold', .55)}
         <div class="wrap">
-          <nav class="crumbs" aria-label="مسار الصفحة"><span aria-current="page">مودة</span></nav>
           <img class="mw-logo" src="assets/mawadda/logo-family.svg?v=2" alt="شعار مودة" width="168" height="168">
           <h1>مودة للاستشارات الأسرية</h1>
-          <div class="flourish">${rub()}${rub()}</div>
-          <p class="page-intro">منصة متكاملة لبناء الأسرة السعيدة: استشارات أسرية، ودورات تدريبية مع ورش عمل وكتاب خاص بكل دورة، ومكتبة حلول مجانية.</p>
-          <ul class="mw-trust">
-            <li>جلسات فردية وللزوجين</li><li>${COURSES_N} دورات تدريبية</li><li>ورش عمل وكتاب لكل دورة</li><li>مكتبة وأدوات مجانية</li>
-          </ul>
+          <p class="mw-ap-tag">بيتٌ أهدأ. علاقةٌ أقوى.</p>
+          <p class="mw-ap-sub">استشارات أسرية، ودورات تدريبية، ومكتبة حلول مجانية في مكان واحد.</p>
+          <div class="mw-ap-cta">
+            <a class="ap-pill" href="#mawadda-book" data-go="mawadda-book">احجز استشارتك الأولى مجانًا</a>
+            <a class="ap-lnk" href="#mawadda-quiz" data-go="mawadda-quiz">اكتشف نمط شخصيتك</a>
+          </div>
         </div>
       </section>` : `
       <section class="page-hero mw-hero mw-pagehead">${lat('latGold', .55)}
@@ -1015,10 +1015,38 @@
               <a class="mw-go" href="#mawadda-${g.pages[0]}" data-go="mawadda-${g.pages[0]}">افتح</a></div>`; }).join('')}
         </div>
       </div></section>`;
+    /* home page in the style of large, calm product tiles: one idea per tile, two links each */
+    const tl = (href, t, go) => `<a class="ap-lnk" href="${href}"${go ? ` data-go="${go}"` : ''}>${t}</a>`;
+    const tile = (cls, eyebrow, h, p, links, vis) => `<article class="ap-tile ${cls}"><div class="ap-txt"><span class="ap-eyebrow">${eyebrow}</span><h3>${h}</h3><p>${p}</p><div class="ap-links">${links}</div></div><div class="ap-vis" aria-hidden="true">${vis}</div></article>`;
+    const pat = [['الحازم', '#B8741A'], ['المتفاعل', '#A23B63'], ['المتعاون', '#1F7490'], ['المدقّق', '#2B2A78']];
+    const apTiles = () => `
+      <section class="block mw-ap-sec"><div class="wrap mw-ap-wrap"><div class="ap-grid">
+        ${tile('t-band full', 'الاستشارات الأسرية', 'جلسات تُنصت إليكما،<br>وخطوات تُصلح.', 'جلسات فردية وللزوجين في كل مراحل الأسرة، بخطة واضحة وسرّية تامة.',
+          tl('#mawadda-book', 'احجز موعدًا', 'mawadda-book') + tl('#mawadda-services', 'الباقات والأسعار', 'mawadda-services'),
+          '<span class="ap-glow"></span><img src="assets/mawadda/logo-family.svg?v=2" alt="" width="240" height="240" loading="lazy">')}
+        ${tile('t-ivory full', 'مجاني', 'اعرف نفسك قبل أن<br>تعرف شريك حياتك.', 'اختبار قصير يكشف نمطك وما تحتاجه من شريكك، بلا تسجيل ونتيجة فورية.',
+          tl('#mawadda-quiz', 'ابدأ الاختبار', 'mawadda-quiz') + tl('#mawadda-survey', 'استبيان الاحتياجات', 'mawadda-survey'),
+          '<div class="ap-dots">' + pat.map(x => `<span style="--c:${x[1]}">${x[0]}</span>`).join('') + '</div>')}
+        ${tile('t-gold', 'الدورات', 'عشر دورات<br>تبني بيتًا.', 'ورش عمل وكتاب خاص بكل دورة، وبداية مجانية بوحدة تجريبية.',
+          tl('#mawadda-courses', 'استعرض الدورات', 'mawadda-courses'),
+          '<span class="ap-big">10</span>')}
+        ${tile('t-band', 'عقود الزواج', 'من الوثائق إلى<br>يوم العقد.', 'أربع خطوات واضحة، ومعاينة شهادة فورية بأربع لغات.',
+          tl('#mawadda-nikah', 'ابدآ الخطوات', 'mawadda-nikah') + tl('#mawadda-track', 'تتبّع طلبك', 'mawadda-track'),
+          '<svg viewBox="0 0 200 240" width="170" height="204" focusable="false"><path d="M10 235V105C10 55 60 25 100 8C140 25 190 55 190 105V235Z" fill="none" stroke="#D9B964" stroke-width="3"/><path d="M100 150c-26-18-22-40-8-40 5 0 8 3 8 8 0-5 3-8 8-8 14 0 18 22-8 40Z" fill="#D9B964"/><path d="M100 62a14 14 0 1 0 12 20a11 11 0 1 1-12-20Z" fill="#D9B964"/></svg>')}
+        ${tile('t-ivory', 'خطة الأسرة', 'رؤية لعشرين سنة،<br>وخطوة لهذا الشهر.', 'منصة تخطيط استراتيجي للأسرة: الرؤية والقيم والأهداف والوسائل.',
+          tl('/family-plan/', 'افتح المنصة'),
+          '<div class="ap-steps"><span>عشرون سنة</span><span>خمس سنوات</span><span>سنة</span><span>شهر</span></div>')}
+        ${tile('t-deep', 'ألعاب للأزواج', 'تعارفا،<br>ثم تحاورا.', 'ست ألعاب للتعارف وحل الخلافات، تُلعب على جهاز واحد أو برابطين.',
+          tl('/couples-games/', 'ابدآ اللعب'),
+          '<svg viewBox="0 0 120 108" width="190" height="171" focusable="false"><path d="M60 100S8 68 8 36C8 20 20 10 34 10c12 0 20 7 26 16C66 17 74 10 86 10c14 0 26 10 26 26 0 32-52 64-52 64Z" fill="none" stroke="#D9B964" stroke-width="3"/><circle cx="44" cy="44" r="6" fill="#D9B964"/><circle cx="76" cy="44" r="6" fill="#D9B964"/></svg>')}
+        ${tile('t-ivory full', 'مكتبة المشكلات', 'لكل مشكلة أسرية<br>طريق واضح.', 'حلول عملية مجانية مرتبة بمراحل الأسرة، من قبل الزواج إلى تربية الأبناء.',
+          tl('#mawadda-library', 'تصفّح المكتبة', 'mawadda-library'),
+          '<div class="ap-chips">' + STAGES.map(x => `<span>${esc(x.t)}</span>`).join('') + '</div>')}
+      </div></div></section>`;
     const jump = a => `<nav class="mw-jump" aria-label="أقسام الصفحة"><div class="wrap">${a.map(x => `<button type="button" data-mw-go="${x[0]}">${x[1]}</button>`).join('')}</div></nav>`;
     const fold = (id, t, body) => `<details class="mw-fold" id="${id}" open><summary><span class="wrap"><b>${t}</b><i class="mw-more" aria-hidden="true"></i></span></summary>${body}</details>`;
     const bodies = {
-      home: () => SEC.for() + quick() + PERSON() + SEC.help(),
+      home: () => apTiles() + SEC.for() + PERSON() + SEC.help(),
       services: () => jump([['mw-services', 'الاستشارات'], ['mw-packages', 'الباقات والأسعار']]) + SEC.services() + `<div id="mw-packages">${PACKAGES()}</div>` + SEC.help(),
       courses: () => SEC.courses() + SEC.help(),
       library: () => SEC.stages() + SEC.problems() + SEC.help(),
