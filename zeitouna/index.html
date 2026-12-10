@@ -139,6 +139,40 @@ html:not([lang="ar"]) .hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.14
 .prog{display:flex;gap:6px;justify-content:center;margin:0 0 6px}
 .prog i{width:34px;height:6px;border-radius:3px;background:var(--line)}.prog i.on{background:var(--gold)}
 .small{font-size:14.5px;color:var(--muted);margin:0}
+/* registration form */
+.reg{border:0;padding:0;border-radius:26px;width:min(580px,calc(100% - 24px));max-height:calc(100dvh - 24px);background:var(--surface);color:var(--ink);box-shadow:0 34px 90px -24px rgba(5,8,40,.7);overflow:hidden}
+.reg::backdrop{background:rgba(8,14,48,.66);backdrop-filter:blur(3px)}
+.reg-in{padding:26px 24px 24px;overflow:auto;max-height:calc(100dvh - 24px)}
+.reg-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:4px}
+.reg-top h2{font-family:var(--kufi);font-size:26px;line-height:1.35;margin:0;flex:1}
+.reg-x{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:24px;line-height:1;cursor:pointer;font-family:inherit}
+.reg-x:hover{background:var(--sky)}
+.reg-sub{margin:0 0 14px;color:var(--muted);font-size:15.5px;line-height:1.7}
+.reg-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--sky);border-radius:999px;padding:5px;margin:0 0 16px}
+.reg-seg button{border:0;border-radius:999px;padding:10px 12px;font-family:inherit;font-weight:700;font-size:15.5px;background:transparent;color:var(--ink);cursor:pointer}
+.reg-seg button[aria-pressed="true"]{background:var(--royal);color:#fff}
+.reg-f{display:block;margin:0 0 13px}
+.reg-f>span{display:block;font-weight:700;font-size:15px;margin:0 0 5px}
+.reg-f input[type=text],.reg-f input[type=tel],.reg-f input[type=email],.reg-f input[type=date],.reg-f select{width:100%;font:inherit;font-size:16px;line-height:1.4;padding:11px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);min-height:48px}
+.reg-f input[dir=ltr]{text-align:start}
+.reg-f input:focus,.reg-f select:focus{outline:3px solid color-mix(in srgb,var(--royal) 35%,transparent);outline-offset:1px;border-color:var(--royal)}
+.reg-f [aria-invalid=true]{border-color:var(--bad)}
+.reg-price{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:16px;padding:12px 16px;margin:2px 0 14px}
+.reg-price b{font-size:15px}.reg-price strong{font-family:var(--kufi);font-size:19px;color:var(--navy)}
+.reg-price.tbd strong{font-family:inherit;font-size:15px;font-weight:600;color:var(--muted)}
+.reg-hint{margin:0 0 12px;font-size:14.5px;color:var(--muted);background:var(--sky);border-radius:12px;padding:9px 13px;line-height:1.65}
+.reg-ck{display:flex;gap:10px;align-items:flex-start;margin:0 0 8px;font-size:14.5px;line-height:1.7}
+.reg-ck input{flex:none;width:22px;height:22px;margin-top:3px;accent-color:var(--royal)}
+.reg-priv{margin:0 0 14px;font-size:13.5px;color:var(--muted);line-height:1.7}
+.reg-priv a{color:var(--royal)}
+.reg-err{min-height:1.6em;margin:0 0 8px;color:var(--bad);font-weight:700;font-size:15px}
+.reg-ok{margin:0 0 8px;color:var(--ok);font-weight:700;font-size:15px}
+.reg-act{display:flex;flex-wrap:wrap;gap:10px}
+.reg-act .btn{padding:12px 20px;font-size:16px;flex:1 1 auto}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{background:var(--sky)}
+@media (prefers-color-scheme:dark){.reg-price strong{color:var(--gold)}.reg-seg button[aria-pressed="true"]{background:var(--gold);color:#1a1405}.reg-priv a{color:var(--gold)}}
+@media (max-width:520px){.reg-in{padding:20px 16px 18px}.reg-top h2{font-size:22px}.reg-act .btn{flex:1 1 100%}}
 .word{font-family:var(--kufi);font-size:clamp(54px,12vw,84px);line-height:1.4;margin:6px 0 2px;color:var(--royal)}
 @media (prefers-color-scheme:dark){.word{color:#fff}}
 .listen{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--royal);color:#fff;border-radius:999px;padding:9px 22px;font-family:inherit;font-weight:600;font-size:16px;cursor:pointer}
@@ -224,14 +258,14 @@ html:not([lang="ar"]) .hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.14
       <span class="ages" data-i18n="portals.kidsAges">من 5 إلى 14 سنة</span><h3 data-i18n="portals.kidsTitle">بوابة الأطفال</h3>
       <p data-i18n="portals.kidsDesc">خمس مراحل يرافق فيها الهدهدُ الطفلَ، بالصور والأصوات والألعاب والنجوم، وولي الأمر يتابع كل خطوة.</p>
       <div class="chips" data-i18n-list="portals.kidsStages"><span>البراعم</span><span>المستكشفون</span><span>المبدعون</span><span>المتقدمون</span><span>الرواد</span></div>
-      <a class="btn" data-portal="kids" data-label="ادخل بوابة الأطفال" href="/#contact"></a>
+      <a class="btn" data-portal="kids" href="/#contact"></a>
     </article>
     <article class="portal adults" id="adults">
       <span class="ic" style="background:rgba(255,255,255,.14);color:var(--gold);width:96px;height:96px;margin-bottom:6px"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.6 2.7 3 6 3s6-1.4 6-3v-4.5M22 9v6"/></svg></span>
       <span class="ages" data-i18n="portals.adultsAges">من 15 سنة فما فوق</span><h3 data-i18n="portals.adultsTitle">بوابة الكبار</h3>
       <p data-i18n="portals.adultsDesc">من الحروف إلى الإتقان، بلغة الحياة اليومية والعمل والدراسة والسفر، مع اختبار لتحديد المستوى قبل البدء.</p>
       <div class="chips levels" data-i18n-list="portals.adultsLevels"><span>التمهيدي</span><span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span><span>C2</span></div>
-      <a class="btn" data-portal="adults" data-label="ادخل بوابة الكبار" href="/#contact"></a>
+      <a class="btn" data-portal="adults" href="/#contact"></a>
     </article>
   </div>
 </div></section>
@@ -286,6 +320,8 @@ html:not([lang="ar"]) .hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.14
   <small>© <span id="yr"></span> <span data-i18n="brand.name">زيتونة أكاديمي</span></small>
 </div></footer>
 
+<dialog id="reg" class="reg" aria-labelledby="regTitle"></dialog>
+
 <script>
 (function(){
   var sn = document.getElementById('sn'), mb = document.getElementById('snMenu'), nav = document.getElementById('snLinks');
@@ -300,11 +336,12 @@ html:not([lang="ar"]) .hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.14
   }
 })();
 (function(){
-  /* When the learning portals are live, put their addresses here (for example
-     "https://kids.zeitouna-academy.de"). Until then the buttons lead to the contact page. */
-  var PORTALS = { kids: "", adults: "" };
-
-  var live = !!(PORTALS.kids || PORTALS.adults);
+  /* Where registration requests are sent (WhatsApp / email open on the visitor's device; nothing is stored here) */
+  var CONTACT = { whatsapp: "4917682010828", email: "info@sofian-trabelsi.de" };
+  /* Course prices shown in the form. Leave empty to show "set at registration".
+     "def" is the price for the whole path; "levels" can override a single level (keys: kids: buds, explorers, creators,
+     advanced, pioneers; adults: prep, A1, A2, B1, B2, C1, C2). Write the text exactly as it should appear, e.g. "49 €". */
+  var PRICES = { kids: { def: "", levels: {} }, adults: { def: "", levels: {} } };
   var D = window.ZT_I18N || {};          /* tr / de / en / fr; Arabic is the page itself */
   var NAMES = {ar:'العربية', tr:'Türkçe', de:'Deutsch', en:'English', fr:'Français'};
   var lang = 'ar';
@@ -312,16 +349,14 @@ html:not([lang="ar"]) .hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.14
   function esc(x){ return String(x).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   document.getElementById('yr').textContent = new Date().getFullYear();
 
-  /* portal buttons and the note under the hero */
+  /* the registration buttons and the note under the hero */
   function labelPortals(){
     document.querySelectorAll('[data-portal]').forEach(function(a){
-      var k = a.getAttribute('data-portal'), url = PORTALS[k], kids = k === 'kids', card = a.hasAttribute('data-label');
-      a.href = url || '/#contact';
-      a.textContent = url
-        ? (card ? t(kids ? 'portals.kidsCta' : 'portals.adultsCta', a.getAttribute('data-label')) : t(kids ? 'hero.ctaKids' : 'hero.ctaAdults', kids ? 'ابدأ مع الأطفال' : 'ابدأ مسار الكبار'))
-        : t(kids ? 'reg.kids' : 'reg.adults', kids ? 'سجّل اهتمامك بمسار الأطفال' : 'سجّل اهتمامك بمسار الكبار');
+      var kids = a.getAttribute('data-portal') === 'kids';
+      a.href = '#register';
+      a.textContent = t(kids ? 'reg.kids' : 'reg.adults', kids ? 'سجّل في مسار الأطفال' : 'سجّل في مسار الكبار');
     });
-    document.getElementById('heroNote').textContent = live ? '' : t('hero.note', 'للتسجيل والاشتراك، تواصل معنا وسنوافيك بالتفاصيل.');
+    document.getElementById('heroNote').textContent = t('hero.note', 'املأ استمارة التسجيل وسنتواصل معك بالتفاصيل.');
   }
 
   /* the sign-up-free taste of a kids lesson: read the word, pick its picture */
@@ -339,10 +374,9 @@ html:not([lang="ar"]) .hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.14
   }
   function draw(){
     if(round >= TOTAL){
-      var url = PORTALS.kids || '/#contact';
       box.innerHTML = '<svg class="done-art" viewBox="0 0 100 100" aria-hidden="true">'+'<path d="M30 22 L38 6 L44 20 L50 4 L55 20 L63 8 L64 26 Z" fill="#C9A227"/><ellipse cx="52" cy="58" rx="30" ry="28" fill="#E59A4B"/><ellipse cx="52" cy="68" rx="19" ry="15" fill="#FBE3C2"/><circle cx="44" cy="46" r="7" fill="#fff"/><circle cx="62" cy="46" r="7" fill="#fff"/><circle cx="45" cy="47" r="3.4" fill="#0E1B4D"/><circle cx="61" cy="47" r="3.4" fill="#0E1B4D"/><path d="M50 52 Q53 54 52 58 L80 68 Q60 66 50 58 Z" fill="#1F3FA6"/>'+'</svg>'
         + '<p style="font-size:20px;font-weight:700;margin:6px 0 10px">'+esc(t('try.done','أنهيت التجربة! تابع رحلتك في بوابة الأطفال.'))+'</p>'
-        + '<a class="btn royal" href="'+url+'">'+esc(PORTALS.kids ? t('portals.kidsCta','ادخل بوابة الأطفال') : t('reg.kids','سجّل اهتمامك بمسار الأطفال'))+'</a> '
+        + '<button type="button" class="btn royal" data-reg="kids">'+esc(t('reg.kids','سجّل في مسار الأطفال'))+'</button> '
         + '<button type="button" class="btn navy" id="again">'+esc(t('try.again','جرّب مرة أخرى'))+'</button>';
       document.getElementById('again').onclick = function(){round=0;picked=null;draw();};
       return;
@@ -370,6 +404,127 @@ html:not([lang="ar"]) .hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.14
       };
     });
   }
+
+
+  /* ---- registration form ---- */
+  var dlg = document.getElementById('reg');
+  var R = { open: false, portal: 'kids', v: {}, sent: false };
+  var KEYS = { kids: ['buds','explorers','creators','advanced','pioneers'], adults: ['prep','A1','A2','B1','B2','C1','C2'] };
+  var AR_LEVELS = { kids: 'البراعم · المستكشفون · المبدعون · المتقدمون · الرواد', adults: 'التمهيدي · A1 · A2 · B1 · B2 · C1 · C2' };
+  var AR_UNKNOWN = 'لا أعرف بعد، أحتاج إلى توجيه';
+  function levels(portal){
+    var ar = AR_LEVELS[portal].split(' · '), loc = t('portals.' + (portal === 'kids' ? 'kidsStages' : 'adultsLevels'), AR_LEVELS[portal]).split(' · ');
+    return KEYS[portal].map(function(k, i){ return { k: k, ar: ar[i], label: loc[i] || ar[i] }; });
+  }
+  function priceOf(portal, level){ var P = PRICES[portal] || {}; return (P.levels && level && P.levels[level]) || P.def || ''; }
+  function collect(){
+    if (!dlg.querySelector('form')) return;
+    ['guardian','phone','email','student','birth','level'].forEach(function(n){ var el = dlg.querySelector('[name="'+n+'"]'); if (el) R.v[n] = el.value; });
+    var ck = dlg.querySelector('[name="consent"]'); if (ck) R.v.consent = ck.checked;
+  }
+  function field(name, label, type, extra){
+    return '<label class="reg-f"><span>'+esc(label)+' *</span><input type="'+type+'" name="'+name+'" value="'+esc(R.v[name]||'')+'" '+(extra||'')+' required></label>';
+  }
+  function ageOf(iso){
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); if (!m) return null;
+    var d = new Date(+m[1], +m[2]-1, +m[3]); if (isNaN(d) || d.getMonth() !== +m[2]-1) return null;
+    var n = new Date(), a = n.getFullYear() - d.getFullYear();
+    if (n.getMonth() < d.getMonth() || (n.getMonth() === d.getMonth() && n.getDate() < d.getDate())) a--;
+    return a;
+  }
+  function renderReg(){
+    var kids = R.portal === 'kids', who = kids ? 'kids' : 'adults', L = levels(R.portal), v = R.v;
+    if (v.level && v.level !== 'unknown' && !L.some(function(x){ return x.k === v.level; })) v.level = '';
+    var price = priceOf(R.portal, v.level);
+    var hint = '', age = ageOf(v.birth);
+    if (age != null && (kids ? (age < 5 || age > 14) : age < 15)) hint = '<p class="reg-hint" role="note">'+esc(t(kids ? 'reg.hint.kids' : 'reg.hint.adults', kids ? 'مسار الأطفال من 5 إلى 14 سنة. يمكنك المتابعة وسنراجع معك المسار الأنسب.' : 'مسار الكبار من 15 سنة فما فوق. يمكنك المتابعة وسنراجع معك المسار الأنسب.'))+'</p>';
+    dlg.innerHTML = '<form class="reg-in" id="regForm" novalidate>'
+      + '<div class="reg-top"><h2 id="regTitle">'+esc(t('reg.title','التسجيل في زيتونة أكاديمي'))+'</h2><button type="button" class="reg-x" data-reg-close aria-label="'+esc(t('reg.close','إغلاق'))+'">×</button></div>'
+      + '<p class="reg-sub">'+esc(t('reg.sub','املأ البيانات وسنتواصل معك لإتمام التسجيل.'))+'</p>'
+      + '<div class="reg-seg" role="group" aria-label="'+esc(t('reg.portal','المسار'))+'">'
+      + ['kids','adults'].map(function(k){ return '<button type="button" data-seg="'+k+'" aria-pressed="'+(R.portal===k)+'">'+esc(t('nav.'+k, k==='kids'?'بوابة الأطفال':'بوابة الكبار'))+'</button>'; }).join('')+'</div>'
+      + (kids ? field('guardian', t('reg.guardian','اسم ولي الأمر (الاسم الأول)'), 'text', 'autocomplete="name" maxlength="60"') : '')
+      + field('phone', t('reg.phone.'+who, kids ? 'رقم هاتف ولي الأمر' : 'رقم هاتفك'), 'tel', 'dir="ltr" autocomplete="tel" inputmode="tel" maxlength="30"')
+      + field('email', t('reg.email','البريد الإلكتروني'), 'email', 'dir="ltr" autocomplete="email" maxlength="120"')
+      + field('student', t('reg.student.'+who, kids ? 'اسم التلميذ (الاسم الأول)' : 'اسمك (الاسم الأول)'), 'text', 'autocomplete="'+(kids?'off':'given-name')+'" maxlength="60"')
+      + field('birth', t('reg.birth.'+who, kids ? 'تاريخ ميلاد التلميذ' : 'تاريخ ميلادك'), 'date', 'min="1930-01-01" max="'+new Date().toISOString().slice(0,10)+'" autocomplete="'+(kids?'off':'bday')+'"')
+      + hint
+      + '<label class="reg-f"><span>'+esc(t('reg.level.'+who, kids ? 'المستوى الذي يريد التلميذ التسجيل فيه' : 'المستوى الذي تريد التسجيل فيه'))+' *</span><select name="level" required>'
+      + '<option value="">'+esc(t('reg.levelPick','اختر المستوى'))+'</option>'
+      + L.map(function(x){ return '<option value="'+x.k+'"'+(v.level===x.k?' selected':'')+'>'+esc(x.label)+'</option>'; }).join('')
+      + '<option value="unknown"'+(v.level==='unknown'?' selected':'')+'>'+esc(t('reg.levelUnknown', AR_UNKNOWN))+'</option></select></label>'
+      + '<div class="reg-price'+(price?'':' tbd')+'" id="regPrice"><b>'+esc(t('reg.price','سعر الكورس'))+'</b><strong>'+esc(price || t('reg.priceTbd','يُحدَّد عند التسجيل، وتصلك التفاصيل'))+'</strong></div>'
+      + '<label class="reg-ck"><input type="checkbox" name="consent"'+(v.consent?' checked':'')+'><span>'+esc(t('reg.consent.'+who, kids ? 'أقرّ بأنني ولي أمر التلميذ، وأوافق على إرسال هذه البيانات إلى زيتونة أكاديمي لمعالجة طلب التسجيل.' : 'أوافق على إرسال هذه البيانات إلى زيتونة أكاديمي لمعالجة طلب التسجيل.'))+' *</span></label>'
+      + '<p class="reg-priv">'+esc(t('reg.privacy','تُفتح الرسالة في واتساب أو في بريدك لترسلها بنفسك، ولا تُحفظ بياناتك على هذا الموقع.'))+' <a href="/datenschutz.html">Datenschutz</a></p>'
+      + '<p class="reg-err" id="regErr" role="alert" aria-live="assertive"></p>'
+      + '<div class="reg-act"><button type="button" class="btn gold" data-send="wa">'+esc(t('reg.wa','إرسال عبر واتساب'))+'</button>'
+      + '<button type="button" class="btn royal" data-send="mail">'+esc(t('reg.mail','إرسال بالبريد'))+'</button>'
+      + '<button type="button" class="btn ghost" data-send="copy">'+esc(t('reg.copy','نسخ الطلب'))+'</button></div>'
+      + '<p class="reg-ok" id="regOk" role="status" aria-live="polite"></p></form>';
+  }
+  function openReg(portal){
+    R.portal = portal === 'adults' ? 'adults' : 'kids'; R.sent = false; R.open = true;
+    renderReg();
+    if (typeof dlg.showModal === 'function') { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open','');
+    var f = dlg.querySelector('input'); if (f) f.focus();
+  }
+  function closeReg(){ R.open = false; if (typeof dlg.close === 'function') dlg.close(); else dlg.removeAttribute('open'); }
+  dlg.addEventListener('close', function(){ R.open = false; });
+  dlg.addEventListener('click', function(e){ if (e.target === dlg) closeReg(); });
+  function clean(x){ return String(x || '').replace(/[\r\n\t]+/g, ' ').replace(/\s{2,}/g, ' ').trim(); }
+  function validate(){
+    collect();
+    var v = R.v, kids = R.portal === 'kids', bad = null, msg = '';
+    function fail(name, m){ if (!bad) { bad = name; msg = m; } }
+    var need = (kids ? ['guardian'] : []).concat(['phone','email','student','birth','level']);
+    need.forEach(function(n){ if (!clean(v[n])) fail(n, t('reg.err.required','أكمل الحقول المطلوبة.')); });
+    if (!bad && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(clean(v.email))) fail('email', t('reg.err.email','البريد الإلكتروني غير صحيح.'));
+    if (!bad && !/^\+?[0-9][0-9 ()\/.\-]{5,28}[0-9]$/.test(clean(v.phone))) fail('phone', t('reg.err.phone','رقم الهاتف غير صحيح.'));
+    if (!bad) { var a = ageOf(v.birth); if (a == null || a < 0 || a > 100) fail('birth', t('reg.err.birth','تاريخ الميلاد غير صحيح.')); }
+    if (!bad && !v.consent) fail('consent', t('reg.err.consent','يلزم الموافقة للمتابعة.'));
+    dlg.querySelectorAll('[aria-invalid]').forEach(function(el){ el.removeAttribute('aria-invalid'); });
+    document.getElementById('regErr').textContent = msg;
+    if (bad) { var el = dlg.querySelector('[name="'+bad+'"]'); if (el) { el.setAttribute('aria-invalid','true'); el.focus(); } return false; }
+    return true;
+  }
+  function buildMsg(){
+    var v = R.v, kids = R.portal === 'kids', L = levels(R.portal), lv = L.filter(function(x){ return x.k === v.level; })[0];
+    var price = priceOf(R.portal, v.level), lines = ['طلب تسجيل في زيتونة أكاديمي', 'المسار: ' + (kids ? 'بوابة الأطفال' : 'بوابة الكبار')];
+    if (kids) lines.push('اسم ولي الأمر: ' + clean(v.guardian));
+    lines.push((kids ? 'هاتف ولي الأمر: ' : 'الهاتف: ') + clean(v.phone), 'البريد الإلكتروني: ' + clean(v.email),
+      (kids ? 'اسم التلميذ: ' : 'الاسم: ') + clean(v.student), 'تاريخ الميلاد: ' + clean(v.birth),
+      'المستوى المطلوب: ' + (lv ? lv.ar : AR_UNKNOWN), 'سعر الكورس: ' + (price || 'يُحدَّد عند التسجيل'), 'لغة الواجهة: ' + NAMES[lang]);
+    return lines.join('\n');
+  }
+  function copyText(x, done){
+    function fallback(){ var ta = document.createElement('textarea'); ta.value = x; ta.setAttribute('readonly',''); ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch(e){} ta.remove(); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(x).then(done, fallback); else fallback();
+  }
+  dlg.addEventListener('click', function(e){
+    var seg = e.target.closest('[data-seg]');
+    if (seg) { collect(); R.portal = seg.getAttribute('data-seg'); renderReg(); return; }
+    if (e.target.closest('[data-reg-close]')) { closeReg(); return; }
+    var go = e.target.closest('[data-send]'); if (!go) return;
+    if (!validate()) return;
+    var how = go.getAttribute('data-send'), msg = buildMsg(), ok = document.getElementById('regOk');
+    if (how === 'copy') { copyText(msg, function(){ ok.textContent = t('reg.copied','تم نسخ الطلب.'); }); return; }
+    var subject = 'طلب تسجيل في زيتونة أكاديمي';
+    var url = how === 'mail' ? 'mailto:' + CONTACT.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(msg)
+                             : 'https://wa.me/' + CONTACT.whatsapp + '?text=' + encodeURIComponent(msg);
+    ok.textContent = t('reg.sent','فُتح تطبيق الإرسال. إن لم يفتح، انسخ الطلب وأرسله بنفسك.');
+    if (how === 'mail') location.href = url; else window.open(url, '_blank', 'noopener');
+  });
+  dlg.addEventListener('change', function(e){
+    if (e.target.name === 'level') { R.v.level = e.target.value; var P = document.getElementById('regPrice'), price = priceOf(R.portal, R.v.level);
+      P.className = 'reg-price' + (price ? '' : ' tbd'); P.querySelector('strong').textContent = price || t('reg.priceTbd','يُحدَّد عند التسجيل، وتصلك التفاصيل'); }
+    if (e.target.name === 'birth') { collect(); var h = dlg.querySelector('.reg-hint'), k = R.portal === 'kids', a = ageOf(R.v.birth), off = a != null && (k ? (a < 5 || a > 14) : a < 15);
+      if (h) h.remove();
+      if (off) { var anchor = dlg.querySelector('[name="birth"]').closest('label'); anchor.insertAdjacentHTML('afterend', '<p class="reg-hint" role="note">'+esc(t(k ? 'reg.hint.kids' : 'reg.hint.adults', k ? 'مسار الأطفال من 5 إلى 14 سنة. يمكنك المتابعة وسنراجع معك المسار الأنسب.' : 'مسار الكبار من 15 سنة فما فوق. يمكنك المتابعة وسنراجع معك المسار الأنسب.'))+'</p>'); } }
+  });
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('[data-portal],[data-reg]'); if (!a || dlg.contains(a)) return;
+    e.preventDefault(); openReg(a.getAttribute('data-portal') || a.getAttribute('data-reg'));
+  });
 
   /* ---- language: Arabic is the markup itself; the other four come from i18n.js ---- */
   var els = [].slice.call(document.querySelectorAll('[data-i18n],[data-i18n-html],[data-i18n-attr],[data-i18n-list],[data-i18n-meta]'));
@@ -400,7 +555,7 @@ html:not([lang="ar"]) .hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.14
     document.title = (!ar && d['meta.title']) ? d['meta.title'] : docTitle;
     document.getElementById('ztLangName').textContent = NAMES[l];
     [].forEach.call(document.querySelectorAll('#ztLangList a'), function(a){ if (a.getAttribute('data-lang') === l) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
-    labelPortals(); draw();
+    labelPortals(); draw(); if (R.open) { collect(); renderReg(); }
   }
   function ok(l){ return l === 'ar' || (NAMES[l] && D[l]); }
   function choose(l, fromUser){
@@ -420,6 +575,7 @@ html:not([lang="ar"]) .hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.14
   try { want = new URL(location.href).searchParams.get('lang'); } catch(e){}
   if (!want) { try { want = localStorage.getItem('zt-lang'); } catch(e){} }
   if (want && want !== 'ar' && ok(want)) choose(want, false); else { labelPortals(); draw(); }
+  if (location.hash === '#register') openReg('kids');
 })();
 </script>
 </body>
