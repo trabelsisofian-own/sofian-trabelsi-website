@@ -949,7 +949,8 @@
     const page = MWP[window.MW_PAGE] ? window.MW_PAGE : 'home';
     curPage = page;
     const isNk = NK_PAGES.indexOf(page) >= 0;
-    const apHeroX = page === 'services' ? `<p class="mw-ap-sub">نبدأ بجلسة تعريفية مجانية، ثم نقترح الباقة الأنسب لحالتك.</p>
+    const apHeroX = page === 'courses' ? `<p class="mw-ap-sub">وحدات تدريبية، وورش عمل تطبيقية، وكتاب خاص بكل دورة. المحتوى مغلق ولا يُفتح إلا للمشتركين برمز الدخول.</p>
+          <div class="mw-ap-cta"><button type="button" class="ap-pill" data-mw-go="mw-courses">استعرض الدورات</button><button type="button" class="ap-lnk" data-mw-unlock="">لدي رمز الدخول</button></div>` : page === 'services' ? `<p class="mw-ap-sub">نبدأ بجلسة تعريفية مجانية، ثم نقترح الباقة الأنسب لحالتك.</p>
           <div class="mw-ap-cta"><button type="button" class="ap-pill" data-session>احجز استشارتك الأولى مجانًا</button><button type="button" class="ap-lnk" data-mw-go="mw-packages">الباقات والأسعار</button></div>` : '';
     const hero = page === 'discover' ? `
       <section class="page-hero mw-hero mw-promo">${lat('latGold', .55)}
@@ -977,7 +978,7 @@
           </div>
         </div>
       </section>` : `
-      <section class="page-hero mw-hero mw-pagehead${page === 'services' ? ' mw-ap-hero' : ''}">${lat('latGold', .55)}
+      <section class="page-hero mw-hero mw-pagehead${page === 'services' || page === 'courses' ? ' mw-ap-hero' : ''}">${lat('latGold', .55)}
         <div class="wrap">
           <img class="mw-logo md" src="assets/mawadda/logo-family.svg?v=2" alt="شعار مودة" width="104" height="104">
           <nav class="crumbs" aria-label="${isNk ? nk('crumbsAria') : 'مسار الصفحة'}"><a href="#mawadda" data-go="mawadda">${isNk ? nk('mawadda') : 'مودة'}</a>${rub()}<span aria-current="page">${isNk ? nk('t_' + page) : MWP[page]}</span></nav>
@@ -1104,12 +1105,25 @@
         ${tile('t-gold sm', 'الدورات', 'عشر دورات<br>تبني بيتًا.', 'ورش عمل وكتاب خاص بكل دورة، وبداية مجانية بوحدة تجريبية.', tl('#mawadda-courses', 'استعرض الدورات', 'mawadda-courses'), '')}
       </div></div></section>`;
     };
+    const apCourses = () => `
+      <section class="block mw-ap-sec"><div class="wrap mw-ap-wrap">
+        <div class="ap-head"><h2>كيف تعمل الدورات؟</h2></div>
+        <div class="ap-grid ap-grid6">
+          <article class="ap-tile t-ivory sm s2"><div class="ap-txt"><span class="ap-num">1</span><h3>اشترك</h3><p>في الدورة التي تناسبك بإرسال طلبك.</p></div></article>
+          <article class="ap-tile t-ivory sm s2"><div class="ap-txt"><span class="ap-num">2</span><h3>استلم رمز الدخول</h3><p>الخاص بك بعد تأكيد الاشتراك.</p></div></article>
+          <article class="ap-tile t-ivory sm s2"><div class="ap-txt"><span class="ap-num">3</span><h3>افتح الدورة</h3><p>بالرمز: دروسها وورش عملها وكتابها.</p><div class="ap-links"><button type="button" class="ap-lnk" data-mw-unlock="">لدي رمز الدخول</button></div></div></article>
+        </div>
+      </div></section>
+      <section class="block mw-ap-sec" id="mw-courses"><div class="wrap mw-ap-wrap">
+        <div class="ap-head"><h2>الدورات التدريبية</h2><p>اختر الدورة التي تناسب مرحلتك، وجرّب وحدة منها مجانًا قبل أن تشترك.</p></div>
+        <div class="ap-grid ap-courses" id="mwCourses"><p class="mw-loading">جارٍ التحميل…</p></div>
+      </div></section>`;
     const jump = a => `<nav class="mw-jump" aria-label="أقسام الصفحة"><div class="wrap">${a.map(x => `<button type="button" data-mw-go="${x[0]}">${x[1]}</button>`).join('')}</div></nav>`;
     const fold = (id, t, body) => `<details class="mw-fold" id="${id}" open><summary><span class="wrap"><b>${t}</b><i class="mw-more" aria-hidden="true"></i></span></summary>${body}</details>`;
     const bodies = {
       home: () => apTiles() + apFor() + apPerson() + apHelp(),
       services: () => apServices() + apHelp(),
-      courses: () => SEC.courses() + SEC.help(),
+      courses: () => apCourses() + apHelp(),
       library: () => SEC.stages() + SEC.problems() + SEC.help(),
       quiz: () => SEC.quiz() + SEC.help(),
       advisor: () => SEC.advisor() + SEC.help(),
@@ -1203,25 +1217,26 @@
 
   /* ---------- courses ---------- */
   const li = a => '<ul>' + a.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>';
+  const CRS_CLS = {choice: 't-ivory', engagement: 't-ivory', marriage: 't-band', childbirth: 't-gold', parenting: 't-gold', advisor: 't-deep'};
   function courseCard(c) {
-    return `<article class="mw-course" id="mwc-${c.id}">
-      <span class="mw-tag">${esc(stageName(c.stage) || 'للمستشارين')}</span>
+    const cls = CRS_CLS[c.stage] || 't-ivory', pill = (cls === 't-band' || cls === 't-deep') ? 'ap-pill' : 'ap-pill dark';
+    return `<article class="ap-tile ap-course ${cls}" id="mwc-${c.id}"><div class="ap-txt">
+      <span class="ap-eyebrow">${esc(stageName(c.stage) || 'للمستشارين')}</span>
       <h3>${esc(c.title)}</h3>
-      <p class="mw-aud">${esc(c.audience)}</p>
+      <p class="ap-aud">${esc(c.audience)}</p>
       <p>${esc(c.pitch)}</p>
-      <h4>ماذا ستتعلم؟</h4>${li(c.outcomes)}
-      <div class="mw-badges"><span>${c.modules.length} وحدات</span><span>${c.workshops_n || c.workshops.length} ورش عمل</span><span>كتاب خاص</span>${c.extras ? '<span>عرض تقديمي</span>' : ''}</div>
-      ${c.price ? `<p class="mw-price"><strong>${c.price} €</strong> <small>شاملة الكتاب والورش</small></p>` : ''}
-      <details class="mw-det"><summary>تفاصيل الدورة</summary>
+      ${c.price ? `<p class="ap-price"><strong>${c.price} €</strong><small>شاملة الكتاب والورش</small></p>` : ''}
+      <div class="ap-badges"><span>${c.modules.length} وحدات</span><span>${c.workshops_n || c.workshops.length} ورش عمل</span><span>كتاب خاص</span>${c.extras ? '<span>عرض تقديمي</span>' : ''}</div>
+      <div class="ap-links"><button type="button" class="${pill}" data-mw-join="${c.id}">اشترك في الدورة</button>
+        <button type="button" class="ap-lnk" data-mw-sample="${c.id}">جرّب وحدة مجانية</button>
+        <button type="button" class="ap-lnk" data-mw-unlock="${c.id}">لدي رمز الدخول</button>
+        ${c.promo ? `<a class="ap-lnk" href="${esc(c.promo)}">عن الدورة</a>` : ''}</div>
+      <details class="ap-det"><summary>تفاصيل الدورة</summary><div class="ap-detbody">
+        <h4>ماذا ستتعلم؟</h4>${li(c.outcomes)}
         <h4>الوحدات</h4><ol>${c.modules.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
         <h4>ورش العمل</h4>${li(c.workshops)}
-        <h4>الكتاب المرافق</h4><p>${esc(c.book.title)}</p>${c.extras ? '<h4>ومعها</h4>' + li(c.extras) : ''}</details>
-      <div class="mw-course-actions">
-        <button type="button" class="btn gold small" data-mw-join="${c.id}">اشترك في الدورة</button>
-        <button type="button" class="btn small" data-mw-sample="${c.id}">جرّب وحدة مجانية</button>
-        <button type="button" class="btn small" data-mw-unlock="${c.id}"><span aria-hidden="true">🔒</span> لدي رمز الدخول</button>
-        ${c.promo ? `<a class="btn small" href="${esc(c.promo)}">عن الدورة</a>` : ''}
-      </div></article>`;
+        <h4>الكتاب المرافق</h4><p>${esc(c.book.title)}</p>${c.extras ? '<h4>ومعها</h4>' + li(c.extras) : ''}</div></details>
+    </div></article>`;
   }
   function renderLearn(root) {
     const box = $('#mwCourses', root);

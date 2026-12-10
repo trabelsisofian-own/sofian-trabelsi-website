@@ -595,3 +595,25 @@ button.ap-lnk{background:none;padding:0}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ap-pk .mw-pk:not(.free):not(.hot){background:color-mix(in srgb,var(--th,#A23B63) 16%,#14142B);color:#F1EEF8}}
 :root[data-theme="dark"] .ap-pk .mw-pk:not(.free):not(.hot){background:color-mix(in srgb,var(--th,#A23B63) 16%,#14142B);color:#F1EEF8}
 @media (max-width:760px){.ap-pk{grid-template-columns:1fr}.ap-pk .mw-pk,.ap-pk .mw-pk.free,.ap-pk .mw-pk.hot:not(.free){grid-column:auto}}
+
+/* ---------- courses page ---------- */
+.ap-num{display:block;font-family:var(--kufi);font-size:64px;line-height:1;color:var(--th,#A23B63);margin-bottom:10px}
+.ap-courses{align-items:start}
+.ap-courses .mw-loading{grid-column:1/-1;text-align:center}
+.ap-course{min-height:0;justify-content:flex-start;padding-bottom:36px}
+.ap-course .ap-txt{width:100%}
+.ap-course h3{font-size:clamp(24px,2.8vw,34px)}
+.ap-aud{font-weight:700;opacity:1}
+.ap-price{margin:18px 0 0!important;opacity:1!important}
+.ap-price strong{display:block;font-family:var(--kufi);font-size:clamp(34px,4vw,52px);line-height:1.1}
+.ap-price small{display:block;font-size:14px;opacity:.8}
+.ap-badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.ap-badges span{padding:5px 14px;border-radius:999px;background:rgba(0,0,0,.08);font-size:14px}
+.t-band .ap-badges span,.t-deep .ap-badges span{background:rgba(255,255,255,.16)}
+.ap-det{margin-top:20px;text-align:start}
+.ap-det summary{cursor:pointer;font-weight:700;text-align:center;list-style:none;text-decoration:underline;text-underline-offset:4px}
+.ap-det summary::-webkit-details-marker{display:none}
+.ap-detbody{margin-top:12px;font-size:15px;line-height:1.85}
+.ap-detbody h4{font-family:var(--kufi);font-size:17px;margin:16px 0 4px}
+.ap-detbody ul,.ap-detbody ol{margin:0;padding-inline-start:22px}
+.ap-detbody p{font-size:15px;margin:0}
