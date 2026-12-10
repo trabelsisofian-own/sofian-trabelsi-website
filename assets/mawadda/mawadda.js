@@ -949,6 +949,8 @@
     const page = MWP[window.MW_PAGE] ? window.MW_PAGE : 'home';
     curPage = page;
     const isNk = NK_PAGES.indexOf(page) >= 0;
+    const apHeroX = page === 'services' ? `<p class="mw-ap-sub">نبدأ بجلسة تعريفية مجانية، ثم نقترح الباقة الأنسب لحالتك.</p>
+          <div class="mw-ap-cta"><button type="button" class="ap-pill" data-session>احجز استشارتك الأولى مجانًا</button><button type="button" class="ap-lnk" data-mw-go="mw-packages">الباقات والأسعار</button></div>` : '';
     const hero = page === 'discover' ? `
       <section class="page-hero mw-hero mw-promo">${lat('latGold', .55)}
         <div class="wrap">
@@ -975,12 +977,13 @@
           </div>
         </div>
       </section>` : `
-      <section class="page-hero mw-hero mw-pagehead">${lat('latGold', .55)}
+      <section class="page-hero mw-hero mw-pagehead${page === 'services' ? ' mw-ap-hero' : ''}">${lat('latGold', .55)}
         <div class="wrap">
           <img class="mw-logo md" src="assets/mawadda/logo-family.svg?v=2" alt="شعار مودة" width="104" height="104">
           <nav class="crumbs" aria-label="${isNk ? nk('crumbsAria') : 'مسار الصفحة'}"><a href="#mawadda" data-go="mawadda">${isNk ? nk('mawadda') : 'مودة'}</a>${rub()}<span aria-current="page">${isNk ? nk('t_' + page) : MWP[page]}</span></nav>
           <h1>${isNk ? nk('t_' + page) : MWP_TITLE[page]}</h1>
           <div class="flourish">${rub()}${rub()}</div>
+          ${apHeroX}
         </div>
       </section>`;
     const pname = k => MWP[k];
@@ -1081,11 +1084,31 @@
         <article class="ap-tile t-deep ap-safe"><div class="ap-txt">${safe}</div></article>
       </div></div></section>`;
     };
+    const apServices = () => {
+      const ics = (SEC.for().match(/<svg viewBox="0 0 24 24"[\s\S]*?<\/svg>/g) || []);
+      const P = a => `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${a}</svg>`;
+      const icon = [ics[1], ics[2], ics[3], ics[0], P('<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/>'), P('<path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M8 11V7M12 11V6M16 11V7"/>')];
+      const cls = ['t-ivory', 't-band', 't-band', 't-ivory', 't-ivory', 't-band'];
+      return `
+      <section class="block mw-ap-sec" id="mw-services"><div class="wrap mw-ap-wrap">
+        <div class="ap-head"><h2>الاستشارات الأسرية</h2><p>جلسات فردية أو للزوجين، يُتفق على شكلها وموعدها عند التواصل. يُرسَل الطلب عبر واتساب أو البريد.</p></div>
+        <div class="ap-grid">${SERVICES.map((v, i) => `<article class="ap-tile ${cls[i % 6]} sm"><div class="ap-txt"><span class="ap-ic" aria-hidden="true">${icon[i] || ''}</span><h3>${esc(v[0])}</h3><p>${esc(v[1])}</p><div class="ap-links"><button type="button" class="ap-lnk" data-session data-topic="${esc(v[2])}">اطلب هذه الاستشارة</button></div></div></article>`).join('')}</div>
+      </div></section>
+      <section class="block mw-ap-sec" id="mw-packages"><div class="wrap mw-ap-wrap">
+        <div class="ap-head"><h2>اختر ما يناسبك</h2><p>نبدأ دائمًا بجلسة تعريفية مجانية، ثم نقترح الباقة الأنسب لحالتك. لا التزام قبل أن تطمئن.</p></div>
+        <div class="mw-pk-grid ap-pk" id="mwPkg"><p class="mw-loading">جارٍ تحميل الباقات…</p></div>
+        <p class="mw-sv-note ap-note" id="mwPkgNote"></p>
+      </div></section>
+      <section class="block mw-ap-sec"><div class="wrap mw-ap-wrap"><div class="ap-grid">
+        ${tile('t-band sm', 'عقود الزواج', 'خدمة عقد الزواج<br>وشهادته.', 'تنظيم العقد الديني وإصدار شهادة به، برسوم 150 يورو.', tl('#mawadda-nikah', 'ابدآ الخطوات', 'mawadda-nikah'), '')}
+        ${tile('t-gold sm', 'الدورات', 'عشر دورات<br>تبني بيتًا.', 'ورش عمل وكتاب خاص بكل دورة، وبداية مجانية بوحدة تجريبية.', tl('#mawadda-courses', 'استعرض الدورات', 'mawadda-courses'), '')}
+      </div></div></section>`;
+    };
     const jump = a => `<nav class="mw-jump" aria-label="أقسام الصفحة"><div class="wrap">${a.map(x => `<button type="button" data-mw-go="${x[0]}">${x[1]}</button>`).join('')}</div></nav>`;
     const fold = (id, t, body) => `<details class="mw-fold" id="${id}" open><summary><span class="wrap"><b>${t}</b><i class="mw-more" aria-hidden="true"></i></span></summary>${body}</details>`;
     const bodies = {
       home: () => apTiles() + apFor() + apPerson() + apHelp(),
-      services: () => jump([['mw-services', 'الاستشارات'], ['mw-packages', 'الباقات والأسعار']]) + SEC.services() + `<div id="mw-packages">${PACKAGES()}</div>` + SEC.help(),
+      services: () => apServices() + apHelp(),
       courses: () => SEC.courses() + SEC.help(),
       library: () => SEC.stages() + SEC.problems() + SEC.help(),
       quiz: () => SEC.quiz() + SEC.help(),
