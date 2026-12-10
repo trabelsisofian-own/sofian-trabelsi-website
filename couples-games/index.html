@@ -460,7 +460,7 @@ const sameCfg = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 /* ---------- واجهة عامة ---------- */
 const app = $('#app');
-function go(screen) { S.screen = screen; render(); window.scrollTo({top: 0, behavior: 'auto'}); }
+function go(screen) { if (S.tid) { clearInterval(S.tid); S.tid = 0; } S.tleft = null; S.screen = screen; render(); window.scrollTo({top: 0, behavior: 'auto'}); }
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 1800); }
 function copyText(text) {
   const done = () => toast('تم النسخ ✔');
@@ -477,7 +477,7 @@ const baseUrl = () => location.href.split('#')[0];
 
 /* ---------- العرض ---------- */
 function render() {
-  const fn = {home: vHome, setup: vSetup, step: vStep, handoff: vHandoff, links: vLinks, welcome: vWelcome, code: vCode, two: vTwo, result: vResult, bad: vBad}[S.screen] || vHome;
+  const fn = {home: vHome, setup: vSetup, step: vStep, handoff: vHandoff, links: vLinks, welcome: vWelcome, code: vCode, two: vTwo, result: vResult, bad: vBad, dsetup: vDsetup, dturn: vDturn, dmirror: vDmirror, dagree: vDagree, dsum: vDsum}[S.screen] || vHome;
   app.innerHTML = fn();
   if (S.screen === 'result') afterResult();
 }
@@ -490,6 +490,7 @@ function vHome() {
     <p class="muted">ألعاب قصيرة تساعدكما على التعارف، وفهم بعضكما، وحل ما يشغلكما بهدوء.</p>
     <div class="stack" style="margin-top:20px">
       <button class="btn block" type="button" data-act="new">ابدأ مسابقة جديدة</button>
+      <button class="btn alt block" type="button" data-act="dlg">حوار موجّه لحل مشكلة</button>
       <button class="btn alt block" type="button" data-act="two">عرض النتيجة من رمزين</button>
       <a class="btn ghost block" href="/#mawadda">العودة إلى صفحة مودة</a>
     </div>
@@ -873,6 +874,137 @@ function vResult() {
 }
 function afterResult() {}
 
+
+/* ---------- حوار موجّه لحل مشكلة ---------- */
+const DLG_REV = [[3, 'بعد ثلاثة أيام'], [7, 'بعد أسبوع'], [14, 'بعد أسبوعين']];
+const dn = r => clean(S.dlg && S.dlg[r], MAX_NAME) || RN[r];
+const dTopic = () => { const d = S.dlg; return d.topic === 'x' ? (clean(d.custom, MAX_ANS) || 'موضوع نختاره معًا') : PAIN[+d.topic].t; };
+const dHint = () => S.dlg.topic !== 'x' ? PAIN[+S.dlg.topic].s : 'أشعر بـ… حين… وأحتاج…';
+const dSpeaker = () => S.dlg.i === 0 ? S.dlg.first : other(S.dlg.first);
+const fmtMs = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+function dlgStart() {
+  S.dlg = {w: '', h: '', topic: '0', custom: '', first: 'w', i: 0, sw: '', sh: '', ideaw: '', ideah: '', agreed: '', rev: '7', tip: false};
+  S.err = ''; go('dsetup');
+}
+function vDsetup() {
+  const d = S.dlg;
+  return `
+  <section class="card">
+    <h2>حوار موجّه لحل مشكلة</h2>
+    <p class="muted">للجلوس معًا (أو على مكالمة) والحديث عن أمر يشغلكما بهدوء. لا يلزم إجابات مكتوبة، فالتطبيق يقودكما خطوة بخطوة.</p>
+    <div class="row">
+      <div><label class="fld" for="dnW">اسم الزوجة</label><input id="dnW" type="text" maxlength="${MAX_NAME}" data-dk="w" value="${esc(d.w)}" placeholder="مثال: سارة" autocomplete="off"></div>
+      <div><label class="fld" for="dnH">اسم الزوج</label><input id="dnH" type="text" maxlength="${MAX_NAME}" data-dk="h" value="${esc(d.h)}" placeholder="مثال: أحمد" autocomplete="off"></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>ما الموضوع؟</h2>
+    <p class="muted small">اختارا موضوعًا واحدًا فقط لهذه الجلسة.</p>
+    <div class="choices">${PAIN.map((x, i) => `<label class="choice"><input type="radio" name="dtopic" data-dk="topic" value="${i}" ${d.topic === String(i) ? 'checked' : ''}><span>${esc(x.t)}</span></label>`).join('')}
+      <label class="choice"><input type="radio" name="dtopic" data-dk="topic" value="x" ${d.topic === 'x' ? 'checked' : ''}><span>موضوع آخر</span></label></div>
+    <label class="fld" for="dcustom" style="margin-top:12px">أو اكتبا الموضوع بكلماتكما</label>
+    <input id="dcustom" type="text" maxlength="${MAX_ANS}" data-dk="custom" value="${esc(d.custom)}" placeholder="مثال: تنظيم وقت العطلة" autocomplete="off">
+  </section>
+  <section class="card">
+    <h2>من يبدأ بالحديث؟</h2>
+    <div class="choices three" style="grid-template-columns:1fr 1fr">${['w', 'h'].map(r => `<label class="choice"><input type="radio" name="dfirst" data-dk="first" value="${r}" ${d.first === r ? 'checked' : ''}><span>${esc(dn(r))}</span></label>`).join('')}</div>
+  </section>
+  <div class="note" role="note"><span aria-hidden="true">📌</span><span><b>قبل أن تبدآ، اتفقا على ثلاث قواعد:</b> لا مقاطعة. لا اتهام، فنقول «أشعر وأحتاج» بدل «أنت دائمًا». ومن شعر بالانفعال طلب استراحة عشرين دقيقة ثم عدنا.</span></div>
+  <div class="row" style="margin-top:16px"><button class="btn" type="button" data-act="dgo">ابدآ الحوار</button><button class="btn ghost" type="button" data-act="home">رجوع</button></div>`;
+}
+function vDturn() {
+  const d = S.dlg, sp = dSpeaker(), li = other(sp), key = 's' + sp;
+  return `
+  <section class="card">
+    <span class="who">الجولة ${d.i + 1} من 2</span>
+    <div class="progress" aria-hidden="true"><i style="width:${d.i * 50}%"></i></div>
+    <h2 style="margin-top:12px">دور ${esc(dn(sp))} في الحديث</h2>
+    <p class="muted">الموضوع: <b>${esc(dTopic())}</b></p>
+    <div class="pcard ${sp}"><h4>${esc(dn(sp))}، تحدّث بهدوء</h4>
+      <p>قل ما تشعر به وما تحتاجه بهذا الشكل: <b>«أشعر … حين … وأحتاج …»</b></p>
+      <p class="muted small">مثال: «${esc(dHint())}»</p></div>
+    <div class="pcard ${li}"><h4>${esc(dn(li))}، استمع فقط</h4>
+      <p>لا ترد ولا تبرّر ولا تصحّح. انتبه لما يقوله وسجّل في ذهنك ما يشعر به وما يحتاجه.</p></div>
+    <label class="fld" for="dst">اكتب جملتك إن أحببت (اختياري)</label>
+    <textarea id="dst" maxlength="200" data-dk="${key}" style="direction:rtl;text-align:right;font-family:inherit;font-size:16px;min-height:80px;word-break:normal" placeholder="أشعر … حين … وأحتاج …">${esc(d[key])}</textarea>
+    <div class="row" style="margin-top:12px;align-items:center">
+      <div class="center" style="flex:1 1 140px"><div style="font-size:32px;font-weight:800;color:var(--accent)" id="tm" aria-live="off">${fmtMs(180)}</div><div class="counter">مؤقت اختياري (3 دقائق)</div></div>
+      <button class="btn alt" type="button" data-act="tmtoggle" id="tmBtn" style="flex:1 1 140px">ابدأ المؤقت</button>
+    </div>
+    <div class="row" style="margin-top:12px"><button class="btn" type="button" data-act="dnext">انتهيت من الكلام</button></div>
+  </section>`;
+}
+function vDmirror() {
+  const d = S.dlg, sp = dSpeaker(), li = other(sp);
+  return `
+  <section class="card">
+    <span class="who">الجولة ${d.i + 1} من 2</span>
+    <h2 style="margin-top:12px">${esc(dn(li))}، أعد ما فهمته</h2>
+    <p class="muted">قبل أي رد، أعد صياغة كلام ${esc(dn(sp))} بكلماتك:</p>
+    <div class="pcard ${li}"><p><b>«فهمت أنك تشعر … حين … وأنك تحتاج …»</b></p>
+      <p class="muted small">ثم اسأل: «هل فهمتك جيدًا؟»</p></div>
+    ${d['s' + sp] ? `<div class="verdict"><b>ما كتبه ${esc(dn(sp))}:</b> «${esc(d['s' + sp])}»</div>` : ''}
+    <p class="muted" style="margin-top:12px"><b>${esc(dn(sp))}</b>، هل فهمك ${esc(dn(li))}؟</p>
+    ${d.tip ? `<div class="note" role="note"><span aria-hidden="true">💡</span><span>لا بأس. وضّح ${esc(dn(sp))} ما فات، ثم أعد ${esc(dn(li))} الصياغة مرة أخرى. الهدف أن تشعر أنك سُمعت لا أن تتفقا الآن.</span></div>` : ''}
+    <div class="row" style="margin-top:12px"><button class="btn" type="button" data-act="dyes">نعم، فهمني</button><button class="btn alt" type="button" data-act="dno">ليس تمامًا</button></div>
+  </section>`;
+}
+function vDagree() {
+  const d = S.dlg;
+  return `
+  <section class="card">
+    <span class="who">الخطوة الأخيرة</span>
+    <h2 style="margin-top:12px">خطوة صغيرة نجرّبها</h2>
+    <p class="muted">بعد أن سمع كل منكما الآخر، اتفقا على <b>خطوة واحدة صغيرة</b> تُجرَّب هذا الأسبوع. الخطوة الصغيرة الواضحة أنفع من وعد كبير.</p>
+    <div class="row">
+      <div><label class="fld" for="dia">فكرة ${esc(dn('w'))} (اختياري)</label><input id="dia" type="text" maxlength="100" data-dk="ideaw" value="${esc(d.ideaw)}" autocomplete="off"></div>
+      <div><label class="fld" for="dib">فكرة ${esc(dn('h'))} (اختياري)</label><input id="dib" type="text" maxlength="100" data-dk="ideah" value="${esc(d.ideah)}" autocomplete="off"></div>
+    </div>
+    <label class="fld" for="dag" style="margin-top:12px">الخطوة التي اتفقنا عليها *</label>
+    <input id="dag" type="text" maxlength="120" data-dk="agreed" value="${esc(d.agreed)}" placeholder="مثال: نضع الهواتف جانبًا ساعة بعد العشاء" autocomplete="off">
+    <label class="fld" style="margin-top:12px">متى نراجعها؟</label>
+    <div class="choices three">${DLG_REV.map(([n, t]) => `<label class="choice"><input type="radio" name="drev" data-dk="rev" value="${n}" ${d.rev === String(n) ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div>
+    <p class="err" id="err" role="alert">${esc(S.err)}</p>
+    <div class="row"><button class="btn" type="button" data-act="dfin">إنهاء</button></div>
+  </section>`;
+}
+function dSummary() {
+  const d = S.dlg, days = +d.rev, when = new Date(Date.now() + days * 86400000).toLocaleDateString('ar', {weekday: 'long', day: 'numeric', month: 'long'});
+  const lab = (DLG_REV.find(x => x[0] === days) || DLG_REV[1])[1];
+  const lines = ['حوار موجّه: ' + dn('w') + ' و' + dn('h'), 'الموضوع: ' + dTopic()];
+  if (d.sw) lines.push(dn('w') + ': ' + d.sw);
+  if (d.sh) lines.push(dn('h') + ': ' + d.sh);
+  lines.push('الخطوة المتفق عليها: ' + d.agreed, 'موعد المراجعة: ' + lab + ' (' + when + ')');
+  return {text: lines.join('\n'), when, lab};
+}
+function vDsum() {
+  const d = S.dlg, s = dSummary();
+  return `
+  <section class="card center"><h1 style="font-size:28px">أحسنتما</h1><p class="muted">جلستما وتحدثتما وأصغى كل منكما للآخر، وهذه أصعب خطوة.</p></section>
+  <section class="card">
+    <h2>ملخص الاتفاق</h2>
+    <div class="qres"><h4>الموضوع</h4><p style="margin:0">${esc(dTopic())}</p></div>
+    ${d.sw || d.sh ? `<div class="qres"><h4>ما قاله كل منكما</h4>${d.sw ? `<p><b>${esc(dn('w'))}:</b> «${esc(d.sw)}»</p>` : ''}${d.sh ? `<p style="margin:0"><b>${esc(dn('h'))}:</b> «${esc(d.sh)}»</p>` : ''}</div>` : ''}
+    <div class="qres"><h4>الخطوة التي اتفقنا عليها</h4><p style="margin:0"><b>${esc(d.agreed)}</b></p></div>
+    <div class="qres"><h4>موعد المراجعة</h4><p style="margin:0">${esc(s.lab)}: ${esc(s.when)}</p></div>
+    <div class="row"><button class="btn sm" type="button" data-copy="${esc(s.text)}">نسخ الملخص</button>
+      <a class="btn sm alt" target="_blank" rel="noopener" href="${esc(waHref(s.text))}">إرسال عبر واتساب</a></div>
+  </section>
+  <div class="note" role="note"><span aria-hidden="true">🌷</span><span>قولا لبعضكما كلمة شكر قبل أن تنهيا الجلسة. وإن عاد الخلاف في المراجعة فهذا طبيعي، فجرّبا خطوة أخرى.</span></div>
+  <p class="disclaimer" style="margin-top:14px">هذه لعبة لفتح الحوار وليست علاجًا أو تشخيصًا. وإن كان في الخلاف عنف أو تهديد أو خوف من الطرف الآخر، فهذه اللعبة ليست المكان المناسب، واطلبا مساعدة مختصة.</p>
+  <div class="row" style="margin-top:16px"><button class="btn" type="button" data-act="dlg">حوار جديد</button><button class="btn alt" type="button" data-act="home">العودة إلى الرئيسية</button></div>`;
+}
+function tmToggle() {
+  const btn = $('#tmBtn'), el = $('#tm');
+  if (S.tid) { clearInterval(S.tid); S.tid = 0; btn.textContent = 'تابع المؤقت'; return; }
+  S.tleft = S.tleft == null || S.tleft <= 0 ? 180 : S.tleft;
+  btn.textContent = 'أوقف المؤقت';
+  S.tid = setInterval(() => {
+    S.tleft--; if (el) el.textContent = fmtMs(Math.max(S.tleft, 0));
+    if (S.tleft <= 0) { clearInterval(S.tid); S.tid = 0; if (btn) btn.textContent = 'ابدأ المؤقت'; toast('انتهى الوقت ⏰'); }
+  }, 1000);
+}
+
 /* ---------- الأحداث ---------- */
 app.addEventListener('click', e => {
   const b = e.target.closest('[data-act],[data-del],[data-copy],[data-ov]'); if (!b) return;
@@ -894,6 +1026,13 @@ app.addEventListener('click', e => {
     case 'starth': beginRole('h'); break;
     case 'beginlink': beginRole(S.linkRole); break;
     case 'compare': doCompare(); break;
+    case 'dlg': dlgStart(); break;
+    case 'dgo': { const d = S.dlg; if (d.topic === 'x' && !clean(d.custom, MAX_ANS)) { S.err = 'اكتب الموضوع أو اختر واحدًا من القائمة.'; toast(S.err); break; } d.i = 0; d.sw = d.sh = ''; d.tip = false; go('dturn'); break; }
+    case 'tmtoggle': tmToggle(); break;
+    case 'dnext': S.dlg.tip = false; go('dmirror'); break;
+    case 'dno': S.dlg.tip = true; go('dmirror'); break;
+    case 'dyes': { const d = S.dlg; d.tip = false; if (d.i === 0) { d.i = 1; go('dturn'); } else go('dagree'); break; }
+    case 'dfin': { const d = S.dlg; if (!clean(d.agreed, 120)) { S.err = 'اكتبا الخطوة التي اتفقتما عليها.'; $('#err').textContent = S.err; break; } S.err = ''; go('dsum'); break; }
   }
 });
 app.addEventListener('input', e => {
@@ -904,12 +1043,18 @@ app.addEventListener('input', e => {
   else if (t.id === 'nameH') S.draft.h = t.value;
   else if (t.dataset.k != null) S.cur.k[+t.dataset.k][+t.dataset.i] = t.value;
   else if (t.dataset.w != null) S.cur.w = t.value;
+  else if (t.dataset.dk != null && S.dlg) {
+    const k = t.dataset.dk; S.dlg[k] = t.value;
+    if (k === 'custom' && t.value.trim()) { S.dlg.topic = 'x'; const rx = $('input[name=dtopic][value=x]'); if (rx) rx.checked = true; }
+    if (k === 'w' || k === 'h') $$('input[name=dfirst]').forEach(r => { const sp = r.nextElementSibling; if (sp) sp.textContent = dn(r.value); });
+  }
 });
 app.addEventListener('change', e => {
   const t = e.target;
   if (t.dataset.game) { S.draft.g[t.dataset.game] = t.checked; go('setup'); }
   else if (t.dataset.t != null) S.cur.t[+t.dataset.t] = +t.value;
   else if (t.dataset.l != null) S.cur.l[+t.dataset.l] = +t.value;
+  else if (t.dataset.dk != null && S.dlg) S.dlg[t.dataset.dk] = t.value;
   else if (t.dataset.c != null) S.cur.c[+t.dataset.c] = +t.value;
   else if (t.dataset.r != null) S.cur.r[+t.dataset.r][+t.dataset.j] = +t.value;
   else if (t.dataset.p != null) {

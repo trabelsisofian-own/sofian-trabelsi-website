@@ -1149,7 +1149,7 @@
       <div class="mw-pk-grid">${TOOL_LIST.map(t => `<article class="mw-pk free"><span class="mw-pk-tag">${t[3]}</span><h3>${t[1]}</h3><p>${t[2]}</p>
         <a class="btn gold" href="assets/mawadda/tools/${t[0]}.pdf" download>تحميل الورقة (PDF)</a></article>`).join('')}</div>
       <div class="mw-cards" style="margin-top:22px"><a class="mw-card" href="couples-games/"><h3>مسابقات الأزواج</h3>
-        <p>ست ألعاب قصيرة للتعارف وحل الخلافات بهدوء: «كم تعرفني؟»، وأنماط الشخصية، ولغات الحب، وأسلوب الخلاف، ومن يقوم بماذا؟، وأكثر ما يرهقني. تلعبانها على جهاز واحد أو كلٌّ من جهازه، وتبقى الإجابات عندكما ولا تُحفظ على خادم.</p>
+        <p>ست ألعاب قصيرة، وحوار موجّه خطوة بخطوة، للتعارف وحل الخلافات بهدوء: «كم تعرفني؟»، وأنماط الشخصية، ولغات الحب، وأسلوب الخلاف، ومن يقوم بماذا؟، وأكثر ما يرهقني. تلعبانها على جهاز واحد أو كلٌّ من جهازه، وتبقى الإجابات عندكما ولا تُحفظ على خادم.</p>
         <span class="mw-go">ابدآ اللعب</span></a></div>
       <div class="mw-ab-cta"><p>الأوراق وسيلة تساعد على الحوار، ولا تغني عن جلسة مع مستشار حين تحتاج إليها. وللاطلاع على حدود الخدمة: <a href="#mawadda-limits" data-go="mawadda-limits">ما لا نقدمه</a>.</p>
         <button type="button" class="btn gold" data-session>احجز استشارتك الأولى مجانًا</button></div>
