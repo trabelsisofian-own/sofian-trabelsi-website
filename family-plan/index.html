@@ -87,6 +87,13 @@ details.ex{margin:6px 0 0;font-size:15px}
 details.ex summary{cursor:pointer;color:var(--accent);font-weight:700;min-height:32px;display:flex;align-items:center}
 details.ex .exb{padding:10px 12px;background:var(--accent-soft);border-radius:12px;margin-top:4px}
 details.ex .exb p{margin:0 0 8px}
+.ch{list-style:none;margin:0;padding:0;display:grid;gap:6px;position:relative}
+.ch li{padding:8px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:grid;gap:2px}
+.ch li b{color:var(--gold);font-size:14px}
+.ch li.cur{border-color:var(--accent);background:var(--accent-soft)}
+.ch li.cur b{color:var(--accent)}
+.ch li.mn{background:var(--gold-soft);border-style:dashed}
+.ch li .btn{justify-self:start;margin-top:4px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .chip{min-height:40px;padding:4px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:15.5px}
 .chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
@@ -290,6 +297,15 @@ var MODEL={
  },
  means:[CAT[0],CAT[1],CAT[2],CAT[3],CAT[5],CAT[6],CAT[12]].map(function(a){return{t:a[0],w:a[1],f:a[2]}})
 };
+var CHAIN_MEANS={
+ god:'ورد قرآن وذكر بعد المغرب (معًا، يوميًا) + صيام الاثنين والخميس',
+ mind:'قراءة 20 صفحة يوميًا + مناقشة الكتاب في الاجتماع الأسري',
+ social:'ليلة الزوجين بلا جوال (أسبوعيًا) + نزهة عائلية شهرية',
+ health:'مشي عائلي ثلاث مرات في الأسبوع + موعد الفحص الطبي في الروزنامة',
+ work:'ساعة أسبوعية لتطوير المهارة المهنية + مراجعة السيرة الذاتية كل 3 أشهر',
+ money:'ميزانية شهرية مكتوبة + تحويل الادخار تلقائيًا أول الشهر'
+};
+var LV=[['vision','بعد 20 سنة'],['g5','بعد 5 سنوات'],['g1','خلال سنة'],['gm','هذا الشهر']];
 var STEPS=[
  {id:'vision',n:'الرؤية'},{id:'values',n:'القيم'},{id:'mission',n:'الرسالة'},
  {id:'g5',n:'أهداف 5 سنوات'},{id:'g1',n:'أهداف سنة'},{id:'gm',n:'أهداف الشهر'},
@@ -333,11 +349,17 @@ function okPath(p){var a=p.split('.');if(a.length===1)return a[0]==='mission'||a
 function exBlock(p,txt,label){
   return '<details class="ex"><summary>'+(label||'مثال من خطة نموذجية')+'</summary><div class="exb"><p>'+esc(txt)+'</p><button class="btn sm sec" type="button" data-use="'+p+'">استخدم هذا المثال</button></div></details>';
 }
+function chain(d,cur){
+  var h='<details class="ex chain"><summary>شاهدا مثالًا متدرجًا لهذا المجال</summary><div class="exb"><p class="note" style="margin-bottom:6px">كل مستوى يخدم الذي فوقه، وتنتهي السلسلة بوسيلة تتكرر في حياتكما.</p><ol class="ch">';
+  LV.forEach(function(l){var on=l[0]===cur;h+='<li class="'+(on?'cur':'')+'"><b>'+l[1]+(on?' (هذه الخطوة)':'')+'</b><span>'+esc(MODEL[l[0]][d.k])+'</span>'+(on?'<button class="btn sm sec" type="button" data-use="'+l[0]+'.'+d.k+'">استخدم هذا المثال</button>':'')+'</li>'});
+  h+='<li class="mn"><b>الوسيلة</b><span>'+esc(CHAIN_MEANS[d.k])+'</span></li></ol></div></details>';
+  return h;
+}
 function area(p,label,ex,opts){
   opts=opts||{};var v=getP(p)||'';
   return '<div class="field">'+(label?'<label for="f_'+p+'">'+label+'</label>':'')+(opts.ref?'<div class="ref">'+opts.ref+'</div>':'')+
    '<textarea id="f_'+p+'" data-p="'+p+'" rows="'+(opts.rows||4)+'" maxlength="'+(opts.max||600)+'" placeholder="'+esc(opts.ph||'اكتبا هنا باتفاق الزوجين...')+'">'+esc(v)+'</textarea>'+
-   '<div class="cnt" data-c="'+p+'">'+v.length+' / '+(opts.max||600)+'</div>'+(ex?exBlock(p,ex):'')+'</div>';
+   '<div class="cnt" data-c="'+p+'">'+v.length+' / '+(opts.max||600)+'</div>'+(opts.chain?chain(opts.chain,p.split('.')[0]):(ex?exBlock(p,ex):''))+'</div>';
 }
 function dot(c){return '<s style="background:'+c+'"></s>'}
 
@@ -368,7 +390,7 @@ function vVision(){
   var s='<section class="card"><h2>1) الرؤية: أين نريد أن نكون بعد عشرين سنة؟</h2>'+
   '<div class="tip"><b>كيف نكتب؟</b> تخيلا أنكما بعد عشرين سنة، وصفا الواقع كأنه تحقق: «بيتنا…»، «أبناؤنا…». اكتبا صورة، لا قائمة مهام. ولا تقلقا من المبالغة؛ الأهداف هي التي تُقيَّد بالواقع لاحقًا.</div>'+
   '<div class="field"><label for="f_family">اسم أسرتنا (اختياري)</label><input type="text" id="f_family" data-p="family" maxlength="40" value="'+esc(S.family)+'" placeholder="مثال: أسرة أحمد وسارة"></div>';
-  D.forEach(function(d){s+='<div class="dom">'+dot(d.c)+d.t+'</div>'+area('vision.'+d.k,d.q,MODEL.vision[d.k],{rows:3})});
+  D.forEach(function(d){s+='<div class="dom">'+dot(d.c)+d.t+'</div>'+area('vision.'+d.k,d.q,MODEL.vision[d.k],{rows:3,chain:d})});
   return s+'</section>'+foot(0);
 }
 function vValues(){
@@ -396,7 +418,7 @@ function goals(id,i,title,tip,refKey,refName,hz){
   var s='<section class="card"><h2>'+title+'</h2><div class="tip">'+tip+'</div>';
   D.forEach(function(d){
     var r=(S[refKey][d.k]||'').trim();
-    s+='<div class="dom">'+dot(d.c)+d.t+'</div>'+area(id+'.'+d.k,'',MODEL[id][d.k],{rows:3,ref:'<b>'+refName+':</b> '+(r?esc(r):'<span class="empty">لم تُكتب بعد</span>')});
+    s+='<div class="dom">'+dot(d.c)+d.t+'</div>'+area(id+'.'+d.k,'',MODEL[id][d.k],{rows:3,chain:d,ref:'<b>'+refName+':</b> '+(r?esc(r):'<span class="empty">لم تُكتب بعد</span>')});
   });
   return s+'</section>'+foot(i);
 }
