@@ -25,21 +25,48 @@ a{color:inherit}img,svg{max-width:100%}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-/* header: brand + the three parts of the site */
-.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--navy) 96%,transparent);color:#fff;backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.12)}
-.top-in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
-.brand b{display:block;font-family:var(--kufi);font-size:22px;line-height:1.2;font-weight:700}
-.brand i{display:block;font-style:normal;font-size:11px;letter-spacing:.14em;opacity:.7;direction:ltr;text-align:right}
-.sites{display:flex;gap:6px;flex-wrap:wrap}
-.sites a{padding:8px 16px;border-radius:999px;text-decoration:none;color:#fff;font-weight:600;font-size:15px;border:1px solid rgba(255,255,255,.22);transition:background .2s}
-.sites a:hover{background:rgba(255,255,255,.14)}
-.sites a[aria-current=page]{background:var(--gold);color:#1a1405;border-color:var(--gold)}
-.sites em{font-style:normal}
-@media (max-width:640px){.top-in{padding:8px 14px}.brand b{font-size:19px}.sites{width:100%}.sites a{flex:1;text-align:center;padding:7px 8px;font-size:14px}.sites em{display:none}}
+/* header: the same floating bar as the Mawadda pages, in the Zeitouna palette */
+:root{--sn-bg:#F9F6EE;--sn-ink:#0E1B4D;--sn-main:#0E1B4D;--sn-muted:#4F5A86;--sn-gold:#8A6919}
+@media (prefers-color-scheme:dark){:root{--sn-bg:#121C4A;--sn-ink:#EEF1FF;--sn-main:#EEF1FF;--sn-muted:#B9C3EA;--sn-gold:#D9B964}}
+header.sn{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;height:0;overflow:visible}
+.sn-in{position:relative;top:12px;margin:0 auto;display:flex;align-items:center;gap:14px;height:64px;padding:0 22px;width:calc(100% - 24px);max-width:1160px;background:var(--sn-bg);border:1px solid rgba(178,139,46,.25);border-radius:14px;box-shadow:0 10px 28px -12px rgba(8,8,40,.55)}
+.sn-brand{display:flex;align-items:center;gap:10px;font-family:var(--kufi);font-size:21px;font-weight:700;text-decoration:none;color:var(--sn-ink);white-space:nowrap;min-width:0}
+.sn-brand img{height:42px;width:42px;flex:none;border-radius:10px}
+.sn-links{display:flex;gap:2px;flex:1;justify-content:center}
+.sn-links a{text-decoration:none;color:var(--sn-muted);padding:6px 10px;white-space:nowrap;font-size:14.5px}
+.sn-links>a,.sn-links>.sn-grp>a{color:var(--sn-main);font-weight:800}
+.sn-links a:hover,.sn-links a[aria-current]{color:var(--sn-gold)}
+.sn-links a.sn-ext{color:var(--sn-gold);font-weight:700}
+.sn-grp{position:relative;display:flex;flex-direction:column}
+.sn-sub{display:none}
+.sn-menu{display:none;flex:none;width:46px;height:46px;padding:0;border:0;border-radius:10px;background:transparent;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:6px;margin-inline-start:auto}
+.sn-menu span{display:block;width:28px;height:3.5px;border-radius:3px;background:var(--sn-ink);transition:transform .2s,opacity .2s}
+header.sn.open .sn-menu span:nth-child(1){transform:translateY(9.5px) rotate(45deg)}
+header.sn.open .sn-menu span:nth-child(2){opacity:0}
+header.sn.open .sn-menu span:nth-child(3){transform:translateY(-9.5px) rotate(-45deg)}
+@media (min-width:1001px){
+  .sn-sub{position:absolute;top:100%;inset-inline-start:0;z-index:60;min-width:190px;flex-direction:column;background:var(--sn-bg);border:1px solid rgba(178,139,46,.28);border-radius:12px;padding:6px;box-shadow:0 16px 34px -14px rgba(8,8,40,.45)}
+  .sn-grp:hover .sn-sub,.sn-grp:focus-within .sn-sub{display:flex}
+  .sn-sub a{padding:8px 12px}
+  .sn-sub a:hover{background:rgba(178,139,46,.12);border-radius:8px}
+}
+@media (max-width:1180px){.sn-brand span{display:none}}
+@media (max-width:1000px){
+  .sn-in{height:62px;padding:0 14px 0 18px;gap:10px}
+  .sn-brand span{display:inline;font-size:19px}
+  .sn-menu{display:flex}
+  .sn-links{display:none;position:absolute;top:calc(100% + 8px);inset-inline:0;flex-direction:column;gap:0;overflow-y:auto;max-height:calc(100dvh - 96px);justify-content:flex-start;background:var(--sn-bg);border:1px solid rgba(178,139,46,.25);border-radius:14px;padding:8px;box-shadow:0 18px 40px -14px rgba(8,8,40,.55)}
+  header.sn.open .sn-links{display:flex}
+  .sn-links a{padding:14px 16px;font-size:17px;border-bottom:1px solid rgba(138,105,25,.16)}
+  .sn-grp{display:block}
+  .sn-sub{display:block;padding-inline-start:18px;border-inline-start:2px solid rgba(178,139,46,.35);margin:0 6px 6px}
+  .sn-sub a{display:block;font-size:16px;padding:11px 14px;border-bottom:0}
+}
+@media (max-width:420px){.sn-brand span{font-size:17px}.sn-brand img{height:38px;width:38px}}
+section[id],article[id]{scroll-margin-top:96px}
 /* hero */
 .hero{background:radial-gradient(1200px 520px at 85% -10%,rgba(201,162,39,.22),transparent 60%),linear-gradient(160deg,var(--royal),var(--navy) 70%);color:#fff;overflow:hidden}
-.hero-in{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;padding:72px 20px 84px}
+.hero-in{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;padding:128px 20px 84px}
 .kicker{display:inline-block;margin:0 0 14px;padding:4px 14px;border-radius:999px;background:rgba(255,255,255,.12);font-size:14px;font-weight:600;letter-spacing:.02em}
 .hero h1{font-family:var(--kufi);font-weight:700;font-size:clamp(40px,6.6vw,78px);line-height:1.2;margin:0}
 .hero h1 span{color:var(--gold)}
@@ -65,7 +92,7 @@ a{color:inherit}img,svg{max-width:100%}
 .bar{width:16px;height:4px;background:rgba(255,255,255,.35);flex:none}
 .bar.on{background:var(--gold)}
 @media (max-width:480px){.path{padding:8px 10px}.node{width:36px;height:36px;font-size:18px}.node.lock svg{width:15px;height:15px}.bar{width:9px}}
-@media (max-width:860px){.hero-in{grid-template-columns:1fr;padding:46px 20px 56px;text-align:center}.lead{margin-inline:auto}.cta{justify-content:center}.hero-art{order:-1}.hoopoe{width:min(170px,46vw)}}
+@media (max-width:860px){.hero-in{grid-template-columns:1fr;padding:104px 20px 56px;text-align:center}.lead{margin-inline:auto}.cta{justify-content:center}.hero-art{order:-1}.hoopoe{width:min(170px,46vw)}}
 /* sections */
 .sec{padding:76px 0}
 .sec.alt{background:var(--sky)}
@@ -141,17 +168,21 @@ a{color:inherit}img,svg{max-width:100%}
 </style>
 </head>
 <body>
-<header class="top"><div class="top-in">
-  <a class="brand" href="/zeitouna/"><img src="/zeitouna/logo.svg" alt="" width="42" height="42"><span><b>زيتونة أكاديمي</b><i>Zeitouna Academy</i></span></a>
-  <nav class="sites" aria-label="أقسام الموقع">
-    <a href="/#mawadda">مودة <em>للاستشارات الأسرية</em></a>
-    <a href="/zeitouna/" aria-current="page">زيتونة أكاديمي</a>
-    <a href="/#home">سفيان الطرابلسي</a>
+<header class="sn" id="sn"><div class="sn-in">
+  <a class="sn-brand" href="/zeitouna/"><img src="/zeitouna/logo.svg" alt="" width="42" height="42"><span>زيتونة أكاديمي</span></a>
+  <nav class="sn-links" id="snLinks" aria-label="أقسام الصفحة">
+    <a href="#top" data-sec="top">الرئيسية</a>
+    <div class="sn-grp"><a href="#portals" data-sec="portals">البوابتان</a><div class="sn-sub"><a href="#kids">بوابة الأطفال</a><a href="#adults">بوابة الكبار</a></div></div>
+    <div class="sn-grp"><a href="#how" data-sec="how goals steps try">كيف نتعلم</a><div class="sn-sub"><a href="#goals" data-sec="goals">ما الذي نريده</a><a href="#how" data-sec="how">طريقتنا في التعلّم</a><a href="#steps" data-sec="steps">كيف تبدأ؟</a><a href="#try" data-sec="try">جرّب الآن</a></div></div>
+    <a href="#faq" data-sec="faq">أسئلة شائعة</a>
+    <a href="/#contact">تواصل معنا</a>
+    <a class="sn-ext" href="/#mawadda">مودة للاستشارات الأسرية</a><a class="sn-ext" href="/#home">سفيان الطرابلسي</a>
   </nav>
+  <button class="sn-menu" id="snMenu" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="snLinks"><span></span><span></span><span></span></button>
 </div></header>
 
 <main>
-<section class="hero"><div class="wrap hero-in">
+<section class="hero" id="top"><div class="wrap hero-in">
   <div>
     <span class="kicker">أكاديمية رقمية لتعليم العربية</span>
     <h1>تعلّم <span>العربية</span><br>لغير الناطقين بها</h1>
@@ -183,14 +214,14 @@ a{color:inherit}img,svg{max-width:100%}
 <section class="sec alt" id="portals"><div class="wrap">
   <div class="head"><h2>بوابتان، ونظام واحد</h2><p>لكل فئة عمرية تجربتها ومحتواها، والتقدم والنتائج محفوظة في مكان واحد.</p></div>
   <div class="grid g2">
-    <article class="portal kids">
+    <article class="portal kids" id="kids">
       <svg class="hd" viewBox="0 0 100 100" aria-hidden="true"><path d="M30 22 L38 6 L44 20 L50 4 L55 20 L63 8 L64 26 Z" fill="#C9A227"/><path d="M38 14 l3 6 M50 10 l2 8 M61 14 l0 8" stroke="#0E1B4D" stroke-width="2"/><ellipse cx="52" cy="58" rx="30" ry="28" fill="#E59A4B"/><ellipse cx="52" cy="68" rx="19" ry="15" fill="#FBE3C2"/><path d="M30 62 q-14 6 -6 24 q14 -4 18 -16" fill="#0E1B4D"/><path d="M28 72 l10 -3 M27 79 l11 -4" stroke="#fff" stroke-width="3"/><circle cx="44" cy="46" r="7" fill="#fff"/><circle cx="62" cy="46" r="7" fill="#fff"/><circle cx="45" cy="47" r="3.4" fill="#0E1B4D"/><circle cx="61" cy="47" r="3.4" fill="#0E1B4D"/><path d="M50 52 Q53 54 52 58 L80 68 Q60 66 50 58 Z" fill="#1F3FA6"/></svg>
       <span class="ages">من 5 إلى 14 سنة</span><h3>بوابة الأطفال</h3>
       <p>خمس مراحل يرافق فيها الهدهدُ الطفلَ، بالصور والأصوات والألعاب والنجوم، وولي الأمر يتابع كل خطوة.</p>
       <div class="chips"><span>البراعم</span><span>المستكشفون</span><span>المبدعون</span><span>المتقدمون</span><span>الرواد</span></div>
       <a class="btn" data-portal="kids" data-label="ادخل بوابة الأطفال" href="/#contact"></a>
     </article>
-    <article class="portal adults">
+    <article class="portal adults" id="adults">
       <span class="ic" style="background:rgba(255,255,255,.14);color:var(--gold);width:96px;height:96px;margin-bottom:6px"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.6 2.7 3 6 3s6-1.4 6-3v-4.5M22 9v6"/></svg></span>
       <span class="ages">من 15 سنة فما فوق</span><h3>بوابة الكبار</h3>
       <p>من الحروف إلى الإتقان، بلغة الحياة اليومية والعمل والدراسة والسفر، مع اختبار لتحديد المستوى قبل البدء.</p>
@@ -251,6 +282,18 @@ a{color:inherit}img,svg{max-width:100%}
 </div></footer>
 
 <script>
+(function(){
+  var sn = document.getElementById('sn'), mb = document.getElementById('snMenu'), nav = document.getElementById('snLinks');
+  mb.addEventListener('click', function(){ var o = sn.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
+  nav.addEventListener('click', function(e){ if (e.target.closest('a')) sn.classList.remove('open'); });
+  /* mark the section being read */
+  if ('IntersectionObserver' in window) {
+    var links = [].slice.call(nav.querySelectorAll('[data-sec]'));
+    var mark = function(id){ links.forEach(function(a){ if ((' ' + a.getAttribute('data-sec') + ' ').indexOf(' ' + id + ' ') > -1) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); }); };
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) mark(e.target.id); }); }, {rootMargin:'-30% 0px -60% 0px'});
+    ['top','goals','portals','how','steps','try','faq'].forEach(function(id){ var el = document.getElementById(id); if (el) io.observe(el); });
+  }
+})();
 (function(){
   /* When the learning portals are live, put their addresses here (for example
      "https://kids.zeitouna-academy.de"). Until then the buttons lead to the contact page. */

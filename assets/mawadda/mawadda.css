@@ -650,3 +650,13 @@ section.block.mw-ap-sec{padding:12px 0}
 section.block.mw-ap-sec#mw-help{padding-bottom:44px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .t-ivory .ap-chips span,:root:not([data-theme="light"]) .t-ivory .ap-steps span{background:rgba(255,255,255,.1)}}
 :root[data-theme="dark"] .t-ivory .ap-chips span,:root[data-theme="dark"] .t-ivory .ap-steps span{background:rgba(255,255,255,.1)}
+
+/* Zeitouna Academy tile: its own blue brand colour, so it differs from every neighbour */
+.t-zt{--ap-ink:#fff;--ap-bg:#1F3FA6;background:radial-gradient(900px 380px at 85% -10%,rgba(201,162,39,.25),transparent 60%),linear-gradient(165deg,#1F3FA6,#0E1B4D)}
+.t-zt .ap-lnk{color:#E6C766}
+.ap-zt{display:flex;flex-direction:column;align-items:center;gap:16px}
+.ap-zt svg{filter:drop-shadow(0 14px 26px rgba(0,0,0,.35))}
+.ap-ztpath{display:flex;gap:10px}
+.ap-ztpath span{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:var(--kufi);font-size:22px;font-weight:700}
+.ap-ztpath .d{background:#C9A227;color:#1a1405}
+.ap-ztpath .o{background:#fff;color:#1F3FA6;box-shadow:0 0 0 4px rgba(201,162,39,.7)}

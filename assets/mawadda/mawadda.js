@@ -1047,6 +1047,9 @@
         ${tile('t-ivory full', 'مكتبة المشكلات', 'لكل مشكلة أسرية<br>طريق واضح.', 'حلول عملية مجانية مرتبة بمراحل الأسرة، من قبل الزواج إلى تربية الأبناء.',
           tl('#mawadda-library', 'تصفّح المكتبة', 'mawadda-library'),
           '<div class="ap-chips">' + STAGES.map(x => `<span>${esc(x.t)}</span>`).join('') + '</div>')}
+        ${tile('t-zt full', 'تعليم اللغة العربية', 'زيتونة أكاديمي،<br>العربية لكل متعلم.', 'أكاديمية رقمية لتعليم العربية لغير الناطقين بها، للأطفال والكبار، باختبار بعد كل درس وتقدّم محفوظ.',
+          tl('/zeitouna/', 'اكتشف الأكاديمية') + tl('/zeitouna/#try', 'جرّب الآن بلا تسجيل'),
+          '<div class="ap-zt"><svg viewBox="0 0 100 100" width="150" height="150" aria-hidden="true" focusable="false"><path d="M30 22 L38 6 L44 20 L50 4 L55 20 L63 8 L64 26 Z" fill="#C9A227"/><path d="M38 14 l3 6 M50 10 l2 8 M61 14 l0 8" stroke="#0E1B4D" stroke-width="2"/><ellipse cx="52" cy="58" rx="30" ry="28" fill="#E59A4B"/><ellipse cx="52" cy="68" rx="19" ry="15" fill="#FBE3C2"/><path d="M30 62 q-14 6 -6 24 q14 -4 18 -16" fill="#0E1B4D"/><path d="M28 72 l10 -3 M27 79 l11 -4" stroke="#fff" stroke-width="3"/><circle cx="44" cy="46" r="7" fill="#fff"/><circle cx="62" cy="46" r="7" fill="#fff"/><circle cx="45" cy="47" r="3.4" fill="#0E1B4D"/><circle cx="61" cy="47" r="3.4" fill="#0E1B4D"/><path d="M50 52 Q53 54 52 58 L80 68 Q60 66 50 58 Z" fill="#1F3FA6"/></svg><div class="ap-ztpath"><span class="d">أ</span><span class="d">ب</span><span class="d">ت</span><span class="o">ث</span></div></div>')}
       </div></div></section>`;
     /* the rest of the home page in the same tile style: who it is for, the counselor, and help */
     const apFor = () => {

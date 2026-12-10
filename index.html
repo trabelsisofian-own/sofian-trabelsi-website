@@ -712,6 +712,9 @@ dialog::backdrop{background:rgba(12,12,36,.6)}
 .mw-promo-ph{background:rgba(255,255,255,.92)!important;padding:14px!important}
 .mw-promo-ph img{border-radius:0!important;object-fit:contain!important}
 .mw-promo-sec{padding-block:30px}
+.zt-promo{background:radial-gradient(circle at 80% 0,#2f55c9 0%,#1f3fa6 48%,#0e1b4d 100%)!important;box-shadow:0 22px 50px -26px rgba(14,27,77,.85)!important}
+.zt-promo-ph{background:rgba(255,255,255,.92)!important;padding:30px!important}
+.zt-promo-ph img{border-radius:12px!important;object-fit:contain!important}
 
 .links a.nav-ext{color:var(--gold-light,#d9b45b)}
 .nav-grp{position:relative;display:flex;flex-direction:column}
@@ -731,7 +734,7 @@ dialog::backdrop{background:rgba(12,12,36,.6)}
   .nav-sub{display:flex;flex-direction:column}
 }
 </style>
-<link rel="stylesheet" href="assets/mawadda/mawadda.css?v=20261266">
+<link rel="stylesheet" href="assets/mawadda/mawadda.css?v=20261267">
 </head>
 <body>
 <svg class="pat-defs" aria-hidden="true" focusable="false">
@@ -774,7 +777,7 @@ dialog::backdrop{background:rgba(12,12,36,.6)}
 <dialog id="dlg"><form method="dialog" class="dlg" id="dlgForm" novalidate=""></form></dialog>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="assets/mawadda/mawadda.js?v=20261266"></script>
+<script src="assets/mawadda/mawadda.js?v=20261267"></script>
 <script>
 /* Source of the page for saving: a clean copy, without anything the viewer injects at load time. */
 const PRISTINE = (() => {
@@ -1250,6 +1253,22 @@ function mawaddaBandHtml(){
       </div>
     </div></div></section>`;
 }
+function zeitounaBandHtml(){
+  const ar = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const links = [['kids','بوابة الأطفال'],['adults','بوابة الكبار'],['how','كيف نتعلم'],['try','جرّب الآن'],['faq','أسئلة شائعة']];
+  return `<section class="block mw-person-sec mw-promo-sec"><div class="wrap">
+    <div class="mw-person mw-promo zt-promo">
+      <span class="mw-person-ph mw-promo-ph zt-promo-ph"><img src="zeitouna/logo.svg" alt="زيتونة أكاديمي" width="120" height="120" loading="lazy"></span>
+      <div class="mw-person-tx">
+        <span class="mw-person-eyebrow">تعليم اللغة العربية</span>
+        <h2>زيتونة أكاديمي</h2>
+        <p class="mw-person-role">أكاديمية رقمية لتعليم العربية لغير الناطقين بها</p>
+        <p>مسارات منظمة للأطفال من 5 إلى 14 سنة وللكبار من 15 سنة، واختبار بعد كل درس، وتقدّم محفوظ، وشهادات موثّقة.</p>
+        <div class="mw-person-links">${links.map(l => `<a href="zeitouna/#${l[0]}">${l[1]}</a>`).join('')}</div>
+        <div class="mw-person-act"><a class="btn gold" href="zeitouna/">اكتشف زيتونة أكاديمي ${ar}</a></div>
+      </div>
+    </div></div></section>`;
+}
 function footerHtml(){
   const p = state.profile, logoL = p.logoLight || p.logo;
   return `<footer class="site-foot">${LAT('latGold',.35)}<div class="wrap">
@@ -1384,7 +1403,7 @@ function render(){
     nl.insertAdjacentHTML('afterbegin', inMw
       ? A('mawadda',MWT.home,0,mp==='home') + NV.groups.map(g => `<div class="nav-grp">${A(NV.hash(g.pages[0]),g.t,0,g.id===mg)}<div class="nav-sub">${g.pages.map(k => A(NV.hash(k),MWT[k],0,k===mp)).join('')}${g.id==='tools'?'<a href="/couples-games/">مسابقات الأزواج</a><a href="/family-plan/">خطة الأسرة الناجحة</a>':''}</div></div>`).join('') + A('mawadda-book',MWT.book,0,mp==='book') + ZT + A('home','سفيان الطرابلسي',0,false,1)
       : [['home','سفيان الطرابلسي'],['about','السيرة الذاتية'],['hajj','الحج والعمرة'],['books','الكتب'],['videos','الفيديوهات'],['contact','التواصل']].map(([go,t]) => A(go,t,0,go===cur)).join('') + A('mawadda','مودة للاستشارات الأسرية',0,false,1) + ZT); }
-  document.getElementById('app').innerHTML = (view==='hajj' ? hajjHtml() : view==='session' ? sessionPageHtml() : view==='mawadda' ? mawaddaHtml() : view==='contact' ? contactPageHtml() : view==='home' ? homeHtml() : prog ? programPageHtml(view) : item ? itemPageHtml(item) : pageHtml(view)) + ((view==='hajj' || view==='mawadda' || view==='session') ? '' : mawaddaBandHtml()) + (view==='hajj' ? '' : footerHtml());
+  document.getElementById('app').innerHTML = (view==='hajj' ? hajjHtml() : view==='session' ? sessionPageHtml() : view==='mawadda' ? mawaddaHtml() : view==='contact' ? contactPageHtml() : view==='home' ? homeHtml() : prog ? programPageHtml(view) : item ? itemPageHtml(item) : pageHtml(view)) + ((view==='hajj' || view==='mawadda' || view==='session') ? '' : mawaddaBandHtml() + zeitounaBandHtml()) + (view==='hajj' ? '' : footerHtml());
   if (view==='hajj') loadHajj();
   if (view==='mawadda') mawaddaMount();
   if (typeof gcCount === 'function') gcCount();
