@@ -1150,7 +1150,10 @@
         <a class="btn gold" href="assets/mawadda/tools/${t[0]}.pdf" download>تحميل الورقة (PDF)</a></article>`).join('')}</div>
       <div class="mw-cards" style="margin-top:22px"><a class="mw-card" href="couples-games/"><h3>مسابقات الأزواج</h3>
         <p>ست ألعاب قصيرة، وحوار موجّه خطوة بخطوة، للتعارف وحل الخلافات بهدوء: «كم تعرفني؟»، وأنماط الشخصية، ولغات الحب، وأسلوب الخلاف، ومن يقوم بماذا؟، وأكثر ما يرهقني. تلعبانها على جهاز واحد أو كلٌّ من جهازه، وتبقى الإجابات عندكما ولا تُحفظ على خادم.</p>
-        <span class="mw-go">ابدآ اللعب</span></a></div>
+        <span class="mw-go">ابدآ اللعب</span></a>
+      <a class="mw-card" href="family-plan/"><h3>خطة الأسرة الناجحة</h3>
+        <p>منصة للتخطيط الاستراتيجي لأسرتكما: الرؤية لعشرين سنة في ستة مجالات (علاقتكما بالله، والفكر، والعاطفة والعلاقات، والصحة، والوظيفة، والمال)، ثم القيم والرسالة، وأهداف خمس سنوات وسنة وشهر، والوسائل. معها خطة نموذجية واقعية، وتطبعانها أو تحفظانها، وتبقى كتابتكما في متصفحكما فقط.</p>
+        <span class="mw-go">ابدآ التخطيط</span></a></div>
       <div class="mw-ab-cta"><p>الأوراق وسيلة تساعد على الحوار، ولا تغني عن جلسة مع مستشار حين تحتاج إليها. وللاطلاع على حدود الخدمة: <a href="#mawadda-limits" data-go="mawadda-limits">ما لا نقدمه</a>.</p>
         <button type="button" class="btn gold" data-session>احجز استشارتك الأولى مجانًا</button></div>
     </div></section>`;
@@ -1376,7 +1379,7 @@
           ${[['services', 'جلسات فردية أو للزوجين في كل مراحل الأسرة، وبرامج متابعة ودورات تدريبية، وخدمة عقود الزواج.'], ['tools', 'اعرف نفسك وعبّر عن احتياجاتك، وتعلّم من مشكلات أسرية وحلول عملية، وحمّل أوراقًا جاهزة مجانًا.'], ['about', 'من المستشار؟ وكيف نعمل؟ وكيف تتم الجلسة؟ وما حدود الخدمة؟ وأجوبة الأسئلة الشائعة.']].map(([gid, desc]) => {
             const g = MW_GROUPS.find(x => x.id === gid);
             return `<div class="mw-card mw-grp"><h3><a href="#mawadda-${g.pages[0]}" data-go="mawadda-${g.pages[0]}">${nm(g.t)}</a></h3><p>${desc}</p>
-              <div class="mw-chips">${g.pages.map(k => `<a href="#mawadda-${k}" data-go="mawadda-${k}">${pname(k)}</a>`).join('')}${g.id === 'tools' ? `<a href="/couples-games/">${nm('مسابقات الأزواج')}</a>` : ''}</div>
+              <div class="mw-chips">${g.pages.map(k => `<a href="#mawadda-${k}" data-go="mawadda-${k}">${pname(k)}</a>`).join('')}${g.id === 'tools' ? `<a href="/couples-games/">${nm('مسابقات الأزواج')}</a><a href="/family-plan/">${nm('خطة الأسرة الناجحة')}</a>` : ''}</div>
               <a class="mw-go" href="#mawadda-${g.pages[0]}" data-go="mawadda-${g.pages[0]}">افتح</a></div>`; }).join('')}
         </div>
       </div></section>`;
