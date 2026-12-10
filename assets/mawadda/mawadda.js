@@ -639,7 +639,7 @@
   const nm = a => (typeof LANG !== 'undefined' && LANG !== 'ar' && typeof look === 'function' && look(a)) || a;
   const tr = s => { if (!isDe()) return s; let o = String(s); for (const [a, b] of DE_MAP) o = o.split(a).join(b); return o; };
   const NK_PAGES = {nikah: 1, nikahdata: 1, track: 1};
-  const MWP_DE = {home: 'Startseite', session: 'Ablauf der Sitzung', packages: 'Pakete', book: 'Termin buchen', limits: 'Was wir nicht anbieten', tools: 'Kostenlose Hilfsmittel', method: 'Unser Ansatz', about: 'Über den Berater', services: 'Beratung', courses: 'Kurse', library: 'Problembibliothek', quiz: 'Lerne dich kennen', advisor: 'Für Berater', faq: 'Häufige Fragen', nikah: 'Eheschließung', nikahdata: 'Daten zur Eheschließung', track: 'Antrag verfolgen', survey: 'Bedürfnis-Umfrage', discover: 'Entdecke deinen Persönlichkeitstyp'};
+  const MWP_DE = {home: 'Startseite', session: 'Ablauf der Sitzung', packages: 'Pakete', book: 'Termin buchen', limits: 'Was wir nicht anbieten', tools: 'Kostenlose Hilfsmittel', method: 'Unser Ansatz', about: 'Über uns', how: 'So arbeiten wir', services: 'Beratung und Pakete', courses: 'Kurse', library: 'Problembibliothek', quiz: 'Lerne dich kennen', advisor: 'Für Berater', faq: 'Häufige Fragen', nikah: 'Eheschließung', nikahdata: 'Daten zur Eheschließung', track: 'Antrag verfolgen', survey: 'Bedürfnis-Umfrage', discover: 'Entdecke deinen Persönlichkeitstyp'};
   const MWP_TITLE_DE = {nikah: 'Eheschließung (Nikah)', nikahdata: 'Daten zur Eheschließung', track: 'Antrag verfolgen'};
 
   const NIKAH_FAQ = [
@@ -679,16 +679,17 @@
   const stageName = id => (STAGES.find(s => s.id === id) || {}).t || '';
 
   /* ---------- pages: every tab is its own page ---------- */
-  const MWP = {home: 'الرئيسية', about: 'عن المستشار', session: 'كيف تتم الجلسة', packages: 'الباقات', book: 'احجز موعدًا', limits: 'ما لا نقدمه', tools: 'أدوات مجانية', method: 'منهجنا', services: 'الاستشارات', courses: 'الدورات', library: 'مكتبة المشكلات', quiz: 'اعرف نفسك', advisor: 'للمستشار', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب', discover: 'اكتشف نمط شخصيتك', survey: 'استبيان الاحتياجات'};
-  const MWP_TITLE = {about: 'عن المستشار', session: 'كيف تتم الجلسة؟', packages: 'الباقات والأسعار', book: 'احجز موعد استشارتك', limits: 'ما لا نقدمه', tools: 'أدوات أسرية مجانية للتحميل', method: 'منهجنا في الإرشاد الأسري', services: 'الاستشارات الأسرية', courses: 'الدورات التدريبية', library: 'مكتبة المشكلات ورحلة الأسرة', quiz: 'اعرف نفسك: أسلوبك في التعامل', advisor: 'للمستشار الأسري', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب', discover: 'اكتشف نمط شخصيتك', survey: 'استبيان الاحتياجات: ما الذي يحتاجه كل منا؟'};
-  const MWP_GO = {'mw-for': 'home', 'mw-about': 'about', 'mw-services': 'services', 'mw-courses': 'courses', 'mw-stages': 'library', 'mw-problems': 'library', 'mw-quiz': 'quiz', 'mw-advisor': 'advisor', 'mw-faq': 'faq', 'mw-nikah': 'nikah'};
+  const MWP = {home: 'الرئيسية', about: 'من نحن', how: 'كيف نعمل', session: 'كيف تتم الجلسة', packages: 'الباقات', book: 'احجز موعدًا', limits: 'ما لا نقدمه', tools: 'أدوات مجانية', method: 'منهجنا', services: 'الخدمات والباقات', courses: 'الدورات', library: 'مكتبة المشكلات', quiz: 'اعرف نفسك', advisor: 'للمستشار', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب', discover: 'اكتشف نمط شخصيتك', survey: 'استبيان الاحتياجات'};
+  const MWP_TITLE = {about: 'من نحن: المستشار ومنهجنا', how: 'كيف نعمل: الجلسة وحدود الخدمة والأسئلة', session: 'كيف تتم الجلسة؟', packages: 'الباقات والأسعار', book: 'احجز موعد استشارتك', limits: 'ما لا نقدمه', tools: 'أدوات أسرية مجانية للتحميل', method: 'منهجنا في الإرشاد الأسري', services: 'الاستشارات الأسرية والباقات', courses: 'الدورات التدريبية', library: 'مكتبة المشكلات ورحلة الأسرة', quiz: 'اعرف نفسك: أسلوبك في التعامل', advisor: 'للمستشار الأسري', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب', discover: 'اكتشف نمط شخصيتك', survey: 'استبيان الاحتياجات: ما الذي يحتاجه كل منا؟'};
+  const MWP_GO = {'mw-for': 'home', 'mw-about': 'about', 'mw-services': 'services', 'mw-courses': 'courses', 'mw-stages': 'library', 'mw-problems': 'library', 'mw-quiz': 'quiz', 'mw-advisor': 'advisor', 'mw-faq': 'how', 'mw-session': 'how', 'mw-limits': 'how', 'mw-packages': 'services', 'mw-method': 'about', 'mw-nikah': 'nikah'};
   /* two-level navigation: a few main sections, each with its own sub-pages */
   const MW_GROUPS = [
-    {id: 'services', t: 'الخدمات', pages: ['services', 'packages', 'courses', 'nikah']},
+    {id: 'services', t: 'الخدمات', pages: ['services', 'courses', 'nikah']},
     {id: 'tools', t: 'اختبارات وأدوات', pages: ['quiz', 'survey', 'library', 'tools']},
-    {id: 'about', t: 'عن مودة', pages: ['about', 'method', 'session', 'limits', 'faq', 'advisor']}
+    {id: 'about', t: 'عن مودة', pages: ['about', 'how']}
   ];
-  const MW_EXTRA_GROUP = {nikahdata: 'services', track: 'services'};
+  const MW_EXTRA_GROUP = {nikahdata: 'services', track: 'services', advisor: 'about'};
+  window.MW_ALIAS = {packages: ['services', 'mw-packages'], method: ['about', 'mw-method'], session: ['how', 'mw-session'], limits: ['how', 'mw-limits'], faq: ['how', 'mw-faq']};
   const mwGroupOf = pg => { const g = MW_GROUPS.find(x => x.pages.includes(pg)); return g ? g.id : (MW_EXTRA_GROUP[pg] || ''); };
   window.MW_NAV = {groups: MW_GROUPS, groupOf: mwGroupOf, hash: k => (k === 'home' ? 'mawadda' : 'mawadda-' + k)};
   let curPage = 'home';
@@ -1376,16 +1377,18 @@
       <section class="block alt"><div class="wrap">
         <div class="sec-head"><div>${ic('grid')}<h2>ماذا تجد في مودة؟</h2><div class="flourish">${rub()}${rub()}</div></div></div>
         <div class="mw-cards mw-grps">
-          ${[['services', 'جلسات فردية أو للزوجين في كل مراحل الأسرة، وبرامج متابعة ودورات تدريبية، وخدمة عقود الزواج.'], ['tools', 'اعرف نفسك وعبّر عن احتياجاتك، وتعلّم من مشكلات أسرية وحلول عملية، وحمّل أوراقًا جاهزة مجانًا.'], ['about', 'من المستشار؟ وكيف نعمل؟ وكيف تتم الجلسة؟ وما حدود الخدمة؟ وأجوبة الأسئلة الشائعة.']].map(([gid, desc]) => {
+          ${[['services', 'جلسات فردية أو للزوجين في كل مراحل الأسرة، وباقات وأسعار واضحة، ودورات تدريبية، وخدمة عقود الزواج.'], ['tools', 'اعرف نفسك وعبّر عن احتياجاتك، وتعلّم من مشكلات أسرية وحلول عملية، وحمّل أوراقًا جاهزة مجانًا.'], ['about', 'من نحن؟ المستشار ومنهجنا، وكيف تتم الجلسة، وما حدود الخدمة، وأجوبة الأسئلة الشائعة.']].map(([gid, desc]) => {
             const g = MW_GROUPS.find(x => x.id === gid);
             return `<div class="mw-card mw-grp"><h3><a href="#mawadda-${g.pages[0]}" data-go="mawadda-${g.pages[0]}">${nm(g.t)}</a></h3><p>${desc}</p>
               <div class="mw-chips">${g.pages.map(k => `<a href="#mawadda-${k}" data-go="mawadda-${k}">${pname(k)}</a>`).join('')}${g.id === 'tools' ? `<a href="/couples-games/">${nm('مسابقات الأزواج')}</a><a href="/family-plan/">${nm('خطة الأسرة الناجحة')}</a>` : ''}</div>
               <a class="mw-go" href="#mawadda-${g.pages[0]}" data-go="mawadda-${g.pages[0]}">افتح</a></div>`; }).join('')}
         </div>
       </div></section>`;
+    const jump = a => `<nav class="mw-jump" aria-label="أقسام الصفحة"><div class="wrap">${a.map(x => `<button type="button" data-mw-go="${x[0]}">${x[1]}</button>`).join('')}</div></nav>`;
+    const fold = (id, t, body) => `<details class="mw-fold" id="${id}" open><summary><span class="wrap"><b>${t}</b><i class="mw-more" aria-hidden="true"></i></span></summary>${body}</details>`;
     const bodies = {
       home: () => SEC.for() + quick() + PERSON() + SEC.help(),
-      services: () => SEC.services() + SEC.help(),
+      services: () => jump([['mw-services', 'الاستشارات'], ['mw-packages', 'الباقات والأسعار']]) + SEC.services() + `<div id="mw-packages">${PACKAGES()}</div>` + SEC.help(),
       courses: () => SEC.courses() + SEC.help(),
       library: () => SEC.stages() + SEC.problems() + SEC.help(),
       quiz: () => SEC.quiz() + SEC.help(),
@@ -1396,8 +1399,9 @@
       track: () => TRACK(),
       discover: () => PROMO(),
       survey: () => SURVEY(),
-      about: () => ABOUT(),
+      about: () => jump([['mw-about', 'المستشار'], ['mw-method', 'منهجنا']]) + `<div id="mw-about">${ABOUT()}</div><div id="mw-method">${METHOD()}</div>`,
       book: () => BOOK(),
+      how: () => jump([['mw-session', 'كيف تتم الجلسة'], ['mw-limits', 'ما لا نقدمه'], ['mw-faq', 'أسئلة شائعة']]) + fold('mw-session', 'كيف تتم الجلسة', SESSION()) + fold('mw-limits', 'ما لا نقدمه', LIMITS()) + fold('mw-faq', 'أسئلة شائعة', SEC.faq().replace('id="mw-faq"', '')) + SEC.help(),
       limits: () => LIMITS(),
       tools: () => TOOLS(),
       method: () => METHOD(),
@@ -1766,6 +1770,7 @@
   /* ---------- wiring ---------- */
   function scrollToId(id, root) {
     const el = document.getElementById(id) || $('#' + id, root);
+    if (el && el.tagName === 'DETAILS') el.open = true;
     if (el) el.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
   }
 
