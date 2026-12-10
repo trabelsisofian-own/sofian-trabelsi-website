@@ -88,6 +88,9 @@ textarea{min-height:120px;resize:vertical;direction:ltr;text-align:left;font-fam
 .choice:hover{border-color:var(--accent)}
 .choice input{margin-top:5px;width:19px;height:19px;accent-color:var(--accent);flex:none}
 .choice:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.gh{margin:6px 0 -2px;font-size:16px;color:var(--accent)}
+.choices.three{grid-template-columns:repeat(3,1fr)}
+.choices.three .choice{justify-content:center;text-align:center;padding:10px 6px;flex-direction:column;align-items:center;gap:4px}
 .err{color:var(--bad);font-weight:700;min-height:1.6em;margin:8px 0 0}
 .handoff{text-align:center;padding:40px 18px}
 .handoff .big{font-size:60px;line-height:1.1;margin-bottom:10px}
@@ -177,6 +180,9 @@ header.sn.open .sn-menu span:nth-child(3){transform:translateY(-9.5px) rotate(-4
 }
 @media (max-width:420px){.sn-brand span{font-size:16.5px}.sn-brand img{height:38px;width:38px}}
 .top{position:static!important;margin-top:84px}
+.back-mw{margin-inline-start:auto;display:inline-flex;align-items:center;min-height:42px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--accent);color:var(--accent);font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
+.back-mw:hover{background:var(--accent-soft)}
+@media (max-width:420px){.brand{font-size:16px}.back-mw{padding:6px 10px;font-size:14px}}
 
 </style>
 </head>
@@ -198,6 +204,7 @@ header.sn.open .sn-menu span:nth-child(3){transform:translateY(-9.5px) rotate(-4
     <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.4A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.5 2.5c0 5.8-7.5 10.4-7.5 10.4z"/></svg>
     مسابقات الأزواج
   </button>
+  <a class="back-mw" href="/#mawadda">العودة إلى مودة</a>
   <button class="icon-btn" id="themeBtn" type="button" aria-label="تبديل الوضع الداكن والفاتح" title="الوضع الداكن / الفاتح">🌓</button>
 </header>
 <main class="wrap" id="app"></main>
@@ -217,10 +224,13 @@ const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const ESC = {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '`': '&#96;'};
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"'`]/g, c => ESC[c]); }
 const MAX_NAME = 40, MAX_ANS = 60, MAX_Q = 80, MAX_QUESTIONS = 12;
-const GAMES = ['know', 'types', 'love'];
+const GAMES = ['know', 'types', 'love', 'conf', 'roles', 'pain'];
 const GAME_INFO = {
   know: {t: 'كم تعرفني؟', d: 'يجيب كل طرف عن أسئلة عن نفسه، ثم يتوقع إجابات شريكه، ونرى من يعرف الآخر أكثر.'},
   types: {t: 'أنماط الشخصية', d: 'ثمانية مواقف تكشف النمط الغالب لكل طرف: القائد، المتفاعل، الداعم، المحلّل.'},
+  conf: {t: 'أسلوب الخلاف', d: 'ثمانية مواقف تكشف كيف يتصرف كل منكما عند الخلاف، وماذا يناسب الطرفين لتجنب الدوائر المتكررة.'},
+  roles: {t: 'من يقوم بماذا؟', d: 'عشر مهام في البيت: من يقوم بها فعليًا ومن تتمنى أن يقوم بها، لنرى أين يختلف تقديركما.'},
+  pain: {t: 'أكثر ما يرهقني', d: 'اختر ثلاثة أشياء ترهقك في العلاقة، فتظهر المشترك منها، وتحصل على جمل جاهزة لبدء حوار هادئ.'},
   love: {t: 'لغات الحب', d: 'عشرة اختيارات تكشف كيف يشعر كل منكما بالحب: كلمات، وقت، هدايا، خدمة، قرب.'}
 };
 const DEFAULT_Q = ['اللون المفضل', 'الأكلة المفضلة', 'المدينة المفضلة', 'الصديق/ة المفضل/ة', 'أحلى ذكرى'];
@@ -327,6 +337,54 @@ const L_PAIRS = [];
   for (let a = 0; a < 5; a++) for (let b = a + 1; b < 5; b++) { L_PAIRS.push({l: [a, b], s: [seen[a]++, seen[b]++]}); }
 })();
 
+
+/* ---------- ألعاب حل المشكلات ---------- */
+const CONF_STYLES = [
+  {n: 'المواجه', d: 'يقول ما عنده بوضوح وسرعة ويريد أن يُحسم الأمر، ويرى الصراحة أساس الحل.', need: 'يحتاج أن يُسمع بجدية، وأن يتعلم الانتظار قليلًا قبل الرد حتى لا يتصاعد النقاش.'},
+  {n: 'المنسحب', d: 'يبتعد ويصمت حين يشتد الخلاف ليهدأ ويفكر، ويخشى أن يقول ما يندم عليه.', need: 'يحتاج مهلة معلنة ومحددة، مع وعد بالعودة إلى الحديث، حتى لا يُفهم صمته هروبًا.'},
+  {n: 'المتنازل', d: 'يقدّم الود على رأيه ويتجاوز كثيرًا حفاظًا على الهدوء، ويتحمل ليبقى الجو لطيفًا.', need: 'يحتاج أن يُسأل عن رأيه صراحة، وأن يتدرب على قول ما يضايقه مبكرًا قبل أن يتراكم.'},
+  {n: 'المتفاهم', d: 'يبحث عن حل يرضي الطرفين، ويحب الحوار الهادئ وتبادل الاقتراحات.', need: 'يحتاج وقتًا كافيًا للنقاش، وأن ينتبه حتى لا يطيل الحوار بلا قرار.'}
+];
+const CONF_Q = [
+  {q: 'حين أشعر أن شريكي أخطأ في حقي:', o: ['أقول له ذلك بوضوح وفي الحال.', 'أسكت وأبتعد حتى أهدأ.', 'أتجاوز الأمر حتى لا يكبر.', 'أطلب موعدًا هادئًا لنتحدث.']},
+  {q: 'حين نختلف على قرار مهم:', o: ['أدافع عن رأيي حتى النهاية.', 'أترك الأمر له وأخرج من النقاش.', 'أوافق حفاظًا على الود.', 'نضع الخيارات ونبحث عن حل يناسبنا معًا.']},
+  {q: 'حين يرتفع صوت أحدنا:', o: ['أرد بالحدة نفسها.', 'أخرج من الغرفة.', 'أهدّئه وأعتذر وإن لم أخطئ.', 'أطلب استراحة قصيرة ثم نعود للحديث.']},
+  {q: 'بعد خلاف انتهى:', o: ['أريد أن يتضح من المخطئ.', 'أتجنب فتح الموضوع مرة أخرى.', 'أتصرف كأن شيئًا لم يكن.', 'أراجع معه ما تعلمناه حتى لا يتكرر.']},
+  {q: 'حين تتكرر مشكلة قديمة:', o: ['أذكّره بكل ما سبق.', 'أصمت لأنني تعبت من تكرارها.', 'أقول: لا بأس، سأتحمل.', 'نكتب اتفاقًا جديدًا ونتابعه معًا.']},
+  {q: 'حين أشعر بالضغط والتوتر:', o: ['أنتقد من حولي وأشتكي بصوت عالٍ.', 'أنعزل وحدي.', 'أخدم الآخرين وأنسى نفسي.', 'أشرح لشريكي ما أحتاجه.']},
+  {q: 'حين يطلب شريكي شيئًا لا يناسبني:', o: ['أرفض بحزم.', 'أتهرب وأؤجل الإجابة.', 'أوافق رغم عدم ارتياحي.', 'أعرض بديلًا يناسبنا معًا.']},
+  {q: 'أكثر عبارة تشبهني في الخلاف:', o: ['«لا بد أن نحسم هذا الآن».', '«دعني أفكر وحدي».', '«لا يهم، كما تريد».', '«لنجد حلًا يناسبنا».']}
+];
+const CONF_ORDER = [[0, 1, 2, 3], [3, 0, 1, 2], [2, 3, 0, 1], [1, 2, 3, 0], [0, 2, 1, 3], [3, 1, 2, 0], [1, 3, 0, 2], [2, 0, 3, 1]];
+const CONF_SAME = [
+  'كلاكما مواجه: صراحة ووضوح، وخطر التصعيد قريب. اتفقا على قاعدة: ننتظر عشر دقائق قبل الرد على ما أغضبنا، ثم نتحدث بالتناوب دون مقاطعة.',
+  'كلاكما منسحب: هدوء وتجنب للصدام، لكن الأمور قد تتراكم بصمت. حدّدا موعدًا أسبوعيًا قصيرًا لقول ما يضايق، ولا تتركا الصمت يطول بعد أي خلاف.',
+  'كلاكما متنازل: وئام ظاهر، لكن قد يخفى ما يريده كل منكما فعلًا. اسألا بعضكما كل أسبوع: ما الذي تحتاجه ولم تقله؟',
+  'كلاكما متفاهم: الحوار عندكما متاح، فاحذرا من إطالة النقاش بلا قرار. حدّدا موعدًا نهائيًا لاتخاذ القرار بعد أن تسمعا بعضكما.'
+];
+const CONF_DIFF = {
+  '0-1': 'مواجه ومنسحب: كلما اقترب المواجه ابتعد المنسحب، وهي دورة شائعة تُنهك الطرفين. اتفقا على استراحة معلنة (20 إلى 30 دقيقة) مع موعد محدد للعودة، ولا يلاحق المواجه خلالها.',
+  '0-2': 'مواجه ومتنازل: قد يظن المواجه أن كل شيء بخير بينما يتراكم الضيق عند المتنازل. ليسأل المواجه: «هل أنت موافق فعلًا؟»، وليتدرب المتنازل على قول «لا» بلطف.',
+  '0-3': 'مواجه ومتفاهم: توازن جيد بين الحسم والحوار. ليمنح المواجه شريكه وقتًا ليصل إلى الحل دون استعجال، وليحدّد المتفاهم موعدًا للقرار.',
+  '1-2': 'منسحب ومتنازل: صدام قليل، لكن قد تبقى المشكلات بلا حل. حدّدا موعدًا أسبوعيًا قصيرًا يقول فيه كل منكما ما يضايقه بهدوء.',
+  '1-3': 'منسحب ومتفاهم: يحتاج المنسحب إلى وقت، ويحب المتفاهم الحوار. ليقترح المتفاهم موعدًا للحديث ويلتزم به، وليعد المنسحب في الموعد.',
+  '2-3': 'متنازل ومتفاهم: بيئة آمنة للحوار. تأكدا أن المتنازل يعبّر عن رغباته ولا يكتفي بالموافقة، وأن المتفاهم يسأله عن رأيه صراحة.'
+};
+const ROLE_TASKS = ['إعداد الطعام', 'تنظيف البيت وترتيبه', 'رعاية الأطفال اليومية (إن وُجدوا)', 'متابعة دراسة الأطفال (إن وُجدوا)', 'التسوق وشراء الحاجات',
+  'الميزانية ودفع الفواتير', 'تنظيم المواعيد والزيارات', 'التخطيط للإجازات والنزهات', 'اتخاذ القرارات الكبرى', 'التواصل مع الأهل والأقارب'];
+const PAIN = [
+  {t: 'نبرة الصوت وطريقة الكلام', s: 'أشعر بالضيق حين ترتفع نبرة الصوت، وأحتاج أن نتحدث بهدوء حتى لو اختلفنا.'},
+  {t: 'التأخر وإخلاف المواعيد', s: 'أشعر بالقلق حين تتأخر المواعيد دون إخبار، وأحتاج أن نتفق على موعد ونُعلم بعضنا إن تغيّر.'},
+  {t: 'الجوال والشاشات أثناء الوقت المشترك', s: 'أشعر أنني أقل أهمية حين يشغلنا الجوال، وأحتاج أوقاتًا نضع فيها الهواتف جانبًا.'},
+  {t: 'فوضى البيت والنظافة', s: 'أشعر بالتعب حين تكثر الفوضى، وأحتاج أن نتفق على مهام واضحة نتقاسمها.'},
+  {t: 'المال والمصروفات', s: 'أشعر بالتوتر حين نختلف في المال، وأحتاج أن نضع ميزانية واضحة نتفق عليها.'},
+  {t: 'الأهل والأقارب', s: 'أشعر بالحرج حين تتداخل أمور الأهل في شؤوننا، وأحتاج أن نتفق على حدود تحفظ الاحترام للجميع.'},
+  {t: 'عدم الإصغاء', s: 'أشعر أن كلامي لا يُسمع، وأحتاج أن يُصغى إليّ حتى النهاية قبل الرد.'},
+  {t: 'قلة الوقت معًا', s: 'أشتاق إلى وقت مخصص لنا، وأحتاج موعدًا ثابتًا كل أسبوع نجلس فيه معًا.'},
+  {t: 'نسيان الوعود والمسؤوليات', s: 'أشعر بخيبة حين لا تُنفَّذ الوعود، وأحتاج أن نكتب ما نتفق عليه ونتابعه.'},
+  {t: 'الصمت والزعل الطويل', s: 'أشعر بالبعد حين يطول الصمت بعد الخلاف، وأحتاج أن نعود إلى الحديث خلال وقت متفق عليه.'}
+];
+
 /* ---------- الحالة ---------- */
 const S = {
   screen: 'home', mode: '', cfg: null, role: 'w', steps: [], si: 0, cur: null, A: {w: null, h: null},
@@ -337,7 +395,7 @@ const other = r => r === 'w' ? 'h' : 'w';
 const nameOf = r => S.cfg ? (r === 'w' ? S.cfg.w : S.cfg.h) : RN[r];
 const pword = r => r === 'w' ? 'شريكي' : 'شريكتي';     // الضمير بحسب من يجيب
 const stm = (txt, r) => txt.replace(/\{p\}/g, pword(r));
-const freshDraft = () => ({w: '', h: '', g: {know: true, types: true, love: true}, q: DEFAULT_Q.slice(), newQ: ''});
+const freshDraft = () => ({w: '', h: '', g: {know: true, types: true, love: true, conf: false, roles: false, pain: false}, q: DEFAULT_Q.slice(), newQ: ''});
 
 /* ---------- التحقق من الإعدادات والإجابات ---------- */
 function cleanCfg(c) {
@@ -371,6 +429,20 @@ function cleanAns(a, cfg) {
   if (cfg.g.includes('love')) {
     if (!Array.isArray(a.l) || a.l.length !== L_PAIRS.length || !a.l.every((v, i) => L_PAIRS[i].l.includes(v))) return null;
     out.l = a.l.slice();
+  }
+  if (cfg.g.includes('conf')) {
+    if (!Array.isArray(a.c) || a.c.length !== CONF_Q.length || !a.c.every(v => isInt(v, 0, 3))) return null;
+    out.c = a.c.slice();
+  }
+  if (cfg.g.includes('roles')) {
+    if (!Array.isArray(a.r) || a.r.length !== ROLE_TASKS.length) return null;
+    out.r = [];
+    for (const p of a.r) { if (!Array.isArray(p) || p.length !== 2 || !isInt(p[0], 0, 2) || !isInt(p[1], 0, 2)) return null; out.r.push([p[0], p[1]]); }
+  }
+  if (cfg.g.includes('pain')) {
+    if (!Array.isArray(a.p) || a.p.length !== 3 || !a.p.every(v => isInt(v, 0, PAIN.length - 1)) || new Set(a.p).size !== 3) return null;
+    out.p = a.p.slice();
+    out.w = clean(typeof a.w === 'string' ? a.w : '', MAX_ANS) || '';
   }
   return out;
 }
@@ -415,10 +487,11 @@ function vHome() {
   <section class="card hero">
     <svg class="logo" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.4A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.5 2.5c0 5.8-7.5 10.4-7.5 10.4z" fill="var(--accent-soft)"/><path d="M9 11.5l2 2 4-4.2"/></svg>
     <h1>مسابقات الأزواج</h1>
-    <p class="muted">ثلاث ألعاب قصيرة تساعدكما على التعارف أكثر وفتح حوار لطيف.</p>
+    <p class="muted">ألعاب قصيرة تساعدكما على التعارف، وفهم بعضكما، وحل ما يشغلكما بهدوء.</p>
     <div class="stack" style="margin-top:20px">
       <button class="btn block" type="button" data-act="new">ابدأ مسابقة جديدة</button>
       <button class="btn alt block" type="button" data-act="two">عرض النتيجة من رمزين</button>
+      <a class="btn ghost block" href="/#mawadda">العودة إلى صفحة مودة</a>
     </div>
   </section>
   <div class="note" role="note"><span aria-hidden="true">🔒</span><span>الإجابات لا تُحفظ على أي خادم. تبقى في هذه الصفحة فقط، وتختفي حين تغلقها.</span></div>`;
@@ -442,7 +515,10 @@ function vSetup() {
   <section class="card">
     <h2>الألعاب</h2>
     <div class="stack">
-      ${GAMES.map(k => `<label class="opt"><input type="checkbox" data-game="${k}" ${D.g[k] ? 'checked' : ''}><span><b>${esc(GAME_INFO[k].t)}</b><span class="muted small">${esc(GAME_INFO[k].d)}</span></span></label>`).join('')}
+      <h3 class="gh">للتعارف</h3>
+      ${GAMES.slice(0, 3).map(k => `<label class="opt"><input type="checkbox" data-game="${k}" ${D.g[k] ? 'checked' : ''}><span><b>${esc(GAME_INFO[k].t)}</b><span class="muted small">${esc(GAME_INFO[k].d)}</span></span></label>`).join('')}
+      <h3 class="gh">لحل المشكلات والخلافات</h3>
+      ${GAMES.slice(3).map(k => `<label class="opt"><input type="checkbox" data-game="${k}" ${D.g[k] ? 'checked' : ''}><span><b>${esc(GAME_INFO[k].t)}</b><span class="muted small">${esc(GAME_INFO[k].d)}</span></span></label>`).join('')}
     </div>
   </section>
   ${know ? `<section class="card" id="qeditor">
@@ -468,6 +544,9 @@ function stepsFor(cfg) {
   if (cfg.g.includes('know')) s.push('k1', 'k2');
   if (cfg.g.includes('types')) s.push('t');
   if (cfg.g.includes('love')) s.push('l');
+  if (cfg.g.includes('conf')) s.push('c');
+  if (cfg.g.includes('roles')) s.push('r1', 'r2');
+  if (cfg.g.includes('pain')) s.push('p');
   return s;
 }
 function beginRole(role) {
@@ -476,6 +555,9 @@ function beginRole(role) {
   if (S.cfg.g.includes('know')) S.cur.k = S.cfg.q.map(() => ['', '']);
   if (S.cfg.g.includes('types')) S.cur.t = T_Q.map(() => -1);
   if (S.cfg.g.includes('love')) S.cur.l = L_PAIRS.map(() => -1);
+  if (S.cfg.g.includes('conf')) S.cur.c = CONF_Q.map(() => -1);
+  if (S.cfg.g.includes('roles')) S.cur.r = ROLE_TASKS.map(() => [-1, -1]);
+  if (S.cfg.g.includes('pain')) { S.cur.p = []; S.cur.w = ''; }
   go('step');
 }
 function vStep() {
@@ -485,7 +567,11 @@ function vStep() {
     k1: ['كم تعرفني؟ — عن نفسك', `أجب عن كل سؤال عن <b>نفسك</b>. سيحاول ${esc(you)} أن يتوقع إجاباتك.`],
     k2: ['كم تعرفني؟ — توقّع شريكك', `توقّع إجابة <b>${esc(you)}</b> عن كل سؤال. لا بأس إن لم تكن متأكدًا.`],
     t: ['أنماط الشخصية', 'اختر في كل موقف ما يشبهك أكثر، لا ما تتمنى أن تكونه.'],
-    l: ['لغات الحب', 'في كل سؤال اختر الأقرب إلى قلبك من الخيارين.']
+    l: ['لغات الحب', 'في كل سؤال اختر الأقرب إلى قلبك من الخيارين.'],
+    c: ['أسلوب الخلاف', 'اختر في كل موقف ما تفعله فعلًا عند الخلاف، لا ما تتمنى أن تفعله.'],
+    r1: ['من يقوم بماذا؟ — الواقع', `من يقوم بكل مهمة في بيتكما <b>اليوم</b> فعليًا؟ أجب بما تراه أنت.`],
+    r2: ['من يقوم بماذا؟ — الأمنية', 'من تتمنى أن يقوم بكل مهمة؟ أجب بما تراه مناسبًا.'],
+    p: ['أكثر ما يرهقني', 'اختر <b>ثلاثة</b> أشياء فقط من القائمة هي الأكثر إرهاقًا لك في العلاقة. ثم اكتب أمنية واحدة إن أحببت.']
   }[st];
   let body = '';
   if (st === 'k1' || st === 'k2') {
@@ -495,6 +581,16 @@ function vStep() {
   } else if (st === 't') {
     body = T_Q.map((q, i) => `<fieldset class="q" style="border:0;padding:14px 0;margin:0;min-width:0"><legend class="ql" style="padding:0;font-weight:700;margin-bottom:8px">${i + 1}. ${esc(q.q)}</legend>
       <div class="choices">${T_ORDER[i].map(ty => `<label class="choice"><input type="radio" name="t${i}" data-t="${i}" value="${ty}" ${S.cur.t[i] === ty ? 'checked' : ''}><span>${esc(q.o[ty])}</span></label>`).join('')}</div></fieldset>`).join('');
+  } else if (st === 'c') {
+    body = CONF_Q.map((q, i) => `<fieldset class="q" style="border:0;padding:14px 0;margin:0;min-width:0"><legend class="ql" style="padding:0;font-weight:700;margin-bottom:8px">${i + 1}. ${esc(q.q)}</legend>
+      <div class="choices">${CONF_ORDER[i].map(ty => `<label class="choice"><input type="radio" name="c${i}" data-c="${i}" value="${ty}" ${S.cur.c[i] === ty ? 'checked' : ''}><span>${esc(q.o[ty])}</span></label>`).join('')}</div></fieldset>`).join('');
+  } else if (st === 'r1' || st === 'r2') {
+    const j = st === 'r1' ? 0 : 1, opts = [[0, 'أنا'], [1, pword(r)], [2, 'كلانا']];
+    body = ROLE_TASKS.map((t, i) => `<fieldset class="q" style="border:0;padding:14px 0;margin:0;min-width:0"><legend class="ql" style="padding:0;font-weight:700;margin-bottom:8px">${i + 1}. ${esc(t)}</legend>
+      <div class="choices three">${opts.map(([v, lb]) => `<label class="choice"><input type="radio" name="r${j}_${i}" data-r="${i}" data-j="${j}" value="${v}" ${S.cur.r[i][j] === v ? 'checked' : ''}><span>${esc(lb)}</span></label>`).join('')}</div></fieldset>`).join('');
+  } else if (st === 'p') {
+    body = `<div class="counter" id="pcount" aria-live="polite">اخترت ${S.cur.p.length} من 3</div><div class="choices">${PAIN.map((x, i) => `<label class="choice"><input type="checkbox" data-p="${i}" ${S.cur.p.includes(i) ? 'checked' : ''}><span>${esc(x.t)}</span></label>`).join('')}</div>
+      <div class="q"><label class="ql" for="pwish">أمنيتي (اختياري)</label><input type="text" id="pwish" maxlength="${MAX_ANS}" data-w="1" value="${esc(S.cur.w)}" placeholder="مثال: أتمنى أن نجلس معًا كل أسبوع" autocomplete="off"></div>`;
   } else {
     body = L_PAIRS.map((p, i) => {
       const order = i % 2 ? [1, 0] : [0, 1];
@@ -522,6 +618,10 @@ function stepComplete() {
   const st = S.steps[S.si];
   if (st === 'k1' || st === 'k2') { const i = st === 'k1' ? 0 : 1; return S.cur.k.every(p => p[i].trim()); }
   if (st === 't') return S.cur.t.every(v => v >= 0);
+  if (st === 'c') return S.cur.c.every(v => v >= 0);
+  if (st === 'r1') return S.cur.r.every(p => p[0] >= 0);
+  if (st === 'r2') return S.cur.r.every(p => p[1] >= 0);
+  if (st === 'p') return S.cur.p.length === 3;
   return S.cur.l.every(v => v >= 0);
 }
 function nextStep() {
@@ -698,12 +798,76 @@ function loveHtml() {
   return `${legendHtml()}${barsHtml(LANGS.map(l => l.n), sc.w, sc.h, max)}${card('w', tw)}${card('h', th)}<div class="verdict">${verdict}</div>
     <p class="muted small" style="margin-top:8px">الحد الأقصى لكل لغة أربع نقاط، لأن كل لغة تظهر في أربعة اختيارات.</p>`;
 }
+
+/* ---------- نتائج ألعاب حل المشكلات ---------- */
+function confHtml() {
+  const sc = {w: [0, 0, 0, 0], h: [0, 0, 0, 0]};
+  ['w', 'h'].forEach(r => S.A[r].c.forEach(v => sc[r][v]++));
+  const tw = topOf(sc.w), th = topOf(sc.h);
+  const card = (r, tops) => `<div class="pcard ${r}"><h4>${esc(nameOf(r))}: ${tops.map(i => CONF_STYLES[i].n).join(' و')}</h4>
+    ${tops.map(i => `<p><b>${CONF_STYLES[i].n}:</b> ${esc(CONF_STYLES[i].d)}</p>`).join('')}
+    <div class="need"><b>ما يحتاجه عند الخلاف:</b> ${tops.map(i => esc(CONF_STYLES[i].need)).join(' ')}</div></div>`;
+  const inter = tw.filter(i => th.includes(i));
+  let verdict;
+  if (inter.length) verdict = '<b>أسلوب مشترك:</b> ' + esc(CONF_SAME[inter[0]]);
+  else { const a = tw[0], b = th[0]; verdict = '<b>أسلوبان مختلفان:</b> ' + esc(CONF_DIFF[Math.min(a, b) + '-' + Math.max(a, b)]); }
+  return `${legendHtml()}${barsHtml(CONF_STYLES.map(x => x.n), sc.w, sc.h, CONF_Q.length)}${card('w', tw)}${card('h', th)}<div class="verdict">${verdict}</div>
+    <p class="muted small" style="margin-top:8px">الأساليب ليست صحيحة أو خاطئة، فلكل منها ما يفيد وما يتعب. المهم أن يعرف كل منكما أسلوبه وأسلوب شريكه.</p>`;
+}
+const absR = (r, v) => v === 2 ? 'b' : (v === 0 ? r : other(r));
+const whoR = x => x === 'b' ? 'كلاكما' : nameOf(x);
+function rolesHtml() {
+  let gaps = 0, wishGaps = 0;
+  const rows = ROLE_TASKS.map((t, i) => {
+    const cw = absR('w', S.A.w.r[i][0]), ch = absR('h', S.A.h.r[i][0]);
+    const ww = absR('w', S.A.w.r[i][1]), wh = absR('h', S.A.h.r[i][1]);
+    const same = cw === ch, wsame = ww === wh;
+    if (!same) gaps++;
+    if (!wsame) wishGaps++;
+    let note;
+    if (same) note = 'تقديركما متفق.';
+    else if (cw === 'w' && ch === 'h') note = 'كلٌّ منكما يرى أنه هو من يقوم بها. اسألا بعضكما كيف تتم فعلًا، وقدّرا جهد بعضكما.';
+    else if (cw === 'h' && ch === 'w') note = 'كلٌّ منكما يرى أن الآخر يتولاها. غالبًا لا أحد يتولاها فعلًا، فاتفقا على من يتولاها.';
+    else note = 'تقديركما لمن يقوم بها مختلف. ابدآ بتوضيح ما يقوم به كل منكما فعليًا.';
+    return `<div class="qres"><h4>${i + 1}. ${esc(t)}</h4>
+      <div class="ln"><span class="tag w">${esc(S.cfg.w)}</span><span class="ans">ترى أن من يقوم بها: <b>${esc(whoR(cw))}</b><small>وتتمنى أن يقوم بها: ${esc(whoR(ww))}</small></span><span class="badge ${same ? 'ok' : 'bad'}" aria-hidden="true" style="display:grid;place-items:center">${same ? '✅' : '⚠️'}</span></div>
+      <div class="ln"><span class="tag h">${esc(S.cfg.h)}</span><span class="ans">يرى أن من يقوم بها: <b>${esc(whoR(ch))}</b><small>ويتمنى أن يقوم بها: ${esc(whoR(wh))}</small></span><span class="badge ${wsame ? 'ok' : 'bad'}" aria-hidden="true" style="display:grid;place-items:center" title="الأمنية">${wsame ? '🤝' : '↔️'}</span></div>
+      <p class="muted small" style="margin:8px 0 0">${esc(note)}${wsame ? '' : ' والأمنيتان مختلفتان، فاتفقا على توزيع جديد.'}</p></div>`;
+  }).join('');
+  const n = ROLE_TASKS.length;
+  const verdict = gaps === 0
+    ? 'تقديركما لتوزيع المهام متطابق في كل البنود، وهذا يوفر عليكما كثيرًا من الخلاف. تحدثا عن الأمنيات إن وُجدت.'
+    : `يختلف تقديركما في ${gaps} من ${n} مهام. هذا الفرق في الرؤية سبب شائع للخلاف، وليس بالضرورة تقصيرًا. اختارا مهمة واحدة فقط من المهام التي فيها ⚠️ وتحدثا عنها هذا الأسبوع.`;
+  return `<div class="stats"><div class="stat w"><b>${gaps} من ${n}</b><span>مهام يختلف فيها تقديركما</span></div>
+    <div class="stat h"><b>${wishGaps} من ${n}</b><span>مهام تختلف فيها أمنيتاكما</span></div></div>
+    <div class="verdict" style="margin:0 0 12px">${esc(verdict)}</div>${rows}`;
+}
+function painHtml() {
+  const A = S.A, shared = A.w.p.filter(i => A.h.p.includes(i));
+  const card = r => {
+    const o = other(r);
+    const miss = A[r].p.filter(i => !A[o].p.includes(i));
+    return `<div class="pcard ${r}"><h4>أكثر ما يرهق ${esc(nameOf(r))}</h4>
+      ${A[r].p.map(i => `<p><b>${esc(PAIN[i].t)}${shared.includes(i) ? ' · مشترك' : ''}</b><br><span class="muted small">جملة جاهزة للحوار:</span> «${esc(PAIN[i].s)}»</p>`).join('')}
+      ${A[r].w ? `<div class="need"><b>أمنية ${esc(nameOf(r))}:</b> «${esc(A[r].w)}»</div>` : ''}
+      ${miss.length ? `<p class="muted small" style="margin:8px 0 0">لم يذكر ${esc(nameOf(o))} ضمن أهم ثلاثة: ${miss.map(i => esc(PAIN[i].t)).join('، ')}. قد يحتاج أن يعرف ذلك.</p>` : ''}</div>`;
+  };
+  const verdict = shared.length
+    ? `<b>ابدآ بالمشترك:</b> ${shared.map(i => '«' + esc(PAIN[i].t) + '»').join('، ')}. حين يرهقكما الأمر نفسه، يسهل الاتفاق على حل واحد.`
+    : '<b>لكلٍّ ما يرهقه:</b> لا تشابه بين قائمتيكما، وهذا طبيعي. ابدآ بأن يستمع كل منكما إلى الآخر دون دفاع أو تبرير.';
+  return `${card('w')}${card('h')}<div class="verdict">${verdict}</div>
+    <div class="note" style="margin-top:12px"><span aria-hidden="true">💬</span><span><b>طريقة الحوار:</b> يقرأ أحدكما جملته بهدوء، ويعيد الآخر ما فهمه بكلماته قبل أن يرد. ثم تتبادلان الأدوار، وتنتهيان بخطوة صغيرة واحدة تتفقان عليها هذا الأسبوع.</span></div>`;
+}
+
 function vResult() {
   const cfg = S.cfg;
   return `<section class="card center"><h1 style="font-size:30px">النتيجة</h1><p class="muted">${esc(cfg.w)} و${esc(cfg.h)}</p></section>
   ${cfg.g.includes('know') ? `<section class="card"><h2>كم تعرفني؟</h2><div id="knowBox">${knowHtml()}</div></section>` : ''}
   ${cfg.g.includes('types') ? `<section class="card"><h2>أنماط الشخصية</h2>${typesHtml()}</section>` : ''}
   ${cfg.g.includes('love') ? `<section class="card"><h2>لغات الحب</h2>${loveHtml()}</section>` : ''}
+  ${cfg.g.includes('conf') ? `<section class="card"><h2>أسلوب الخلاف</h2>${confHtml()}</section>` : ''}
+  ${cfg.g.includes('roles') ? `<section class="card"><h2>من يقوم بماذا؟</h2>${rolesHtml()}</section>` : ''}
+  ${cfg.g.includes('pain') ? `<section class="card"><h2>أكثر ما يرهقنا</h2>${painHtml()}</section>` : ''}
   <p class="disclaimer">هذه ألعاب للتعارف وفتح الحوار وليست اختبارات علمية ولا تشخيصًا.</p>
   <div class="row" style="margin-top:16px"><button class="btn alt" type="button" data-act="home">العودة إلى الرئيسية</button></div>`;
 }
@@ -739,12 +903,21 @@ app.addEventListener('input', e => {
   else if (t.id === 'nameW') S.draft.w = t.value;
   else if (t.id === 'nameH') S.draft.h = t.value;
   else if (t.dataset.k != null) S.cur.k[+t.dataset.k][+t.dataset.i] = t.value;
+  else if (t.dataset.w != null) S.cur.w = t.value;
 });
 app.addEventListener('change', e => {
   const t = e.target;
   if (t.dataset.game) { S.draft.g[t.dataset.game] = t.checked; go('setup'); }
   else if (t.dataset.t != null) S.cur.t[+t.dataset.t] = +t.value;
   else if (t.dataset.l != null) S.cur.l[+t.dataset.l] = +t.value;
+  else if (t.dataset.c != null) S.cur.c[+t.dataset.c] = +t.value;
+  else if (t.dataset.r != null) S.cur.r[+t.dataset.r][+t.dataset.j] = +t.value;
+  else if (t.dataset.p != null) {
+    const i = +t.dataset.p;
+    if (t.checked && S.cur.p.length >= 3) { t.checked = false; toast('اختر ثلاثة فقط. ألغِ واحدًا لتختار غيره.'); return; }
+    S.cur.p = t.checked ? S.cur.p.concat(i) : S.cur.p.filter(x => x !== i);
+    const c = $('#pcount'); if (c) c.textContent = 'اخترت ' + S.cur.p.length + ' من 3';
+  }
 });
 app.addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.target.id === 'newQ') { e.preventDefault(); addQuestion(); }
