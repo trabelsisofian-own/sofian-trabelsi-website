@@ -744,7 +744,8 @@
     fetch('assets/mawadda/packages.json', {cache: 'no-cache'}).then(r => r.json()).then(d => {
       if (!document.body.contains(root)) return;
       const fmt = p => p.price === 0 ? 'مجانًا' : p.price == null ? 'السعر عند الحجز' : p.price + ' ' + (d.currency || '€');
-      box.innerHTML = d.packages.map(p => `<article class="mw-pk${p.tag ? ' hot' : ''}${p.price === 0 ? ' free' : ''}">${p.tag ? `<span class="mw-pk-tag">${esc(p.tag)}</span>` : ''}
+      let plain = 0;
+      box.innerHTML = d.packages.map(p => `<article class="mw-pk${p.tag ? ' hot' : ''}${p.price === 0 ? ' free' : ''}${!p.tag && p.price !== 0 && (plain++ % 2 === 1) ? ' alt' : ''}">${p.tag ? `<span class="mw-pk-tag">${esc(p.tag)}</span>` : ''}
         <h3>${esc(p.name)}</h3><p class="mw-pk-price${p.price == null ? ' tbd' : ''}">${fmt(p)}</p>
         <p class="mw-pk-meta">${p.sessions > 1 ? p.sessions + ' جلسات' : 'جلسة واحدة'} · ${p.minutes} دقيقة للجلسة</p>
         <p class="mw-pk-for">${esc(p.for || '')}</p><ul>${(p.points || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
@@ -1025,24 +1026,24 @@
     const pat = [['الحازم', '#B8741A'], ['المتفاعل', '#A23B63'], ['المتعاون', '#1F7490'], ['المدقّق', '#2B2A78']];
     const apTiles = () => `
       <section class="block mw-ap-sec"><div class="wrap mw-ap-wrap"><div class="ap-grid">
-        ${tile('t-band full', 'الاستشارات الأسرية', 'جلسات تُنصت إليكما،<br>وخطوات تُصلح.', 'جلسات فردية وللزوجين في كل مراحل الأسرة، بخطة واضحة وسرّية تامة.',
+        ${tile('t-ivory full', 'الاستشارات الأسرية', 'جلسات تُنصت إليكما،<br>وخطوات تُصلح.', 'جلسات فردية وللزوجين في كل مراحل الأسرة، بخطة واضحة وسرّية تامة.',
           tl('#mawadda-book', 'احجز موعدًا', 'mawadda-book') + tl('#mawadda-services', 'الباقات والأسعار', 'mawadda-services'),
           '<span class="ap-glow"></span><img src="assets/mawadda/logo-family.svg?v=2" alt="" width="240" height="240" loading="lazy">')}
-        ${tile('t-ivory full', 'مجاني', 'اعرف نفسك قبل أن<br>تعرف شريك حياتك.', 'اختبار قصير يكشف نمطك وما تحتاجه من شريكك، بلا تسجيل ونتيجة فورية.',
+        ${tile('t-gold full', 'مجاني', 'اعرف نفسك قبل أن<br>تعرف شريك حياتك.', 'اختبار قصير يكشف نمطك وما تحتاجه من شريكك، بلا تسجيل ونتيجة فورية.',
           tl('#mawadda-quiz', 'ابدأ الاختبار', 'mawadda-quiz') + tl('#mawadda-survey', 'استبيان الاحتياجات', 'mawadda-survey'),
           '<div class="ap-dots">' + pat.map(x => `<span style="--c:${x[1]}">${x[0]}</span>`).join('') + '</div>')}
-        ${tile('t-gold', 'الدورات', 'عشر دورات<br>تبني بيتًا.', 'ورش عمل وكتاب خاص بكل دورة، وبداية مجانية بوحدة تجريبية.',
+        ${tile('t-band', 'الدورات', 'عشر دورات<br>تبني بيتًا.', 'ورش عمل وكتاب خاص بكل دورة، وبداية مجانية بوحدة تجريبية.',
           tl('#mawadda-courses', 'استعرض الدورات', 'mawadda-courses'),
           '<span class="ap-big">10</span>')}
-        ${tile('t-band', 'عقود الزواج', 'من الوثائق إلى<br>يوم العقد.', 'أربع خطوات واضحة، ومعاينة شهادة فورية بأربع لغات.',
+        ${tile('t-ivory', 'عقود الزواج', 'من الوثائق إلى<br>يوم العقد.', 'أربع خطوات واضحة، ومعاينة شهادة فورية بأربع لغات.',
           tl('#mawadda-nikah', 'ابدآ الخطوات', 'mawadda-nikah') + tl('#mawadda-track', 'تتبّع طلبك', 'mawadda-track'),
-          '<svg viewBox="0 0 200 240" width="170" height="204" focusable="false"><path d="M10 235V105C10 55 60 25 100 8C140 25 190 55 190 105V235Z" fill="none" stroke="#D9B964" stroke-width="3"/><path d="M100 150c-26-18-22-40-8-40 5 0 8 3 8 8 0-5 3-8 8-8 14 0 18 22-8 40Z" fill="#D9B964"/><path d="M100 62a14 14 0 1 0 12 20a11 11 0 1 1-12-20Z" fill="#D9B964"/></svg>')}
-        ${tile('t-ivory', 'خطة الأسرة', 'رؤية لعشرين سنة،<br>وخطوة لهذا الشهر.', 'منصة تخطيط استراتيجي للأسرة: الرؤية والقيم والأهداف والوسائل.',
+          '<svg viewBox="0 0 200 240" width="170" height="204" focusable="false"><path d="M10 235V105C10 55 60 25 100 8C140 25 190 55 190 105V235Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M100 150c-26-18-22-40-8-40 5 0 8 3 8 8 0-5 3-8 8-8 14 0 18 22-8 40Z" fill="currentColor"/><path d="M100 62a14 14 0 1 0 12 20a11 11 0 1 1-12-20Z" fill="currentColor"/></svg>')}
+        ${tile('t-gold', 'خطة الأسرة', 'رؤية لعشرين سنة،<br>وخطوة لهذا الشهر.', 'منصة تخطيط استراتيجي للأسرة: الرؤية والقيم والأهداف والوسائل.',
           tl('/family-plan/', 'افتح المنصة'),
           '<div class="ap-steps"><span>عشرون سنة</span><span>خمس سنوات</span><span>سنة</span><span>شهر</span></div>')}
-        ${tile('t-deep', 'ألعاب للأزواج', 'تعارفا،<br>ثم تحاورا.', 'ست ألعاب للتعارف وحل الخلافات، تُلعب على جهاز واحد أو برابطين.',
+        ${tile('t-band', 'ألعاب للأزواج', 'تعارفا،<br>ثم تحاورا.', 'ست ألعاب للتعارف وحل الخلافات، تُلعب على جهاز واحد أو برابطين.',
           tl('/couples-games/', 'ابدآ اللعب'),
-          '<svg viewBox="0 0 120 108" width="190" height="171" focusable="false"><path d="M60 100S8 68 8 36C8 20 20 10 34 10c12 0 20 7 26 16C66 17 74 10 86 10c14 0 26 10 26 26 0 32-52 64-52 64Z" fill="none" stroke="#D9B964" stroke-width="3"/><circle cx="44" cy="44" r="6" fill="#D9B964"/><circle cx="76" cy="44" r="6" fill="#D9B964"/></svg>')}
+          '<svg viewBox="0 0 120 108" width="190" height="171" focusable="false"><path d="M60 100S8 68 8 36C8 20 20 10 34 10c12 0 20 7 26 16C66 17 74 10 86 10c14 0 26 10 26 26 0 32-52 64-52 64Z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="44" cy="44" r="6" fill="currentColor"/><circle cx="76" cy="44" r="6" fill="currentColor"/></svg>')}
         ${tile('t-ivory full', 'مكتبة المشكلات', 'لكل مشكلة أسرية<br>طريق واضح.', 'حلول عملية مجانية مرتبة بمراحل الأسرة، من قبل الزواج إلى تربية الأبناء.',
           tl('#mawadda-library', 'تصفّح المكتبة', 'mawadda-library'),
           '<div class="ap-chips">' + STAGES.map(x => `<span>${esc(x.t)}</span>`).join('') + '</div>')}
@@ -1059,8 +1060,8 @@
       return `
       <section class="block mw-ap-sec" id="mw-for"><div class="wrap mw-ap-wrap">
         <div class="ap-head"><h2>لمن مودة؟</h2><p>لكل مرحلة من مراحل الأسرة طريق واضح، ولكل سؤال جهة تجيب عنه.</p></div>
-        <div class="ap-grid ap-grid6">
-          ${rows.map((r, i) => `<article class="ap-tile t-ivory sm ${i < 3 ? 's2' : 's3'}"><div class="ap-txt"><span class="ap-ic" aria-hidden="true">${ics[i] || ''}</span><h3>${r[0]}</h3><p>${r[1]}</p><div class="ap-links">${tl(r[2], r[4], r[3])}</div></div></article>`).join('')}
+        <div class="ap-grid">
+          ${rows.map((r, i) => `<article class="ap-tile ${['t-gold', 't-band', 't-ivory', 't-gold', 't-band'][i]} sm${i === 4 ? ' full' : ''}"><div class="ap-txt"><span class="ap-ic" aria-hidden="true">${ics[i] || ''}</span><h3>${r[0]}</h3><p>${r[1]}</p><div class="ap-links">${tl(r[2], r[4], r[3])}</div></div></article>`).join('')}
         </div>
       </div></section>`;
     };
@@ -1069,7 +1070,7 @@
       const links = [['about', 'السيرة الذاتية'], ['hajj', 'الحج والعمرة'], ['books', 'الكتب'], ['videos', 'الفيديوهات'], ['friday', 'خطب الجمعة'], ['contact', 'التواصل']];
       return `
       <section class="block mw-ap-sec"><div class="wrap mw-ap-wrap"><div class="ap-grid">
-        <article class="ap-tile t-band full"><div class="ap-txt"><span class="ap-eyebrow">المستشار</span><h3>سفيان الطرابلسي</h3>
+        <article class="ap-tile t-ivory full"><div class="ap-txt"><span class="ap-eyebrow">المستشار</span><h3>سفيان الطرابلسي</h3>
           <p>مستشار أسري ومدرب معتمد · باحث في السيرة النبوية. أكثر من عشرين سنة في الإرشاد الأسري، ودورات في تونس وألمانيا وسويسرا.</p>
           <div class="ap-links">${tl('#mawadda-about', 'تعرّف على المستشار', 'mawadda-about')}${tl('#home', 'الموقع الشخصي', 'home')}</div>
           <div class="ap-minis">${links.map(l => `<a href="#${l[0]}" data-go="${l[0]}">${l[1]}</a>`).join('')}</div></div>
@@ -1089,7 +1090,7 @@
       const ics = (SEC.for().match(/<svg viewBox="0 0 24 24"[\s\S]*?<\/svg>/g) || []);
       const P = a => `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${a}</svg>`;
       const icon = [ics[1], ics[2], ics[3], ics[0], P('<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/>'), P('<path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M8 11V7M12 11V6M16 11V7"/>')];
-      const cls = ['t-ivory', 't-band', 't-band', 't-ivory', 't-ivory', 't-band'];
+      const cls = ['t-ivory', 't-gold', 't-band', 't-ivory', 't-gold', 't-band'];
       return `
       <section class="block mw-ap-sec" id="mw-services"><div class="wrap mw-ap-wrap">
         <div class="ap-head"><h2>الاستشارات الأسرية</h2><p>جلسات فردية أو للزوجين، يُتفق على شكلها وموعدها عند التواصل. يُرسَل الطلب عبر واتساب أو البريد.</p></div>
@@ -1102,7 +1103,7 @@
       </div></section>
       <section class="block mw-ap-sec"><div class="wrap mw-ap-wrap"><div class="ap-grid">
         ${tile('t-band sm', 'عقود الزواج', 'خدمة عقد الزواج<br>وشهادته.', 'تنظيم العقد الديني وإصدار شهادة به، برسوم 150 يورو.', tl('#mawadda-nikah', 'ابدآ الخطوات', 'mawadda-nikah'), '')}
-        ${tile('t-gold sm', 'الدورات', 'عشر دورات<br>تبني بيتًا.', 'ورش عمل وكتاب خاص بكل دورة، وبداية مجانية بوحدة تجريبية.', tl('#mawadda-courses', 'استعرض الدورات', 'mawadda-courses'), '')}
+        ${tile('t-ivory sm', 'الدورات', 'عشر دورات<br>تبني بيتًا.', 'ورش عمل وكتاب خاص بكل دورة، وبداية مجانية بوحدة تجريبية.', tl('#mawadda-courses', 'استعرض الدورات', 'mawadda-courses'), '')}
       </div></div></section>`;
     };
     const apCourses = () => `
@@ -1110,8 +1111,8 @@
         <div class="ap-head"><h2>كيف تعمل الدورات؟</h2></div>
         <div class="ap-grid ap-grid6">
           <article class="ap-tile t-ivory sm s2"><div class="ap-txt"><span class="ap-num">1</span><h3>اشترك</h3><p>في الدورة التي تناسبك بإرسال طلبك.</p></div></article>
-          <article class="ap-tile t-ivory sm s2"><div class="ap-txt"><span class="ap-num">2</span><h3>استلم رمز الدخول</h3><p>الخاص بك بعد تأكيد الاشتراك.</p></div></article>
-          <article class="ap-tile t-ivory sm s2"><div class="ap-txt"><span class="ap-num">3</span><h3>افتح الدورة</h3><p>بالرمز: دروسها وورش عملها وكتابها.</p><div class="ap-links"><button type="button" class="ap-lnk" data-mw-unlock="">لدي رمز الدخول</button></div></div></article>
+          <article class="ap-tile t-gold sm s2"><div class="ap-txt"><span class="ap-num">2</span><h3>استلم رمز الدخول</h3><p>الخاص بك بعد تأكيد الاشتراك.</p></div></article>
+          <article class="ap-tile t-band sm s2"><div class="ap-txt"><span class="ap-num">3</span><h3>افتح الدورة</h3><p>بالرمز: دروسها وورش عملها وكتابها.</p><div class="ap-links"><button type="button" class="ap-lnk" data-mw-unlock="">لدي رمز الدخول</button></div></div></article>
         </div>
       </div></section>
       <section class="block mw-ap-sec" id="mw-courses"><div class="wrap mw-ap-wrap">
@@ -1217,9 +1218,8 @@
 
   /* ---------- courses ---------- */
   const li = a => '<ul>' + a.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>';
-  const CRS_CLS = {choice: 't-ivory', engagement: 't-ivory', marriage: 't-band', childbirth: 't-gold', parenting: 't-gold', advisor: 't-deep'};
-  function courseCard(c) {
-    const cls = CRS_CLS[c.stage] || 't-ivory', pill = (cls === 't-band' || cls === 't-deep') ? 'ap-pill' : 'ap-pill dark';
+    function courseCard(c, i) {
+    const cls = ['t-ivory', 't-gold', 't-band'][(i || 0) % 3], pill = cls === 't-band' ? 'ap-pill' : 'ap-pill dark';
     return `<article class="ap-tile ap-course ${cls}" id="mwc-${c.id}"><div class="ap-txt">
       <span class="ap-eyebrow">${esc(stageName(c.stage) || 'للمستشارين')}</span>
       <h3>${esc(c.title)}</h3>

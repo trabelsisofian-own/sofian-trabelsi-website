@@ -617,3 +617,36 @@ button.ap-lnk{background:none;padding:0}
 .ap-detbody h4{font-family:var(--kufi);font-size:17px;margin:16px 0 4px}
 .ap-detbody ul,.ap-detbody ol{margin:0;padding-inline-start:22px}
 .ap-detbody p{font-size:15px;margin:0}
+
+
+/* ---------- tile rhythm: tight spacing, no two neighbouring tiles in one colour ---------- */
+section.block.mw-ap-sec{padding:12px 0}
+.ap-head{padding:44px 12px 22px}
+@media (max-width:760px){.ap-head{padding:30px 12px 16px}}
+.t-ivory{--ap-bg:#FBF6EC}.t-gold{--ap-bg:#E6CF8A}.t-band,.t-deep{--ap-bg:#7A2A4F}
+.ap-dots span{border-color:var(--ap-bg,#FBF6EC)}
+.t-band .ap-vis,.t-deep .ap-vis{color:var(--gold-light)}.t-ivory .ap-vis{color:var(--th,#A23B63)}.t-gold .ap-vis{color:#6B1E3D}
+.t-band .ap-big{background:linear-gradient(180deg,#F6E8BC,#D9B964);-webkit-background-clip:text;background-clip:text;color:transparent}
+.t-band .ap-chips span,.t-band .ap-steps span{background:rgba(255,255,255,.14)}
+.t-band .ap-steps span:nth-child(4){background:var(--gold-light);color:#2a1020}
+.t-band .ap-num{color:var(--gold-light)}
+.t-gold .ap-ic{background:rgba(107,30,61,.12);color:#6B1E3D}
+.ap-minis a{background:rgba(162,59,99,.12);color:inherit}
+.ap-minis a:hover{background:rgba(162,59,99,.22)}
+.t-band .ap-minis a{background:rgba(255,255,255,.14);color:#fff}
+.t-band .ap-minis a:hover{background:rgba(255,255,255,.26)}
+.t-band .ap-pill.dark{background:var(--gold-light);color:#2a1020}
+/* packages: the middle plain card is burgundy so the row alternates */
+:root .ap-pk .mw-pk.alt:not(.free):not(.hot){background:linear-gradient(170deg,var(--band-top),var(--band) 55%,var(--band-deep));color:#fff}
+:root .ap-pk .mw-pk.alt:not(.free):not(.hot) .mw-pk-tag{background:var(--gold-light);color:#2a1020}
+:root .ap-pk .mw-pk.alt:not(.free):not(.hot) .mw-pk-price{color:var(--gold-light)}
+:root .ap-pk .mw-pk.alt:not(.free):not(.hot) .btn{background:var(--gold-light);color:#2a1020}
+/* the highlighted package is gold, so it never matches the burgundy card above it */
+.ap-pk .mw-pk.hot:not(.free){background:linear-gradient(160deg,#F6E8BC,#D9B964);color:#3B1024}
+.ap-pk .mw-pk.hot:not(.free) .mw-pk-tag{background:#5A1230;color:#fff}
+.ap-pk .mw-pk.hot:not(.free) .mw-pk-price{color:inherit}
+.ap-pk .mw-pk.hot:not(.free) .btn{background:#5A1230;color:#fff}
+/* a clear breath of page background between the last tile and the footer */
+section.block.mw-ap-sec#mw-help{padding-bottom:44px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .t-ivory .ap-chips span,:root:not([data-theme="light"]) .t-ivory .ap-steps span{background:rgba(255,255,255,.1)}}
+:root[data-theme="dark"] .t-ivory .ap-chips span,:root[data-theme="dark"] .t-ivory .ap-steps span{background:rgba(255,255,255,.1)}
