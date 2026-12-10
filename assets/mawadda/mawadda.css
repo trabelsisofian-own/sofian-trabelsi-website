@@ -495,3 +495,10 @@ body.theme-books .page-hero .crumbs [aria-current],body.theme-books .page-hero .
 .mw-cf legend .mw-cf-i{font-size:.68em}
 .mw-cf .mw-nk-btn .mw-cf-i{text-align:center;opacity:.9;font-size:.74em}
 .mw-cf .mw-wz-lead .mw-cf-i,.mw-cf .mw-wz-note .mw-cf-i{font-size:.82em;margin-top:6px}
+
+.mw-nk-langbar{background:var(--bg-soft,#fbf6ec);border-bottom:1px solid var(--line,#e6d9b8)}
+.mw-nk-langbar .wrap{padding-top:10px;padding-bottom:10px}
+.mw-nk-lang{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.mw-nk-lang button{font:600 14px/1.2 var(--sans,system-ui,sans-serif);padding:8px 16px;border:1px solid var(--line,#d9c58a);background:transparent;color:inherit;cursor:pointer;min-width:84px}
+.mw-nk-lang button[aria-pressed="true"]{background:var(--accent,#8a2f58);border-color:var(--accent,#8a2f58);color:#fff}
+.mw[dir="ltr"] .mw-cf-pack,.mw[dir="ltr"] .mw-nk{text-align:left}

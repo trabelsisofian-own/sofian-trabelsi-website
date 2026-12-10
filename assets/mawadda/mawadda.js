@@ -168,16 +168,16 @@
     ['هل بياناتي محفوظة؟', 'لا يخزّن الموقع بيانات طلبك؛ تُرسَل رسالتك عبر واتساب أو بريدك فقط عند ضغطك «إرسال». التفاصيل في صفحة الخصوصية.'],
     ['هل المحتوى متاح بالألمانية أو الإنجليزية؟', 'حاليًا بالعربية فقط، وستُضاف ترجمات لاحقًا.']
   ];
-  const NIKAH_FAQ = [
-    ['ما الوثائق المطلوبة؟', 'الزوج: جواز السفر أو بطاقة الهوية، شهادة عزوبية.\nالزوجة: جواز السفر أو بطاقة الهوية، شهادة عزوبية.\nالشاهدان: جواز سفر أو بطاقة هوية لكل منهما. وتُؤكَّد القائمة النهائية عند التواصل.'],
-    ['كيف نحصل على موعد وكم ننتظر؟', 'قدّما الطلب هنا، فنراجعه ونتواصل معكما لتأكيد الموعد. ومدة الانتظار تتوقف على المواعيد المتاحة، وتُبلَّغان بها عند التواصل.'],
-    ['ماذا لو لم يكن للزوجة ولي؟', 'تختلف أحكام الولاية في عقد الزواج باختلاف المذهب الفقهي المعتمد لدى الزوجين. لذا يلزم ذكر ذلك عند تقديم الطلب، مع بيان المذهب الفقهي للعروسين، لنرتّب العقد على الوجه الذي يوافقه.'],
-    ['هل يُشترط الزواج المدني قبل العقد؟', 'يسمح القانون الألماني بذلك، ولا تحلّ شهادة العقد الدينية محلّ وثيقة الزواج المدني، فيُرجى مراجعة الجهات المختصة لإتمام إجراءاته.'],
-    ['من يصلح شاهدًا؟', 'شروط الشهادة مسألة شرعية، فاسألا عالمًا موثوقًا. وإن لم تجدا شاهدين فاذكرا ذلك في الطلب وسنبحث معكما في الترتيب.'],
-    ['هل يمكن العقد عبر مكالمة فيديو؟', 'لا نعدكما بذلك. الأصل حضور الزوجين والشاهدين، وأي استثناء يُبحث عند التواصل ويُسأل فيه أهل العلم.'],
-    ['لا نسكن في المدينة نفسها، هل يمكن ذلك؟', 'اذكرا مدينتكما في الطلب، ونتفق معكما على الترتيب المناسب.'],
-    ['بأي لغة يُعقد القران؟', 'اذكرا لغتكما المفضلة في الطلب ونتفق عليها عند التواصل.']
-  ];
+  /* marriage-contract pages (steps, data form, tracking) come in Arabic, German, English and Turkish with a language switch; the rest of the site stays Arabic */
+  const NK_LANGS = [['ar', 'العربية'], ['de', 'Deutsch'], ['en', 'English'], ['tr', 'Türkçe']];
+  const NK_PAGES = ['nikah', 'nikahdata', 'track'];
+  let NKL = 'ar';
+  try { const l = localStorage.getItem('mw-nk-lang'); if (NK_LANGS.some(x => x[0] === l)) NKL = l; } catch (e) {}
+  const NK_TX = {"eyebrow": ["مودة للاستشارات الأسرية", "Mawadda – Familienberatung", "Mawadda Family Counselling", "Mawadda Aile Danışmanlığı"], "mawadda": ["مودة", "Mawadda", "Mawadda", "Mawadda"], "crumbsAria": ["مسار الصفحة", "Brotkrumen-Navigation", "Breadcrumb", "Sayfa yolu"], "langAria": ["اللغة", "Sprache", "Language", "Dil"], "t_nikah": ["عقود الزواج", "Eheschließung (Nikah)", "Marriage contracts (Nikah)", "Nikâh akdi"], "t_nikahdata": ["بيانات عقد الزواج", "Daten zur Eheschließung", "Marriage contract details", "Nikâh akdi bilgileri"], "t_track": ["تتبّع الطلب", "Antrag verfolgen", "Track your request", "Başvuru takibi"], "heroP": ["أربع خطوات واضحة من تجهيز الوثائق إلى يوم العقد. قدّما طلبكما، وستحصلان على رقم للطلب تتابعان به حالته في أي وقت.", "Vier klare Schritte von den Unterlagen bis zum Tag der Eheschließung. Stellen Sie Ihren Antrag und erhalten Sie eine Antragsnummer, mit der Sie den Stand jederzeit verfolgen können.", "Four clear steps from preparing your documents to the day of the contract. Submit your request and you will receive a request number to follow its status at any time.", "Belgeleri hazırlamaktan akit gününe kadar dört net adım. Başvurunuzu yapın; durumunu istediğiniz zaman takip edebileceğiniz bir başvuru numarası alırsınız."], "start": ["ابدآ الخطوات", "Schritte starten", "Start the steps", "Adımlara başla"], "trackBtn": ["تتبّع طلبك", "Antrag verfolgen", "Track your request", "Başvurunuzu takip edin"], "steps": ["الخطوات", "Die Schritte", "The steps", "Adımlar"], "feeT": ["رسوم العقد", "Gebühr", "Fee", "Ücret"], "feeTx": ["رسوم إجراء عقد الزواج وإصدار الشهادة. تُؤكَّد طريقة السداد عند تأكيد الموعد.", "Gebühr für die Durchführung der Eheschließung und die Ausstellung der Bescheinigung. Die Zahlungsweise wird bei der Terminbestätigung bestätigt.", "Fee for conducting the marriage contract and issuing the certificate. The payment method is confirmed when the appointment is confirmed.", "Akdin yapılması ve belgenin düzenlenmesi için ücret. Ödeme şekli randevu onaylandığında netleştirilir."], "faqT": ["أسئلة شائعة عن العقد", "Häufige Fragen zur Eheschließung", "Frequently asked questions about the contract", "Akit hakkında sık sorulan sorular"], "f1q": ["ما الوثائق المطلوبة؟", "Welche Unterlagen werden benötigt?", "What documents are required?", "Hangi belgeler gerekli?"], "f1a": ["الزوج: جواز السفر أو بطاقة الهوية، شهادة عزوبية.\nالزوجة: جواز السفر أو بطاقة الهوية، شهادة عزوبية.\nالشاهدان: جواز سفر أو بطاقة هوية لكل منهما. وتُؤكَّد القائمة النهائية عند التواصل.", "Bräutigam: Reisepass oder Personalausweis, Ledigkeitsbescheinigung.\nBraut: Reisepass oder Personalausweis, Ledigkeitsbescheinigung.\nTrauzeugen: Reisepass oder Personalausweis für beide. Die endgültige Liste wird bei der Kontaktaufnahme bestätigt.", "Groom: passport or ID card, certificate of no impediment (single status).\nBride: passport or ID card, certificate of no impediment (single status).\nWitnesses: passport or ID card for each. The final list is confirmed when we get in touch.", "Damat: pasaport veya kimlik kartı, bekârlık belgesi.\nGelin: pasaport veya kimlik kartı, bekârlık belgesi.\nŞahitler: her biri için pasaport veya kimlik kartı. Nihai liste iletişim sırasında onaylanır."], "f2q": ["كيف نحصل على موعد وكم ننتظر؟", "Wie bekommen wir einen Termin und wie lange müssen wir warten?", "How do we get an appointment, and how long is the wait?", "Nasıl randevu alırız, ne kadar beklemeliyiz?"], "f2a": ["قدّما الطلب هنا، فنراجعه ونتواصل معكما لتأكيد الموعد. ومدة الانتظار تتوقف على المواعيد المتاحة، وتُبلَّغان بها عند التواصل.", "Stellen Sie den Antrag hier. Wir prüfen ihn und melden uns zur Terminbestätigung. Die Wartezeit hängt von den verfügbaren Terminen ab und wird Ihnen bei der Kontaktaufnahme mitgeteilt.", "Submit your request here and we will review it and contact you to confirm the appointment. The waiting time depends on the available slots, and you will be told when we contact you.", "Başvurunuzu buradan yapın; inceleyip randevuyu teyit etmek için sizinle iletişime geçeriz. Bekleme süresi uygun randevulara bağlıdır ve iletişim sırasında bildirilir."], "f3q": ["ماذا لو لم يكن للزوجة ولي؟", "Was, wenn die Braut keinen Wali (Vormund) hat?", "What if the bride has no wali (guardian)?", "Gelinin velisi yoksa ne olur?"], "f3a": ["تختلف أحكام الولاية في عقد الزواج باختلاف المذهب الفقهي المعتمد لدى الزوجين. لذا يلزم ذكر ذلك عند تقديم الطلب، مع بيان المذهب الفقهي للعروسين، لنرتّب العقد على الوجه الذي يوافقه.", "Die Regelungen zur Vormundschaft (Wali) bei der Eheschließung unterscheiden sich je nach islamischer Rechtsschule (Madhhab) der Eheleute. Bitte geben Sie dies bei der Antragstellung an und nennen Sie die Rechtsschule von Braut und Bräutigam, damit wir die Eheschließung entsprechend vorbereiten können.", "The rules on guardianship (wali) in a marriage contract differ according to the school of Islamic law (madhhab) the couple follow. Please therefore state this when you submit your request, together with the madhhab of both spouses, so that we can arrange the contract in the way that fits it.", "Nikâhta velâyet hükümleri, çiftin tabi olduğu fıkıh mezhebine göre farklılık gösterir. Bu nedenle başvuru sırasında bunu ve her iki eşin mezhebini belirtmeniz gerekir; akdi buna uygun şekilde düzenleyelim."], "f4q": ["هل يُشترط الزواج المدني قبل العقد؟", "Muss vor der Eheschließung eine standesamtliche Eheschließung erfolgen?", "Is a civil marriage required before the contract?", "Akitten önce resmî nikâh şart mı?"], "f4a": ["يسمح القانون الألماني بذلك، ولا تحلّ شهادة العقد الدينية محلّ وثيقة الزواج المدني، فيُرجى مراجعة الجهات المختصة لإتمام إجراءاته.", "Das deutsche Recht erlaubt dies. Die religiöse Bescheinigung ersetzt jedoch nicht die standesamtliche Eheschließung; bitte wenden Sie sich an die zuständigen Behörden, um diese abzuschließen.", "German law permits this. The religious marriage certificate does not replace the civil marriage record, so please contact the competent authorities to complete the civil procedures.", "Alman hukuku buna izin verir. Dinî nikâh belgesi resmî evlilik belgesinin yerini tutmaz; resmî işlemler için lütfen yetkili makamlara başvurun."], "f5q": ["من يصلح شاهدًا؟", "Wer kann Trauzeuge sein?", "Who can be a witness?", "Kimler şahit olabilir?"], "f5a": ["شروط الشهادة مسألة شرعية، فاسألا عالمًا موثوقًا. وإن لم تجدا شاهدين فاذكرا ذلك في الطلب وسنبحث معكما في الترتيب.", "Die Voraussetzungen für Trauzeugen sind eine religiöse Frage; fragen Sie eine vertrauenswürdige Gelehrte bzw. einen vertrauenswürdigen Gelehrten. Falls Sie keine Zeugen finden, geben Sie dies im Antrag an, und wir suchen gemeinsam eine Lösung.", "The conditions for witnesses are a religious question, so please ask a trusted scholar. If you cannot find two witnesses, mention it in your request and we will look into arrangements together.", "Şahitlik şartları şer'î bir konudur; lütfen güvendiğiniz bir âlime danışın. İki şahit bulamazsanız bunu başvuruda belirtin; birlikte bir düzenleme araştırırız."], "f6q": ["هل يمكن العقد عبر مكالمة فيديو؟", "Ist eine Eheschließung per Videoanruf möglich?", "Can the contract be conducted by video call?", "Akit görüntülü görüşmeyle yapılabilir mi?"], "f6a": ["لا نعدكما بذلك. الأصل حضور الزوجين والشاهدين، وأي استثناء يُبحث عند التواصل ويُسأل فيه أهل العلم.", "Das können wir nicht zusagen. Grundsätzlich sind Braut, Bräutigam und Trauzeugen anwesend; Ausnahmen besprechen wir bei der Kontaktaufnahme und klären sie mit Gelehrten.", "We cannot promise this. The rule is that the couple and the witnesses are present; any exception is discussed when we get in touch and scholars are consulted.", "Bunu garanti edemeyiz. Esas olan çiftin ve şahitlerin hazır bulunmasıdır; herhangi bir istisna iletişim sırasında görüşülür ve ehl-i ilme danışılır."], "f7q": ["لا نسكن في المدينة نفسها، هل يمكن ذلك؟", "Wir wohnen nicht in derselben Stadt. Ist das möglich?", "We do not live in the same city. Is that possible?", "Aynı şehirde oturmuyoruz, mümkün mü?"], "f7a": ["اذكرا مدينتكما في الطلب، ونتفق معكما على الترتيب المناسب.", "Geben Sie Ihre Städte im Antrag an; wir vereinbaren dann eine passende Lösung.", "State your cities in the request and we will agree on a suitable arrangement with you.", "Başvuruda şehirlerinizi belirtin; size uygun bir düzenleme üzerinde anlaşırız."], "f8q": ["بأي لغة يُعقد القران؟", "In welcher Sprache wird die Eheschließung durchgeführt?", "In which language is the contract conducted?", "Akit hangi dilde yapılır?"], "f8a": ["اذكرا لغتكما المفضلة في الطلب ونتفق عليها عند التواصل.", "Geben Sie Ihre bevorzugte Sprache im Antrag an; wir stimmen sie bei der Kontaktaufnahme ab.", "State your preferred language in the request and we will agree on it when we get in touch.", "Tercih ettiğiniz dili başvuruda belirtin; iletişim sırasında üzerinde anlaşırız."], "s1": ["تجهيز الوثائق", "Unterlagen vorbereiten", "Prepare documents", "Belgeleri hazırlama"], "s2": ["إملاء البيانات", "Daten eintragen", "Enter details", "Bilgileri girme"], "s3": ["المراجعة والموعد", "Prüfung und Termin", "Review and appointment", "İnceleme ve randevu"], "s4": ["الحضور وإتمام العقد", "Anwesenheit und Abschluss", "Attendance and completion", "Katılım ve akdin tamamlanması"], "h1": ["الخطوة الأولى: جهّزا الوثائق", "Schritt 1: Unterlagen vorbereiten", "Step 1: Prepare the documents", "1. Adım: Belgeleri hazırlayın"], "h1lead": ["ضعا علامة على ما جهزتماه. القائمة النهائية تُؤكَّد عند التواصل.", "Haken Sie ab, was Sie bereits haben. Die endgültige Liste wird bei der Kontaktaufnahme bestätigt.", "Tick what you have already prepared. The final list is confirmed when we get in touch.", "Hazırladıklarınızı işaretleyin. Nihai liste iletişim sırasında onaylanır."], "doc_id": ["جواز السفر أو بطاقة الهوية لكل من الزوجين", "Reisepass oder Personalausweis beider Ehepartner", "Passport or ID card of both spouses", "Her iki eşin pasaportu veya kimlik kartı"], "doc_single": ["شهادة العزوبية (أو وثيقة الطلاق/الوفاة إن سبق الزواج)", "Ledigkeitsbescheinigung (bzw. Scheidungs-/Sterbeurkunde bei früherer Ehe)", "Certificate of no impediment (or divorce/death certificate if previously married)", "Bekârlık belgesi (daha önce evlilik varsa boşanma/vefat belgesi)"], "doc_parents": ["اسما الأب والأم للزوجين", "Namen von Vater und Mutter beider Ehepartner", "Names of the father and mother of both spouses", "Her iki eşin anne ve baba adları"], "doc_addr": ["العنوان الحالي للزوجين", "Aktuelle Anschrift beider Ehepartner", "Current address of both spouses", "Her iki eşin güncel adresi"], "doc_mahr": ["المهر المتفق عليه", "Vereinbarte Brautgabe (Mahr)", "The agreed mahr (bridal gift)", "Üzerinde anlaşılan mehir"], "doc_wali": ["الاتفاق مع ولي الزوجة (وإن تعذّر فاسألا عالمًا موثوقًا قبل الموعد)", "Absprache mit dem Wali der Braut (falls nicht möglich, vor dem Termin eine vertrauenswürdige Gelehrte bzw. einen Gelehrten fragen)", "Agreement with the bride’s wali (if not possible, ask a trusted scholar before the appointment)", "Gelinin veliyle mutabakat (mümkün değilse randevudan önce güvenilir bir âlime danışın)"], "doc_wit": ["شاهدان: هويتهما أو جواز سفرهما", "Zwei Trauzeugen: Ausweis oder Reisepass", "Two witnesses: their ID or passport", "İki şahit: kimlikleri veya pasaportları"], "nextData": ["التالي: إملاء البيانات", "Weiter: Daten eintragen", "Next: enter details", "Sonraki: bilgileri girin"], "civilNote": ["لا تحلّ شهادة العقد الدينية محلّ وثيقة الزواج المدني. يُرجى مراجعة الجهات المختصة لإتمام إجراءات الزواج المدني وفق القانون المعمول به.", "Die religiöse Bescheinigung ersetzt nicht die standesamtliche Eheschließung. Bitte wenden Sie sich an die zuständigen Behörden, um die zivile Eheschließung nach geltendem Recht abzuschließen.", "The religious marriage certificate does not replace the civil marriage record. Please contact the competent authorities to complete the civil marriage procedures in accordance with the applicable law.", "Dinî nikâh belgesi resmî evlilik belgesinin yerini tutmaz. Resmî evlilik işlemlerini yürürlükteki hukuka uygun biçimde tamamlamak için lütfen yetkili makamlara başvurun."], "h2": ["الخطوة الثانية: إملاء بيانات العقد", "Schritt 2: Daten zur Eheschließung eintragen", "Step 2: Enter the contract details", "2. Adım: Akit bilgilerini girin"], "h3": ["الخطوة الثالثة: المراجعة والموعد", "Schritt 3: Prüfung und Termin", "Step 3: Review and appointment", "3. Adım: İnceleme ve randevu"], "refLabel": ["رقم طلبكما", "Ihre Antragsnummer", "Your request number", "Başvuru numaranız"], "refKeep": ["احتفظا به. الرقم للتنظيم فقط، ويكتمل الطلب بضغط «إرسال» في الرسالة المفتوحة.", "Bitte aufbewahren. Die Nummer dient nur der Organisation; der Antrag ist erst abgeschlossen, wenn Sie in der geöffneten Nachricht auf „Senden“ drücken.", "Keep it. The number is for organisation only; the request is complete once you press “Send” in the message that opens.", "Saklayın. Numara yalnızca düzen içindir; başvuru, açılan mesajda «Gönder»e bastığınızda tamamlanır."], "noReq": ["لم تقدّما طلبًا بعد.", "Sie haben noch keinen Antrag gestellt.", "You have not submitted a request yet.", "Henüz başvuru yapmadınız."], "reviewLead": ["نراجع طلبكما ونتواصل معكما على الهاتف الذي كتبتماه لتأكيد الموعد والوثائق. رسوم إجراء العقد وإصدار الشهادة 150 يورو، وتُؤكَّد طريقة السداد عند تأكيد الموعد.", "Wir prüfen Ihren Antrag und melden uns unter der angegebenen Telefonnummer, um Termin und Unterlagen zu bestätigen. Die Gebühr für die Durchführung und die Ausstellung der Bescheinigung beträgt 150 €; die Zahlungsweise wird bei der Terminbestätigung bestätigt.", "We review your request and contact you on the phone number you gave to confirm the appointment and the documents. The fee for conducting the contract and issuing the certificate is €150, and the payment method is confirmed when the appointment is confirmed.", "Başvurunuzu inceler, randevuyu ve belgeleri teyit etmek için yazdığınız telefondan sizinle iletişime geçeriz. Akdin yapılması ve belgenin düzenlenmesi ücreti 150 avrodur; ödeme şekli randevu onaylandığında netleştirilir."], "trackStatusBtn": ["متابعة حالة الطلب", "Antragsstatus verfolgen", "Follow request status", "Başvuru durumunu takip et"], "nextDay": ["التالي: يوم العقد", "Weiter: Tag der Eheschließung", "Next: the day of the contract", "Sonraki: akit günü"], "back": ["رجوع", "Zurück", "Back", "Geri"], "h4": ["الخطوة الرابعة: الحضور وإتمام العقد", "Schritt 4: Anwesenheit und Abschluss", "Step 4: Attendance and completion of the contract", "4. Adım: Katılım ve akdin tamamlanması"], "dayLead": ["يوم العقد، تذكّرا:", "Am Tag der Eheschließung bitte beachten:", "On the day of the contract, remember:", "Akit günü şunları unutmayın:"], "d1": ["الحضور قبل الموعد بربع ساعة", "Eine Viertelstunde vor dem Termin da sein", "Arrive a quarter of an hour before the appointment", "Randevudan çeyrek saat önce gelin"], "d2": ["إحضار الوثائق الأصلية", "Originalunterlagen mitbringen", "Bring the original documents", "Belgelerin asıllarını getirin"], "d3": ["حضور الزوجين والشاهدين (وولي الزوجة)", "Braut, Bräutigam und Trauzeugen (und der Wali der Braut) sind anwesend", "The couple and the two witnesses (and the bride’s wali) are present", "Çift ve iki şahit (ve gelinin velisi) hazır bulunur"], "d4": ["سؤال ما يشكل من الأحكام قبل إتمام العقد", "Offene religiöse Fragen vor dem Abschluss klären", "Ask about any religious ruling you are unsure of before the contract is completed", "Akit tamamlanmadan önce şüpheli olan hükümleri sorun"], "dua": ["بارك الله لكما وبارك عليكما وجمع بينكما في خير.", "Möge Gott Sie beide segnen und Sie in Gutem zusammenführen.", "May God bless you both, shower blessings upon you and unite you in goodness.", "Allah sizi mübarek kılsın, üzerinize bereket versin ve ikinizi hayırda birleştirsin."], "restart": ["البدء من جديد", "Neu beginnen", "Start again", "Baştan başla"], "trkLead": ["اكتبا رقم طلبكما (مثل <b dir=\"ltr\">MW-XXXXX</b>) لتعرفا حالته. تُحدَّث الحالة يدويًا، فقد تتأخر قليلًا عن الواقع.", "Geben Sie Ihre Antragsnummer ein (z. B. <b dir=\"ltr\">MW-XXXXX</b>), um den Stand zu sehen. Der Status wird manuell aktualisiert und kann daher etwas verzögert sein.", "Enter your request number (e.g. <b dir=\"ltr\">MW-XXXXX</b>) to see its status. The status is updated manually, so it may lag slightly behind reality.", "Durumunu görmek için başvuru numaranızı yazın (örn. <b dir=\"ltr\">MW-XXXXX</b>). Durum elle güncellenir, bu yüzden gerçekten biraz geride kalabilir."], "trkRef": ["رقم الطلب", "Antragsnummer", "Request number", "Başvuru numarası"], "trkGo": ["عرض الحالة", "Status anzeigen", "Show status", "Durumu göster"], "trkNoRef": ["اكتبا رقم الطلب.", "Bitte geben Sie die Antragsnummer ein.", "Please enter the request number.", "Lütfen başvuru numarasını yazın."], "trkNone": ["لا توجد حالة لهذا الرقم بعد. قد لا يكون طلبكما وصلنا، أو لم تُحدَّث حالته. تأكدا من الرقم، أو تواصلا معنا.", "Für diese Nummer liegt noch kein Status vor. Möglicherweise ist Ihr Antrag noch nicht bei uns eingegangen oder der Status wurde noch nicht aktualisiert. Bitte prüfen Sie die Nummer oder kontaktieren Sie uns.", "There is no status for this number yet. Your request may not have reached us yet, or its status has not been updated. Check the number or contact us.", "Bu numara için henüz bir durum yok. Başvurunuz bize ulaşmamış ya da durumu henüz güncellenmemiş olabilir. Numarayı kontrol edin veya bizimle iletişime geçin."], "trkErr": ["تعذّر تحميل الحالة الآن. حاولا لاحقًا.", "Der Status kann gerade nicht geladen werden. Bitte versuchen Sie es später erneut.", "The status cannot be loaded right now. Please try again later.", "Durum şu anda yüklenemiyor. Lütfen daha sonra tekrar deneyin."], "trkUpd": ["آخر تحديث: ", "Letzte Aktualisierung: ", "Last updated: ", "Son güncelleme: "], "trk_received": ["تم استلام الطلب", "Antrag eingegangen", "Request received", "Başvuru alındı"], "trk_review": ["قيد المراجعة", "In Prüfung", "Under review", "İnceleniyor"], "trk_confirmed": ["تم تأكيد الموعد", "Termin bestätigt", "Appointment confirmed", "Randevu onaylandı"], "trk_issued": ["صدرت الشهادة", "Bescheinigung ausgestellt", "Certificate issued", "Belge düzenlendi"], "msg_received": ["تم استلام طلبكما. سنراجعه قريبًا.", "Ihr Antrag ist eingegangen. Wir prüfen ihn in Kürze.", "Your request has been received. We will review it shortly.", "Başvurunuz alındı. Kısa süre içinde inceleyeceğiz."], "msg_review": ["طلبكما قيد المراجعة.", "Ihr Antrag wird geprüft.", "Your request is under review.", "Başvurunuz inceleniyor."], "msg_need": ["نحتاج إلى معلومات إضافية منكما، وسنتواصل معكما.", "Wir benötigen weitere Angaben von Ihnen und melden uns bei Ihnen.", "We need some more information from you and will get in touch.", "Sizden bazı ek bilgilere ihtiyacımız var, iletişime geçeceğiz."], "msg_confirmed": ["تم تأكيد موعد العقد.", "Der Termin der Eheschließung ist bestätigt.", "The contract appointment has been confirmed.", "Akit randevusu onaylandı."], "msg_issued": ["صدرت الشهادة وأُرسلت إلى بريدكما.", "Die Bescheinigung wurde ausgestellt und an Ihre E-Mail-Adresse gesendet.", "The certificate has been issued and sent to your email.", "Belge düzenlendi ve e-posta adresinize gönderildi."]};
+  const nk = k => { const v = NK_TX[k]; return v ? (v[NK_LANGS.findIndex(x => x[0] === NKL)] || v[0]) : ''; };
+  const NK_FAQ = [1, 2, 3, 4, 5, 6, 7, 8].map(i => ['f' + i + 'q', 'f' + i + 'a']);
+  const nkDir = () => (NKL === 'ar' ? 'rtl' : 'ltr');
+  const nkBar = () => `<div class="mw-nk-langbar"><div class="wrap"><div class="mw-nk-lang" role="group" aria-label="${NK_TX.langAria.join(' / ')}">${NK_LANGS.map(x => `<button type="button" data-nk-lang="${x[0]}" lang="${x[0]}" aria-pressed="${x[0] === NKL}">${x[1]}</button>`).join('')}</div></div></div>`;
   let COURSES = [];
   const COURSES_N = 10;
   const KEYPREFIX = 'mw-code-';
@@ -361,7 +361,7 @@
   };
 
   const WIZ = {cfv: {}, step: 1, ref: '', checks: {}, f: {groom: '', bride: '', gdob: '', bdob: '', email: '', phone: '', city: '', when: '', notes: ''}, err: ''};
-  const WZ_STEPS = ['تجهيز الوثائق', 'إملاء البيانات', 'المراجعة والموعد', 'الحضور وإتمام العقد'];
+  const WZ_STEPS = () => [1, 2, 3, 4].map(n => nk('s' + n));
 
   const NIKAH0 = () => `
       <div class="mw-nk">
@@ -379,25 +379,25 @@
             </svg>
           </div>
           <div class="mw-nk-herotext">
-            <p class="mw-nk-eyebrow">مودة للاستشارات الأسرية</p>
-            <h2>عقود الزواج</h2>
+            <p class="mw-nk-eyebrow">${nk('eyebrow')}</p>
+            <h2>${nk('t_nikah')}</h2>
             <div class="mw-nk-line" aria-hidden="true"></div>
-            <p>أربع خطوات واضحة من تجهيز الوثائق إلى يوم العقد. قدّما طلبكما، وستحصلان على رقم للطلب تتابعان به حالته في أي وقت.</p>
-            <div class="mw-nk-btns"><button type="button" class="mw-nk-btn solid" data-wz-goto="1">ابدآ الخطوات</button><a class="mw-nk-btn" href="#mawadda-track" data-go="mawadda-track">تتبّع طلبك</a></div>
+            <p>${nk('heroP')}</p>
+            <div class="mw-nk-btns"><button type="button" class="mw-nk-btn solid" data-wz-goto="1">${nk('start')}</button><a class="mw-nk-btn" href="#mawadda-track" data-go="mawadda-track">${nk('trackBtn')}</a></div>
           </div>
         </div></div>
         <div class="mw-nk-sec alt" id="mw-wiz"><div class="wrap">
-          <h3 class="mw-nk-t">${ic('steps')}الخطوات</h3>
+          <h3 class="mw-nk-t">${ic('steps')}${nk('steps')}</h3>
           <div id="mwWiz"></div>
         </div></div>
         <div class="mw-nk-sec"><div class="wrap">
-          <h3 class="mw-nk-t">${ic('fee')}رسوم العقد</h3>
-          <div class="mw-nk-fee"><strong dir="ltr">150 €</strong><span>رسوم إجراء عقد الزواج وإصدار الشهادة. تُؤكَّد طريقة السداد عند تأكيد الموعد.</span></div>
+          <h3 class="mw-nk-t">${ic('fee')}${nk('feeT')}</h3>
+          <div class="mw-nk-fee"><strong dir="ltr">150 €</strong><span>${nk('feeTx')}</span></div>
         </div></div>
         <div class="mw-nk-sec alt"><div class="wrap">
-          <h3 class="mw-nk-t">${ic('faq')}أسئلة شائعة عن العقد</h3>
+          <h3 class="mw-nk-t">${ic('faq')}${nk('faqT')}</h3>
           <div class="mw-nk-faq">
-            ${NIKAH_FAQ.map(f => `<details><summary>${esc(f[0])}</summary><p>${esc(f[1]).replace(/\n/g, '<br>')}</p></details>`).join('')}
+            ${NK_FAQ.map(f => `<details><summary>${esc(nk(f[0]))}</summary><p>${esc(nk(f[1])).replace(/\n/g, '<br>')}</p></details>`).join('')}
           </div>
         </div></div>
         <div class="mw-nk-frieze" aria-hidden="true"></div>
@@ -459,22 +459,20 @@
       print: 'Yazdır / PDF olarak kaydet', close: 'Kapat', ovNote: 'Bu yalnızca önizleme taslağıdır, geçerli bir belge değildir. Geçerli belge danışmanın incelemesinden sonra düzenlenir.', ovLoad: 'Belge şablonu yüklenemedi. Lütfen daha sonra tekrar deneyin.'
     }
   };
-  /* every text is shown in all four languages at once (Arabic first, then German, English, Turkish): no language switch needed */
-  const CF_OTHER = ['de', 'en', 'tr'];
-  const cfM = k => CF_TX.ar[k] + '<small class="mw-cf-i" dir="ltr">' + CF_OTHER.map(l => CF_TX[l][k]).join(' · ') + '</small>';       /* short texts: one line */
-  const cfL = k => CF_TX.ar[k] + CF_OTHER.map(l => '<small class="mw-cf-i" dir="ltr" lang="' + l + '">' + CF_TX[l][k] + '</small>').join(''); /* long texts: one line per language */
-  const cfS = k => ['ar', ...CF_OTHER].map(l => CF_TX[l][k]).join(' · ');                                                                /* plain text (toasts) */
+  /* form texts follow the language chosen with the switch at the top of the page */
+  const cfT = k => (CF_TX[NKL] && CF_TX[NKL][k]) || CF_TX.ar[k];
+  const cfM = cfT, cfL = cfT, cfS = cfT;
 
   /* ---------- marriage-contract data form -> encrypted package for the issuer ---------- */
-  const fld = (n, k, o = {}) => `<label class="mw-wz-f${o.full ? ' full' : ''}"><span>${CF_TX.ar[k]}${o.opt ? '' : ' *'}<small class="mw-cf-i" dir="ltr">${CF_OTHER.map(l => CF_TX[l][k]).join(' · ')}</small></span><input data-cf="${n}" ${o.type ? `type="${o.type}"` : ''} ${o.ltr ? 'dir="ltr"' : ''} value="${esc((WIZ.cfv && WIZ.cfv[n]) || o.val || '')}" autocomplete="off"></label>`;
+  const fld = (n, k, o = {}) => `<label class="mw-wz-f${o.full ? ' full' : ''}"><span>${cfT(k)}${o.opt ? '' : ' *'}</span><input data-cf="${n}" ${o.type ? `type="${o.type}"` : ''} ${o.ltr ? 'dir="ltr"' : ''} value="${esc((WIZ.cfv && WIZ.cfv[n]) || o.val || '')}" autocomplete="off"></label>`;
   const personFields = (k, t) => `<fieldset class="mw-cf-set"><legend>${t}</legend><div class="mw-wz-form">
       ${fld(k + '.name', 'name')}${fld(k + '.dob', 'dob', {type: 'date', ltr: 1})}
       ${fld(k + '.id', 'id', {ltr: 1})}${fld(k + '.addr', 'addr')}
       ${fld(k + '.father', 'father')}${fld(k + '.mother', 'mother')}
-      ${fld(k + '.religion', 'religion', {val: CF_TX.ar.religionVal})}</div></fieldset>`;
-  const certFormInner0 = () => `<div class="mw-cf">
+      ${fld(k + '.religion', 'religion', {val: cfT('religionVal')})}</div></fieldset>`;
+  const certFormInner0 = inWiz => `<div class="mw-cf">
       <p class="mw-wz-lead">${cfL('intro')}</p>
-      <div id="mwCf">
+      <div id="mwCf"${CF_PACK ? ' hidden' : ''}>
         ${personFields('groom', cfM('groom'))}${personFields('bride', cfM('bride'))}
         <fieldset class="mw-cf-set"><legend>${cfM('witnesses')}</legend><div class="mw-wz-form">
           ${fld('w1.name', 'w1name')}${fld('w1.id', 'w1id', {ltr: 1})}
@@ -487,10 +485,10 @@
         <p class="mw-wz-err" id="mwCfErr" role="alert"></p>
         <div class="mw-wz-act"><button type="button" class="mw-nk-btn solid" data-cf-submit>${cfM('submit')}</button></div>
       </div>
-      <div id="mwCfOut" hidden></div>
+      ${CF_PACK ? cfOutHtml(inWiz) : '<div id="mwCfOut" hidden></div>'}
     </div>`;
   const NIKAH = () => NIKAH0();
-  const certFormInner = () => certFormInner0();
+  const certFormInner = w => certFormInner0(w);
   const TRACK = () => TRACK0();
   const CERTFORM = () => `<div class="mw-nk-sec"><div class="wrap">${certFormInner()}</div></div>`;
 
@@ -505,7 +503,21 @@
     const k = await crypto.subtle.encrypt({name: 'RSA-OAEP'}, rk, await crypto.subtle.exportKey('raw', ak));
     return btoa(JSON.stringify({v: 1, k: b64e(k), iv: b64e(iv), c: b64e(c)}));
   }
-  let CF_LAST = null, certMod = null;
+  let CF_LAST = null, CF_PACK = '', certMod = null;
+  const cfOutHtml = inWiz => {
+    const c = state.contact, d = CF_LAST;
+    return `<div id="mwCfOut" data-pack="${CF_PACK}" data-ref="${d.ref}"><div class="mw-wz-card"><div class="mw-wz-ref"><span>${cfM('ref')}</span><strong dir="ltr">${d.ref}</strong><small>${cfL('keep')}</small></div>
+      <p class="mw-wz-lead">${cfL('sendMsg')}</p>
+      <div class="mw-wz-act"><button type="button" class="mw-nk-btn solid" data-cf-draft>${cfM('draftBtn')}</button></div>
+      <p class="mw-wz-note">${cfL('draftNote')}</p>
+      <textarea class="mw-cf-pack" readonly dir="ltr">${CF_PACK}</textarea>
+      <div class="mw-wz-act">
+        ${c.email ? `<button type="button" class="mw-nk-btn solid" data-cf-send="mail">${cfM('mail')}</button>` : ''}
+        ${c.whatsapp ? `<button type="button" class="mw-nk-btn" data-cf-send="wa">${cfM('wa')}</button>` : ''}
+        <button type="button" class="mw-nk-btn" data-cf-copy>${cfM('copy')}</button>
+        <button type="button" class="mw-nk-btn" data-cf-dl>${cfM('dl')}</button>
+        ${inWiz ? `<button type="button" class="mw-nk-btn solid" data-wz-goto="3">${cfM('next')}</button>` : ''}</div></div></div>`;
+  };
   const loadCertMod = () => certMod || (certMod = window.MWCert ? Promise.resolve(window.MWCert) : new Promise((res, rej) => {
     const sc = document.createElement('script'); sc.src = base + 'cert-template.js?v=1';
     sc.onload = () => res(window.MWCert); sc.onerror = () => { certMod = null; rej(new Error('load')); }; document.head.appendChild(sc);
@@ -533,7 +545,7 @@
         #mwCertOv .cv-sc{transform:none!important}}
     </style>
     <div class="cv-bar"><button type="button" class="go" data-cv="print">${cfM('print')}</button><button type="button" data-cv="close">${cfM('close')}</button></div>
-    <p class="cv-note">${cfL('ovNote')}</p>
+    <p class="cv-note" dir="${nkDir()}">${cfL('ovNote')}</p>
     <div class="cv-fit"><div class="cv-sc">${r.html}</div></div>`;
     document.body.appendChild(ov); document.body.classList.add('mw-cert-open');
     const fit = ov.querySelector('.cv-fit'), sc = ov.querySelector('.cv-sc'), W = 793.7, H = 1122.5;
@@ -557,44 +569,33 @@
     err.textContent = '';
     let pack;
     try { pack = await cfEncrypt(d); } catch (e) { err.innerHTML = cfL('errCrypto'); return; }
-    const out = $('#mwCfOut', root), c = state.contact;
-    CF_LAST = d;
-    out.hidden = false; $('#mwCf', root).hidden = true;
-    out.innerHTML = `<div class="mw-wz-card"><div class="mw-wz-ref"><span>${cfM('ref')}</span><strong dir="ltr">${d.ref}</strong><small>${cfL('keep')}</small></div>
-      <p class="mw-wz-lead">${cfL('sendMsg')}</p>
-      <div class="mw-wz-act"><button type="button" class="mw-nk-btn solid" data-cf-draft>${cfM('draftBtn')}</button></div>
-      <p class="mw-wz-note">${cfL('draftNote')}</p>
-      <textarea class="mw-cf-pack" readonly dir="ltr">${pack}</textarea>
-      <div class="mw-wz-act">
-        ${c.email ? `<button type="button" class="mw-nk-btn solid" data-cf-send="mail">${cfM('mail')}</button>` : ''}
-        ${c.whatsapp ? `<button type="button" class="mw-nk-btn" data-cf-send="wa">${cfM('wa')}</button>` : ''}
-        <button type="button" class="mw-nk-btn" data-cf-copy>${cfM('copy')}</button>
-        <button type="button" class="mw-nk-btn" data-cf-dl>${cfM('dl')}</button></div></div>`;
-    out.dataset.pack = pack; out.dataset.ref = d.ref;
+    CF_LAST = d; CF_PACK = pack;
+    const inWiz = !!$('#mwWiz', root);
+    $('#mwCf', root).hidden = true;
+    $('#mwCfOut', root).outerHTML = cfOutHtml(inWiz);
+    const out = $('#mwCfOut', root);
     WIZ.ref = d.ref; WIZ.f.groom = d.groom.name;
-    if ($('#mwWiz', root)) out.querySelector('.mw-wz-act').insertAdjacentHTML('beforeend', '<button type="button" class="mw-nk-btn solid" data-wz-goto="3">' + cfM('next') + '</button>');
     out.scrollIntoView({behavior: 'smooth', block: 'start'});
   }
 
-  const TRK_STEPS = [['received', 'تم استلام الطلب'], ['review', 'قيد المراجعة'], ['confirmed', 'تم تأكيد الموعد'], ['issued', 'صدرت الشهادة']];
-  const TRK_MSG = {received: 'تم استلام طلبكما. سنراجعه قريبًا.', review: 'طلبكما قيد المراجعة.', need: 'نحتاج إلى معلومات إضافية منكما، وسنتواصل معكما.', confirmed: 'تم تأكيد موعد العقد.', issued: 'صدرت الشهادة وأُرسلت إلى بريدكما.'};
+  const TRK_IDS = ['received', 'review', 'confirmed', 'issued'];
   const TRACK0 = () => `<div class="mw-nk-sec"><div class="wrap mw-cf">
-      <p class="mw-wz-lead">اكتبا رقم طلبكما (مثل <b dir="ltr">MW-XXXXX</b>) لتعرفا حالته. تُحدَّث الحالة يدويًا، فقد تتأخر قليلًا عن الواقع.</p>
-      <div class="mw-wz-card"><div class="mw-wz-form"><label class="mw-wz-f full"><span>رقم الطلب</span><input id="mwTrkRef" dir="ltr" autocapitalize="characters" placeholder="MW-XXXXX" value="${esc(WIZ.ref || '')}"></label></div>
-      <div class="mw-wz-act"><button type="button" class="mw-nk-btn solid" data-trk-go>عرض الحالة</button></div>
+      <p class="mw-wz-lead">${nk('trkLead')}</p>
+      <div class="mw-wz-card"><div class="mw-wz-form"><label class="mw-wz-f full"><span>${nk('trkRef')}</span><input id="mwTrkRef" dir="ltr" autocapitalize="characters" placeholder="MW-XXXXX" value="${esc(WIZ.ref || '')}"></label></div>
+      <div class="mw-wz-act"><button type="button" class="mw-nk-btn solid" data-trk-go>${nk('trkGo')}</button></div>
       <div id="mwTrkOut" aria-live="polite"></div></div></div></div>`;
   async function trkCheck(root) {
     const out = $('#mwTrkOut', root), ref = (($('#mwTrkRef', root) || {}).value || '').replace(/[\s-]/g, '').toUpperCase();
-    if (!ref) { out.innerHTML = '<p class="mw-wz-err">اكتبا رقم الطلب.</p>'; return; }
+    if (!ref) { out.innerHTML = '<p class="mw-wz-err">' + nk('trkNoRef') + '</p>'; return; }
     try {
       const db = await (await fetch(base + 'status.json', {cache: 'no-cache'})).json();
       const h = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ref))), b => b.toString(16).padStart(2, '0')).join('');
       const r = db[h];
-      if (!r) { out.innerHTML = '<p class="mw-wz-lead">لا توجد حالة لهذا الرقم بعد. قد لا يكون طلبكما وصلنا، أو لم تُحدَّث حالته. تأكدا من الرقم، أو تواصلا معنا.</p>'; return; }
-      const idx = TRK_STEPS.findIndex(x => x[0] === r.s);
-      out.innerHTML = `<ol class="mw-wz-bar">${TRK_STEPS.map((t, i) => `<li class="${i < idx ? 'done' : i === idx ? 'on' : ''}"><button type="button" disabled><b>${i <= idx ? '✓' : i + 1}</b><span>${t[1]}</span></button></li>`).join('')}</ol>
-        <p class="mw-wz-lead"><b>${esc(TRK_MSG[r.s] || '')}</b>${r.n ? '<br>' + esc(r.n) : ''}<br><small>آخر تحديث: ${esc(r.d || '')}</small></p>`;
-    } catch (e) { out.innerHTML = '<p class="mw-wz-err">تعذّر تحميل الحالة الآن. حاولا لاحقًا.</p>'; }
+      if (!r) { out.innerHTML = '<p class="mw-wz-lead">' + nk('trkNone') + '</p>'; return; }
+      const idx = TRK_IDS.indexOf(r.s);
+      out.innerHTML = `<ol class="mw-wz-bar">${TRK_IDS.map((t, i) => `<li class="${i < idx ? 'done' : i === idx ? 'on' : ''}"><button type="button" disabled><b>${i <= idx ? '✓' : i + 1}</b><span>${nk('trk_' + t)}</span></button></li>`).join('')}</ol>
+        <p class="mw-wz-lead"><b>${esc(nk('msg_' + r.s))}</b>${r.n ? '<br>' + esc(r.n) : ''}<br><small>${nk('trkUpd')}${esc(r.d || '')}</small></p>`;
+    } catch (e) { out.innerHTML = '<p class="mw-wz-err">' + nk('trkErr') + '</p>'; }
   }
 
   /* ---------- needs survey (men / women) ---------- */
@@ -947,6 +948,7 @@
   window.mawaddaHtml = function () {
     const page = MWP[window.MW_PAGE] ? window.MW_PAGE : 'home';
     curPage = page;
+    const isNk = NK_PAGES.indexOf(page) >= 0;
     const hero = page === 'discover' ? `
       <section class="page-hero mw-hero mw-promo">${lat('latGold', .55)}
         <div class="wrap">
@@ -976,8 +978,8 @@
       <section class="page-hero mw-hero mw-pagehead">${lat('latGold', .55)}
         <div class="wrap">
           <img class="mw-logo md" src="assets/mawadda/logo-family.svg?v=2" alt="شعار مودة" width="104" height="104">
-          <nav class="crumbs" aria-label="مسار الصفحة"><a href="#mawadda" data-go="mawadda">مودة</a>${rub()}<span aria-current="page">${MWP[page]}</span></nav>
-          <h1>${MWP_TITLE[page]}</h1>
+          <nav class="crumbs" aria-label="${isNk ? nk('crumbsAria') : 'مسار الصفحة'}"><a href="#mawadda" data-go="mawadda">${isNk ? nk('mawadda') : 'مودة'}</a>${rub()}<span aria-current="page">${isNk ? nk('t_' + page) : MWP[page]}</span></nav>
+          <h1>${isNk ? nk('t_' + page) : MWP_TITLE[page]}</h1>
           <div class="flourish">${rub()}${rub()}</div>
         </div>
       </section>`;
@@ -1023,9 +1025,9 @@
       quiz: () => SEC.quiz() + SEC.help(),
       advisor: () => SEC.advisor() + SEC.help(),
       faq: () => SEC.faq() + SEC.help(),
-      nikah: () => NIKAH(),
-      nikahdata: () => CERTFORM(),
-      track: () => TRACK(),
+      nikah: () => nkBar() + NIKAH(),
+      nikahdata: () => nkBar() + CERTFORM(),
+      track: () => nkBar() + TRACK(),
       discover: () => PROMO(),
       survey: () => SURVEY(),
       about: () => jump([['mw-about', 'المستشار'], ['mw-method', 'منهجنا']]) + `<div id="mw-about">${ABOUT()}</div><div id="mw-method">${METHOD()}</div>`,
@@ -1038,7 +1040,7 @@
       packages: () => PACKAGES()
     };
     return `
-    <div class="mw" dir="rtl" lang="ar" data-page="${page}">
+    <div class="mw" dir="${isNk ? nkDir() : 'rtl'}" lang="${isNk ? NKL : 'ar'}" data-page="${page}">
       ${hero}
       ${bodies[page]()}
     </div>`;
@@ -1147,44 +1149,35 @@
   }
 
   /* ---------- marriage contract: step-by-step wizard ---------- */
-  const WZ_DOCS = [
-    ['id', 'جواز السفر أو بطاقة الهوية لكل من الزوجين'],
-    ['single', 'شهادة العزوبية (أو وثيقة الطلاق/الوفاة إن سبق الزواج)'],
-    ['parents', 'اسما الأب والأم للزوجين'],
-    ['addr', 'العنوان الحالي للزوجين'],
-    ['mahr', 'المهر المتفق عليه'],
-    ['wali', 'الاتفاق مع ولي الزوجة (وإن تعذّر فاسألا عالمًا موثوقًا قبل الموعد)'],
-    ['wit', 'شاهدان: هويتهما أو جواز سفرهما']
-  ];
-  const WZ_DAY = ['الحضور قبل الموعد بربع ساعة', 'إحضار الوثائق الأصلية', 'حضور الزوجين والشاهدين (وولي الزوجة)', 'سؤال ما يشكل من الأحكام قبل إتمام العقد'];
+  const WZ_DOCS = ['id', 'single', 'parents', 'addr', 'mahr', 'wali', 'wit'];
 
   function renderWiz(root) {
     const box = $('#mwWiz', root); if (!box) return;
     const st = WIZ.step, c = state.contact;
-    const bar = `<ol class="mw-wz-bar">${WZ_STEPS.map((t, i) => `<li class="${i + 1 === st ? 'on' : i + 1 < st ? 'done' : ''}"><button type="button" data-wz-goto="${i + 1}"${i + 1 > 2 && !WIZ.ref ? ' disabled' : ''}><b>${i + 1 < st ? '✓' : i + 1}</b><span>${t}</span></button></li>`).join('')}</ol>`;
+    const bar = `<ol class="mw-wz-bar">${WZ_STEPS().map((t, i) => `<li class="${i + 1 === st ? 'on' : i + 1 < st ? 'done' : ''}"><button type="button" data-wz-goto="${i + 1}"${i + 1 > 2 && !WIZ.ref ? ' disabled' : ''}><b>${i + 1 < st ? '✓' : i + 1}</b><span>${t}</span></button></li>`).join('')}</ol>`;
     let body = '';
     if (st === 1) {
-      body = `<h4>الخطوة الأولى: جهّزا الوثائق</h4><p class="mw-wz-lead">ضعا علامة على ما جهزتماه. القائمة النهائية تُؤكَّد عند التواصل.</p>
-        <ul class="mw-wz-list">${WZ_DOCS.map(d => `<li><label><input type="checkbox" data-wz-chk="${d[0]}"${WIZ.checks[d[0]] ? ' checked' : ''}> <span>${esc(d[1])}</span></label></li>`).join('')}</ul>
-        <div class="mw-wz-act"><button type="button" class="mw-nk-btn solid" data-wz-goto="2">التالي: إملاء البيانات</button></div>
-        <p class="mw-wz-note">لا تحلّ شهادة العقد الدينية محلّ وثيقة الزواج المدني. يُرجى مراجعة الجهات المختصة لإتمام إجراءات الزواج المدني وفق القانون المعمول به. </p>
+      body = `<h4>${nk('h1')}</h4><p class="mw-wz-lead">${nk('h1lead')}</p>
+        <ul class="mw-wz-list">${WZ_DOCS.map(d => `<li><label><input type="checkbox" data-wz-chk="${d}"${WIZ.checks[d] ? ' checked' : ''}> <span>${esc(nk('doc_' + d))}</span></label></li>`).join('')}</ul>
+        <div class="mw-wz-act"><button type="button" class="mw-nk-btn solid" data-wz-goto="2">${nk('nextData')}</button></div>
+        <p class="mw-wz-note">${nk('civilNote')}</p>
 `;
     } else if (st === 2) {
-      body = `<h4>الخطوة الثانية: إملاء بيانات العقد</h4>${certFormInner()}`;
+      body = `<h4>${nk('h2')}</h4>${certFormInner(true)}`;
     } else if (st === 3) {
-      body = `<h4>الخطوة الثالثة: المراجعة والموعد</h4>
-        ${WIZ.ref ? `<div class="mw-wz-ref"><span>رقم طلبكما</span><strong dir="ltr">${esc(WIZ.ref)}</strong><small>احتفظا به. الرقم للتنظيم فقط، ويكتمل الطلب بضغط «إرسال» في الرسالة المفتوحة.</small></div>` : '<p class="mw-wz-lead">لم تقدّما طلبًا بعد.</p>'}
-        <p class="mw-wz-lead">نراجع طلبكما ونتواصل معكما على الهاتف الذي كتبتماه لتأكيد الموعد والوثائق. رسوم إجراء العقد وإصدار الشهادة 150 يورو، وتُؤكَّد طريقة السداد عند تأكيد الموعد.</p>
+      body = `<h4>${nk('h3')}</h4>
+        ${WIZ.ref ? `<div class="mw-wz-ref"><span>${nk('refLabel')}</span><strong dir="ltr">${esc(WIZ.ref)}</strong><small>${nk('refKeep')}</small></div>` : '<p class="mw-wz-lead">' + nk('noReq') + '</p>'}
+        <p class="mw-wz-lead">${nk('reviewLead')}</p>
         <div class="mw-wz-act">
-          <button type="button" class="mw-nk-btn" data-wz-status="1">متابعة حالة الطلب</button>
-          <button type="button" class="mw-nk-btn solid" data-wz-goto="4">التالي: يوم العقد</button>
-          <button type="button" class="mw-wz-link" data-wz-goto="2">رجوع</button>
+          <button type="button" class="mw-nk-btn" data-wz-status="1">${nk('trackStatusBtn')}</button>
+          <button type="button" class="mw-nk-btn solid" data-wz-goto="4">${nk('nextDay')}</button>
+          <button type="button" class="mw-wz-link" data-wz-goto="2">${nk('back')}</button>
         </div>`;
     } else {
-      body = `<h4>الخطوة الرابعة: الحضور وإتمام العقد</h4><p class="mw-wz-lead">يوم العقد، تذكّرا:</p>
-        <ul class="mw-wz-list plain">${WZ_DAY.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-        <p class="mw-wz-lead mw-wz-dua">بارك الله لكما وبارك عليكما وجمع بينكما في خير.</p>
-        <div class="mw-wz-act"><button type="button" class="mw-nk-btn" data-wz-goto="1">البدء من جديد</button></div>`;
+      body = `<h4>${nk('h4')}</h4><p class="mw-wz-lead">${nk('dayLead')}</p>
+        <ul class="mw-wz-list plain">${[1, 2, 3, 4].map(n => `<li>${esc(nk('d' + n))}</li>`).join('')}</ul>
+        <p class="mw-wz-lead mw-wz-dua">${nk('dua')}</p>
+        <div class="mw-wz-act"><button type="button" class="mw-nk-btn" data-wz-goto="1">${nk('restart')}</button></div>`;
     }
     box.innerHTML = bar + '<div class="mw-wz-card">' + body + '</div>';
   }
@@ -1431,6 +1424,13 @@
     });
     root.addEventListener('click', e => {
       if (svClick(e, root) || bkClick(e, root)) return;
+      const nl = e.target.closest('[data-nk-lang]');
+      if (nl) {
+        const l = nl.dataset.nkLang; if (!NK_LANGS.some(x => x[0] === l) || l === NKL) return;
+        NKL = l; try { localStorage.setItem('mw-nk-lang', l); } catch (er) {}
+        const y = window.scrollY; if (typeof render === 'function') { render(); window.scrollTo(0, y); }
+        return;
+      }
       if (e.target.closest('[data-cf-submit]')) { cfSubmit(root); return; }
       if (e.target.closest('[data-cf-draft]')) { cfDraft(); return; }
       const out = $('#mwCfOut', root), cs = e.target.closest('[data-cf-send]');
