@@ -407,7 +407,7 @@
   /* ---------- the data form is offered in Arabic, German, English and Turkish (the rest of the site stays Arabic) ---------- */
   const CF_TX = {
     ar: {
-      lang: 'العربية', intro: 'املآ البيانات بدقة، فتُطبع كما هي في شهادة عقد الزواج. تُشفَّر البيانات في جهازك قبل الإرسال، ولا يفتحها إلا مصدِر الشهادة. بعد التشفير تحصلان فورًا على مسودة للمعاينة تطبعانها أو تحفظانها PDF. أما الشهادة المعتمدة فتُصدَر من مودة وحدها بعد مراجعة البيانات وإتمام العقد، وتُرسَل إلى الزوجين.',
+      intro: 'املآ البيانات بدقة، فتُطبع كما هي في شهادة عقد الزواج. تُشفَّر البيانات في جهازك قبل الإرسال، ولا يفتحها إلا مصدِر الشهادة. بعد التشفير تحصلان فورًا على مسودة للمعاينة تطبعانها أو تحفظانها PDF. أما الشهادة المعتمدة فتُصدَر من مودة وحدها بعد مراجعة البيانات وإتمام العقد، وتُرسَل إلى الزوجين.',
       groom: 'بيانات الزوج', bride: 'بيانات الزوجة', name: 'الاسم واللقب', dob: 'تاريخ الميلاد', id: 'رقم الهوية', addr: 'العنوان', father: 'اسم الأب', mother: 'اسم الأم', religion: 'الديانة', religionVal: 'الإسلام',
       witnesses: 'الشاهدان', w1name: 'الشاهد الأول: الاسم واللقب', w1id: 'الشاهد الأول: رقم الهوية', w2name: 'الشاهد الثاني: الاسم واللقب', w2id: 'الشاهد الثاني: رقم الهوية',
       waliMahr: 'الولي والمهر', wali: 'اسم الولي (إن وُجد)', mahr: 'المهر', notes: 'ملاحظات: المذهب الفقهي للعروسين، حال الولي…',
@@ -420,7 +420,7 @@
       print: 'طباعة / حفظ PDF', close: 'إغلاق', ovNote: 'هذه مسودة للمعاينة فقط، وليست شهادة معتمدة. تُصدَر الشهادة المعتمدة بعد مراجعة المستشار.', ovLoad: 'تعذّر تحميل قالب الشهادة. جرّبا لاحقًا.'
     },
     de: {
-      lang: 'Deutsch', intro: 'Bitte füllen Sie die Angaben sorgfältig aus; sie werden genau so in der Heiratsurkunde gedruckt. Die Daten werden auf Ihrem Gerät verschlüsselt, bevor sie gesendet werden, und nur die ausstellende Stelle kann sie öffnen. Nach der Verschlüsselung erhalten Sie sofort einen Entwurf zur Ansicht, den Sie drucken oder als PDF speichern können. Die gültige Urkunde stellt allein Mawadda nach Prüfung der Daten und nach Abschluss der Eheschließung aus und sendet sie dem Paar.',
+      intro: 'Bitte füllen Sie die Angaben sorgfältig aus; sie werden genau so in der Heiratsurkunde gedruckt. Die Daten werden auf Ihrem Gerät verschlüsselt, bevor sie gesendet werden, und nur die ausstellende Stelle kann sie öffnen. Nach der Verschlüsselung erhalten Sie sofort einen Entwurf zur Ansicht, den Sie drucken oder als PDF speichern können. Die gültige Urkunde stellt allein Mawadda nach Prüfung der Daten und nach Abschluss der Eheschließung aus und sendet sie dem Paar.',
       groom: 'Angaben zum Bräutigam', bride: 'Angaben zur Braut', name: 'Vor- und Nachname', dob: 'Geburtsdatum', id: 'Ausweisnummer', addr: 'Anschrift', father: 'Name des Vaters', mother: 'Name der Mutter', religion: 'Religion', religionVal: 'Islam',
       witnesses: 'Zeugen', w1name: 'Erster Zeuge: Vor- und Nachname', w1id: 'Erster Zeuge: Ausweisnummer', w2name: 'Zweiter Zeuge: Vor- und Nachname', w2id: 'Zweiter Zeuge: Ausweisnummer',
       waliMahr: 'Wali und Brautgabe (Mahr)', wali: 'Name des Wali (falls vorhanden)', mahr: 'Brautgabe (Mahr)', notes: 'Anmerkungen: Rechtsschule (Madhhab) der Brautleute, Situation des Wali …',
@@ -433,7 +433,7 @@
       print: 'Drucken / Als PDF speichern', close: 'Schließen', ovNote: 'Dies ist nur ein Entwurf zur Ansicht und keine gültige Urkunde. Die gültige Urkunde wird nach Prüfung durch den Berater ausgestellt.', ovLoad: 'Die Vorlage konnte nicht geladen werden. Bitte später erneut versuchen.'
     },
     en: {
-      lang: 'English', intro: 'Please fill in the details carefully; they are printed exactly as entered on the marriage certificate. Your data is encrypted on your device before sending, and only the issuer can open it. After encryption you instantly get a draft to preview, which you can print or save as PDF. The valid certificate is issued by Mawadda alone, after the data has been reviewed and the marriage contract concluded, and is sent to the couple.',
+      intro: 'Please fill in the details carefully; they are printed exactly as entered on the marriage certificate. Your data is encrypted on your device before sending, and only the issuer can open it. After encryption you instantly get a draft to preview, which you can print or save as PDF. The valid certificate is issued by Mawadda alone, after the data has been reviewed and the marriage contract concluded, and is sent to the couple.',
       groom: "Groom's details", bride: "Bride's details", name: 'Full name', dob: 'Date of birth', id: 'ID number', addr: 'Address', father: "Father's name", mother: "Mother's name", religion: 'Religion', religionVal: 'Islam',
       witnesses: 'Witnesses', w1name: 'First witness: full name', w1id: 'First witness: ID number', w2name: 'Second witness: full name', w2id: 'Second witness: ID number',
       waliMahr: 'Guardian (Wali) and dowry (Mahr)', wali: "Wali's name (if any)", mahr: 'Dowry (Mahr)', notes: "Notes: the couple's school of law (madhhab), the wali's situation …",
@@ -446,7 +446,7 @@
       print: 'Print / Save as PDF', close: 'Close', ovNote: 'This is a preview draft only, not a valid certificate. The valid certificate is issued after review by the counselor.', ovLoad: 'The certificate template could not be loaded. Please try again later.'
     },
     tr: {
-      lang: 'Türkçe', intro: 'Lütfen bilgileri dikkatle doldurun; evlilik belgesine aynen basılacaktır. Veriler gönderilmeden önce cihazınızda şifrelenir ve yalnızca belgeyi düzenleyen kişi açabilir. Şifrelemeden sonra hemen önizleme için bir taslak alırsınız; yazdırabilir veya PDF olarak kaydedebilirsiniz. Geçerli belge, veriler incelendikten ve nikâh akdi tamamlandıktan sonra yalnızca Mawadda tarafından düzenlenir ve çifte gönderilir.',
+      intro: 'Lütfen bilgileri dikkatle doldurun; evlilik belgesine aynen basılacaktır. Veriler gönderilmeden önce cihazınızda şifrelenir ve yalnızca belgeyi düzenleyen kişi açabilir. Şifrelemeden sonra hemen önizleme için bir taslak alırsınız; yazdırabilir veya PDF olarak kaydedebilirsiniz. Geçerli belge, veriler incelendikten ve nikâh akdi tamamlandıktan sonra yalnızca Mawadda tarafından düzenlenir ve çifte gönderilir.',
       groom: 'Damadın bilgileri', bride: 'Gelinin bilgileri', name: 'Ad ve soyad', dob: 'Doğum tarihi', id: 'Kimlik numarası', addr: 'Adres', father: 'Baba adı', mother: 'Anne adı', religion: 'Din', religionVal: 'İslam',
       witnesses: 'Tanıklar', w1name: 'Birinci tanık: ad ve soyad', w1id: 'Birinci tanık: kimlik numarası', w2name: 'İkinci tanık: ad ve soyad', w2id: 'İkinci tanık: kimlik numarası',
       waliMahr: 'Veli ve mehir', wali: 'Velinin adı (varsa)', mahr: 'Mehir', notes: 'Notlar: çiftin mezhebi, velinin durumu …',
@@ -459,32 +459,33 @@
       print: 'Yazdır / PDF olarak kaydet', close: 'Kapat', ovNote: 'Bu yalnızca önizleme taslağıdır, geçerli bir belge değildir. Geçerli belge danışmanın incelemesinden sonra düzenlenir.', ovLoad: 'Belge şablonu yüklenemedi. Lütfen daha sonra tekrar deneyin.'
     }
   };
-  let CF_LANG = 'ar';
-  try { const l = localStorage.getItem('mw-cf-lang'); if (CF_TX[l]) CF_LANG = l; } catch (e) {}
-  const cf = k => (CF_TX[CF_LANG] && CF_TX[CF_LANG][k]) || CF_TX.ar[k];
+  /* every text is shown in all four languages at once (Arabic first, then German, English, Turkish): no language switch needed */
+  const CF_OTHER = ['de', 'en', 'tr'];
+  const cfM = k => CF_TX.ar[k] + '<small class="mw-cf-i" dir="ltr">' + CF_OTHER.map(l => CF_TX[l][k]).join(' · ') + '</small>';       /* short texts: one line */
+  const cfL = k => CF_TX.ar[k] + CF_OTHER.map(l => '<small class="mw-cf-i" dir="ltr" lang="' + l + '">' + CF_TX[l][k] + '</small>').join(''); /* long texts: one line per language */
+  const cfS = k => ['ar', ...CF_OTHER].map(l => CF_TX[l][k]).join(' · ');                                                                /* plain text (toasts) */
 
   /* ---------- marriage-contract data form -> encrypted package for the issuer ---------- */
-  const fld = (n, l, o = {}) => `<label class="mw-wz-f${o.full ? ' full' : ''}"><span>${l}${o.opt ? '' : ' *'}</span><input data-cf="${n}" ${o.type ? `type="${o.type}"` : ''} ${o.ltr ? 'dir="ltr"' : ''} value="${esc((WIZ.cfv && WIZ.cfv[n]) || o.val || '')}" autocomplete="off"></label>`;
+  const fld = (n, k, o = {}) => `<label class="mw-wz-f${o.full ? ' full' : ''}"><span>${CF_TX.ar[k]}${o.opt ? '' : ' *'}<small class="mw-cf-i" dir="ltr">${CF_OTHER.map(l => CF_TX[l][k]).join(' · ')}</small></span><input data-cf="${n}" ${o.type ? `type="${o.type}"` : ''} ${o.ltr ? 'dir="ltr"' : ''} value="${esc((WIZ.cfv && WIZ.cfv[n]) || o.val || '')}" autocomplete="off"></label>`;
   const personFields = (k, t) => `<fieldset class="mw-cf-set"><legend>${t}</legend><div class="mw-wz-form">
-      ${fld(k + '.name', cf('name'))}${fld(k + '.dob', cf('dob'), {type: 'date', ltr: 1})}
-      ${fld(k + '.id', cf('id'), {ltr: 1})}${fld(k + '.addr', cf('addr'))}
-      ${fld(k + '.father', cf('father'))}${fld(k + '.mother', cf('mother'))}
-      ${fld(k + '.religion', cf('religion'), {val: cf('religionVal')})}</div></fieldset>`;
-  const certFormInner0 = () => `<div class="mw-cf" dir="${CF_LANG === 'ar' ? 'rtl' : 'ltr'}" lang="${CF_LANG}">
-      <div class="mw-cf-lang" role="group" aria-label="Language / اللغة / Sprache / Dil">${Object.keys(CF_TX).map(l => `<button type="button" data-cf-lang="${l}" aria-pressed="${l === CF_LANG}">${CF_TX[l].lang}</button>`).join('')}</div>
-      <p class="mw-wz-lead">${cf('intro')}</p>
+      ${fld(k + '.name', 'name')}${fld(k + '.dob', 'dob', {type: 'date', ltr: 1})}
+      ${fld(k + '.id', 'id', {ltr: 1})}${fld(k + '.addr', 'addr')}
+      ${fld(k + '.father', 'father')}${fld(k + '.mother', 'mother')}
+      ${fld(k + '.religion', 'religion', {val: CF_TX.ar.religionVal})}</div></fieldset>`;
+  const certFormInner0 = () => `<div class="mw-cf">
+      <p class="mw-wz-lead">${cfL('intro')}</p>
       <div id="mwCf">
-        ${personFields('groom', cf('groom'))}${personFields('bride', cf('bride'))}
-        <fieldset class="mw-cf-set"><legend>${cf('witnesses')}</legend><div class="mw-wz-form">
-          ${fld('w1.name', cf('w1name'))}${fld('w1.id', cf('w1id'), {ltr: 1})}
-          ${fld('w2.name', cf('w2name'))}${fld('w2.id', cf('w2id'), {ltr: 1})}</div></fieldset>
-        <fieldset class="mw-cf-set"><legend>${cf('waliMahr')}</legend><div class="mw-wz-form">
-          ${fld('wali', cf('wali'), {opt: 1})}${fld('mahr', cf('mahr'))}${fld('notes', cf('notes'), {full: 1, opt: 1})}</div></fieldset>
-        <fieldset class="mw-cf-set"><legend>${cf('sendLegend')}</legend><div class="mw-wz-form">
-          ${fld('email', cf('email'), {type: 'email', ltr: 1})}${fld('phone', cf('phone'), {type: 'tel', ltr: 1, opt: 1})}</div></fieldset>
-        <label class="mw-wz-list"><span style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" data-cf-consent style="width:20px;height:20px;flex:none;accent-color:var(--accent)"> <span>${cf('consent')}</span></span></label>
+        ${personFields('groom', cfM('groom'))}${personFields('bride', cfM('bride'))}
+        <fieldset class="mw-cf-set"><legend>${cfM('witnesses')}</legend><div class="mw-wz-form">
+          ${fld('w1.name', 'w1name')}${fld('w1.id', 'w1id', {ltr: 1})}
+          ${fld('w2.name', 'w2name')}${fld('w2.id', 'w2id', {ltr: 1})}</div></fieldset>
+        <fieldset class="mw-cf-set"><legend>${cfM('waliMahr')}</legend><div class="mw-wz-form">
+          ${fld('wali', 'wali', {opt: 1})}${fld('mahr', 'mahr')}${fld('notes', 'notes', {full: 1, opt: 1})}</div></fieldset>
+        <fieldset class="mw-cf-set"><legend>${cfM('sendLegend')}</legend><div class="mw-wz-form">
+          ${fld('email', 'email', {type: 'email', ltr: 1})}${fld('phone', 'phone', {type: 'tel', ltr: 1, opt: 1})}</div></fieldset>
+        <label class="mw-wz-list"><span style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" data-cf-consent style="width:20px;height:20px;flex:none;accent-color:var(--accent)"> <span>${cfL('consent')}</span></span></label>
         <p class="mw-wz-err" id="mwCfErr" role="alert"></p>
-        <div class="mw-wz-act"><button type="button" class="mw-nk-btn solid" data-cf-submit>${cf('submit')}</button></div>
+        <div class="mw-wz-act"><button type="button" class="mw-nk-btn solid" data-cf-submit>${cfM('submit')}</button></div>
       </div>
       <div id="mwCfOut" hidden></div>
     </div>`;
@@ -512,7 +513,7 @@
   /* instant DRAFT certificate, built in the visitor's own browser; printed or saved as PDF from the print dialog */
   async function cfDraft() {
     if (!CF_LAST) return;
-    let M; try { M = await loadCertMod(); } catch (e) { toast(cf('ovLoad')); return; }
+    let M; try { M = await loadCertMod(); } catch (e) { toast(cfS('ovLoad')); return; }
     const url = p => new URL(p, document.baseURI).href;
     const r = M.build(CF_LAST, {draft: true, F: n => url('assets/fonts/' + n), logo: url('assets/logo.png'), mwlogo: url(base + 'logo-family.svg')});
     const old = document.getElementById('mwCertOv'); if (old) old.remove();
@@ -531,8 +532,8 @@
         #mwCertOv .cv-fit{margin:0!important;width:auto!important;height:auto!important;overflow:visible!important}
         #mwCertOv .cv-sc{transform:none!important}}
     </style>
-    <div class="cv-bar"><button type="button" class="go" data-cv="print">${cf('print')}</button><button type="button" data-cv="close">${cf('close')}</button></div>
-    <p class="cv-note" dir="${CF_LANG === 'ar' ? 'rtl' : 'ltr'}">${cf('ovNote')}</p>
+    <div class="cv-bar"><button type="button" class="go" data-cv="print">${cfM('print')}</button><button type="button" data-cv="close">${cfM('close')}</button></div>
+    <p class="cv-note">${cfL('ovNote')}</p>
     <div class="cv-fit"><div class="cv-sc">${r.html}</div></div>`;
     document.body.appendChild(ov); document.body.classList.add('mw-cert-open');
     const fit = ov.querySelector('.cv-fit'), sc = ov.querySelector('.cv-sc'), W = 793.7, H = 1122.5;
@@ -551,28 +552,27 @@
       wali: g('wali'), mahr: g('mahr'), notes: g('notes'), contact: {email: g('email'), phone: g('phone')}};
     const err = $('#mwCfErr', root);
     const miss = [d.groom, d.bride].some(p => Object.values(p).some(v => !v)) || d.witnesses.some(w => !w.name || !w.id) || !d.mahr || !d.contact.email;
-    if (miss) { err.textContent = cf('errFill'); return; }
-    if (!$('[data-cf-consent]', root).checked) { err.textContent = cf('errConsent'); return; }
+    if (miss) { err.innerHTML = cfL('errFill'); return; }
+    if (!$('[data-cf-consent]', root).checked) { err.innerHTML = cfL('errConsent'); return; }
     err.textContent = '';
     let pack;
-    try { pack = await cfEncrypt(d); } catch (e) { err.textContent = cf('errCrypto'); return; }
+    try { pack = await cfEncrypt(d); } catch (e) { err.innerHTML = cfL('errCrypto'); return; }
     const out = $('#mwCfOut', root), c = state.contact;
     CF_LAST = d;
     out.hidden = false; $('#mwCf', root).hidden = true;
-    const lg = $('.mw-cf-lang', root); if (lg) lg.hidden = true;
-    out.innerHTML = `<div class="mw-wz-card"><div class="mw-wz-ref"><span>${cf('ref')}</span><strong dir="ltr">${d.ref}</strong><small>${cf('keep')}</small></div>
-      <p class="mw-wz-lead">${cf('sendMsg')}</p>
-      <div class="mw-wz-act"><button type="button" class="mw-nk-btn solid" data-cf-draft>${cf('draftBtn')}</button></div>
-      <p class="mw-wz-note">${cf('draftNote')}</p>
+    out.innerHTML = `<div class="mw-wz-card"><div class="mw-wz-ref"><span>${cfM('ref')}</span><strong dir="ltr">${d.ref}</strong><small>${cfL('keep')}</small></div>
+      <p class="mw-wz-lead">${cfL('sendMsg')}</p>
+      <div class="mw-wz-act"><button type="button" class="mw-nk-btn solid" data-cf-draft>${cfM('draftBtn')}</button></div>
+      <p class="mw-wz-note">${cfL('draftNote')}</p>
       <textarea class="mw-cf-pack" readonly dir="ltr">${pack}</textarea>
       <div class="mw-wz-act">
-        ${c.email ? `<button type="button" class="mw-nk-btn solid" data-cf-send="mail">${cf('mail')}</button>` : ''}
-        ${c.whatsapp ? `<button type="button" class="mw-nk-btn" data-cf-send="wa">${cf('wa')}</button>` : ''}
-        <button type="button" class="mw-nk-btn" data-cf-copy>${cf('copy')}</button>
-        <button type="button" class="mw-nk-btn" data-cf-dl>${cf('dl')}</button></div></div>`;
+        ${c.email ? `<button type="button" class="mw-nk-btn solid" data-cf-send="mail">${cfM('mail')}</button>` : ''}
+        ${c.whatsapp ? `<button type="button" class="mw-nk-btn" data-cf-send="wa">${cfM('wa')}</button>` : ''}
+        <button type="button" class="mw-nk-btn" data-cf-copy>${cfM('copy')}</button>
+        <button type="button" class="mw-nk-btn" data-cf-dl>${cfM('dl')}</button></div></div>`;
     out.dataset.pack = pack; out.dataset.ref = d.ref;
     WIZ.ref = d.ref; WIZ.f.groom = d.groom.name;
-    if ($('#mwWiz', root)) out.querySelector('.mw-wz-act').insertAdjacentHTML('beforeend', '<button type="button" class="mw-nk-btn solid" data-wz-goto="3">' + cf('next') + '</button>');
+    if ($('#mwWiz', root)) out.querySelector('.mw-wz-act').insertAdjacentHTML('beforeend', '<button type="button" class="mw-nk-btn solid" data-wz-goto="3">' + cfM('next') + '</button>');
     out.scrollIntoView({behavior: 'smooth', block: 'start'});
   }
 
@@ -1431,18 +1431,11 @@
     });
     root.addEventListener('click', e => {
       if (svClick(e, root) || bkClick(e, root)) return;
-      const cl = e.target.closest('[data-cf-lang]');
-      if (cl) {
-        const o = $('#mwCfOut', root); if (o && !o.hidden) return;
-        CF_LANG = CF_TX[cl.dataset.cfLang] ? cl.dataset.cfLang : 'ar'; try { localStorage.setItem('mw-cf-lang', CF_LANG); } catch (er) {}
-        const f = $('.mw-cf', root); if (f) f.outerHTML = certFormInner0();
-        return;
-      }
       if (e.target.closest('[data-cf-submit]')) { cfSubmit(root); return; }
       if (e.target.closest('[data-cf-draft]')) { cfDraft(); return; }
       const out = $('#mwCfOut', root), cs = e.target.closest('[data-cf-send]');
       if (cs && out) { sendRequest('', ['رقم الطلب' + ': ' + out.dataset.ref, 'بيانات عقد الزواج (مشفّرة):', out.dataset.pack], 'السلام عليكم، هذه بيانات عقد الزواج.', 'بيانات عقد الزواج ' + out.dataset.ref, cs.dataset.cfSend); return; }
-      if (e.target.closest('[data-cf-copy]') && out) { (navigator.clipboard ? navigator.clipboard.writeText(out.dataset.pack) : Promise.reject()).then(() => toast(cf('copied')), () => toast(cf('copyFail'))); return; }
+      if (e.target.closest('[data-cf-copy]') && out) { (navigator.clipboard ? navigator.clipboard.writeText(out.dataset.pack) : Promise.reject()).then(() => toast(cfS('copied')), () => toast(cfS('copyFail'))); return; }
       if (e.target.closest('[data-cf-dl]') && out) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([out.dataset.pack], {type: 'text/plain'})); a.download = out.dataset.ref + '.txt'; a.click(); return; }
       const jn = e.target.closest('[data-mw-join]'); if (jn) { openJoin(jn.dataset.mwJoin); return; }
       const wg = e.target.closest('[data-wz-goto]');
