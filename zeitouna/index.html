@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>زيتونة أكاديمي لتعليم اللغة العربية لغير الناطقين بها</title>
-<meta name="description" content="زيتونة أكاديمي: أكاديمية رقمية لتعليم العربية لغير الناطقين بها، للأطفال من 5 إلى 14 سنة وللكبار من 15 سنة، باختبار بعد كل درس وتقدّم محفوظ وشهادات موثّقة.">
+<meta name="description" data-i18n-meta="meta.desc" content="زيتونة أكاديمي: أكاديمية رقمية لتعليم العربية لغير الناطقين بها، للأطفال من 5 إلى 14 سنة وللكبار من 15 سنة، باختبار بعد كل درس وتقدّم محفوظ وشهادات موثّقة.">
 <link rel="canonical" href="https://www.sofian-trabelsi.de/zeitouna/">
 <link rel="icon" type="image/svg+xml" href="/zeitouna/logo.svg">
 <meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="زيتونة أكاديمي">
@@ -16,6 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"زيتونة أكاديمي","alternateName":"Zeitouna Academy","url":"https://www.sofian-trabelsi.de/zeitouna/","description":"أكاديمية رقمية لتعليم العربية لغير الناطقين بها، للأطفال والكبار.","inLanguage":"ar"}</script>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
+<script src="/zeitouna/i18n.js"></script>
 <style>
 :root{--navy:#0E1B4D;--royal:#1F3FA6;--gold:#C9A227;--gold-soft:#F4E8BE;--paper:#F5F7FD;--surface:#fff;--ink:#14204F;--muted:#57628C;--line:#DDE3F5;--sky:#E8EFFF;--ok:#1B7F4B;--bad:#B3361F;--kufi:'Reem Kufi','Noto Kufi Arabic',system-ui,sans-serif;--sans:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif}
 @media (prefers-color-scheme:dark){:root{--paper:#0A1030;--surface:#111A47;--ink:#EEF1FF;--muted:#A9B3DA;--line:#25336B;--sky:#15214F;--gold-soft:#2A2A18}}
@@ -49,6 +50,7 @@ header.sn.open .sn-menu span:nth-child(3){transform:translateY(-9.5px) rotate(-4
   .sn-grp:hover .sn-sub,.sn-grp:focus-within .sn-sub{display:flex}
   .sn-sub a{padding:8px 12px}
   .sn-sub a:hover{background:rgba(178,139,46,.12);border-radius:8px}
+  .sn-lang .sn-sub{inset-inline-start:auto;inset-inline-end:0;min-width:150px}
 }
 @media (max-width:1180px){.sn-brand span{display:none}}
 @media (max-width:1000px){
@@ -61,6 +63,7 @@ header.sn.open .sn-menu span:nth-child(3){transform:translateY(-9.5px) rotate(-4
   .sn-grp{display:block}
   .sn-sub{display:block;padding-inline-start:18px;border-inline-start:2px solid rgba(178,139,46,.35);margin:0 6px 6px}
   .sn-sub a{display:block;font-size:16px;padding:11px 14px;border-bottom:0}
+  .sn-grp>a{display:block}
 }
 @media (max-width:420px){.sn-brand span{font-size:17px}.sn-brand img{height:38px;width:38px}}
 section[id],article[id]{scroll-margin-top:96px}
@@ -70,6 +73,7 @@ section[id],article[id]{scroll-margin-top:96px}
 .kicker{display:inline-block;margin:0 0 14px;padding:4px 14px;border-radius:999px;background:rgba(255,255,255,.12);font-size:14px;font-weight:600;letter-spacing:.02em}
 .hero h1{font-family:var(--kufi);font-weight:700;font-size:clamp(40px,6.6vw,78px);line-height:1.2;margin:0}
 .hero h1 span{color:var(--gold)}
+html:not([lang="ar"]) .hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.14}
 .lead{font-size:clamp(17px,2vw,21px);max-width:34em;margin:18px 0 0;color:#DCE4FF}
 .motto{font-family:var(--kufi);font-size:clamp(19px,2.4vw,26px);margin:16px 0 0;color:var(--gold)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
@@ -169,25 +173,26 @@ section[id],article[id]{scroll-margin-top:96px}
 </head>
 <body>
 <header class="sn" id="sn"><div class="sn-in">
-  <a class="sn-brand" href="/zeitouna/"><img src="/zeitouna/logo.svg" alt="" width="42" height="42"><span>زيتونة أكاديمي</span></a>
-  <nav class="sn-links" id="snLinks" aria-label="أقسام الصفحة">
-    <a href="#top" data-sec="top">الرئيسية</a>
-    <div class="sn-grp"><a href="#portals" data-sec="portals">البوابتان</a><div class="sn-sub"><a href="#kids">بوابة الأطفال</a><a href="#adults">بوابة الكبار</a></div></div>
-    <div class="sn-grp"><a href="#how" data-sec="how goals steps try">كيف نتعلم</a><div class="sn-sub"><a href="#goals" data-sec="goals">ما الذي نريده</a><a href="#how" data-sec="how">طريقتنا في التعلّم</a><a href="#steps" data-sec="steps">كيف تبدأ؟</a><a href="#try" data-sec="try">جرّب الآن</a></div></div>
-    <a href="#faq" data-sec="faq">أسئلة شائعة</a>
-    <a href="/#contact">تواصل معنا</a>
-    <a class="sn-ext" href="/#mawadda">مودة للاستشارات الأسرية</a><a class="sn-ext" href="/#home">سفيان الطرابلسي</a>
+  <a class="sn-brand" href="/zeitouna/"><img src="/zeitouna/logo.svg" alt="" width="42" height="42"><span data-i18n="brand.name">زيتونة أكاديمي</span></a>
+  <nav class="sn-links" id="snLinks" aria-label="أقسام الصفحة" data-i18n-attr="aria-label:nav.sections">
+    <a href="#top" data-sec="top" data-i18n="nav.home">الرئيسية</a>
+    <div class="sn-grp"><a href="#portals" data-sec="portals" data-i18n="nav.portals">البوابتان</a><div class="sn-sub"><a href="#kids" data-i18n="nav.kids">بوابة الأطفال</a><a href="#adults" data-i18n="nav.adults">بوابة الكبار</a></div></div>
+    <div class="sn-grp"><a href="#how" data-sec="how goals steps try" data-i18n="nav.learn">كيف نتعلم</a><div class="sn-sub"><a href="#goals" data-sec="goals" data-i18n="nav.goals">ما الذي نريده</a><a href="#how" data-sec="how" data-i18n="nav.method">طريقتنا في التعلّم</a><a href="#steps" data-sec="steps" data-i18n="nav.steps">كيف تبدأ؟</a><a href="#try" data-sec="try" data-i18n="nav.try">جرّب الآن</a></div></div>
+    <a href="#faq" data-sec="faq" data-i18n="nav.faq">أسئلة شائعة</a>
+    <a href="/#contact" data-i18n="nav.contact">تواصل معنا</a>
+    <a class="sn-ext" href="/#mawadda" data-i18n="nav.mawadda">مودة للاستشارات الأسرية</a><a class="sn-ext" href="/#home" data-i18n="nav.sofian">سفيان الطرابلسي</a>
+    <div class="sn-grp sn-lang"><a href="#" id="ztLangCur" role="button" aria-haspopup="true" aria-label="اللغة" data-i18n-attr="aria-label:nav.lang"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-inline-end:6px"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg><span id="ztLangName">العربية</span></a><div class="sn-sub" id="ztLangList"><a href="?lang=ar" data-lang="ar" lang="ar" hreflang="ar">العربية</a><a href="?lang=tr" data-lang="tr" lang="tr" hreflang="tr">Türkçe</a><a href="?lang=de" data-lang="de" lang="de" hreflang="de">Deutsch</a><a href="?lang=en" data-lang="en" lang="en" hreflang="en">English</a><a href="?lang=fr" data-lang="fr" lang="fr" hreflang="fr">Français</a></div></div>
   </nav>
-  <button class="sn-menu" id="snMenu" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="snLinks"><span></span><span></span><span></span></button>
+  <button class="sn-menu" id="snMenu" type="button" aria-label="القائمة" data-i18n-attr="aria-label:nav.menu" aria-expanded="false" aria-controls="snLinks"><span></span><span></span><span></span></button>
 </div></header>
 
 <main>
 <section class="hero" id="top"><div class="wrap hero-in">
   <div>
-    <span class="kicker">أكاديمية رقمية لتعليم العربية</span>
-    <h1>تعلّم <span>العربية</span><br>لغير الناطقين بها</h1>
-    <p class="lead">أكاديمية رقمية لتعليم العربية لغير الناطقين بها: مسارات منظمة للأطفال والكبار، واختبار بعد كل درس، وتقدّم محفوظ في حسابك.</p>
-    <p class="motto">نتعلم العربية، نكتشف جمالها، ونعيش ثقافتها.</p>
+    <span class="kicker" data-i18n="hero.kicker">أكاديمية رقمية لتعليم العربية</span>
+    <h1 data-i18n-html="hero.h1">تعلّم <span>العربية</span><br>لغير الناطقين بها</h1>
+    <p class="lead" data-i18n="hero.lead">أكاديمية رقمية لتعليم العربية لغير الناطقين بها: مسارات منظمة للأطفال والكبار، واختبار بعد كل درس، وتقدّم محفوظ في حسابك.</p>
+    <p class="motto" data-i18n="brand.motto">نتعلم العربية، نكتشف جمالها، ونعيش ثقافتها.</p>
     <div class="cta">
       <a class="btn gold" data-portal="kids" href="/#contact"></a>
       <a class="btn line" data-portal="adults" href="/#contact"></a>
@@ -196,89 +201,89 @@ section[id],article[id]{scroll-margin-top:96px}
   </div>
   <div class="hero-art">
     <svg class="hoopoe" viewBox="0 0 100 100" aria-hidden="true"><path d="M30 22 L38 6 L44 20 L50 4 L55 20 L63 8 L64 26 Z" fill="#C9A227"/><path d="M38 14 l3 6 M50 10 l2 8 M61 14 l0 8" stroke="#0E1B4D" stroke-width="2"/><ellipse cx="52" cy="58" rx="30" ry="28" fill="#E59A4B"/><ellipse cx="52" cy="68" rx="19" ry="15" fill="#FBE3C2"/><path d="M30 62 q-14 6 -6 24 q14 -4 18 -16" fill="#0E1B4D"/><path d="M28 72 l10 -3 M27 79 l11 -4" stroke="#fff" stroke-width="3"/><circle cx="44" cy="46" r="7" fill="#fff"/><circle cx="62" cy="46" r="7" fill="#fff"/><circle cx="45" cy="47" r="3.4" fill="#0E1B4D"/><circle cx="61" cy="47" r="3.4" fill="#0E1B4D"/><path d="M50 52 Q53 54 52 58 L80 68 Q60 66 50 58 Z" fill="#1F3FA6"/></svg>
-    <div class="path" role="img" aria-label="مسار تعلّم الحروف: ثلاثة دروس مكتملة، ودرس مفتوح، ودرسان مقفلان حتى اجتياز الاختبار.">
+    <div class="path" role="img" aria-label="مسار تعلّم الحروف: ثلاثة دروس مكتملة، ودرس مفتوح، ودرسان مقفلان حتى اجتياز الاختبار." data-i18n-attr="aria-label:hero.pathLabel">
       <span class="node done">أ</span><span class="bar on"></span><span class="node done">ب</span><span class="bar on"></span><span class="node done">ت</span><span class="bar on"></span><span class="node open">ث</span><span class="bar"></span><span class="node lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="bar"></span><span class="node lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
     </div>
   </div>
 </div></section>
 
 <section class="sec" id="goals"><div class="wrap">
-  <div class="head"><h2>ما الذي نريده لكل متعلم؟</h2></div>
+  <div class="head"><h2 data-i18n="goals.title">ما الذي نريده لكل متعلم؟</h2></div>
   <div class="grid g3">
-    <article class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 18.5V5.5M9 8h6"/></svg></span><h3>القراءة والكتابة</h3><p>أن يقرأ العربية ويكتبها بثقة، من الحرف الأول إلى النص الكامل.</p></article>
-    <article class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.2-4.4A8 8 0 1 1 21 12z"/><path d="M9 10h6M9 14h4"/></svg></span><h3>الفهم والحديث</h3><p>أن يفهم ويتحدث في مواقف الحياة اليومية والعمل والسفر.</p></article>
-    <article class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></span><h3>حبّ الثقافة</h3><p>أن يتعرّف على الثقافة العربية ويحبها، لا أن يحفظ الكلمات فقط.</p></article>
+    <article class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 18.5V5.5M9 8h6"/></svg></span><h3 data-i18n="goals.read.t">القراءة والكتابة</h3><p data-i18n="goals.read">أن يقرأ العربية ويكتبها بثقة، من الحرف الأول إلى النص الكامل.</p></article>
+    <article class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.2-4.4A8 8 0 1 1 21 12z"/><path d="M9 10h6M9 14h4"/></svg></span><h3 data-i18n="goals.speak.t">الفهم والحديث</h3><p data-i18n="goals.speak">أن يفهم ويتحدث في مواقف الحياة اليومية والعمل والسفر.</p></article>
+    <article class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></span><h3 data-i18n="goals.culture.t">حبّ الثقافة</h3><p data-i18n="goals.culture">أن يتعرّف على الثقافة العربية ويحبها، لا أن يحفظ الكلمات فقط.</p></article>
   </div>
 </div></section>
 
 <section class="sec alt" id="portals"><div class="wrap">
-  <div class="head"><h2>بوابتان، ونظام واحد</h2><p>لكل فئة عمرية تجربتها ومحتواها، والتقدم والنتائج محفوظة في مكان واحد.</p></div>
+  <div class="head"><h2 data-i18n="portals.title">بوابتان، ونظام واحد</h2><p data-i18n="portals.sub">لكل فئة عمرية تجربتها ومحتواها، والتقدم والنتائج محفوظة في مكان واحد.</p></div>
   <div class="grid g2">
     <article class="portal kids" id="kids">
       <svg class="hd" viewBox="0 0 100 100" aria-hidden="true"><path d="M30 22 L38 6 L44 20 L50 4 L55 20 L63 8 L64 26 Z" fill="#C9A227"/><path d="M38 14 l3 6 M50 10 l2 8 M61 14 l0 8" stroke="#0E1B4D" stroke-width="2"/><ellipse cx="52" cy="58" rx="30" ry="28" fill="#E59A4B"/><ellipse cx="52" cy="68" rx="19" ry="15" fill="#FBE3C2"/><path d="M30 62 q-14 6 -6 24 q14 -4 18 -16" fill="#0E1B4D"/><path d="M28 72 l10 -3 M27 79 l11 -4" stroke="#fff" stroke-width="3"/><circle cx="44" cy="46" r="7" fill="#fff"/><circle cx="62" cy="46" r="7" fill="#fff"/><circle cx="45" cy="47" r="3.4" fill="#0E1B4D"/><circle cx="61" cy="47" r="3.4" fill="#0E1B4D"/><path d="M50 52 Q53 54 52 58 L80 68 Q60 66 50 58 Z" fill="#1F3FA6"/></svg>
-      <span class="ages">من 5 إلى 14 سنة</span><h3>بوابة الأطفال</h3>
-      <p>خمس مراحل يرافق فيها الهدهدُ الطفلَ، بالصور والأصوات والألعاب والنجوم، وولي الأمر يتابع كل خطوة.</p>
-      <div class="chips"><span>البراعم</span><span>المستكشفون</span><span>المبدعون</span><span>المتقدمون</span><span>الرواد</span></div>
+      <span class="ages" data-i18n="portals.kidsAges">من 5 إلى 14 سنة</span><h3 data-i18n="portals.kidsTitle">بوابة الأطفال</h3>
+      <p data-i18n="portals.kidsDesc">خمس مراحل يرافق فيها الهدهدُ الطفلَ، بالصور والأصوات والألعاب والنجوم، وولي الأمر يتابع كل خطوة.</p>
+      <div class="chips" data-i18n-list="portals.kidsStages"><span>البراعم</span><span>المستكشفون</span><span>المبدعون</span><span>المتقدمون</span><span>الرواد</span></div>
       <a class="btn" data-portal="kids" data-label="ادخل بوابة الأطفال" href="/#contact"></a>
     </article>
     <article class="portal adults" id="adults">
       <span class="ic" style="background:rgba(255,255,255,.14);color:var(--gold);width:96px;height:96px;margin-bottom:6px"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.6 2.7 3 6 3s6-1.4 6-3v-4.5M22 9v6"/></svg></span>
-      <span class="ages">من 15 سنة فما فوق</span><h3>بوابة الكبار</h3>
-      <p>من الحروف إلى الإتقان، بلغة الحياة اليومية والعمل والدراسة والسفر، مع اختبار لتحديد المستوى قبل البدء.</p>
-      <div class="chips levels"><span>التمهيدي</span><span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span><span>C2</span></div>
+      <span class="ages" data-i18n="portals.adultsAges">من 15 سنة فما فوق</span><h3 data-i18n="portals.adultsTitle">بوابة الكبار</h3>
+      <p data-i18n="portals.adultsDesc">من الحروف إلى الإتقان، بلغة الحياة اليومية والعمل والدراسة والسفر، مع اختبار لتحديد المستوى قبل البدء.</p>
+      <div class="chips levels" data-i18n-list="portals.adultsLevels"><span>التمهيدي</span><span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span><span>C2</span></div>
       <a class="btn" data-portal="adults" data-label="ادخل بوابة الكبار" href="/#contact"></a>
     </article>
   </div>
 </div></section>
 
 <section class="sec" id="how"><div class="wrap">
-  <div class="head"><h2>كيف نتعلم في زيتونة</h2></div>
+  <div class="head"><h2 data-i18n="features.title">كيف نتعلم في زيتونة</h2></div>
   <div class="grid g3">
-    <article class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5-6"/></svg></span><h3>لا تجاوز دون إتقان</h3><p>اختبار إلزامي بعد كل درس. بنسبة 70% يُفتح الدرس التالي، ودونها يراجع المتعلم أخطاءه ويعيد المحاولة دون أن يخسر ما أنجزه.</p></article>
-    <article class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h3a3 3 0 0 1 3 3v3h-3a2 2 0 1 0 0 4h3v3a3 3 0 0 1-3 3h-3v-3a2 2 0 1 0-4 0v3H7a3 3 0 0 1-3-3v-3h3a2 2 0 1 0 0-4H4V7a3 3 0 0 1 3-3h3v3a2 2 0 1 0 4 0z"/></svg></span><h3>ألعاب وقصص</h3><p>ألعاب وقصص تفاعلية بكلمات الدروس نفسها، مع تحدٍّ يومي ونجوم وشارات، ودون أي ترتيب يقارن الأطفال ببعضهم.</p></article>
-    <article class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></span><h3>استماع ونطق</h3><p>كل كلمة مسموعة، وكل نص تعليمي مشكول شكلًا تامًّا.</p></article>
-    <article class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c.6-3.8 3.2-6 6.5-6s5.9 2.2 6.5 6"/><circle cx="17.5" cy="9" r="2.6"/><path d="M17 14c2.4.2 4 1.8 4.5 4.5"/></svg></span><h3>ولي الأمر والمعلم</h3><p>تقارير واضحة لولي الأمر، ومعلم يتابع ويصحّح ويرسل التمارين، بعد موافقتكم.</p></article>
-    <article class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="m9 14-1.5 7 4.5-2.5 4.5 2.5L15 14M10 9l1.5 1.5L14.5 7.5"/></svg></span><h3>شهادات موثّقة</h3><p>شهادة لكل مستوى برقم فريد ورمز QR يتحقق منه أي أحد.</p></article>
-    <article class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>بلغتك وبخصوصية</h3><p>التعليمات بالعربية والألمانية والإنجليزية والفرنسية، وبيانات الأطفال محمية وفق اللائحة الأوروبية لحماية البيانات.</p></article>
+    <article class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5-6"/></svg></span><h3 data-i18n="features.mastery.title">لا تجاوز دون إتقان</h3><p data-i18n="features.mastery.text">اختبار إلزامي بعد كل درس. بنسبة 70% يُفتح الدرس التالي، ودونها يراجع المتعلم أخطاءه ويعيد المحاولة دون أن يخسر ما أنجزه.</p></article>
+    <article class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h3a3 3 0 0 1 3 3v3h-3a2 2 0 1 0 0 4h3v3a3 3 0 0 1-3 3h-3v-3a2 2 0 1 0-4 0v3H7a3 3 0 0 1-3-3v-3h3a2 2 0 1 0 0-4H4V7a3 3 0 0 1 3-3h3v3a2 2 0 1 0 4 0z"/></svg></span><h3 data-i18n="features.play.title">ألعاب وقصص</h3><p data-i18n="features.play.text">ألعاب وقصص تفاعلية بكلمات الدروس نفسها، مع تحدٍّ يومي ونجوم وشارات، ودون أي ترتيب يقارن الأطفال ببعضهم.</p></article>
+    <article class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></span><h3 data-i18n="features.listen.title">استماع ونطق</h3><p data-i18n="features.listen.text">كل كلمة مسموعة، وكل نص تعليمي مشكول شكلًا تامًّا.</p></article>
+    <article class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c.6-3.8 3.2-6 6.5-6s5.9 2.2 6.5 6"/><circle cx="17.5" cy="9" r="2.6"/><path d="M17 14c2.4.2 4 1.8 4.5 4.5"/></svg></span><h3 data-i18n="features.follow.title">ولي الأمر والمعلم</h3><p data-i18n="features.follow.text">تقارير واضحة لولي الأمر، ومعلم يتابع ويصحّح ويرسل التمارين، بعد موافقتكم.</p></article>
+    <article class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="m9 14-1.5 7 4.5-2.5 4.5 2.5L15 14M10 9l1.5 1.5L14.5 7.5"/></svg></span><h3 data-i18n="features.certs.title">شهادات موثّقة</h3><p data-i18n="features.certs.text">شهادة لكل مستوى برقم فريد ورمز QR يتحقق منه أي أحد.</p></article>
+    <article class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><h3 data-i18n="features.privacy.title">بلغتك وبخصوصية</h3><p data-i18n="features.privacy.text">التعليمات بالعربية والألمانية والإنجليزية والفرنسية، وبيانات الأطفال محمية وفق اللائحة الأوروبية لحماية البيانات.</p></article>
   </div>
 </div></section>
 
 <section class="sec alt" id="steps"><div class="wrap">
-  <div class="head"><h2>كيف تبدأ؟</h2></div>
+  <div class="head"><h2 data-i18n="steps.title">كيف تبدأ؟</h2></div>
   <ol class="steps">
-    <li><p>أنشئ حسابك، وأضف أبناءك إن كانوا سيتعلمون معنا.</p></li>
-    <li><p>يحدد الكبار مستواهم باختبار قصير، ويبدأ الأطفال من مرحلتهم.</p></li>
-    <li><p>تعلّم درسًا، واستمع إلى كلماته، ثم اجتز اختباره.</p></li>
-    <li><p>العب، واقرأ القصص، واحصل على شهادة كل مستوى.</p></li>
+    <li><p data-i18n="steps.one">أنشئ حسابك، وأضف أبناءك إن كانوا سيتعلمون معنا.</p></li>
+    <li><p data-i18n="steps.two">يحدد الكبار مستواهم باختبار قصير، ويبدأ الأطفال من مرحلتهم.</p></li>
+    <li><p data-i18n="steps.three">تعلّم درسًا، واستمع إلى كلماته، ثم اجتز اختباره.</p></li>
+    <li><p data-i18n="steps.four">العب، واقرأ القصص، واحصل على شهادة كل مستوى.</p></li>
   </ol>
 </div></section>
 
 <section class="sec" id="try"><div class="wrap">
-  <div class="head"><h2>جرّب الآن، دون تسجيل</h2><p>استمع إلى الكلمة واقرأها، ثم اختر صورتها.</p></div>
+  <div class="head"><h2 data-i18n="try.title">جرّب الآن، دون تسجيل</h2><p data-i18n="try.sub">استمع إلى الكلمة واقرأها، ثم اختر صورتها.</p></div>
   <div class="demo" id="demo" aria-live="polite"><noscript>التجربة تحتاج تفعيل جافاسكربت.</noscript></div>
 </div></section>
 
 <section class="sec alt" id="faq"><div class="wrap">
-  <div class="head"><h2>أسئلة شائعة</h2></div>
+  <div class="head"><h2 data-i18n="faq.title">أسئلة شائعة</h2></div>
   <div class="faq">
-    <details><summary>هل أحتاج إلى معرفة سابقة بالعربية؟</summary><p>لا. مسار الكبار يبدأ بالمستوى التمهيدي للحروف والأصوات، ومرحلة البراعم للأطفال تبدأ من الصفر.</p></details>
-    <details><summary>ماذا يحدث إذا لم أنجح في الاختبار؟</summary><p>يبقى الدرس التالي مغلقًا، وتظهر الأسئلة التي أخطأت فيها مع الإجابات الصحيحة، ثم يمكنك إعادة الاختبار متى شئت.</p></details>
-    <details><summary>هل يُحفظ تقدمي؟</summary><p>نعم. النتائج والمحاولات والنقاط محفوظة في حسابك، وتبقى بعد الخروج والعودة ومن أي جهاز.</p></details>
-    <details><summary>بأي لغة تُشرح التعليمات؟</summary><p>بالعربية أو الألمانية أو الإنجليزية أو الفرنسية، حسب اختيارك. أما المحتوى التعليمي نفسه فبالعربية.</p></details>
+    <details><summary data-i18n="faq.q1">هل أحتاج إلى معرفة سابقة بالعربية؟</summary><p data-i18n="faq.a1">لا. مسار الكبار يبدأ بالمستوى التمهيدي للحروف والأصوات، ومرحلة البراعم للأطفال تبدأ من الصفر.</p></details>
+    <details><summary data-i18n="faq.q2">ماذا يحدث إذا لم أنجح في الاختبار؟</summary><p data-i18n="faq.a2">يبقى الدرس التالي مغلقًا، وتظهر الأسئلة التي أخطأت فيها مع الإجابات الصحيحة، ثم يمكنك إعادة الاختبار متى شئت.</p></details>
+    <details><summary data-i18n="faq.q3">هل يُحفظ تقدمي؟</summary><p data-i18n="faq.a3">نعم. النتائج والمحاولات والنقاط محفوظة في حسابك، وتبقى بعد الخروج والعودة ومن أي جهاز.</p></details>
+    <details><summary data-i18n="faq.q4">بأي لغة تُشرح التعليمات؟</summary><p data-i18n="faq.a4">بالعربية أو الألمانية أو الإنجليزية أو الفرنسية، حسب اختيارك. أما المحتوى التعليمي نفسه فبالعربية.</p></details>
   </div>
 </div></section>
 
 <section class="band"><div class="wrap">
-  <h2>تواصل معنا</h2>
-  <p>لأي سؤال عن البرامج أو الاشتراكات أو المدارس، راسلنا وسنرد عليك في أقرب وقت.</p>
-  <a class="btn gold" href="/#contact">تواصل معنا</a>
+  <h2 data-i18n="contact.title">تواصل معنا</h2>
+  <p data-i18n="contact.text">لأي سؤال عن البرامج أو الاشتراكات أو المدارس، راسلنا وسنرد عليك في أقرب وقت.</p>
+  <a class="btn gold" href="/#contact" data-i18n="contact.title">تواصل معنا</a>
 </div></section>
 </main>
 
 <footer class="foot"><div class="wrap">
-  <nav aria-label="أقسام الموقع"><a href="/#mawadda">مودة للاستشارات الأسرية</a><a href="/zeitouna/">زيتونة أكاديمي</a><a href="/#home">سفيان الطرابلسي</a></nav>
-  <nav aria-label="روابط قانونية"><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></nav>
-  <small>© <span id="yr"></span> زيتونة أكاديمي</small>
+  <nav aria-label="أقسام الموقع" data-i18n-attr="aria-label:foot.sections"><a href="/#mawadda" data-i18n="nav.mawadda">مودة للاستشارات الأسرية</a><a href="/zeitouna/" data-i18n="brand.name">زيتونة أكاديمي</a><a href="/#home" data-i18n="nav.sofian">سفيان الطرابلسي</a></nav>
+  <nav aria-label="روابط قانونية" data-i18n-attr="aria-label:foot.legal"><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></nav>
+  <small>© <span id="yr"></span> <span data-i18n="brand.name">زيتونة أكاديمي</span></small>
 </div></footer>
 
 <script>
@@ -300,14 +305,24 @@ section[id],article[id]{scroll-margin-top:96px}
   var PORTALS = { kids: "", adults: "" };
 
   var live = !!(PORTALS.kids || PORTALS.adults);
-  document.querySelectorAll('[data-portal]').forEach(function(a){
-    var k = a.getAttribute('data-portal'), url = PORTALS[k];
-    a.href = url || '/#contact';
-    var ar = k === 'kids' ? 'الأطفال' : 'الكبار';
-    a.textContent = url ? (a.getAttribute('data-label') || (k === 'kids' ? 'ابدأ مع الأطفال' : 'ابدأ مسار الكبار')) : 'سجّل اهتمامك بمسار ' + ar;
-  });
-  document.getElementById('heroNote').textContent = live ? '' : 'للتسجيل والاشتراك، تواصل معنا وسنوافيك بالتفاصيل.';
+  var D = window.ZT_I18N || {};          /* tr / de / en / fr; Arabic is the page itself */
+  var NAMES = {ar:'العربية', tr:'Türkçe', de:'Deutsch', en:'English', fr:'Français'};
+  var lang = 'ar';
+  function t(k, fb){ var d = D[lang], v = d && d[k]; return (lang === 'ar' || v == null) ? fb : v; }
+  function esc(x){ return String(x).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* portal buttons and the note under the hero */
+  function labelPortals(){
+    document.querySelectorAll('[data-portal]').forEach(function(a){
+      var k = a.getAttribute('data-portal'), url = PORTALS[k], kids = k === 'kids', card = a.hasAttribute('data-label');
+      a.href = url || '/#contact';
+      a.textContent = url
+        ? (card ? t(kids ? 'portals.kidsCta' : 'portals.adultsCta', a.getAttribute('data-label')) : t(kids ? 'hero.ctaKids' : 'hero.ctaAdults', kids ? 'ابدأ مع الأطفال' : 'ابدأ مسار الكبار'))
+        : t(kids ? 'reg.kids' : 'reg.adults', kids ? 'سجّل اهتمامك بمسار الأطفال' : 'سجّل اهتمامك بمسار الكبار');
+    });
+    document.getElementById('heroNote').textContent = live ? '' : t('hero.note', 'للتسجيل والاشتراك، تواصل معنا وسنوافيك بالتفاصيل.');
+  }
 
   /* the sign-up-free taste of a kids lesson: read the word, pick its picture */
   var W = [{k:'lion',ar:'أَسَدٌ',p:'🦁',n:'أسد'},{k:'apple',ar:'تُفَّاحَةٌ',p:'🍎',n:'تفاحة'},{k:'cat',ar:'قِطَّةٌ',p:'🐱',n:'قطة'},
@@ -315,47 +330,96 @@ section[id],article[id]{scroll-margin-top:96px}
   var TOTAL = 5, round = 0, picked = null, box = document.getElementById('demo');
   var canSpeak = 'speechSynthesis' in window;
   function pick(r){var n=W.length, ans=W[r%n], o=[ans,W[(r+2)%n],W[(r+4)%n]], s=r%3;return {ans:ans,opts:o.slice(s).concat(o.slice(0,s))};}
-  function speak(t){
+  function speak(x){
     if(!canSpeak) return;
     speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(t); u.lang='ar-SA'; u.rate=.8;
-    var v = speechSynthesis.getVoices().filter(function(x){return x.lang.indexOf('ar')===0})[0]; if(v) u.voice=v;
+    var u = new SpeechSynthesisUtterance(x); u.lang='ar-SA'; u.rate=.8;
+    var v = speechSynthesis.getVoices().filter(function(y){return y.lang.indexOf('ar')===0})[0]; if(v) u.voice=v;
     speechSynthesis.speak(u);
   }
   function draw(){
     if(round >= TOTAL){
       var url = PORTALS.kids || '/#contact';
-      box.innerHTML = '<svg class="done-art" viewBox="0 0 100 100" aria-hidden="true"><path d="M30 22 L38 6 L44 20 L50 4 L55 20 L63 8 L64 26 Z" fill="#C9A227"/><ellipse cx="52" cy="58" rx="30" ry="28" fill="#E59A4B"/><ellipse cx="52" cy="68" rx="19" ry="15" fill="#FBE3C2"/><circle cx="44" cy="46" r="7" fill="#fff"/><circle cx="62" cy="46" r="7" fill="#fff"/><circle cx="45" cy="47" r="3.4" fill="#0E1B4D"/><circle cx="61" cy="47" r="3.4" fill="#0E1B4D"/><path d="M50 52 Q53 54 52 58 L80 68 Q60 66 50 58 Z" fill="#1F3FA6"/></svg>'
-        + '<p style="font-size:20px;font-weight:700;margin:6px 0 10px">أنهيت التجربة! تابع رحلتك في بوابة الأطفال.</p>'
-        + '<a class="btn royal" href="'+url+'">'+(PORTALS.kids?'ادخل بوابة الأطفال':'سجّل اهتمامك بمسار الأطفال')+'</a> '
-        + '<button type="button" class="btn navy" id="again">جرّب مرة أخرى</button>';
+      box.innerHTML = '<svg class="done-art" viewBox="0 0 100 100" aria-hidden="true">'+'<path d="M30 22 L38 6 L44 20 L50 4 L55 20 L63 8 L64 26 Z" fill="#C9A227"/><ellipse cx="52" cy="58" rx="30" ry="28" fill="#E59A4B"/><ellipse cx="52" cy="68" rx="19" ry="15" fill="#FBE3C2"/><circle cx="44" cy="46" r="7" fill="#fff"/><circle cx="62" cy="46" r="7" fill="#fff"/><circle cx="45" cy="47" r="3.4" fill="#0E1B4D"/><circle cx="61" cy="47" r="3.4" fill="#0E1B4D"/><path d="M50 52 Q53 54 52 58 L80 68 Q60 66 50 58 Z" fill="#1F3FA6"/>'+'</svg>'
+        + '<p style="font-size:20px;font-weight:700;margin:6px 0 10px">'+esc(t('try.done','أنهيت التجربة! تابع رحلتك في بوابة الأطفال.'))+'</p>'
+        + '<a class="btn royal" href="'+url+'">'+esc(PORTALS.kids ? t('portals.kidsCta','ادخل بوابة الأطفال') : t('reg.kids','سجّل اهتمامك بمسار الأطفال'))+'</a> '
+        + '<button type="button" class="btn navy" id="again">'+esc(t('try.again','جرّب مرة أخرى'))+'</button>';
       document.getElementById('again').onclick = function(){round=0;picked=null;draw();};
       return;
     }
     var q = pick(round), bars = '';
     for(var i=0;i<TOTAL;i++) bars += '<i'+(i<=round?' class="on"':'')+'></i>';
-    box.innerHTML = '<div class="prog" aria-hidden="true">'+bars+'</div><p class="small">الكلمة '+(round+1)+' من '+TOTAL+'</p>'
-      + '<div class="word" lang="ar">'+q.ans.ar+'</div>'
-      + (canSpeak ? '<button type="button" class="listen" id="say"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>استمع</button>' : '')
-      + '<p class="small" style="margin-top:14px">اختر الصورة المناسبة</p>'
-      + '<div class="opts">'+q.opts.map(function(o){return '<button type="button" class="opt" data-k="'+o.k+'" aria-label="'+o.n+'">'+o.p+'</button>'}).join('')+'</div>'
+    box.innerHTML = '<div class="prog" aria-hidden="true">'+bars+'</div><p class="small">'+esc(t('try.progress','الكلمة {current} من {total}').replace('{current}',round+1).replace('{total}',TOTAL))+'</p>'
+      + '<div class="word" lang="ar" dir="rtl">'+q.ans.ar+'</div>'
+      + (canSpeak ? '<button type="button" class="listen" id="say">'+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>'+esc(t('try.listen','استمع'))+'</button>' : '')
+      + '<p class="small" style="margin-top:14px">'+esc(t('try.choose','اختر الصورة المناسبة'))+'</p>'
+      + '<div class="opts">'+q.opts.map(function(o){return '<button type="button" class="opt" data-k="'+o.k+'" aria-label="'+esc(t('try.pics.'+o.k,o.n))+'">'+o.p+'</button>'}).join('')+'</div>'
       + '<p class="fb" id="fb"></p><div id="nx"></div>';
     var say = document.getElementById('say'); if(say) say.onclick = function(){speak(q.ans.ar)};
     box.querySelectorAll('.opt').forEach(function(b){
       b.onclick = function(){
         var ok = b.getAttribute('data-k') === q.ans.k, fb = document.getElementById('fb');
         if(ok){
-          b.classList.add('right'); fb.className='fb ok'; fb.textContent='أحسنت!';
+          b.classList.add('right'); fb.className='fb ok'; fb.textContent=t('try.correct','أحسنت!');
           box.querySelectorAll('.opt').forEach(function(x){x.disabled=true});
-          document.getElementById('nx').innerHTML = '<button type="button" class="btn royal" id="next">'+(round+1>=TOTAL?'أنهِ التجربة':'الكلمة التالية')+'</button>';
+          document.getElementById('nx').innerHTML = '<button type="button" class="btn royal" id="next">'+esc(round+1>=TOTAL ? t('try.finish','أنهِ التجربة') : t('try.next','الكلمة التالية'))+'</button>';
           var nb = document.getElementById('next'); nb.onclick=function(){round++;draw();}; nb.focus();
         }else{
-          b.classList.add('wrong'); b.disabled=true; fb.className='fb no'; fb.textContent='ليست هذه. حاول مرة أخرى.';
+          b.classList.add('wrong'); b.disabled=true; fb.className='fb no'; fb.textContent=t('try.wrong','ليست هذه. حاول مرة أخرى.');
         }
       };
     });
   }
-  draw();
+
+  /* ---- language: Arabic is the markup itself; the other four come from i18n.js ---- */
+  var els = [].slice.call(document.querySelectorAll('[data-i18n],[data-i18n-html],[data-i18n-attr],[data-i18n-list],[data-i18n-meta]'));
+  els.forEach(function(el){
+    var o = {};
+    if (el.hasAttribute('data-i18n')) o.t = el.textContent;
+    if (el.hasAttribute('data-i18n-html')) o.h = el.innerHTML;
+    if (el.hasAttribute('data-i18n-list')) o.l = [].map.call(el.children, function(c){ return c.textContent; });
+    if (el.hasAttribute('data-i18n-attr')) { o.a = {}; el.getAttribute('data-i18n-attr').split(';').forEach(function(p){ var n = p.split(':')[0]; o.a[n] = el.getAttribute(n); }); }
+    if (el.hasAttribute('data-i18n-meta')) o.m = el.getAttribute('content');
+    el._o = o;
+  });
+  var docTitle = document.title;
+  function apply(l){
+    lang = l;
+    var ar = l === 'ar', d = D[l] || {};
+    document.documentElement.lang = l;
+    document.documentElement.dir = ar ? 'rtl' : 'ltr';
+    els.forEach(function(el){
+      var o = el._o, v;
+      if (o.t != null) { v = ar ? null : d[el.getAttribute('data-i18n')]; el.textContent = v != null ? v : o.t; }
+      if (o.h != null) { v = ar ? null : d[el.getAttribute('data-i18n-html')]; el.innerHTML = v != null ? v : o.h; }
+      if (o.l) { v = ar ? null : d[el.getAttribute('data-i18n-list')]; var parts = v != null ? v.split(' · ') : o.l;
+        [].forEach.call(el.children, function(c, i){ c.textContent = parts[i] != null ? parts[i] : o.l[i]; }); }
+      if (o.a) el.getAttribute('data-i18n-attr').split(';').forEach(function(p){ var n = p.split(':')[0], k = p.split(':')[1]; v = ar ? null : d[k]; el.setAttribute(n, v != null ? v : o.a[n]); });
+      if (o.m != null) { v = ar ? null : d[el.getAttribute('data-i18n-meta')]; el.setAttribute('content', v != null ? v : o.m); }
+    });
+    document.title = (!ar && d['meta.title']) ? d['meta.title'] : docTitle;
+    document.getElementById('ztLangName').textContent = NAMES[l];
+    [].forEach.call(document.querySelectorAll('#ztLangList a'), function(a){ if (a.getAttribute('data-lang') === l) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
+    labelPortals(); draw();
+  }
+  function ok(l){ return l === 'ar' || (NAMES[l] && D[l]); }
+  function choose(l, fromUser){
+    if (!ok(l)) return;
+    apply(l);
+    try { localStorage.setItem('zt-lang', l); } catch(e){}
+    if (fromUser && window.history && history.replaceState) {
+      try { var u = new URL(location.href); if (l === 'ar') u.searchParams.delete('lang'); else u.searchParams.set('lang', l); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch(e){}
+    }
+  }
+  document.getElementById('ztLangCur').addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); });
+  document.getElementById('ztLangList').addEventListener('click', function(e){
+    var a = e.target.closest('a[data-lang]'); if (!a) return;
+    e.preventDefault(); choose(a.getAttribute('data-lang'), true);
+  });
+  var want = null;
+  try { want = new URL(location.href).searchParams.get('lang'); } catch(e){}
+  if (!want) { try { want = localStorage.getItem('zt-lang'); } catch(e){} }
+  if (want && want !== 'ar' && ok(want)) choose(want, false); else { labelPortals(); draw(); }
 })();
 </script>
 </body>
