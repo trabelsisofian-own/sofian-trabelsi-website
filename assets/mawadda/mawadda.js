@@ -1043,10 +1043,48 @@
           tl('#mawadda-library', 'تصفّح المكتبة', 'mawadda-library'),
           '<div class="ap-chips">' + STAGES.map(x => `<span>${esc(x.t)}</span>`).join('') + '</div>')}
       </div></div></section>`;
+    /* the rest of the home page in the same tile style: who it is for, the counselor, and help */
+    const apFor = () => {
+      const ics = (SEC.for().match(/<svg viewBox="0 0 24 24"[\s\S]*?<\/svg>/g) || []);
+      const rows = [
+        ['المقبلون على الزواج', 'اعرف نفسك، وحدّد معاييرك، وتعلّم كيف تختار بوعي.', '#mawadda-quiz', 'mawadda-quiz', 'اعرف نفسك'],
+        ['المخطوبون', 'اتفقا على التوقعات والحدود قبل العقد، لا بعده.', '#mawadda-nikah', 'mawadda-nikah', 'عقد الزواج'],
+        ['الأزواج', 'تواصل أفضل، وخلاف أهدأ، ومودة تتجدد.', '#mawadda-services', 'mawadda-services', 'الجلسات والباقات'],
+        ['الآباء والأمهات', 'من الحمل إلى المراهقة: تربية بحزم ودفء، في الوطن وفي المهجر.', '#mawadda-courses', 'mawadda-courses', 'الدورات'],
+        ['المستشارون والمدربون', 'إطار مهني وأخلاقي وأدوات تدريب عملية.', '#mawadda-advisor', 'mawadda-advisor', 'صفحة المستشارين']];
+      return `
+      <section class="block mw-ap-sec" id="mw-for"><div class="wrap mw-ap-wrap">
+        <div class="ap-head"><h2>لمن مودة؟</h2><p>لكل مرحلة من مراحل الأسرة طريق واضح، ولكل سؤال جهة تجيب عنه.</p></div>
+        <div class="ap-grid ap-grid6">
+          ${rows.map((r, i) => `<article class="ap-tile t-ivory sm ${i < 3 ? 's2' : 's3'}"><div class="ap-txt"><span class="ap-ic" aria-hidden="true">${ics[i] || ''}</span><h3>${r[0]}</h3><p>${r[1]}</p><div class="ap-links">${tl(r[2], r[4], r[3])}</div></div></article>`).join('')}
+        </div>
+      </div></section>`;
+    };
+    const apPerson = () => {
+      const pr = (state && state.profile) || {};
+      const links = [['about', 'السيرة الذاتية'], ['hajj', 'الحج والعمرة'], ['books', 'الكتب'], ['videos', 'الفيديوهات'], ['friday', 'خطب الجمعة'], ['contact', 'التواصل']];
+      return `
+      <section class="block mw-ap-sec"><div class="wrap mw-ap-wrap"><div class="ap-grid">
+        <article class="ap-tile t-band full"><div class="ap-txt"><span class="ap-eyebrow">المستشار</span><h3>سفيان الطرابلسي</h3>
+          <p>مستشار أسري ومدرب معتمد · باحث في السيرة النبوية. أكثر من عشرين سنة في الإرشاد الأسري، ودورات في تونس وألمانيا وسويسرا.</p>
+          <div class="ap-links">${tl('#mawadda-about', 'تعرّف على المستشار', 'mawadda-about')}${tl('#home', 'الموقع الشخصي', 'home')}</div>
+          <div class="ap-minis">${links.map(l => `<a href="#${l[0]}" data-go="${l[0]}">${l[1]}</a>`).join('')}</div></div>
+          ${pr.photo ? `<div class="ap-vis" aria-hidden="true"><span class="ap-glow"></span><img class="ap-photo" src="${esc(pr.photo)}" alt="" width="220" height="220" loading="lazy"></div>` : ''}
+        </article></div></div></section>`;
+    };
+    const apHelp = () => {
+      const safe = (SEC.help().match(/<div class="mw-safety"[^>]*>([\s\S]*?)<\/div>\s*<\/div>/) || [])[1] || '';
+      return `
+      <section class="block mw-ap-sec" id="mw-help"><div class="wrap mw-ap-wrap"><div class="ap-grid">
+        <article class="ap-tile t-gold"><div class="ap-txt"><span class="ap-eyebrow">ابدآ من هنا</span><h3>هل تحتاج إلى<br>استشارة؟</h3><p>أرسل طلبك وسنتواصل معك لتحديد موعد مناسب.</p>
+          <div class="ap-links"><button type="button" class="ap-pill dark" data-session>اطلب استشارة أسرية</button></div></div></article>
+        <article class="ap-tile t-deep ap-safe"><div class="ap-txt">${safe}</div></article>
+      </div></div></section>`;
+    };
     const jump = a => `<nav class="mw-jump" aria-label="أقسام الصفحة"><div class="wrap">${a.map(x => `<button type="button" data-mw-go="${x[0]}">${x[1]}</button>`).join('')}</div></nav>`;
     const fold = (id, t, body) => `<details class="mw-fold" id="${id}" open><summary><span class="wrap"><b>${t}</b><i class="mw-more" aria-hidden="true"></i></span></summary>${body}</details>`;
     const bodies = {
-      home: () => apTiles() + SEC.for() + PERSON() + SEC.help(),
+      home: () => apTiles() + apFor() + apPerson() + apHelp(),
       services: () => jump([['mw-services', 'الاستشارات'], ['mw-packages', 'الباقات والأسعار']]) + SEC.services() + `<div id="mw-packages">${PACKAGES()}</div>` + SEC.help(),
       courses: () => SEC.courses() + SEC.help(),
       library: () => SEC.stages() + SEC.problems() + SEC.help(),

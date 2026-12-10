@@ -545,3 +545,24 @@ body.theme-books .page-hero .crumbs [aria-current],body.theme-books .page-hero .
 .ap-chips span{padding:10px 22px;border-radius:999px;background:rgba(162,59,99,.12);font-weight:600;font-size:16px}
 @media (max-width:760px){.ap-grid{grid-template-columns:1fr}.ap-tile,.ap-tile.full{min-height:470px;border-radius:24px}.ap-vis{padding:26px 0 32px}.mw-ap-hero .wrap{padding-top:48px;padding-bottom:72px}}
 @media (prefers-reduced-motion:reduce){.ap-pill,.ap-lnk::after{transition:none}}
+
+.ap-head{text-align:center;padding:64px 12px 30px}
+.ap-head h2{font-family:var(--kufi);font-weight:700;font-size:clamp(34px,5vw,64px);line-height:1.25;margin:0;color:var(--ink)}
+.ap-head p{font-size:clamp(16px,1.9vw,22px);color:var(--muted);max-width:640px;margin:12px auto 0}
+.ap-grid6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.ap-tile.s2{grid-column:span 2}.ap-tile.s3{grid-column:span 3}
+.ap-tile.sm{min-height:360px;justify-content:center;padding-bottom:40px}
+.ap-ic{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;background:rgba(162,59,99,.12);color:var(--th,#A23B63)}
+.ap-ic svg{width:34px;height:34px}
+.t-ivory.sm h3{font-size:clamp(24px,2.6vw,34px)}
+.ap-photo{position:relative;width:min(220px,52vw);height:min(220px,52vw);border-radius:50%;object-fit:cover;border:4px solid var(--gold-light);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.ap-minis{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
+.ap-minis a{padding:7px 16px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;text-decoration:none;font-size:15px}
+.ap-minis a:hover{background:rgba(255,255,255,.26)}
+.ap-pill.dark{background:#5A1230;color:#fff;border:0;cursor:pointer;font-family:inherit}
+.ap-safe{justify-content:center;align-items:stretch;text-align:start;padding-bottom:40px}
+.ap-safe .ap-txt{max-width:none;color:#fff}
+.ap-safe h3{font-size:clamp(24px,2.6vw,34px);margin:0 0 10px}
+.ap-safe p,.ap-safe li{font-size:16px;line-height:1.8;opacity:.92}
+.ap-safe ul{margin:12px 0 0;padding-inline-start:22px}
+@media (max-width:760px){.ap-grid6{grid-template-columns:1fr}.ap-tile.s2,.ap-tile.s3{grid-column:auto}.ap-tile.sm{min-height:300px}.ap-head{padding-top:44px}}
