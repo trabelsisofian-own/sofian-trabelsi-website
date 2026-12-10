@@ -1,5 +1,5 @@
 /* مودة للاستشارات الأسرية — platform module (Arabic first).
-   Loaded before the main site script; uses its helpers (state, LAT, RUB, LANG, openSessionBooking) at call time only. */
+   Loaded before the main site script; uses its helpers (state, LAT, RUB, openSessionBooking) at call time only. */
 (function () {
   'use strict';
 
@@ -168,480 +168,6 @@
     ['هل بياناتي محفوظة؟', 'لا يخزّن الموقع بيانات طلبك؛ تُرسَل رسالتك عبر واتساب أو بريدك فقط عند ضغطك «إرسال». التفاصيل في صفحة الخصوصية.'],
     ['هل المحتوى متاح بالألمانية أو الإنجليزية؟', 'حاليًا بالعربية فقط، وستُضاف ترجمات لاحقًا.']
   ];
-  /* German strings for the marriage-contract pages (exact Arabic fragment -> German) */
-  const DE_MAP = [
-["اسم الولي (إن وُجد)", "Name des Wali (falls vorhanden)"],
-["ملاحظات: المذهب الفقهي للعروسين، حال الولي…", "Anmerkungen: Rechtsschule (Madhhab) von Braut und Bräutigam, Situation des Wali …"],
-["الزوج: جواز السفر أو بطاقة الهوية، شهادة عزوبية.", "Bräutigam: Reisepass oder Personalausweis, Ledigkeitsbescheinigung."],
-["الزوجة: جواز السفر أو بطاقة الهوية، شهادة عزوبية.", "Braut: Reisepass oder Personalausweis, Ledigkeitsbescheinigung."],
-["الشاهدان: جواز سفر أو بطاقة هوية لكل منهما. وتُؤكَّد القائمة النهائية عند التواصل.", "Trauzeugen: Reisepass oder Personalausweis für beide. Die endgültige Liste wird bei der Kontaktaufnahme bestätigt."],
-[
-"املآ البيانات بدقة، فتُطبع كما هي في شهادة عقد الزواج. تُشفَّر البيانات في جهازك قبل الإرسال، ولا يفتحها إلا مصدِر الشهادة. تُصدَر الشهادة من مودة وحدها بعد إتمام العقد، وتُرسَل إلى الزوجين.",
-"Bitte füllen Sie die Angaben sorgfältig aus; sie werden unverändert in die Eheurkunde übernommen. Die Daten werden vor dem Versand auf Ihrem Gerät verschlüsselt und können nur vom Aussteller der Bescheinigung geöffnet werden. Die Bescheinigung wird ausschließlich von Mawadda nach der Eheschließung ausgestellt und an das Ehepaar gesendet."
-],
-["يسمح القانون الألماني بذلك، ولا تحلّ شهادة العقد الدينية محلّ وثيقة الزواج المدني، فيُرجى مراجعة الجهات المختصة لإتمام إجراءاته.", "Das deutsche Recht erlaubt dies. Die religiöse Bescheinigung ersetzt jedoch nicht die standesamtliche Eheschließung; bitte wenden Sie sich an die zuständigen Behörden, um diese abzuschließen."],
-[
-"نراجع طلبكما ونتواصل معكما على الهاتف الذي كتبتماه لتأكيد الموعد والوثائق. رسوم إجراء العقد وإصدار الشهادة 150 يورو، وتُؤكَّد طريقة السداد عند تأكيد الموعد.",
-"Wir prüfen Ihren Antrag und melden uns unter der angegebenen Telefonnummer, um Termin und Unterlagen zu bestätigen. Die Gebühr für die Durchführung und die Ausstellung der Bescheinigung beträgt 150 €; die Zahlungsweise wird bei der Terminbestätigung bestätigt."
-],
-[
-"لا تحلّ شهادة العقد الدينية محلّ وثيقة الزواج المدني. يُرجى مراجعة الجهات المختصة لإتمام إجراءات الزواج المدني وفق القانون المعمول به.",
-"Die religiöse Bescheinigung ersetzt nicht die standesamtliche Eheschließung. Bitte wenden Sie sich an die zuständigen Behörden, um die zivile Eheschließung nach geltendem Recht abzuschließen."
-],
-[
-"قدّما الطلب هنا، فنراجعه ونتواصل معكما لتأكيد الموعد. ومدة الانتظار تتوقف على المواعيد المتاحة، وتُبلَّغان بها عند التواصل.",
-"Stellen Sie den Antrag hier. Wir prüfen ihn und melden uns zur Terminbestätigung. Die Wartezeit hängt von den verfügbaren Terminen ab und wird Ihnen bei der Kontaktaufnahme mitgeteilt."
-],
-[
-"أربع خطوات واضحة من تجهيز الوثائق إلى يوم العقد. قدّما طلبكما، وستحصلان على رقم للطلب تتابعان به حالته في أي وقت.",
-"Vier klare Schritte von den Unterlagen bis zum Tag der Eheschließung. Stellen Sie Ihren Antrag und erhalten Sie eine Antragsnummer, mit der Sie den Stand jederzeit verfolgen können."
-],
-[
-"شروط الشهادة مسألة شرعية، فاسألا عالمًا موثوقًا. وإن لم تجدا شاهدين فاذكرا ذلك في الطلب وسنبحث معكما في الترتيب.",
-"Die Voraussetzungen für Trauzeugen sind eine religiöse Frage; fragen Sie eine vertrauenswürdige Gelehrte bzw. einen vertrauenswürdigen Gelehrten. Falls Sie keine Zeugen finden, geben Sie dies im Antrag an, und wir suchen gemeinsam eine Lösung."
-],
-["تختلف أحكام الولاية في عقد الزواج باختلاف المذهب الفقهي المعتمد لدى الزوجين. لذا يلزم ذكر ذلك عند تقديم الطلب، مع بيان المذهب الفقهي للعروسين، لنرتّب العقد على الوجه الذي يوافقه.", "Die Regelungen zur Vormundschaft (Wali) bei der Eheschließung unterscheiden sich je nach islamischer Rechtsschule (Madhhab) der Eheleute. Bitte geben Sie dies bei der Antragstellung an und nennen Sie die Rechtsschule von Braut und Bräutigam, damit wir die Eheschließung entsprechend vorbereiten können."],
-[
-"لا توجد حالة لهذا الرقم بعد. قد لا يكون طلبكما وصلنا، أو لم تُحدَّث حالته. تأكدا من الرقم، أو تواصلا معنا.",
-"Für diese Nummer liegt noch kein Status vor. Möglicherweise ist Ihr Antrag noch nicht bei uns eingegangen oder der Status wurde noch nicht aktualisiert. Bitte prüfen Sie die Nummer oder kontaktieren Sie uns."
-],
-[
-"لا نعدكما بذلك. الأصل حضور الزوجين والشاهدين، وأي استثناء يُبحث عند التواصل ويُسأل فيه أهل العلم.",
-"Das können wir nicht zusagen. Grundsätzlich sind Braut, Bräutigam und Trauzeugen anwesend; Ausnahmen besprechen wir bei der Kontaktaufnahme und klären sie mit Gelehrten."
-],
-[
-"أوافق على استخدام هذه البيانات لإصدار الشهادة، وقد أخذتُ موافقة جميع الأشخاص المذكورين.",
-"Ich stimme der Verwendung dieser Daten zur Ausstellung der Bescheinigung zu und habe die Einwilligung aller genannten Personen eingeholt."
-],
-[
-"أرسلا الرسالة المشفّرة، وسنراجعها ونتواصل معكما. وتصلكما الشهادة بعد إتمام العقد.",
-"Senden Sie die verschlüsselte Nachricht; wir prüfen sie und melden uns. Die Bescheinigung erhalten Sie nach der Eheschließung."
-],
-[
-"رسوم إجراء عقد الزواج وإصدار الشهادة. تُؤكَّد طريقة السداد عند تأكيد الموعد.",
-"Gebühr für die Durchführung der Eheschließung und die Ausstellung der Bescheinigung. Die Zahlungsweise wird bei der Terminbestätigung bestätigt."
-],
-[
-"احتفظا به. الرقم للتنظيم فقط، ويكتمل الطلب بضغط «إرسال» في الرسالة المفتوحة.",
-"Bitte aufbewahren. Die Nummer dient nur der Organisation; der Antrag ist erst abgeschlossen, wenn Sie in der geöffneten Nachricht auf „Senden“ drücken."
-],
-[
-"الاتفاق مع ولي الزوجة (وإن تعذّر فاسألا عالمًا موثوقًا قبل الموعد)",
-"Absprache mit dem Wali der Braut (falls nicht möglich, vor dem Termin eine vertrauenswürdige Gelehrte bzw. einen Gelehrten fragen)"
-],
-[
-") لتعرفا حالته. تُحدَّث الحالة يدويًا، فقد تتأخر قليلًا عن الواقع.",
-") um den Stand zu sehen. Der Status wird manuell aktualisiert und kann daher etwas verzögert sein."
-],
-[
-"ضعا علامة على ما جهزتماه. القائمة النهائية تُؤكَّد عند التواصل.",
-"Haken Sie ab, was Sie bereits haben. Die endgültige Liste wird bei der Kontaktaufnahme bestätigt."
-],
-[
-"احتفظا به. الرسالة أدناه مشفّرة ولا يقرؤها غير مصدِر الشهادة.",
-"Bitte aufbewahren. Die Nachricht unten ist verschlüsselt und nur vom Aussteller der Bescheinigung lesbar."
-],
-[
-"اذكرا مدينتكما في الطلب، ونتفق معكما على الترتيب المناسب.",
-"Geben Sie Ihre Städte im Antrag an; wir vereinbaren dann eine passende Lösung."
-],
-[
-"اذكرا لغتكما المفضلة في الطلب ونتفق عليها عند التواصل.",
-"Geben Sie Ihre bevorzugte Sprache im Antrag an; wir stimmen sie bei der Kontaktaufnahme ab."
-],
-[
-"شهادة العزوبية (أو وثيقة الطلاق/الوفاة إن سبق الزواج)",
-"Ledigkeitsbescheinigung (bzw. Scheidungs-/Sterbeurkunde bei früherer Ehe)"
-],
-[
-"بارك الله لكما وبارك عليكما وجمع بينكما في خير.",
-"Möge Gott Sie beide segnen und Sie in Gutem zusammenführen."
-],
-[
-"نحتاج إلى معلومات إضافية منكما، وسنتواصل معكما.",
-"Wir benötigen weitere Angaben von Ihnen und melden uns bei Ihnen."
-],
-[
-"جواز السفر أو بطاقة الهوية لكل من الزوجين",
-"Reisepass oder Personalausweis beider Ehepartner"
-],
-[
-"سؤال ما يشكل من الأحكام قبل إتمام العقد",
-"Offene religiöse Fragen vor dem Abschluss klären"
-],
-[
-"لا نسكن في المدينة نفسها، هل يمكن ذلك؟",
-"Wir wohnen nicht in derselben Stadt. Ist das möglich?"
-],
-[
-"تعذّر تحميل الحالة الآن. حاولا لاحقًا.",
-"Der Status kann gerade nicht geladen werden. Bitte versuchen Sie es später erneut."
-],
-[
-"تعذّر التشفير. افتح الصفحة عبر https.",
-"Die Verschlüsselung ist fehlgeschlagen. Bitte öffnen Sie die Seite über https."
-],
-[
-"حضور الزوجين والشاهدين (وولي الزوجة)",
-"Braut, Bräutigam und Trauzeugen (und der Wali der Braut) sind anwesend"
-],
-[
-"السلام عليكم، هذه بيانات عقد الزواج.",
-"Guten Tag, hier sind die Daten zur Eheschließung."
-],
-[
-"الخطوة الرابعة: الحضور وإتمام العقد",
-"Schritt 4: Anwesenheit und Abschluss"
-],
-[
-"يلزم الموافقة على استخدام البيانات.",
-"Die Einwilligung zur Datenverwendung ist erforderlich."
-],
-[
-"هل يُشترط الزواج المدني قبل العقد؟",
-"Muss vor der Eheschließung eine standesamtliche Eheschließung erfolgen?"
-],
-[
-"الخطوة الثانية: إملاء بيانات العقد",
-"Schritt 2: Daten zur Eheschließung eintragen"
-],
-[
-"تم استلام طلبكما. سنراجعه قريبًا.",
-"Ihr Antrag ist eingegangen. Wir prüfen ihn in Kürze."
-],
-[
-"صدرت الشهادة وأُرسلت إلى بريدكما.",
-"Die Bescheinigung wurde ausgestellt und an Ihre E-Mail-Adresse gesendet."
-],
-[
-"الخطوة الثالثة: المراجعة والموعد",
-"Schritt 3: Prüfung und Termin"
-],
-[
-"هل يمكن العقد عبر مكالمة فيديو؟",
-"Ist eine Eheschließung per Videoanruf möglich?"
-],
-[
-"شاهدان: هويتهما أو جواز سفرهما",
-"Zwei Trauzeugen: Ausweis oder Reisepass"
-],
-[
-"تشفير البيانات وتجهيز الإرسال",
-"Daten verschlüsseln und Versand vorbereiten"
-],
-[
-"تعذّر النسخ، حدّد النص وانسخه",
-"Kopieren nicht möglich – bitte Text markieren und kopieren"
-],
-[
-"كيف نحصل على موعد وكم ننتظر؟",
-"Wie bekommen wir einen Termin und wie lange müssen wir warten?"
-],
-[
-"الخطوة الأولى: جهّزا الوثائق",
-"Schritt 1: Unterlagen vorbereiten"
-],
-[
-"الحضور قبل الموعد بربع ساعة",
-"Eine Viertelstunde vor dem Termin da sein"
-],
-[
-"الشاهد الثاني: الاسم واللقب",
-"Zweiter Zeuge: Vor- und Nachname"
-],
-[
-"أكملا جميع الحقول المطلوبة.",
-"Bitte füllen Sie alle Pflichtfelder aus."
-],
-[
-"بيانات عقد الزواج (مشفّرة):",
-"Daten zur Eheschließung (verschlüsselt):"
-],
-[
-"ماذا لو لم يكن للزوجة ولي؟",
-"Was, wenn die Braut keinen Wali (Vormund) hat?"
-],
-[
-"الشاهد الأول: الاسم واللقب",
-"Erster Zeuge: Vor- und Nachname"
-],
-[
-"الشاهد الثاني: رقم الهوية",
-"Zweiter Zeuge: Ausweisnummer"
-],
-[
-"الشاهد الأول: رقم الهوية",
-"Erster Zeuge: Ausweisnummer"
-],
-[
-"التالي: المراجعة والموعد",
-"Weiter: Prüfung und Termin"
-],
-[
-"مودة للاستشارات الأسرية",
-"Mawadda – Familienberatung"
-],
-[
-"اسما الأب والأم للزوجين",
-"Namen von Vater und Mutter beider Ehepartner"
-],
-[
-"العنوان الحالي للزوجين",
-"Aktuelle Anschrift beider Ehepartner"
-],
-[
-"التالي: إملاء البيانات",
-"Weiter: Daten eintragen"
-],
-[
-"اكتبا رقم طلبكما (مثل ",
-"Geben Sie Ihre Antragsnummer ein (z. B. "
-],
-[
-"بأي لغة يُعقد القران؟",
-"In welcher Sprache wird die Eheschließung durchgeführt?"
-],
-[
-"إحضار الوثائق الأصلية",
-"Originalunterlagen mitbringen"
-],
-[
-"لإرسال الشهادة إليكما",
-"Für den Versand der Bescheinigung"
-],
-[
-"أسئلة شائعة عن العقد",
-"Häufige Fragen zur Eheschließung"
-],
-[
-"ما الوثائق المطلوبة؟",
-"Welche Unterlagen werden benötigt?"
-],
-[
-"لم تقدّما طلبًا بعد.",
-"Sie haben noch keinen Antrag gestellt."
-],
-[
-"طلبكما قيد المراجعة.",
-"Ihr Antrag wird geprüft."
-],
-[
-"تم تأكيد موعد العقد.",
-"Der Termin der Eheschließung ist bestätigt."
-],
-[
-"الحضور وإتمام العقد",
-"Anwesenheit und Abschluss"
-],
-[
-"يوم العقد، تذكّرا:",
-"Am Tag der Eheschließung bitte beachten:"
-],
-[
-"بيانات عقد الزواج ",
-"Daten zur Eheschließung "
-],
-[
-"المهر المتفق عليه",
-"Vereinbarte Brautgabe (Mahr)"
-],
-[
-"متابعة حالة الطلب",
-"Antragsstatus verfolgen"
-],
-[
-"التالي: يوم العقد",
-"Weiter: Tag der Eheschließung"
-],
-[
-"البريد الإلكتروني",
-"E-Mail-Adresse"
-],
-[
-"المراجعة والموعد",
-"Prüfung und Termin"
-],
-[
-"إرسال عبر واتساب",
-"Per WhatsApp senden"
-],
-[
-"اكتبا رقم الطلب.",
-"Bitte geben Sie die Antragsnummer ein."
-],
-[
-"من يصلح شاهدًا؟",
-"Wer kann Trauzeuge sein?"
-],
-[
-"تم استلام الطلب",
-"Antrag eingegangen"
-],
-[
-"تم تأكيد الموعد",
-"Termin bestätigt"
-],
-[
-"إملاء البيانات",
-"Daten eintragen"
-],
-[
-"تجهيز الوثائق",
-"Unterlagen vorbereiten"
-],
-[
-"البدء من جديد",
-"Neu beginnen"
-],
-[
-"تاريخ الميلاد",
-"Geburtsdatum"
-],
-[
-"بيانات الزوجة",
-"Angaben zur Braut"
-],
-[
-"إرسال بالبريد",
-"Per E-Mail senden"
-],
-[
-"ابدآ الخطوات",
-"Schritte starten"
-],
-[
-"الاسم واللقب",
-"Vor- und Nachname"
-],
-[
-"بيانات الزوج",
-"Angaben zum Bräutigam"
-],
-[
-"الولي والمهر",
-"Wali und Brautgabe"
-],
-[
-"قيد المراجعة",
-"In Prüfung"
-],
-[
-"صدرت الشهادة",
-"Bescheinigung ausgestellt"
-],
-[
-"أقسام المنصة",
-"Bereiche der Plattform"
-],
-[
-"آخر تحديث: ",
-"Letzte Aktualisierung: "
-],
-[
-"مسار الصفحة",
-"Brotkrumen-Navigation"
-],
-[
-"تتبّع طلبك",
-"Antrag verfolgen"
-],
-[
-"رسوم العقد",
-"Gebühr"
-],
-[
-"رقم طلبكما",
-"Ihre Antragsnummer"
-],
-[
-"رقم الهوية",
-"Ausweisnummer"
-],
-[
-"رقم الهاتف",
-"Telefonnummer"
-],
-[
-"عرض الحالة",
-"Status anzeigen"
-],
-[
-"اسم الولي",
-"Name des Wali"
-],
-[
-"تنزيل ملف",
-"Datei herunterladen"
-],
-[
-"رقم الطلب",
-"Antragsnummer"
-],
-[
-"اسم الأب",
-"Name des Vaters"
-],
-[
-"اسم الأم",
-"Name der Mutter"
-],
-[
-"الشاهدان",
-"Trauzeugen"
-],
-[
-"تم النسخ",
-"Kopiert"
-],
-[
-"الرئيسية",
-"Startseite"
-],
-[
-"الخطوات",
-"Die Schritte"
-],
-[
-"العنوان",
-"Anschrift"
-],
-[
-"الديانة",
-"Religion"
-],
-[
-"الإسلام",
-"Islam"
-],
-[
-"المهر",
-"Brautgabe (Mahr)"
-],
-[
-"رجوع",
-"Zurück"
-],
-[
-"عقود الزواج",
-"Eheschließung (Nikah)"
-],
-[
-"مودة",
-"Mawadda"
-],
-[
-"نسخ",
-"Kopieren"
-]
-];
-  const isDe = () => typeof LANG !== 'undefined' && LANG === 'de';
-  /* section names / page titles in the current site language (de, en, fr) via the site's translation table; Arabic when none */
-  const nm = a => (typeof LANG !== 'undefined' && LANG !== 'ar' && typeof look === 'function' && look(a)) || a;
-  const tr = s => { if (!isDe()) return s; let o = String(s); for (const [a, b] of DE_MAP) o = o.split(a).join(b); return o; };
-  const NK_PAGES = {nikah: 1, nikahdata: 1, track: 1};
-  const MWP_DE = {home: 'Startseite', session: 'Ablauf der Sitzung', packages: 'Pakete', book: 'Termin buchen', limits: 'Was wir nicht anbieten', tools: 'Kostenlose Hilfsmittel', method: 'Unser Ansatz', about: 'Über uns', how: 'So arbeiten wir', services: 'Beratung und Pakete', courses: 'Kurse', library: 'Problembibliothek', quiz: 'Lerne dich kennen', advisor: 'Für Berater', faq: 'Häufige Fragen', nikah: 'Eheschließung', nikahdata: 'Daten zur Eheschließung', track: 'Antrag verfolgen', survey: 'Bedürfnis-Umfrage', discover: 'Entdecke deinen Persönlichkeitstyp'};
-  const MWP_TITLE_DE = {nikah: 'Eheschließung (Nikah)', nikahdata: 'Daten zur Eheschließung', track: 'Antrag verfolgen'};
-
   const NIKAH_FAQ = [
     ['ما الوثائق المطلوبة؟', 'الزوج: جواز السفر أو بطاقة الهوية، شهادة عزوبية.\nالزوجة: جواز السفر أو بطاقة الهوية، شهادة عزوبية.\nالشاهدان: جواز سفر أو بطاقة هوية لكل منهما. وتُؤكَّد القائمة النهائية عند التواصل.'],
     ['كيف نحصل على موعد وكم ننتظر؟', 'قدّما الطلب هنا، فنراجعه ونتواصل معكما لتأكيد الموعد. ومدة الانتظار تتوقف على المواعيد المتاحة، وتُبلَّغان بها عند التواصل.'],
@@ -901,9 +427,9 @@
       </div>
       <div id="mwCfOut" hidden></div>
     </div>`;
-  const NIKAH = () => tr(NIKAH0());
-  const certFormInner = () => tr(certFormInner0());
-  const TRACK = () => tr(TRACK0());
+  const NIKAH = () => NIKAH0();
+  const certFormInner = () => certFormInner0();
+  const TRACK = () => TRACK0();
   const CERTFORM = () => `<div class="mw-nk-sec"><div class="wrap">${certFormInner()}</div></div>`;
 
   const b64e = u => btoa(String.fromCharCode(...new Uint8Array(u)));
@@ -925,24 +451,24 @@
       wali: g('wali'), mahr: g('mahr'), notes: g('notes'), contact: {email: g('email'), phone: g('phone')}};
     const err = $('#mwCfErr', root);
     const miss = [d.groom, d.bride].some(p => Object.values(p).some(v => !v)) || d.witnesses.some(w => !w.name || !w.id) || !d.mahr || !d.contact.email;
-    if (miss) { err.textContent = tr('أكملا جميع الحقول المطلوبة.'); return; }
-    if (!$('[data-cf-consent]', root).checked) { err.textContent = tr('يلزم الموافقة على استخدام البيانات.'); return; }
+    if (miss) { err.textContent = 'أكملا جميع الحقول المطلوبة.'; return; }
+    if (!$('[data-cf-consent]', root).checked) { err.textContent = 'يلزم الموافقة على استخدام البيانات.'; return; }
     err.textContent = '';
     let pack;
-    try { pack = await cfEncrypt(d); } catch (e) { err.textContent = tr('تعذّر التشفير. افتح الصفحة عبر https.'); return; }
+    try { pack = await cfEncrypt(d); } catch (e) { err.textContent = 'تعذّر التشفير. افتح الصفحة عبر https.'; return; }
     const out = $('#mwCfOut', root), c = state.contact;
     out.hidden = false; $('#mwCf', root).hidden = true;
-    out.innerHTML = tr(`<div class="mw-wz-card"><div class="mw-wz-ref"><span>رقم طلبكما</span><strong dir="ltr">${d.ref}</strong><small>احتفظا به. الرسالة أدناه مشفّرة ولا يقرؤها غير مصدِر الشهادة.</small></div>
+    out.innerHTML = `<div class="mw-wz-card"><div class="mw-wz-ref"><span>رقم طلبكما</span><strong dir="ltr">${d.ref}</strong><small>احتفظا به. الرسالة أدناه مشفّرة ولا يقرؤها غير مصدِر الشهادة.</small></div>
       <p class="mw-wz-lead">أرسلا الرسالة المشفّرة، وسنراجعها ونتواصل معكما. وتصلكما الشهادة بعد إتمام العقد.</p>
       <textarea class="mw-cf-pack" readonly dir="ltr">${pack}</textarea>
       <div class="mw-wz-act">
         ${c.email ? '<button type="button" class="mw-nk-btn solid" data-cf-send="mail">إرسال بالبريد</button>' : ''}
         ${c.whatsapp ? '<button type="button" class="mw-nk-btn" data-cf-send="wa">إرسال عبر واتساب</button>' : ''}
         <button type="button" class="mw-nk-btn" data-cf-copy>نسخ</button>
-        <button type="button" class="mw-nk-btn" data-cf-dl>تنزيل ملف</button></div></div>`);
+        <button type="button" class="mw-nk-btn" data-cf-dl>تنزيل ملف</button></div></div>`;
     out.dataset.pack = pack; out.dataset.ref = d.ref;
     WIZ.ref = d.ref; WIZ.f.groom = d.groom.name;
-    if ($('#mwWiz', root)) out.querySelector('.mw-wz-act').insertAdjacentHTML('beforeend', tr('<button type="button" class="mw-nk-btn solid" data-wz-goto="3">التالي: المراجعة والموعد</button>'));
+    if ($('#mwWiz', root)) out.querySelector('.mw-wz-act').insertAdjacentHTML('beforeend', '<button type="button" class="mw-nk-btn solid" data-wz-goto="3">التالي: المراجعة والموعد</button>');
     out.scrollIntoView({behavior: 'smooth', block: 'start'});
   }
 
@@ -955,16 +481,16 @@
       <div id="mwTrkOut" aria-live="polite"></div></div></div></div>`;
   async function trkCheck(root) {
     const out = $('#mwTrkOut', root), ref = (($('#mwTrkRef', root) || {}).value || '').replace(/[\s-]/g, '').toUpperCase();
-    if (!ref) { out.innerHTML = tr('<p class="mw-wz-err">اكتبا رقم الطلب.</p>'); return; }
+    if (!ref) { out.innerHTML = '<p class="mw-wz-err">اكتبا رقم الطلب.</p>'; return; }
     try {
       const db = await (await fetch(base + 'status.json', {cache: 'no-cache'})).json();
       const h = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ref))), b => b.toString(16).padStart(2, '0')).join('');
       const r = db[h];
-      if (!r) { out.innerHTML = tr('<p class="mw-wz-lead">لا توجد حالة لهذا الرقم بعد. قد لا يكون طلبكما وصلنا، أو لم تُحدَّث حالته. تأكدا من الرقم، أو تواصلا معنا.</p>'); return; }
+      if (!r) { out.innerHTML = '<p class="mw-wz-lead">لا توجد حالة لهذا الرقم بعد. قد لا يكون طلبكما وصلنا، أو لم تُحدَّث حالته. تأكدا من الرقم، أو تواصلا معنا.</p>'; return; }
       const idx = TRK_STEPS.findIndex(x => x[0] === r.s);
-      out.innerHTML = tr(`<ol class="mw-wz-bar">${TRK_STEPS.map((t, i) => `<li class="${i < idx ? 'done' : i === idx ? 'on' : ''}"><button type="button" disabled><b>${i <= idx ? '✓' : i + 1}</b><span>${t[1]}</span></button></li>`).join('')}</ol>
-        <p class="mw-wz-lead"><b>${esc(TRK_MSG[r.s] || '')}</b>${(isDe() && r.nd) || (!isDe() && r.n) ? '<br>' + esc(isDe() ? r.nd : r.n) : ''}<br><small>آخر تحديث: ${esc(r.d || '')}</small></p>`);
-    } catch (e) { out.innerHTML = tr('<p class="mw-wz-err">تعذّر تحميل الحالة الآن. حاولا لاحقًا.</p>'); }
+      out.innerHTML = `<ol class="mw-wz-bar">${TRK_STEPS.map((t, i) => `<li class="${i < idx ? 'done' : i === idx ? 'on' : ''}"><button type="button" disabled><b>${i <= idx ? '✓' : i + 1}</b><span>${t[1]}</span></button></li>`).join('')}</ol>
+        <p class="mw-wz-lead"><b>${esc(TRK_MSG[r.s] || '')}</b>${r.n ? '<br>' + esc(r.n) : ''}<br><small>آخر تحديث: ${esc(r.d || '')}</small></p>`;
+    } catch (e) { out.innerHTML = '<p class="mw-wz-err">تعذّر تحميل الحالة الآن. حاولا لاحقًا.</p>'; }
   }
 
   /* ---------- needs survey (men / women) ---------- */
@@ -1317,13 +843,6 @@
   window.mawaddaHtml = function () {
     const page = MWP[window.MW_PAGE] ? window.MW_PAGE : 'home';
     curPage = page;
-    const ltr = typeof LANG !== 'undefined' && LANG !== 'ar';
-    const nkDe = isDe() && !!NK_PAGES[page];
-    const note = ltr && !nkDe
-      ? `<p class="mw-langnote" dir="ltr" lang="${LANG}" data-noi18n="1">${LANG === 'de'
-        ? 'Dieser Bereich („Mawadda – Familienberatung“) ist vorerst nur auf Arabisch verfügbar. Übersetzungen folgen.'
-        : LANG === 'fr' ? 'Cette section (« Mawadda – Conseil familial ») n’est pour l’instant disponible qu’en arabe. Les traductions suivront.'
-        : 'This section (“Mawadda – Family Counseling”) is currently available in Arabic only. Translations will follow.'}</p>` : '';
     const hero = page === 'discover' ? `
       <section class="page-hero mw-hero mw-promo">${lat('latGold', .55)}
         <div class="wrap">
@@ -1340,9 +859,9 @@
       </section>` : page === 'home' ? `
       <section class="page-hero mw-hero">${lat('latGold', .55)}
         <div class="wrap">
-          <nav class="crumbs" aria-label="مسار الصفحة"><span aria-current="page">${nm('مودة')}</span></nav>
+          <nav class="crumbs" aria-label="مسار الصفحة"><span aria-current="page">مودة</span></nav>
           <img class="mw-logo" src="assets/mawadda/logo-family.svg?v=2" alt="شعار مودة" width="168" height="168">
-          <h1>${nm('مودة للاستشارات الأسرية')}</h1>
+          <h1>مودة للاستشارات الأسرية</h1>
           <div class="flourish">${rub()}${rub()}</div>
           <p class="page-intro">منصة متكاملة لبناء الأسرة السعيدة: استشارات أسرية، ودورات تدريبية مع ورش عمل وكتاب خاص بكل دورة، ومكتبة حلول مجانية.</p>
           <ul class="mw-trust">
@@ -1352,14 +871,13 @@
       </section>` : `
       <section class="page-hero mw-hero mw-pagehead">${lat('latGold', .55)}
         <div class="wrap">
-          <img class="mw-logo md" src="assets/mawadda/logo-family.svg?v=2" alt="${nkDe ? 'Mawadda Logo' : 'شعار مودة'}" width="104" height="104">
-          ${nkDe ? `<nav class="crumbs" aria-label="Brotkrumen-Navigation"><a href="#mawadda" data-go="mawadda">Mawadda</a>${rub()}<span aria-current="page">${MWP_DE[page]}</span></nav>
-          <h1>${MWP_TITLE_DE[page]}</h1>` : `<nav class="crumbs" aria-label="مسار الصفحة"><a href="#mawadda" data-go="mawadda">${nm('مودة')}</a>${rub()}<span aria-current="page">${nm(MWP[page])}</span></nav>
-          <h1>${nm(MWP_TITLE[page])}</h1>`}
+          <img class="mw-logo md" src="assets/mawadda/logo-family.svg?v=2" alt="شعار مودة" width="104" height="104">
+          <nav class="crumbs" aria-label="مسار الصفحة"><a href="#mawadda" data-go="mawadda">مودة</a>${rub()}<span aria-current="page">${MWP[page]}</span></nav>
+          <h1>${MWP_TITLE[page]}</h1>
           <div class="flourish">${rub()}${rub()}</div>
         </div>
       </section>`;
-    const pname = k => (isDe() ? MWP_DE[k] : nm(MWP[k]));
+    const pname = k => MWP[k];
     const PERSON = () => {
       const pr = (state && state.profile) || {};
       const ar = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -1386,8 +904,8 @@
         <div class="mw-cards mw-grps">
           ${[['services', 'جلسات فردية أو للزوجين في كل مراحل الأسرة، وباقات وأسعار واضحة، ودورات تدريبية، وخدمة عقود الزواج.'], ['tools', 'اعرف نفسك وعبّر عن احتياجاتك، وتعلّم من مشكلات أسرية وحلول عملية، وحمّل أوراقًا جاهزة مجانًا.'], ['about', 'من نحن؟ المستشار ومنهجنا، وكيف تتم الجلسة، وما حدود الخدمة، وأجوبة الأسئلة الشائعة.']].map(([gid, desc]) => {
             const g = MW_GROUPS.find(x => x.id === gid);
-            return `<div class="mw-card mw-grp"><h3><a href="#mawadda-${g.pages[0]}" data-go="mawadda-${g.pages[0]}">${nm(g.t)}</a></h3><p>${desc}</p>
-              <div class="mw-chips">${g.pages.map(k => `<a href="#mawadda-${k}" data-go="mawadda-${k}">${pname(k)}</a>`).join('')}${g.id === 'tools' ? `<a href="/couples-games/">${nm('مسابقات الأزواج')}</a><a href="/family-plan/">${nm('خطة الأسرة الناجحة')}</a>` : ''}</div>
+            return `<div class="mw-card mw-grp"><h3><a href="#mawadda-${g.pages[0]}" data-go="mawadda-${g.pages[0]}">${g.t}</a></h3><p>${desc}</p>
+              <div class="mw-chips">${g.pages.map(k => `<a href="#mawadda-${k}" data-go="mawadda-${k}">${pname(k)}</a>`).join('')}${g.id === 'tools' ? `<a href="/couples-games/">${'مسابقات الأزواج'}</a><a href="/family-plan/">${'خطة الأسرة الناجحة'}</a>` : ''}</div>
               <a class="mw-go" href="#mawadda-${g.pages[0]}" data-go="mawadda-${g.pages[0]}">افتح</a></div>`; }).join('')}
         </div>
       </div></section>`;
@@ -1416,9 +934,8 @@
       packages: () => PACKAGES()
     };
     return `
-    <div class="mw" dir="${nkDe ? 'ltr' : 'rtl'}" lang="${nkDe ? 'de' : 'ar'}" data-noi18n="1" data-page="${page}">
+    <div class="mw" dir="rtl" lang="ar" data-page="${page}">
       ${hero}
-      ${note}
       ${bodies[page]()}
     </div>`;
   };
@@ -1565,7 +1082,7 @@
         <p class="mw-wz-lead mw-wz-dua">بارك الله لكما وبارك عليكما وجمع بينكما في خير.</p>
         <div class="mw-wz-act"><button type="button" class="mw-nk-btn" data-wz-goto="1">البدء من جديد</button></div>`;
     }
-    box.innerHTML = tr(bar + '<div class="mw-wz-card">' + body + '</div>');
+    box.innerHTML = bar + '<div class="mw-wz-card">' + body + '</div>';
   }
 
   function openNikahStatus() {
@@ -1812,8 +1329,8 @@
       if (svClick(e, root) || bkClick(e, root)) return;
       if (e.target.closest('[data-cf-submit]')) { cfSubmit(root); return; }
       const out = $('#mwCfOut', root), cs = e.target.closest('[data-cf-send]');
-      if (cs && out) { sendRequest('', [tr('رقم الطلب') + ': ' + out.dataset.ref, tr('بيانات عقد الزواج (مشفّرة):'), out.dataset.pack], tr('السلام عليكم، هذه بيانات عقد الزواج.'), tr('بيانات عقد الزواج ') + out.dataset.ref, cs.dataset.cfSend); return; }
-      if (e.target.closest('[data-cf-copy]') && out) { (navigator.clipboard ? navigator.clipboard.writeText(out.dataset.pack) : Promise.reject()).then(() => toast(tr('تم النسخ')), () => toast(tr('تعذّر النسخ، حدّد النص وانسخه'))); return; }
+      if (cs && out) { sendRequest('', ['رقم الطلب' + ': ' + out.dataset.ref, 'بيانات عقد الزواج (مشفّرة):', out.dataset.pack], 'السلام عليكم، هذه بيانات عقد الزواج.', 'بيانات عقد الزواج ' + out.dataset.ref, cs.dataset.cfSend); return; }
+      if (e.target.closest('[data-cf-copy]') && out) { (navigator.clipboard ? navigator.clipboard.writeText(out.dataset.pack) : Promise.reject()).then(() => toast('تم النسخ'), () => toast('تعذّر النسخ، حدّد النص وانسخه')); return; }
       if (e.target.closest('[data-cf-dl]') && out) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([out.dataset.pack], {type: 'text/plain'})); a.download = out.dataset.ref + '.txt'; a.click(); return; }
       const jn = e.target.closest('[data-mw-join]'); if (jn) { openJoin(jn.dataset.mwJoin); return; }
       const wg = e.target.closest('[data-wz-goto]');
