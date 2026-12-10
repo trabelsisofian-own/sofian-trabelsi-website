@@ -411,7 +411,7 @@
       ${fld(k + '.father', 'اسم الأب')}${fld(k + '.mother', 'اسم الأم')}
       ${fld(k + '.religion', 'الديانة', {val: 'الإسلام'})}</div></fieldset>`;
   const certFormInner0 = () => `<div class="mw-cf">
-      <p class="mw-wz-lead">املآ البيانات بدقة، فتُطبع كما هي في شهادة عقد الزواج. تُشفَّر البيانات في جهازك قبل الإرسال، ولا يفتحها إلا مصدِر الشهادة. تُصدَر الشهادة من مودة وحدها بعد إتمام العقد، وتُرسَل إلى الزوجين.</p>
+      <p class="mw-wz-lead">املآ البيانات بدقة، فتُطبع كما هي في شهادة عقد الزواج. تُشفَّر البيانات في جهازك قبل الإرسال، ولا يفتحها إلا مصدِر الشهادة. بعد التشفير تحصلان فورًا على مسودة للمعاينة تطبعانها أو تحفظانها PDF. أما الشهادة المعتمدة فتُصدَر من مودة وحدها بعد مراجعة البيانات وإتمام العقد، وتُرسَل إلى الزوجين.</p>
       <div id="mwCf">
         ${personFields('groom', 'بيانات الزوج')}${personFields('bride', 'بيانات الزوجة')}
         <fieldset class="mw-cf-set"><legend>الشاهدان</legend><div class="mw-wz-form">
@@ -443,6 +443,45 @@
     const k = await crypto.subtle.encrypt({name: 'RSA-OAEP'}, rk, await crypto.subtle.exportKey('raw', ak));
     return btoa(JSON.stringify({v: 1, k: b64e(k), iv: b64e(iv), c: b64e(c)}));
   }
+  let CF_LAST = null, certMod = null;
+  const loadCertMod = () => certMod || (certMod = window.MWCert ? Promise.resolve(window.MWCert) : new Promise((res, rej) => {
+    const sc = document.createElement('script'); sc.src = base + 'cert-template.js?v=1';
+    sc.onload = () => res(window.MWCert); sc.onerror = () => { certMod = null; rej(new Error('load')); }; document.head.appendChild(sc);
+  }));
+  /* instant DRAFT certificate, built in the visitor's own browser; printed or saved as PDF from the print dialog */
+  async function cfDraft() {
+    if (!CF_LAST) return;
+    let M; try { M = await loadCertMod(); } catch (e) { toast('تعذّر تحميل قالب الشهادة. جرّبا لاحقًا.'); return; }
+    const url = p => new URL(p, document.baseURI).href;
+    const r = M.build(CF_LAST, {draft: true, F: n => url('assets/fonts/' + n), logo: url('assets/logo.png'), mwlogo: url(base + 'logo-family.svg')});
+    const old = document.getElementById('mwCertOv'); if (old) old.remove();
+    const ov = document.createElement('div'); ov.id = 'mwCertOv'; ov.setAttribute('dir', 'ltr'); ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'مسودة الشهادة');
+    ov.innerHTML = `<style>${r.css}
+      #mwCertOv{position:fixed;inset:0;z-index:10000;background:#e8e6df;overflow:auto;-webkit-overflow-scrolling:touch;font-family:system-ui,sans-serif}
+      #mwCertOv .cv-bar{position:sticky;top:0;z-index:5;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px;background:#14173d}
+      #mwCertOv .cv-bar button{font:700 15px/1.2 system-ui,sans-serif;border:0;padding:10px 18px;cursor:pointer;background:#fff;color:#14173d}
+      #mwCertOv .cv-bar button.go{background:#b8963c;color:#14173d}
+      #mwCertOv .cv-note{max-width:760px;margin:10px auto 0;padding:0 14px;text-align:center;font:14px/1.7 system-ui,sans-serif;color:#9b1c1c;direction:rtl}
+      #mwCertOv .cv-fit{margin:12px auto 30px;overflow:hidden}
+      #mwCertOv .cv-sc{width:210mm;height:297mm;transform-origin:top left}
+      @media print{body.mw-cert-open>*:not(#mwCertOv){display:none!important}
+        #mwCertOv{position:static!important;overflow:visible!important;background:#fff!important}
+        #mwCertOv .cv-bar,#mwCertOv .cv-note{display:none!important}
+        #mwCertOv .cv-fit{margin:0!important;width:auto!important;height:auto!important;overflow:visible!important}
+        #mwCertOv .cv-sc{transform:none!important}}
+    </style>
+    <div class="cv-bar"><button type="button" class="go" data-cv="print">طباعة / حفظ PDF</button><button type="button" data-cv="close">إغلاق</button></div>
+    <p class="cv-note">هذه مسودة للمعاينة فقط، وليست شهادة معتمدة. تُصدَر الشهادة المعتمدة بعد مراجعة المستشار.</p>
+    <div class="cv-fit"><div class="cv-sc">${r.html}</div></div>`;
+    document.body.appendChild(ov); document.body.classList.add('mw-cert-open');
+    const fit = ov.querySelector('.cv-fit'), sc = ov.querySelector('.cv-sc'), W = 793.7, H = 1122.5;
+    const scale = () => { const k = Math.min(1, (ov.clientWidth - 16) / W); sc.style.transform = 'scale(' + k + ')'; fit.style.width = W * k + 'px'; fit.style.height = H * k + 'px'; };
+    scale(); window.addEventListener('resize', scale);
+    const close = () => { window.removeEventListener('resize', scale); document.removeEventListener('keydown', onKey); ov.remove(); document.body.classList.remove('mw-cert-open'); };
+    const onKey = ev => { if (ev.key === 'Escape') close(); };
+    document.addEventListener('keydown', onKey);
+    ov.addEventListener('click', ev => { const b = ev.target.closest('[data-cv]'); if (!b) return; if (b.dataset.cv === 'close') close(); else { (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => window.print()); } });
+  }
   async function cfSubmit(root) {
     const g = n => ((root.querySelector(`[data-cf="${n}"]`) || {}).value || '').trim();
     const person = k => ({name: g(k + '.name'), dob: g(k + '.dob'), id: g(k + '.id'), addr: g(k + '.addr'), father: g(k + '.father'), mother: g(k + '.mother'), religion: g(k + '.religion')});
@@ -457,9 +496,12 @@
     let pack;
     try { pack = await cfEncrypt(d); } catch (e) { err.textContent = 'تعذّر التشفير. افتح الصفحة عبر https.'; return; }
     const out = $('#mwCfOut', root), c = state.contact;
+    CF_LAST = d;
     out.hidden = false; $('#mwCf', root).hidden = true;
     out.innerHTML = `<div class="mw-wz-card"><div class="mw-wz-ref"><span>رقم طلبكما</span><strong dir="ltr">${d.ref}</strong><small>احتفظا به. الرسالة أدناه مشفّرة ولا يقرؤها غير مصدِر الشهادة.</small></div>
-      <p class="mw-wz-lead">أرسلا الرسالة المشفّرة، وسنراجعها ونتواصل معكما. وتصلكما الشهادة بعد إتمام العقد.</p>
+      <p class="mw-wz-lead">أرسلا الرسالة المشفّرة، وسنراجعها ونتواصل معكما. وتصلكما الشهادة المعتمدة بعد إتمام العقد.</p>
+      <div class="mw-wz-act"><button type="button" class="mw-nk-btn solid" data-cf-draft>معاينة مسودة الشهادة (PDF)</button></div>
+      <p class="mw-wz-note">المسودة تُنشأ تلقائيًا في جهازكما من بياناتكما، وعليها علامة «مسودة». ليست شهادة معتمدة.</p>
       <textarea class="mw-cf-pack" readonly dir="ltr">${pack}</textarea>
       <div class="mw-wz-act">
         ${c.email ? '<button type="button" class="mw-nk-btn solid" data-cf-send="mail">إرسال بالبريد</button>' : ''}
@@ -1328,6 +1370,7 @@
     root.addEventListener('click', e => {
       if (svClick(e, root) || bkClick(e, root)) return;
       if (e.target.closest('[data-cf-submit]')) { cfSubmit(root); return; }
+      if (e.target.closest('[data-cf-draft]')) { cfDraft(); return; }
       const out = $('#mwCfOut', root), cs = e.target.closest('[data-cf-send]');
       if (cs && out) { sendRequest('', ['رقم الطلب' + ': ' + out.dataset.ref, 'بيانات عقد الزواج (مشفّرة):', out.dataset.pack], 'السلام عليكم، هذه بيانات عقد الزواج.', 'بيانات عقد الزواج ' + out.dataset.ref, cs.dataset.cfSend); return; }
       if (e.target.closest('[data-cf-copy]') && out) { (navigator.clipboard ? navigator.clipboard.writeText(out.dataset.pack) : Promise.reject()).then(() => toast('تم النسخ'), () => toast('تعذّر النسخ، حدّد النص وانسخه')); return; }
