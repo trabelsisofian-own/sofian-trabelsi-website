@@ -456,3 +456,21 @@ body.theme-books .page-hero .crumbs [aria-current],body.theme-books .page-hero .
 .mw-sv-count-n{flex:none;min-width:54px;height:54px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;border-radius:14px;background:var(--accent);color:#fff;font-family:var(--kufi);font-size:26px;line-height:1}
 .mw-sv-count-t{display:flex;flex-direction:column;font-weight:600;color:var(--ink);line-height:1.5}
 .mw-sv-count-t small{font-weight:400;color:var(--muted);font-size:13.5px}
+
+/* course presentation (slides) */
+.mw-deck-stage{aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 85% 0,#a8396a 0%,#6a1b40 55%,#3f0f27 100%);color:#fff7e6;border:2px solid var(--gold,#c79a36);display:flex}
+.mw-slide{flex:1;display:flex;flex-direction:column;justify-content:center;padding:4% 7%;text-align:start}
+.mw-slide[hidden]{display:none}
+.mw-slide h2{font-family:var(--kufi);color:#f1d890;font-size:clamp(22px,4.4vw,46px);margin:0 0 .5em;line-height:1.4}
+.mw-slide ul{margin:0;padding-inline-start:1.2em;font-size:clamp(16px,2.8vw,30px);line-height:1.8}
+.mw-slide li{margin:.15em 0}
+.mw-slide p{font-size:clamp(17px,3vw,32px);line-height:1.8;margin:0}
+.mw-slide.title,.mw-slide.big{align-items:center;text-align:center}
+.mw-slide.title h2{font-size:clamp(26px,5.6vw,58px)}
+.mw-slide .big{font-size:clamp(20px,3.6vw,38px);max-width:22em}
+.mw-deck-nav{display:flex;gap:10px;align-items:center;justify-content:center;margin:12px 0 4px;flex-wrap:wrap}
+.mw-deck-nav span{min-width:64px;text-align:center;color:var(--gold-text)}
+.mw-deck-hint{text-align:center;font-size:14px;color:var(--ink-2,#666);margin:4px 0 0}
+.mw-deck-stage:fullscreen{border:0;border-radius:0;aspect-ratio:auto}
+@media (max-width:640px){.mw-deck-stage{aspect-ratio:auto;min-height:62vw}.mw-slide{padding:7% 6%}}
+@media print{.mw-deck-stage{display:block;aspect-ratio:auto;border:0;background:none;color:#000}.mw-slide,.mw-slide[hidden]{display:block!important;page-break-after:always;padding:30px 0}.mw-slide h2{color:#6a1b40}.mw-deck-nav,.mw-deck-hint{display:none}}

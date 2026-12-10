@@ -653,7 +653,7 @@
     ['بأي لغة يُعقد القران؟', 'اذكرا لغتكما المفضلة في الطلب ونتفق عليها عند التواصل.']
   ];
   let COURSES = [];
-  const COURSES_N = 9;
+  const COURSES_N = 10;
   const KEYPREFIX = 'mw-code-';
 
   /* ---------- state ---------- */
@@ -1487,16 +1487,17 @@
       <p class="mw-aud">${esc(c.audience)}</p>
       <p>${esc(c.pitch)}</p>
       <h4>ماذا ستتعلم؟</h4>${li(c.outcomes)}
-      <div class="mw-badges"><span>${c.modules.length} وحدات</span><span>${c.workshops_n || c.workshops.length} ورش عمل</span><span>كتاب خاص</span></div>
+      <div class="mw-badges"><span>${c.modules.length} وحدات</span><span>${c.workshops_n || c.workshops.length} ورش عمل</span><span>كتاب خاص</span>${c.extras ? '<span>عرض تقديمي</span>' : ''}</div>
       ${c.price ? `<p class="mw-price"><strong>${c.price} €</strong> <small>شاملة الكتاب والورش</small></p>` : ''}
       <details class="mw-det"><summary>تفاصيل الدورة</summary>
         <h4>الوحدات</h4><ol>${c.modules.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
         <h4>ورش العمل</h4>${li(c.workshops)}
-        <h4>الكتاب المرافق</h4><p>${esc(c.book.title)}</p></details>
+        <h4>الكتاب المرافق</h4><p>${esc(c.book.title)}</p>${c.extras ? '<h4>ومعها</h4>' + li(c.extras) : ''}</details>
       <div class="mw-course-actions">
         <button type="button" class="btn gold small" data-mw-join="${c.id}">اشترك في الدورة</button>
         <button type="button" class="btn small" data-mw-sample="${c.id}">جرّب وحدة مجانية</button>
         <button type="button" class="btn small" data-mw-unlock="${c.id}"><span aria-hidden="true">🔒</span> لدي رمز الدخول</button>
+        ${c.promo ? `<a class="btn small" href="${esc(c.promo)}">عن الدورة</a>` : ''}
       </div></article>`;
   }
   function renderLearn(root) {
@@ -1636,9 +1637,29 @@
       .catch(() => toast('تعذّر تحميل الوحدة المجانية الآن.'));
   }
 
+  function deckPane(sl, i) {
+    const one = (x, n) => {
+      const b = x.k === 'title' ? `<h2>${esc(x.t)}</h2><p>${esc(x.s || '')}</p>`
+        : x.k === 'big' ? `<h2>${esc(x.t)}</h2><p class="big">${esc(x.s || '')}</p>`
+        : `<h2>${esc(x.t)}</h2><ul>${(x.b || []).map(y => `<li>${esc(y)}</li>`).join('')}</ul>`;
+      return `<section class="mw-slide ${esc(x.k || 'bullets')}" data-slide="${n}"${n ? ' hidden' : ''}>${b}</section>`;
+    };
+    return `<div class="mw-v-pane mw-deck" data-pane="slides" data-n="0"${i ? ' hidden' : ''}>
+      <div class="mw-deck-stage">${sl.map(one).join('')}</div>
+      <div class="mw-deck-nav"><button type="button" class="btn small" data-deck="prev">السابق</button><span data-deck-n>1 / ${sl.length}</span><button type="button" class="btn small" data-deck="next">التالي</button><button type="button" class="btn small" data-deck="full">ملء الشاشة</button></div>
+      <p class="mw-deck-hint">يمكنك التنقل بمفاتيح الأسهم. الطباعة تُخرج كل شريحة في صفحة.</p></div>`;
+  }
+  function deckGo(v, dir) {
+    const d = v.querySelector('.mw-deck'); if (!d) return;
+    const all = d.querySelectorAll('[data-slide]'); let n = +d.dataset.n + dir;
+    n = Math.max(0, Math.min(all.length - 1, n)); d.dataset.n = n;
+    all.forEach((x, i) => x.hidden = i !== n);
+    d.querySelector('[data-deck-n]').textContent = (n + 1) + ' / ' + all.length;
+  }
+
   function showViewer(c, d) {
     const old = document.getElementById('mwViewer'); if (old) old.remove();
-    const tabs = [['lessons', 'الدروس', d.lessons], ['workshops', 'ورش العمل', d.workshops], ['book', 'الكتاب', d.book ? [d.book] : []]].filter(t => t[2] && t[2].length);
+    const tabs = [['lessons', 'الدروس', d.lessons], ['workshops', 'ورش العمل', d.workshops], ['book', 'الكتاب', d.book ? [d.book] : []], ['slides', 'العرض التقديمي', d.slides]].filter(t => t[2] && t[2].length);
     const v = document.createElement('div');
     v.id = 'mwViewer'; v.className = 'mw-viewer'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true'); v.dir = 'rtl'; v.lang = 'ar'; v.dataset.noi18n = '1';
     v.innerHTML = `<div class="mw-v-box"><header><div><small>دورة</small><h2>${esc(c ? c.title : '')}</h2></div>
@@ -1646,7 +1667,7 @@
       ${d.intro ? `<p class="mw-v-intro">${esc(d.intro)}</p>` : ''}
       ${d.sample ? '<div class="mw-v-sample"><span>هذه وحدة مجانية من الدورة. باقي الوحدات وورش العمل والكتاب لمشتركي الدورة.</span> <button type="button" class="btn gold small" data-v="join">اشترك في الدورة</button></div>' : ''}
       <div class="mw-v-tabs" role="tablist">${tabs.map((t, i) => `<button type="button" role="tab" data-tab="${t[0]}" aria-selected="${i === 0}">${t[1]}</button>`).join('')}</div>
-      ${tabs.map((t, i) => `<div class="mw-v-pane" data-pane="${t[0]}"${i ? ' hidden' : ''}>${t[2].map(x => `<article><h3>${esc(x.title)}</h3>${x.pdf ? '<p><a class="btn gold small" data-pdf download="book.pdf">تحميل الكتاب (PDF)</a></p>' : ''}<div>${x.html || ''}</div></article>`).join('')}</div>`).join('')}
+      ${tabs.map((t, i) => t[0] === 'slides' ? deckPane(t[2], i) : `<div class="mw-v-pane" data-pane="${t[0]}"${i ? ' hidden' : ''}>${t[2].map(x => `<article><h3>${esc(x.title)}</h3>${x.pdf ? '<p><a class="btn gold small" data-pdf download="book.pdf">تحميل الكتاب (PDF)</a></p>' : ''}<div>${x.html || ''}</div></article>`).join('')}</div>`).join('')}
     </div>`;
     if (d.book && d.book.pdf) {
       const bytes = unb64(d.book.pdf), url = URL.createObjectURL(new Blob([bytes], {type: 'application/pdf'}));
@@ -1657,10 +1678,20 @@
     v.addEventListener('click', e => {
       const t = e.target.closest('[data-tab]');
       if (t) { $$('[data-tab]', v).forEach(b => b.setAttribute('aria-selected', String(b === t))); $$('[data-pane]', v).forEach(p => p.hidden = p.dataset.pane !== t.dataset.tab); return; }
+      const dk = e.target.closest('[data-deck]');
+      if (dk) {
+        if (dk.dataset.deck === 'full') { const st = v.querySelector('.mw-deck-stage'); if (st.requestFullscreen) st.requestFullscreen().catch(() => {}); } else deckGo(v, dk.dataset.deck === 'next' ? 1 : -1);
+        return;
+      }
       const a = e.target.closest('[data-v]'); if (!a) return;
       if (a.dataset.v === 'close') close(); else if (a.dataset.v === 'join') { close(); openJoin(c.id); } else window.print();
     });
-    document.addEventListener('keydown', function k(e) { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', k); } });
+    document.addEventListener('keydown', function k(e) {
+      if (!document.body.contains(v)) { document.removeEventListener('keydown', k); return; }
+      if (e.key === 'Escape') { close(); document.removeEventListener('keydown', k); return; }
+      const dp = v.querySelector('.mw-deck');
+      if (dp && !dp.hidden && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !/INPUT|TEXTAREA|SELECT/.test((e.target.tagName || ''))) { e.preventDefault(); deckGo(v, e.key === 'ArrowLeft' ? 1 : -1); }
+    });
   }
 
   /* ---------- quiz ---------- */
