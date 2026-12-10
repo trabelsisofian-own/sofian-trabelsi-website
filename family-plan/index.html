@@ -77,7 +77,7 @@ p{margin:0 0 10px}
 .field label,.lbl{display:block;font-weight:700;margin:0 0 4px}
 .dom{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;margin:0 0 4px}
 .dom s{width:12px;height:12px;border-radius:50%;display:inline-block;text-decoration:none}
-textarea,input[type=text],select{width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);line-height:1.7}
+textarea,input[type=text],input[type=password],select{width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);line-height:1.7}
 textarea{min-height:96px;resize:vertical}
 textarea:focus,input:focus,select:focus{border-color:var(--accent)}
 .cnt{font-size:13px;color:var(--muted);text-align:end;margin-top:2px}
@@ -105,6 +105,9 @@ details.ex .exb p{margin:0 0 8px}
 .x:hover{border-color:var(--accent);color:var(--accent)}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
 .note{font-size:14.5px;color:var(--muted)}
+.lockbox{border:1.5px dashed var(--line);border-radius:14px;padding:12px 14px;margin:0 0 14px;display:grid;gap:10px;text-align:right}
+.lockbox b{font-weight:800}.lockbox .note{margin:0}
+.lockbox input[type=password]{max-width:320px}
 .warn{padding:10px 14px;border-radius:12px;background:var(--warn-bg);color:var(--warn);font-size:15.5px;margin:0 0 12px}
 .okb{padding:10px 14px;border-radius:12px;background:var(--ok-bg);color:var(--ok);font-size:15.5px;margin:0 0 12px}
 .doc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 22px;box-shadow:var(--shadow)}
@@ -323,9 +326,43 @@ function clean(o){
   if(Array.isArray(o.means))o.means.slice(0,14).forEach(function(m){if(m&&typeof m==='object')r.means.push({t:str(m.t,140),w:WHO.indexOf(m.w)>=0?m.w:'معًا',f:FREQ.indexOf(m.f)>=0?m.f:'أسبوعيًا'})});
   return r;
 }
-var S;try{S=clean(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){S=clean(null)}
-var view='intro';
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var EKEY='mawadda_family_plan_enc_v1';
+var CAN=!!(window.crypto&&crypto.subtle&&crypto.getRandomValues&&window.TextEncoder);
+var ITER=250000,LOCK=null,ENC=null,lockUI='',pendingImp=null,saveT=0;
+try{ENC=JSON.parse(localStorage.getItem(EKEY)||'null');if(!ENC||typeof ENC!=='object'||!ENC.ct)ENC=null}catch(e){ENC=null}
+var S;
+if(ENC){S=clean(null)}else{try{S=clean(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){S=clean(null)}}
+var view=ENC?'locked':'intro';
+function b64(buf){var a=new Uint8Array(buf),s='';for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s)}
+function unb64(t){var d=atob(t),a=new Uint8Array(d.length);for(var i=0;i<d.length;i++)a[i]=d.charCodeAt(i);return a}
+function derive(pw,salt,iter){
+  return crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']).then(function(m){
+    return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:iter,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])})
+}
+function encBlob(){
+  var iv=crypto.getRandomValues(new Uint8Array(12));
+  return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},LOCK.key,new TextEncoder().encode(JSON.stringify(S))).then(function(ct){
+    return {v:1,iter:LOCK.iter,salt:b64(LOCK.salt),iv:b64(iv),ct:b64(ct)}})
+}
+function decBlob(o,pw){
+  try{
+    if(!o||o.v!==1||typeof o.salt!=='string'||typeof o.iv!=='string'||typeof o.ct!=='string')throw 0;
+    var it=+o.iter;if(!(it>=100000&&it<=1000000))throw 0;
+    var salt=unb64(o.salt),iv=unb64(o.iv),ct=unb64(o.ct);
+    if(salt.length!==16||iv.length!==12||ct.length<17||ct.length>400000)throw 0;
+  }catch(e){return Promise.reject(new Error('bad'))}
+  return derive(pw,salt,it).then(function(key){
+    return crypto.subtle.decrypt({name:'AES-GCM',iv:iv},key,ct).then(function(pt){
+      return {key:key,salt:salt,iter:it,data:JSON.parse(new TextDecoder().decode(pt))}})})
+}
+function store(b){try{localStorage.setItem(EKEY,JSON.stringify(b));ENC=b;return true}catch(e){return false}}
+function flush(){clearTimeout(saveT);saveT=0;if(!LOCK)return Promise.resolve();return encBlob().then(store)}
+function save(){
+  if(LOCK){clearTimeout(saveT);saveT=setTimeout(flush,250);return}
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'&&saveT)flush()});
+window.addEventListener('pagehide',function(){if(saveT)flush()});
 var toastT;function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on')},2200)}
 var hasSaved=false;
 function isEmpty(){return !(S.mission||S.values.length||S.means.length||D.some(function(d){return S.vision[d.k]||S.g5[d.k]||S.g1[d.k]||S.gm[d.k]}))}
@@ -363,6 +400,21 @@ function area(p,label,ex,opts){
 }
 function dot(c){return '<s style="background:'+c+'"></s>'}
 
+function lockBox(){
+  if(!CAN)return '';
+  var h='<div class="lockbox noprint">';
+  if(lockUI==='imp')return h+'<b>نسخة احتياطية مشفّرة</b><p class="note">اكتبا كلمة سر هذه النسخة لفتحها.</p><div class="field" style="margin:0"><label for="pwi">كلمة السر</label><input type="password" id="pwi" autocomplete="off"></div><div class="row"><button class="btn sm" type="button" data-act="doimport">فك النسخة واستيرادها</button><button class="btn sec sm" type="button" data-act="lockcancel">إلغاء</button></div></div>';
+  if(LOCK)return h+'<b>الخطة محمية بكلمة سر</b><p class="note">تُحفظ مشفّرة في هذا المتصفح (AES-256)، ولا يفتحها أحد دون كلمة السر. والنسخة الاحتياطية تُنزَّل مشفّرة أيضًا.</p><div class="row"><button class="btn sec sm" type="button" data-act="locknow">قفل الآن</button><button class="btn sec sm" type="button" data-act="unprotect">إزالة الحماية</button></div></div>';
+  if(lockUI==='set')return h+'<b>حماية الخطة بكلمة سر</b><div class="warn" style="margin:0">لا يمكن استعادة الخطة إن نسيتما كلمة السر، ولا يملك الموقع نسخة منها. احفظاها في مكان آمن.</div><div class="field" style="margin:0"><label for="pw1">كلمة السر (8 أحرف على الأقل)</label><input type="password" id="pw1" autocomplete="new-password"></div><div class="field" style="margin:0"><label for="pw2">أعيدا كتابتها</label><input type="password" id="pw2" autocomplete="new-password"></div><div class="row"><button class="btn sm" type="button" data-act="doset">تفعيل الحماية</button><button class="btn sec sm" type="button" data-act="lockcancel">إلغاء</button></div></div>';
+  return h+'<b>حماية الخطة</b><p class="note">اختياريًا: احميا خطتكما بكلمة سر، فتُحفظ مشفّرة في متصفحكما ولا يقرؤها من يستعمل جهازكما.</p><div class="row"><button class="btn sec sm" type="button" data-act="setlock">حماية الخطة بكلمة سر</button></div></div>';
+}
+function vLocked(){
+  return '<section class="card hero"><span class="pill">محمية بكلمة سر</span><h1>خطتنا محمية</h1>'+
+  '<p>اكتبا كلمة السر لفتح الخطة. الخطة محفوظة مشفّرة في هذا المتصفح فقط، ولا تُرسل إلى أي خادم.</p>'+
+  (CAN?'<div class="field" style="max-width:340px;margin:0 auto 12px;text-align:right"><label for="pw">كلمة السر</label><input type="password" id="pw" autocomplete="current-password"></div><div id="lockMsg" class="warn" style="display:none;max-width:340px;margin:0 auto 12px"></div><div class="row" style="justify-content:center"><button class="btn" type="button" data-act="unlock">فتح الخطة</button></div>':
+  '<div class="warn">هذا المتصفح لا يدعم فتح الخطة المشفّرة. افتحاها من متصفح حديث وعلى اتصال آمن (https).</div>')+
+  '<p class="note" style="margin-top:14px"><button class="btn sec sm" type="button" data-act="forget">نسيتما كلمة السر؟</button></p></section>';
+}
 function vIntro(){
   return '<section class="card hero"><span class="pill">مجاني وبلا تسجيل</span><h1>خطة الأسرة الناجحة</h1>'+
   '<p>منصة للتخطيط الاستراتيجي لأسرتكم: تحددان أين تريدان أن تكونا بعد عشرين سنة، ثم تنزلان بالحلم درجة درجة حتى تصلا إلى ما تفعلانه هذا الشهر.</p>'+
@@ -375,7 +427,7 @@ function vIntro(){
   '</div>'+
   '<div class="row" style="justify-content:center"><button class="btn" type="button" data-act="start">'+(hasSaved?'متابعة خطتنا المحفوظة':'ابدآ خطتنا')+'</button>'+
   '<button class="btn sec" type="button" data-act="model">شاهدا خطة نموذجية واقعية</button></div>'+
-  '<p class="note" style="margin-top:14px"><a href="/family-plan-course/">تريدان مرافقة منهجية؟ تعرّفا على دورة «التخطيط الاستراتيجي للأسرة الناجحة».</a></p><p class="note" style="margin-top:14px">خصصا لها جلستين أو ثلاثًا من 45 دقيقة، واجلسا معًا. الخطة تُحفظ تلقائيًا في متصفحكما فقط، ولا تُرسل إلى أي خادم. يمكنكما طباعتها أو تنزيل نسخة احتياطية في آخر خطوة.</p></section>';
+  ''+lockBox()+'<p class="note" style="margin-top:14px"><a href="/family-plan-course/">تريدان مرافقة منهجية؟ تعرّفا على دورة «التخطيط الاستراتيجي للأسرة الناجحة».</a></p><p class="note" style="margin-top:14px">خصصا لها جلستين أو ثلاثًا من 45 دقيقة، واجلسا معًا. الخطة تُحفظ تلقائيًا في متصفحكما فقط، ولا تُرسل إلى أي خادم، ويمكنكما حمايتها بكلمة سر. يمكنكما طباعتها أو تنزيل نسخة احتياطية في آخر خطوة.</p></section>';
 }
 function head(i){
   var s='<nav class="steps" aria-label="خطوات الخطة">';
@@ -446,7 +498,7 @@ function vPlan(){
   var today=S.start||new Date().toISOString().slice(0,10);
   var miss=[];STEPS.slice(0,7).forEach(function(x){if(!stepDone(x.id))miss.push(x.n)});
   var s='<div class="noprint">'+(miss.length?'<div class="warn">الخطة مكتملة بنسبة '+p+'%. ما زال ينقصها: '+miss.join('، ')+'. ارجعا إلى هذه الخطوات متى شئتما.</div>':'<div class="okb">أكملتما الخطة بنسبة 100%. اطبعاها وعلّقاها في مكان ظاهر، وراجعاها بانتظام.</div>')+
-  '<div class="row" style="margin-bottom:12px"><button class="btn" type="button" data-act="print">طباعة أو حفظ PDF</button><button class="btn sec" type="button" data-act="copy">نسخ كنص</button><button class="btn sec" type="button" data-act="export">نسخة احتياطية</button><label class="btn sec" style="cursor:pointer">استيراد نسخة<input type="file" id="imp" accept=".json,application/json" style="display:none"></label><button class="btn sec" type="button" data-act="reset">مسح كل شيء</button></div>'+
+  '<div class="row" style="margin-bottom:12px"><button class="btn" type="button" data-act="print">طباعة أو حفظ PDF</button><button class="btn sec" type="button" data-act="copy">نسخ كنص</button><button class="btn sec" type="button" data-act="export">نسخة احتياطية</button><label class="btn sec" style="cursor:pointer">استيراد نسخة<input type="file" id="imp" accept=".json,application/json" style="display:none"></label><button class="btn sec" type="button" data-act="reset">مسح كل شيء</button></div>'+lockBox()+
   '<div class="field"><label for="f_start">تاريخ بدء الخطة</label><input type="text" id="f_start" data-p="start" maxlength="12" value="'+esc(S.start)+'" placeholder="'+today+'" style="max-width:220px"></div></div>';
   s+='<article class="doc"><div class="dh"><div class="pill">منصة مودة للاستشارات الأسرية</div><h1>خطة '+esc(S.family||'أسرتنا')+'</h1><div class="muted">الخطة الاستراتيجية للأسرة · '+esc(today)+'</div></div>';
   s+='<h2>الرسالة</h2><p>'+(S.mission.trim()?esc(S.mission):'<span class="empty">لم تُكتب</span>')+'</p>';
@@ -474,16 +526,20 @@ function plain(){
 }
 function render(){
   var app=document.getElementById('app'),h='';
-  if(view==='intro')h=vIntro();
+  if(view==='locked')h=vLocked();
+  else if(view==='intro')h=vIntro();
   else{var i=view;h=head(i)+[vVision,vValues,vMission,vG5,vG1,vGM,vMeans,vPlan][i]();
     document.title=STEPS[i].n+' — خطة الأسرة الناجحة — مودة'}
   app.innerHTML=h;
+  if(view==='locked')document.title='خطتنا محمية — مودة';
   if(view==='intro')document.title='خطة الأسرة الناجحة — مودة';
   var imp=document.getElementById('imp');
   if(imp)imp.addEventListener('change',function(){
     var f=imp.files&&imp.files[0];if(!f)return;
     if(f.size>200000){toast('الملف كبير وليس نسخة صحيحة');return}
-    var r=new FileReader();r.onload=function(){try{var o=clean(JSON.parse(String(r.result)));
+    var r=new FileReader();r.onload=function(){try{var raw=JSON.parse(String(r.result));
+      if(raw&&typeof raw==='object'&&raw.ct&&raw.salt){if(!CAN){toast('المتصفح لا يدعم فتح النسخ المشفّرة');return}pendingImp=raw;lockUI='imp';render();var q=document.getElementById('pwi');if(q)q.focus();return}
+      var o=clean(raw);
       if(!isEmpty()&&!confirm('سيستبدل الاستيراد المحتوى الحالي. هل تريدان المتابعة؟'))return;
       S=o;save();hasSaved=true;render();toast('تم استيراد النسخة')}catch(e){toast('الملف ليس نسخة صحيحة')}};r.readAsText(f)});
 }
@@ -540,15 +596,59 @@ document.addEventListener('click',function(e){
     S.values=JSON.parse(JSON.stringify(MODEL.values));save();render();return}
   if(act==='addmean'){if(S.means.length>=14){toast('الحد الأقصى 14 وسيلة');return}S.means.push({t:'',w:'معًا',f:'أسبوعيًا'});save();render();
     var ins=document.querySelectorAll('input[data-mf="t"]');if(ins.length)ins[ins.length-1].focus();return}
+  if(act==='setlock'){lockUI='set';render();var q1=document.getElementById('pw1');if(q1)q1.focus();return}
+  if(act==='lockcancel'){lockUI='';pendingImp=null;render();return}
+  if(act==='doset'){
+    var a1=document.getElementById('pw1'),a2=document.getElementById('pw2');if(!a1||!a2)return;
+    if(a1.value.length<8){toast('كلمة السر 8 أحرف على الأقل');return}
+    if(a1.value!==a2.value){toast('كلمتا السر غير متطابقتين');return}
+    b.disabled=true;var salt=crypto.getRandomValues(new Uint8Array(16));
+    derive(a1.value,salt,ITER).then(function(key){
+      LOCK={key:key,salt:salt,iter:ITER};
+      return encBlob().then(function(bl){
+        if(!store(bl)){LOCK=null;throw new Error('store')}
+        try{localStorage.removeItem(KEY)}catch(x){}
+        lockUI='';render();toast('فُعّلت الحماية. احفظا كلمة السر')})
+    }).catch(function(){LOCK=null;b.disabled=false;toast('تعذّر تفعيل الحماية في هذا المتصفح')});return}
+  if(act==='locknow'){
+    flush().then(function(){S=clean(null);LOCK=null;hasSaved=false;lockUI='';view='locked';render();window.scrollTo({top:0})});return}
+  if(act==='unlock'){
+    var pe=document.getElementById('pw'),mg=document.getElementById('lockMsg');if(!pe||!ENC)return;
+    if(!pe.value){toast('اكتبا كلمة السر');return}
+    b.disabled=true;
+    decBlob(ENC,pe.value).then(function(r){S=clean(r.data);LOCK={key:r.key,salt:r.salt,iter:r.iter};hasSaved=!isEmpty();view='intro';render();toast('تم فتح الخطة')}).catch(function(){
+      b.disabled=false;pe.value='';pe.focus();if(mg){mg.style.display='block';mg.textContent='كلمة السر غير صحيحة، أو أن البيانات تالفة.'}});return}
+  if(act==='forget'){
+    if(!confirm('لا يمكن استعادة الخطة المشفّرة دون كلمة السر. إن تابعتما فستُحذف الخطة المحفوظة في هذا المتصفح ويمكنكما البدء من جديد أو استيراد نسخة احتياطية. هل تريدان الحذف؟'))return;
+    try{localStorage.removeItem(EKEY);localStorage.removeItem(KEY)}catch(x){}
+    ENC=null;LOCK=null;S=clean(null);hasSaved=false;view='intro';render();toast('حُذفت الخطة المحمية');return}
+  if(act==='unprotect'){
+    if(!confirm('ستُحفظ الخطة بعد ذلك دون كلمة سر في هذا المتصفح. هل تريدان المتابعة؟'))return;
+    try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.removeItem(EKEY)}catch(x){toast('تعذّرت إزالة الحماية');return}
+    clearTimeout(saveT);saveT=0;LOCK=null;ENC=null;render();toast('أُزيلت الحماية');return}
+  if(act==='doimport'){
+    var pi=document.getElementById('pwi');if(!pi||!pendingImp)return;if(!pi.value){toast('اكتبا كلمة السر');return}
+    b.disabled=true;
+    decBlob(pendingImp,pi.value).then(function(r){
+      var o=clean(r.data);
+      if(!isEmpty()&&!confirm('سيستبدل الاستيراد المحتوى الحالي. هل تريدان المتابعة؟')){b.disabled=false;return}
+      S=o;pendingImp=null;lockUI='';save();hasSaved=true;render();toast(LOCK?'تم استيراد النسخة':'تم استيراد النسخة. فعّلا الحماية إن أردتما')
+    }).catch(function(){b.disabled=false;pi.value='';toast('كلمة السر غير صحيحة أو النسخة تالفة')});return}
   if(act==='print'){window.print();return}
   if(act==='copy'){var t=plain();
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast('تم النسخ')},function(){toast('تعذّر النسخ')});
     else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('تم النسخ')}catch(x){toast('تعذّر النسخ')}document.body.removeChild(ta)}return}
   if(act==='export'){
-    var blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),a=document.createElement('a');
-    a.href=URL.createObjectURL(blob);a.download='family-plan.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);document.body.removeChild(a)},500);return}
+    var dl=function(txt,name){var blob=new Blob([txt],{type:'application/json'}),a=document.createElement('a');
+      a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);document.body.removeChild(a)},500)};
+    if(LOCK){encBlob().then(function(bl){dl(JSON.stringify(bl),'family-plan-encrypted.json');toast('نُزّلت نسخة مشفّرة')});return}
+    dl(JSON.stringify(S,null,1),'family-plan.json');return}
   if(act==='reset'){if(!confirm('سيُحذف كل ما كتبتماه من هذا المتصفح، ولا يمكن التراجع. هل أنتما متأكدان؟'))return;
-    S=clean(null);try{localStorage.removeItem(KEY)}catch(x){}hasSaved=false;view='intro';render();toast('تم المسح')}
+    S=clean(null);try{localStorage.removeItem(KEY);localStorage.removeItem(EKEY)}catch(x){}clearTimeout(saveT);saveT=0;LOCK=null;ENC=null;lockUI='';pendingImp=null;hasSaved=false;view='intro';render();toast('تم المسح')}
+});
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Enter')return;var t=e.target,id=t&&t.id,m={pw:'unlock',pw2:'doset',pwi:'doimport'}[id];
+  if(m){var bt=document.querySelector('[data-act="'+m+'"]');if(bt){e.preventDefault();bt.click()}}
 });
 document.getElementById('themeBtn').addEventListener('click',function(){
   var r=document.documentElement,d=r.getAttribute('data-theme');
