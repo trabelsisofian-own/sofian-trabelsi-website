@@ -489,3 +489,10 @@ body.theme-books .page-hero .crumbs [aria-current],body.theme-books .page-hero .
 .mw-fold[open]>summary .mw-more::after{transform:rotate(0)}
 .mw-fold>summary:focus-visible,.mw-jump button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
 .mw-fold,#mw-services,#mw-packages,#mw-about,#mw-method{scroll-margin-top:64px}
+
+/* language switch of the marriage-contract data form */
+.mw-cf-lang{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.mw-cf-lang button{font:600 14px/1.2 var(--sans, system-ui, sans-serif);padding:8px 14px;border:1px solid var(--line, #d9c58a);background:transparent;color:inherit;cursor:pointer}
+.mw-cf-lang button[aria-pressed="true"]{background:var(--accent, #8a2f58);border-color:var(--accent, #8a2f58);color:#fff}
+.mw-cf-lang[hidden]{display:none}
+.mw-cf[dir="ltr"] .mw-wz-lead,.mw-cf[dir="ltr"] .mw-wz-note{text-align:left}
