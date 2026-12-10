@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>مسابقات الأزواج</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf5f2;--bg2:#f3e8ec;--card:#ffffff;--ink:#2a2230;--muted:#6b6072;--line:#e7dce1;
+  --accent:#a63d62;--accent-ink:#ffffff;--accent-soft:#f8e9ef;--gold:#b8892b;
+  --w:#c2456f;--h:#2a7b9b;--ok:#1d7f50;--ok-bg:#e4f4ea;--bad:#b83a2e;--bad-bg:#fbe9e6;
+  --shadow:0 10px 30px -18px rgba(60,20,40,.45);--focus:#1f6feb;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    --bg:#16121a;--bg2:#1d1722;--card:#221c28;--ink:#f1e9f3;--muted:#b3a7b8;--line:#3a3041;
+    --accent:#e0709a;--accent-ink:#20101a;--accent-soft:#33202b;--gold:#e0b45a;
+    --w:#ec7fa6;--h:#5fb6d6;--ok:#58c88c;--ok-bg:#1c3a2b;--bad:#ff8b7b;--bad-bg:#43211e;
+    --shadow:0 10px 30px -18px rgba(0,0,0,.8);--focus:#79b0ff;
+  }
+}
+:root[data-theme=dark]{
+  --bg:#16121a;--bg2:#1d1722;--card:#221c28;--ink:#f1e9f3;--muted:#b3a7b8;--line:#3a3041;
+  --accent:#e0709a;--accent-ink:#20101a;--accent-soft:#33202b;--gold:#e0b45a;
+  --w:#ec7fa6;--h:#5fb6d6;--ok:#58c88c;--ok-bg:#1c3a2b;--bad:#ff8b7b;--bad-bg:#43211e;
+  --shadow:0 10px 30px -18px rgba(0,0,0,.8);--focus:#79b0ff;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;font-family:'Tajawal','Segoe UI','Noto Sans Arabic','Noto Naskh Arabic',Tahoma,system-ui,sans-serif;font-size:17px;line-height:1.8;color:var(--ink);background:linear-gradient(180deg,var(--bg2),var(--bg) 320px) fixed;background-color:var(--bg)}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--accent);background:none;border:0;cursor:pointer;padding:4px 0}
+.brand svg{flex:none}
+.icon-btn{border:1px solid var(--line);background:var(--card);border-radius:12px;width:42px;height:42px;font-size:19px;cursor:pointer;line-height:1}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px;box-shadow:var(--shadow);margin-bottom:18px}
+h1,h2,h3{line-height:1.4;margin:0 0 10px}
+h1{font-size:clamp(28px,6vw,38px);font-weight:800;color:var(--accent)}
+h2{font-size:23px;font-weight:800}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 10px}
+.muted{color:var(--muted)}
+.small{font-size:14.5px}
+.center{text-align:center}
+.hero{text-align:center;padding:34px 18px}
+.hero .logo{width:92px;height:92px;margin:0 auto 14px;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 22px;border-radius:14px;border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:17px;cursor:pointer;text-decoration:none;transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn.alt{background:transparent;color:var(--accent)}
+.btn.ghost{background:var(--card);border-color:var(--line);color:var(--ink)}
+.btn.sm{min-height:40px;padding:6px 14px;font-size:15px;border-radius:12px}
+.btn.block{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.row>*{flex:1 1 220px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.note{display:flex;gap:10px;align-items:flex-start;background:var(--accent-soft);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15.5px}
+label.fld{display:block;font-weight:700;margin-bottom:6px}
+input[type=text],textarea{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:17px}
+input[type=text]:focus,textarea:focus{border-color:var(--accent)}
+textarea{min-height:120px;resize:vertical;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.5;word-break:break-all}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--accent)}
+.opt input{margin-top:6px;width:20px;height:20px;accent-color:var(--accent);flex:none}
+.opt b{display:block}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.qedit{display:flex;gap:8px;align-items:center}
+.qedit .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:14px}
+.qedit input{flex:1;min-width:0}
+.xbtn{flex:none;width:42px;height:42px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--bad);font-size:20px;cursor:pointer;line-height:1}
+.xbtn:hover{border-color:var(--bad)}
+.counter{font-size:14px;color:var(--muted)}
+.progress{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:99px;transition:width .3s}
+.who{display:inline-flex;align-items:center;gap:8px;padding:4px 14px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:15px;margin-bottom:8px}
+.q{padding:14px 0;border-top:1px dashed var(--line)}
+.q:first-of-type{border-top:0}
+.q>.ql{display:block;font-weight:700;margin-bottom:8px}
+.choices{display:grid;gap:8px}
+.choice{display:flex;gap:10px;align-items:flex-start;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;line-height:1.7}
+.choice:hover{border-color:var(--accent)}
+.choice input{margin-top:5px;width:19px;height:19px;accent-color:var(--accent);flex:none}
+.choice:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.err{color:var(--bad);font-weight:700;min-height:1.6em;margin:8px 0 0}
+.handoff{text-align:center;padding:40px 18px}
+.handoff .big{font-size:60px;line-height:1.1;margin-bottom:10px}
+.linkcard{border:1.5px solid var(--line);border-radius:16px;padding:14px;background:var(--bg)}
+.linkcard.w{border-inline-start:6px solid var(--w)}
+.linkcard.h{border-inline-start:6px solid var(--h)}
+.linkbox{direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.5;word-break:break-all;max-height:88px;overflow:auto;padding:8px 10px;border-radius:10px;background:var(--card);border:1px solid var(--line);margin:8px 0}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 12px;font-weight:700;font-size:15px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block}
+.dot.w{background:var(--w)}.dot.h{background:var(--h)}
+.brow{display:grid;grid-template-columns:110px 1fr;gap:4px 10px;align-items:center;margin-bottom:10px}
+.bname{font-weight:700;grid-row:span 2;font-size:15.5px}
+.btrack{position:relative;height:24px;border-radius:8px;background:var(--line);overflow:hidden}
+.bfill{height:100%;border-radius:8px;min-width:2px}
+.bfill.w{background:var(--w)}.bfill.h{background:var(--h)}
+.btrack span{position:absolute;inset-inline-end:8px;top:0;line-height:24px;font-size:13px;font-weight:700;color:var(--ink);mix-blend-mode:normal;text-shadow:0 0 3px var(--card)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.stat{border-radius:16px;padding:12px 10px;text-align:center;border:1.5px solid var(--line);background:var(--bg)}
+.stat.w{border-color:var(--w)}.stat.h{border-color:var(--h)}
+.stat b{display:block;font-size:30px;line-height:1.2}
+.stat.w b{color:var(--w)}.stat.h b{color:var(--h)}
+.stat span{font-size:14.5px}
+.qres{border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:12px;background:var(--bg)}
+.qres h4{margin:0 0 8px;font-size:17px}
+.ln{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:8px 0;border-top:1px dashed var(--line);font-size:16px}
+.ln:first-of-type{border-top:0}
+.ln .tag{font-size:13.5px;font-weight:700;padding:2px 10px;border-radius:99px;color:#fff;max-width:7em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ln .tag.w{background:var(--w)}.ln .tag.h{background:var(--h)}
+.ln .ans{min-width:0;word-break:break-word}
+.ln .ans small{display:block;color:var(--muted);font-size:13px}
+.badge{width:46px;height:46px;border-radius:12px;border:2px solid;font-size:22px;cursor:pointer;line-height:1;background:var(--card)}
+.badge.ok{border-color:var(--ok);background:var(--ok-bg)}
+.badge.bad{border-color:var(--bad);background:var(--bad-bg)}
+.pcard{border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;background:var(--bg)}
+.pcard.w{border-inline-start:6px solid var(--w)}.pcard.h{border-inline-start:6px solid var(--h)}
+.pcard h4{margin:0 0 6px;font-size:18px}
+.pcard .need{background:var(--accent-soft);border-radius:10px;padding:8px 12px;margin-top:8px;font-size:15.5px}
+.verdict{background:var(--accent-soft);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:6px}
+.disclaimer{border:2px dashed var(--gold);border-radius:16px;padding:14px 16px;text-align:center;font-weight:700;color:var(--ink);background:var(--card)}
+.toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90%;padding:10px 20px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50}
+.toast.on{opacity:1}
+@media (max-width:520px){
+  body{font-size:16.5px}
+  .card{padding:18px 15px;border-radius:18px}
+  .brow{grid-template-columns:1fr}.bname{grid-row:auto}
+  .ln{grid-template-columns:auto minmax(0,1fr) auto}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="brand" id="homeBtn" type="button" aria-label="العودة إلى الشاشة الرئيسية">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.4A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.5 2.5c0 5.8-7.5 10.4-7.5 10.4z"/></svg>
+    مسابقات الأزواج
+  </button>
+  <button class="icon-btn" id="themeBtn" type="button" aria-label="تبديل الوضع الداكن والفاتح" title="الوضع الداكن / الفاتح">🌓</button>
+</header>
+<main class="wrap" id="app"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+/* =====================================================================
+   مسابقات الأزواج — ملف واحد، بلا خادم وبلا مكتبات.
+   لا تُحفظ الإجابات في أي مكان: تبقى في ذاكرة الصفحة فقط.
+   ===================================================================== */
+
+/* ---------- أدوات عامة ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const ESC = {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '`': '&#96;'};
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"'`]/g, c => ESC[c]); }
+const MAX_NAME = 40, MAX_ANS = 60, MAX_Q = 80, MAX_QUESTIONS = 12;
+const GAMES = ['know', 'types', 'love'];
+const GAME_INFO = {
+  know: {t: 'كم تعرفني؟', d: 'يجيب كل طرف عن أسئلة عن نفسه، ثم يتوقع إجابات شريكه، ونرى من يعرف الآخر أكثر.'},
+  types: {t: 'أنماط الشخصية', d: 'ثمانية مواقف تكشف النمط الغالب لكل طرف: القائد، المتفاعل، الداعم، المحلّل.'},
+  love: {t: 'لغات الحب', d: 'عشرة اختيارات تكشف كيف يشعر كل منكما بالحب: كلمات، وقت، هدايا، خدمة، قرب.'}
+};
+const DEFAULT_Q = ['اللون المفضل', 'الأكلة المفضلة', 'المدينة المفضلة', 'الصديق/ة المفضل/ة', 'أحلى ذكرى'];
+const clean = (s, n) => typeof s === 'string' ? s.replace(/[\u0000-\u001f\u007f‎‏‪-‮⁦-⁩]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n) : null;
+
+/* ---------- تطبيع النص العربي للمطابقة ---------- */
+function norm(s) {
+  return String(s == null ? '' : s)
+    .normalize('NFKC')
+    .replace(/[ـً-ٰٟۖ-ۭ]/g, '')      // تطويل وتشكيل
+    .replace(/[أإآٱ]/g, 'ا')                                         // الهمزات على الألف
+    .replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/ء/g, '')
+    .replace(/ة/g, 'ه')                                              // التاء المربوطة
+    .replace(/[ىی]/g, 'ي').replace(/ک/g, 'ك')                        // الألف المقصورة وأشكال الياء والكاف
+    .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))        // أرقام هندية → غربية
+    .replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+    .toLowerCase()
+    .replace(/[^ء-ي0-9a-z\s]/g, ' ')                       // إزالة علامات الترقيم
+    .replace(/\s+/g, ' ').trim();
+}
+const stripAl = s => s.split(' ').map(w => (w.length > 3 && w.startsWith('ال')) ? w.slice(2) : w).join(' ');
+function match(a, b) {
+  const x = norm(a), y = norm(b);
+  if (!x || !y) return false;
+  return x === y || stripAl(x) === stripAl(y);
+}
+
+/* ---------- الترميز: JSON → UTF-8 → BigInt → base36 (مع بايت بادئ 01) ---------- */
+function enc(obj) {
+  const bytes = new TextEncoder().encode(JSON.stringify(obj));
+  let hex = '01';
+  for (const b of bytes) hex += (b < 16 ? '0' : '') + b.toString(16);
+  return BigInt('0x' + hex).toString(36);
+}
+function dec(str) {
+  const s = String(str == null ? '' : str).replace(/\s+/g, '').toLowerCase();
+  if (!s || s.length > 60000 || !/^[0-9a-z]+$/.test(s)) throw new Error('bad-chars');
+  let n = 0n;
+  const STEP = 8, BIG = 36n ** BigInt(STEP);
+  for (let i = 0; i < s.length; i += STEP) {
+    const part = s.slice(i, i + STEP);
+    n = n * (part.length === STEP ? BIG : 36n ** BigInt(part.length)) + BigInt(parseInt(part, 36));
+  }
+  let hex = n.toString(16);
+  if (hex.length % 2) hex = '0' + hex;
+  const bytes = new Uint8Array(hex.length / 2);
+  for (let i = 0; i < bytes.length; i++) bytes[i] = parseInt(hex.substr(i * 2, 2), 16);
+  if (bytes[0] !== 1) throw new Error('bad-prefix');
+  const json = new TextDecoder('utf-8', {fatal: true}).decode(bytes.subarray(1));
+  return JSON.parse(json);
+}
+
+/* ---------- بيانات الألعاب ---------- */
+const TYPES = [
+  {n: 'القائد', d: 'حاسم وسريع القرار، يحب الإنجاز وتحمّل المسؤولية ويميل إلى المبادرة.', need: 'يحتاج إلى الاحترام، ومساحة لاتخاذ القرار، وحديث مباشر ومختصر.'},
+  {n: 'المتفاعل', d: 'اجتماعي ومتحمس، يحب المرح والتواصل ويبثّ الحيوية فيمن حوله.', need: 'يحتاج إلى التقدير والاهتمام، ووقت للحديث والمرح معًا.'},
+  {n: 'الداعم', d: 'هادئ ووفيّ، يقدّم راحة الآخرين ويتجنب الصدام ويحافظ على الاستقرار.', need: 'يحتاج إلى الأمان والامتنان، وأن يُسأل عن رأيه صراحة فقد لا يبادر.'},
+  {n: 'المحلّل', d: 'منظّم ودقيق، يفكر قبل أن يقرر ويحب الوضوح والتفاصيل.', need: 'يحتاج إلى وقت للتفكير، ووضوح في الكلام، واحترام لنظامه.'}
+];
+const T_SAME = [
+  'كلاكما قائد: قوة في الإنجاز والحسم، فاحذرا من سباق على القرار. وزّعا مجالات القرار واتفقا على مهلة قبل القرارات الكبرى.',
+  'كلاكما متفاعل: بيت مليء بالمرح والحيوية، فاحذرا من نسيان التفاصيل. استعينا بتقويم مشترك وحدّدا من يتابع الأمور المهمة.',
+  'كلاكما داعم: هدوء ووفاء واستقرار، فاحذرا من تراكم الصمت. خصّصا موعدًا ثابتًا لمصارحة لطيفة بما يضايق كلًّا منكما.',
+  'كلاكما محلّل: نظام ودقة وأمان، فاحذرا من النقد المتبادل وتأجيل القرارات. أكثرا من عبارات التقدير وضعا مهلة للقرار.'
+];
+const T_DIFF = {
+  '0-1': 'قائد ومتفاعل: إنجاز يصحبه مرح وحيوية. ليحدد المتفاعل موعدًا واضحًا لما يلتزم به، وليبدأ القائد بالتقدير قبل التوجيه.',
+  '0-2': 'قائد وداعم: قيادة تحميها دماثة واحتواء. ليسأل القائد عن الرأي ويصغِ حتى النهاية، وليتدرب الداعم على قول ما يضايقه مبكرًا.',
+  '0-3': 'قائد ومحلّل: قرارات سريعة ومدروسة في آن واحد. اتفقا على مهلة محددة للقرار وعلى المعلومات التي تُجمع قبله.',
+  '1-2': 'متفاعل وداعم: دفء ومرح وأمان. خصّصا وقتًا منتظمًا يُسأل فيه الداعم عن رأيه، وتبادلا التقدير بصوت مسموع.',
+  '1-3': 'متفاعل ومحلّل: توازن بين المتعة والترتيب. ليدير المحلّل الجدول والميزانية، وليخطط المتفاعل للمفاجآت والنزهات.',
+  '2-3': 'داعم ومحلّل: استقرار ودقة وهدوء. احرصا على عبارات ودّ صريحة ومنتظمة، فكلاكما قد لا يبادر بالتعبير عن مشاعره.'
+};
+/* لكل سؤال: نص السؤال، وخيارات بحسب النمط [قائد، متفاعل، داعم، محلّل]، وترتيب العرض (النمط في كل موضع) */
+const T_Q = [
+  {q: 'عند التخطيط لإجازة مشتركة، أميل إلى:', o: ['أن أحدد الوجهة والبرنامج بسرعة وأتولى الحجز.', 'أن تكون مليئة بالأنشطة والناس والمفاجآت.', 'أن أتأكد أن الجميع مرتاح وراضٍ عن الخطة.', 'أن أقارن الأسعار والخيارات قبل أن أقرر.']},
+  {q: 'حين يقع خلاف بيني وبين شريك حياتي:', o: ['أريد حل المشكلة الآن والانتقال إلى ما بعدها.', 'أعبّر عن مشاعري بصوت عالٍ ثم أنسى سريعًا.', 'أميل إلى الصمت وتجنّب الصدام حفاظًا على الهدوء.', 'أحتاج وقتًا لأفكر وأرتب حجتي قبل الحديث.']},
+  {q: 'في تجمع عائلي كبير، أنا غالبًا من:', o: ['ينظّم الأمور ويوجّه الحاضرين.', 'يملأ المكان بالحديث والضحك.', 'يهتم بالضيوف ويساعد خلف الكواليس.', 'يراقب بهدوء ويتحدث مع قلة قليلة.']},
+  {q: 'حين أتعلم شيئًا جديدًا، أفضّل:', o: ['أن أبدأ بالتطبيق مباشرة وأتعلم من النتائج.', 'أن أتعلمه مع مجموعة بأسلوب ممتع.', 'أن يعلّمني شخص أثق به بصبر وهدوء.', 'أن أقرأ التفاصيل كاملة وأفهم الأسس أولًا.']},
+  {q: 'أكثر ما يزعجني:', o: ['التردد وتضييع الوقت.', 'الروتين والجمود وقلة التقدير.', 'الصراخ والتوتر والمواقف المحرجة.', 'الفوضى والتغيير المفاجئ دون إنذار.']},
+  {q: 'عندما يصلني مبلغ غير متوقع:', o: ['أضعه في مشروع أو هدف أريد إنجازه.', 'أحتفل به وأشارك من أحب.', 'أحتفظ به لحاجات الأسرة والطوارئ.', 'أخطط لتوزيعه وفق ميزانية مكتوبة.']},
+  {q: 'يوم عطلة مثالي بالنسبة لي:', o: ['أنجز فيه أشياء مهمة وأحقق أهدافًا.', 'أخرج فيه مع الأصدقاء أو الأسرة وأمرح.', 'أقضيه في البيت براحة مع من أحب.', 'أرتب فيه أموري وأقرأ أو أتعلم شيئًا.']},
+  {q: 'حين يكون يوم شريك حياتي صعبًا، أول ما أفعله:', o: ['أبحث عن حل عملي للمشكلة.', 'أحاول رفع المعنويات بالمرح والتشجيع.', 'أجلس بالقرب وأصغي وأواسي.', 'أسأل عن التفاصيل لأفهم ما حدث بدقة.']}
+];
+const T_ORDER = [[0, 1, 2, 3], [3, 2, 1, 0], [1, 0, 3, 2], [2, 3, 0, 1], [0, 2, 1, 3], [3, 1, 0, 2], [1, 3, 2, 0], [2, 0, 3, 1]];
+
+const LANGS = [
+  {n: 'كلمات التقدير', d: 'تشعر بالحب حين تسمع الثناء والتشجيع والكلمات الصادقة.', tip: 'قل ما تقدّره بوضوح وبانتظام، وأرسل رسائل ودّ صادقة، وأثنِ في حضور الآخرين.'},
+  {n: 'الوقت المشترك', d: 'تشعر بالحب حين تحصل على اهتمام كامل ووقت بلا مشتتات.', tip: 'خصّص وقتًا ثابتًا بلا هواتف، واجعل الإصغاء كاملًا، واخرجا في نزهات تختارانها معًا.'},
+  {n: 'الهدايا', d: 'تشعر بالحب حين ترى أن أحدًا فكّر فيك وأحضر لك شيئًا يدل على ذلك.', tip: 'قدّم هدايا صغيرة مدروسة تدل على معرفتك بذوقه، ولا تنسَ المناسبات المهمة.'},
+  {n: 'الخدمة', d: 'تشعر بالحب حين يخفف عنك أحد عبئًا بفعل عملي دون أن تطلب.', tip: 'بادر بمساعدة عملية في ما يثقله، وشارك أعباء البيت بحب، وتولَّ أمرًا يزعجه.'},
+  {n: 'القرب والعناق', d: 'تشعر بالحب حين تحصل على لمسة حانية وعناق وقرب جسدي مطمئن.', tip: 'احتضنه حين يحتاج، وأمسك يده، واجلسا متقاربين أثناء الحديث، ولمسة طمأنينة على الكتف.'}
+];
+/* أزواج اللغات: كل زوج ممكن بين الخمس (10 أزواج). لكل لغة 4 عبارات بحسب ترتيب ظهورها */
+const L_STM = [
+  ['كلمة تقدير صادقة من {p}', 'ثناء من {p} أمام الآخرين', 'رسالة لطيفة من {p} في منتصف اليوم', 'أن أعرف بوضوح ما يعجب {p} فيّ'],
+  ['وقت نقضيه معًا بلا هواتف', 'وقت أنفرد فيه بالحديث مع {p}', 'نزهة مشتركة نختارها معًا', 'إصغاء كامل من {p} حين أتحدث'],
+  ['هدية بسيطة مدروسة من {p}', 'احتفال من {p} بمناسباتنا بهدية', 'شيء صغير يصلني من {p} دون مناسبة', 'هدية تدل على معرفة عميقة بذوقي'],
+  ['مساعدة في مهمة ثقيلة دون أن أطلبها', 'تولّي {p} أمرًا يزعجني', 'مشاركة أعباء البيت بحب', 'فعل عملي يخفف عني تعبي'],
+  ['عناق حين أحتاج إليه', 'يد {p} في يدي أثناء المشي', 'جلوس متقارب أثناء الحديث', 'لمسة طمأنينة على الكتف']
+];
+const L_PAIRS = [];
+(() => { const seen = [0, 0, 0, 0, 0];
+  for (let a = 0; a < 5; a++) for (let b = a + 1; b < 5; b++) { L_PAIRS.push({l: [a, b], s: [seen[a]++, seen[b]++]}); }
+})();
+
+/* ---------- الحالة ---------- */
+const S = {
+  screen: 'home', mode: '', cfg: null, role: 'w', steps: [], si: 0, cur: null, A: {w: null, h: null},
+  draft: null, err: '', ov: {w: {}, h: {}}, codeOwn: '', linkRole: '', two: {a: '', b: ''}, twoErr: '', pasteErr: '', paste: ''
+};
+const RN = {w: 'الزوجة', h: 'الزوج'};
+const other = r => r === 'w' ? 'h' : 'w';
+const nameOf = r => S.cfg ? (r === 'w' ? S.cfg.w : S.cfg.h) : RN[r];
+const pword = r => r === 'w' ? 'شريكي' : 'شريكتي';     // الضمير بحسب من يجيب
+const stm = (txt, r) => txt.replace(/\{p\}/g, pword(r));
+const freshDraft = () => ({w: '', h: '', g: {know: true, types: true, love: true}, q: DEFAULT_Q.slice(), newQ: ''});
+
+/* ---------- التحقق من الإعدادات والإجابات ---------- */
+function cleanCfg(c) {
+  if (!c || typeof c !== 'object' || Array.isArray(c)) return null;
+  const w = clean(c.w, MAX_NAME), h = clean(c.h, MAX_NAME);
+  if (w == null || h == null) return null;
+  if (!Array.isArray(c.g) || !Array.isArray(c.q)) return null;
+  const g = GAMES.filter(k => c.g.includes(k));
+  if (!g.length) return null;
+  const q = c.q.map(x => clean(x, MAX_Q)).filter(x => x);
+  if (c.q.length > MAX_QUESTIONS) return null;
+  if (g.includes('know') && !q.length) return null;
+  return {w: w || RN.w, h: h || RN.h, g, q: g.includes('know') ? q : []};
+}
+const isInt = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
+function cleanAns(a, cfg) {
+  if (!a || typeof a !== 'object' || Array.isArray(a)) return null;
+  const out = {};
+  if (cfg.g.includes('know')) {
+    if (!Array.isArray(a.k) || a.k.length !== cfg.q.length) return null;
+    out.k = [];
+    for (const p of a.k) {
+      if (!Array.isArray(p) || p.length !== 2 || typeof p[0] !== 'string' || typeof p[1] !== 'string') return null;
+      out.k.push([clean(p[0], MAX_ANS), clean(p[1], MAX_ANS)]);
+    }
+  }
+  if (cfg.g.includes('types')) {
+    if (!Array.isArray(a.t) || a.t.length !== T_Q.length || !a.t.every(v => isInt(v, 0, 3))) return null;
+    out.t = a.t.slice();
+  }
+  if (cfg.g.includes('love')) {
+    if (!Array.isArray(a.l) || a.l.length !== L_PAIRS.length || !a.l.every((v, i) => L_PAIRS[i].l.includes(v))) return null;
+    out.l = a.l.slice();
+  }
+  return out;
+}
+function parseCode(text) {
+  let o;
+  try { o = dec(text); } catch (e) { return {err: 'الرمز غير صالح. تأكد أنك نسخته كاملًا دون زيادة أو نقص.'}; }
+  if (!o || typeof o !== 'object' || (o.r !== 'w' && o.r !== 'h')) return {err: 'هذا ليس رمز إجابات صالحًا.'};
+  const cfg = cleanCfg(o.c);
+  if (!cfg) return {err: 'إعدادات المسابقة داخل الرمز غير صالحة.'};
+  const a = cleanAns(o.a, cfg);
+  if (!a) return {err: 'إجابات الرمز ناقصة أو غير صالحة.'};
+  return {r: o.r, cfg, a};
+}
+const sameCfg = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+/* ---------- واجهة عامة ---------- */
+const app = $('#app');
+function go(screen) { S.screen = screen; render(); window.scrollTo({top: 0, behavior: 'auto'}); }
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 1800); }
+function copyText(text) {
+  const done = () => toast('تم النسخ ✔');
+  if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
+  fallbackCopy(text, done);
+}
+function fallbackCopy(text, done) {
+  const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0;top:0'; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); done(); } catch (e) { toast('انسخ النص يدويًا'); }
+  ta.remove();
+}
+const waHref = msg => 'https://wa.me/?text=' + encodeURIComponent(msg);
+const baseUrl = () => location.href.split('#')[0];
+
+/* ---------- العرض ---------- */
+function render() {
+  const fn = {home: vHome, setup: vSetup, step: vStep, handoff: vHandoff, links: vLinks, welcome: vWelcome, code: vCode, two: vTwo, result: vResult, bad: vBad}[S.screen] || vHome;
+  app.innerHTML = fn();
+  if (S.screen === 'result') afterResult();
+}
+
+function vHome() {
+  return `
+  <section class="card hero">
+    <svg class="logo" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.4A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.5 2.5c0 5.8-7.5 10.4-7.5 10.4z" fill="var(--accent-soft)"/><path d="M9 11.5l2 2 4-4.2"/></svg>
+    <h1>مسابقات الأزواج</h1>
+    <p class="muted">ثلاث ألعاب قصيرة تساعدكما على التعارف أكثر وفتح حوار لطيف.</p>
+    <div class="stack" style="margin-top:20px">
+      <button class="btn block" type="button" data-act="new">ابدأ مسابقة جديدة</button>
+      <button class="btn alt block" type="button" data-act="two">عرض النتيجة من رمزين</button>
+    </div>
+  </section>
+  <div class="note" role="note"><span aria-hidden="true">🔒</span><span>الإجابات لا تُحفظ على أي خادم. تبقى في هذه الصفحة فقط، وتختفي حين تغلقها.</span></div>`;
+}
+
+function vSetup() {
+  const D = S.draft;
+  const know = D.g.know;
+  const qs = D.q.map((q, i) => `
+    <div class="qedit"><span class="n">${i + 1}</span>
+      <input type="text" maxlength="${MAX_Q}" value="${esc(q)}" data-q="${i}" aria-label="السؤال ${i + 1}" autocomplete="off">
+      <button class="xbtn" type="button" data-del="${i}" aria-label="حذف السؤال ${i + 1}">✕</button></div>`).join('');
+  return `
+  <section class="card">
+    <h2>إعداد المسابقة</h2>
+    <div class="row">
+      <div><label class="fld" for="nameW">اسم الزوجة</label><input id="nameW" type="text" maxlength="${MAX_NAME}" value="${esc(D.w)}" placeholder="مثال: سارة" autocomplete="off"></div>
+      <div><label class="fld" for="nameH">اسم الزوج</label><input id="nameH" type="text" maxlength="${MAX_NAME}" value="${esc(D.h)}" placeholder="مثال: أحمد" autocomplete="off"></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>الألعاب</h2>
+    <div class="stack">
+      ${GAMES.map(k => `<label class="opt"><input type="checkbox" data-game="${k}" ${D.g[k] ? 'checked' : ''}><span><b>${esc(GAME_INFO[k].t)}</b><span class="muted small">${esc(GAME_INFO[k].d)}</span></span></label>`).join('')}
+    </div>
+  </section>
+  ${know ? `<section class="card" id="qeditor">
+    <h2>أسئلة «كم تعرفني؟»</h2>
+    <p class="muted small">عدّلوا الأسئلة أو احذفوا منها أو أضيفوا حتى ${MAX_QUESTIONS} سؤالًا. اكتبوا السؤال كعنوان قصير مثل «اللون المفضل».</p>
+    <div class="stack" id="qlist">${qs}</div>
+    <div class="qedit" style="margin-top:12px"><span class="n" aria-hidden="true">+</span>
+      <input type="text" id="newQ" maxlength="${MAX_Q}" placeholder="سؤال جديد…" value="${esc(D.newQ)}" ${D.q.length >= MAX_QUESTIONS ? 'disabled' : ''} aria-label="نص السؤال الجديد" autocomplete="off">
+      <button class="btn sm" type="button" data-act="addq" ${D.q.length >= MAX_QUESTIONS ? 'disabled' : ''}>إضافة</button></div>
+    <div class="row" style="margin-top:12px;align-items:center"><span class="counter" id="qcount">${D.q.length} من ${MAX_QUESTIONS} سؤالًا</span>
+      <button class="btn ghost sm" type="button" data-act="resetq" style="flex:0 0 auto">استعادة الأسئلة الأصلية</button></div>
+  </section>` : ''}
+  <p class="err" id="err" role="alert">${esc(S.err)}</p>
+  <div class="row">
+    <button class="btn" type="button" data-act="startdev">ابدآ على هذا الجهاز</button>
+    <button class="btn alt" type="button" data-act="mklinks">إنشاء رابط خاص لكل طرف</button>
+  </div>`;
+}
+
+/* ---------- خطوات الإجابة ---------- */
+function stepsFor(cfg) {
+  const s = [];
+  if (cfg.g.includes('know')) s.push('k1', 'k2');
+  if (cfg.g.includes('types')) s.push('t');
+  if (cfg.g.includes('love')) s.push('l');
+  return s;
+}
+function beginRole(role) {
+  S.role = role; S.steps = stepsFor(S.cfg); S.si = 0; S.err = '';
+  S.cur = {};
+  if (S.cfg.g.includes('know')) S.cur.k = S.cfg.q.map(() => ['', '']);
+  if (S.cfg.g.includes('types')) S.cur.t = T_Q.map(() => -1);
+  if (S.cfg.g.includes('love')) S.cur.l = L_PAIRS.map(() => -1);
+  go('step');
+}
+function vStep() {
+  const st = S.steps[S.si], r = S.role, me = nameOf(r), you = nameOf(other(r)), cfg = S.cfg;
+  const total = S.steps.length;
+  const head = {
+    k1: ['كم تعرفني؟ — عن نفسك', `أجب عن كل سؤال عن <b>نفسك</b>. سيحاول ${esc(you)} أن يتوقع إجاباتك.`],
+    k2: ['كم تعرفني؟ — توقّع شريكك', `توقّع إجابة <b>${esc(you)}</b> عن كل سؤال. لا بأس إن لم تكن متأكدًا.`],
+    t: ['أنماط الشخصية', 'اختر في كل موقف ما يشبهك أكثر، لا ما تتمنى أن تكونه.'],
+    l: ['لغات الحب', 'في كل سؤال اختر الأقرب إلى قلبك من الخيارين.']
+  }[st];
+  let body = '';
+  if (st === 'k1' || st === 'k2') {
+    const idx = st === 'k1' ? 0 : 1;
+    body = cfg.q.map((q, i) => `<div class="q"><label class="ql" for="k${idx}_${i}">${i + 1}. ${esc(q)}</label>
+      <input type="text" id="k${idx}_${i}" maxlength="${MAX_ANS}" data-k="${i}" data-i="${idx}" value="${esc(S.cur.k[i][idx])}" placeholder="${st === 'k1' ? 'إجابتك' : 'توقعك لإجابة ' + esc(you)}" autocomplete="off"></div>`).join('');
+  } else if (st === 't') {
+    body = T_Q.map((q, i) => `<fieldset class="q" style="border:0;padding:14px 0;margin:0;min-width:0"><legend class="ql" style="padding:0;font-weight:700;margin-bottom:8px">${i + 1}. ${esc(q.q)}</legend>
+      <div class="choices">${T_ORDER[i].map(ty => `<label class="choice"><input type="radio" name="t${i}" data-t="${i}" value="${ty}" ${S.cur.t[i] === ty ? 'checked' : ''}><span>${esc(q.o[ty])}</span></label>`).join('')}</div></fieldset>`).join('');
+  } else {
+    body = L_PAIRS.map((p, i) => {
+      const order = i % 2 ? [1, 0] : [0, 1];
+      return `<fieldset class="q" style="border:0;padding:14px 0;margin:0;min-width:0"><legend class="ql" style="padding:0;font-weight:700;margin-bottom:8px">${i + 1}. أيهما أحب إلى قلبك؟</legend>
+      <div class="choices">${order.map(k => `<label class="choice"><input type="radio" name="l${i}" data-l="${i}" value="${p.l[k]}" ${S.cur.l[i] === p.l[k] ? 'checked' : ''}><span>${esc(stm(L_STM[p.l[k]][p.s[k]], r))}</span></label>`).join('')}</div></fieldset>`;
+    }).join('');
+  }
+  const last = S.si === total - 1;
+  return `
+  <section class="card">
+    <span class="who">${esc(me)}</span>
+    <div class="counter">الخطوة ${S.si + 1} من ${total}</div>
+    <div class="progress" aria-hidden="true"><i style="width:${Math.round((S.si) / total * 100)}%"></i></div>
+    <h2 style="margin-top:12px">${head[0]}</h2>
+    <p class="muted">${head[1]}</p>
+    <div id="stepBody">${body}</div>
+    <p class="err" id="err" role="alert">${esc(S.err)}</p>
+    <div class="row">
+      ${S.si > 0 || S.mode === 'link' || S.role === 'w' ? `<button class="btn ghost" type="button" data-act="prev">السابق</button>` : ''}
+      <button class="btn" type="button" data-act="next">${last ? (S.mode === 'dev' && S.role === 'w' ? 'انتهيت، سلّم الجهاز' : 'إنهاء') : 'التالي'}</button>
+    </div>
+  </section>`;
+}
+function stepComplete() {
+  const st = S.steps[S.si];
+  if (st === 'k1' || st === 'k2') { const i = st === 'k1' ? 0 : 1; return S.cur.k.every(p => p[i].trim()); }
+  if (st === 't') return S.cur.t.every(v => v >= 0);
+  return S.cur.l.every(v => v >= 0);
+}
+function nextStep() {
+  if (!stepComplete()) { S.err = 'أجب عن كل الأسئلة قبل المتابعة.'; const e = $('#err'); if (e) e.textContent = S.err; return; }
+  S.err = '';
+  if (S.si < S.steps.length - 1) { S.si++; go('step'); return; }
+  finishRole();
+}
+function prevStep() {
+  if (S.si > 0) { S.si--; go('step'); return; }
+  if (S.mode === 'link') { go('welcome'); return; }
+  go('setup');
+}
+function finishRole() {
+  const a = cleanAns(JSON.parse(JSON.stringify(S.cur)), S.cfg);
+  if (S.mode === 'dev') {
+    S.A[S.role] = a;
+    if (S.role === 'w') { go('handoff'); return; }
+    S.ov = {w: {}, h: {}}; go('result'); return;
+  }
+  S.A[S.role] = a;
+  S.codeOwn = enc({r: S.role, c: S.cfg, a});
+  S.paste = ''; S.pasteErr = '';
+  go('code');
+}
+
+function vHandoff() {
+  return `<section class="card handoff"><div class="big" aria-hidden="true">📱</div>
+    <h2>سلّم الجهاز إلى ${esc(S.cfg.h)}</h2>
+    <p class="muted">انتهت ${esc(S.cfg.w)} من إجاباتها وهي مخفية الآن. حين يصبح الجهاز مع ${esc(S.cfg.h)} اضغط الزر.</p>
+    <button class="btn block" type="button" data-act="starth" style="margin-top:14px">أنا ${esc(S.cfg.h)}، ابدأ</button></section>`;
+}
+
+/* ---------- الروابط الخاصة ---------- */
+function vLinks() {
+  const cfg = S.cfg, b = baseUrl(), file = location.protocol === 'file:';
+  const card = r => {
+    const url = b + '#p-' + r + '-' + enc(cfg), nm = nameOf(r);
+    const msg = `أهلًا ${nm}، هذا رابطك الخاص في «مسابقات الأزواج». أجب من جهازك ثم أرسل لي «رمز الإجابات» الذي سيظهر لك:\n${url}`;
+    return `<div class="linkcard ${r}"><h3>رابط ${esc(nm)}</h3><div class="linkbox" id="lk_${r}">${esc(url)}</div>
+      <div class="row"><button class="btn sm" type="button" data-copy="${esc(url)}">نسخ الرابط</button>
+      <a class="btn sm alt" target="_blank" rel="noopener" href="${esc(waHref(msg))}">إرسال عبر واتساب</a></div></div>`;
+  };
+  return `
+  <section class="card">
+    <h2>الروابط الخاصة</h2>
+    <p class="muted">أرسلوا لكل طرف رابطه. يجيب كل واحد من جهازه، ثم يرسل «رمز الإجابات» الذي يظهر له إلى الآخر، فيلصقه فتظهر المقارنة.</p>
+    <div class="stack">${card('w')}${card('h')}</div>
+    ${file ? `<div class="note" style="margin-top:14px"><span aria-hidden="true">⚠️</span><span>أنت تفتح الملف من جهازك مباشرة، وهذه الروابط لن تعمل عند غيرك إلا إذا رفعتم الملف إلى موقع (أو أرسلتم الملف نفسه ثم فتحوه بالرابط).</span></div>` : ''}
+    <div class="row" style="margin-top:14px"><button class="btn ghost" type="button" data-act="backsetup">رجوع إلى الإعداد</button></div>
+  </section>`;
+}
+function vWelcome() {
+  const me = nameOf(S.linkRole), you = nameOf(other(S.linkRole));
+  return `<section class="card hero"><h1>أهلًا ${esc(me)}</h1>
+    <p class="muted">دُعيت إلى «مسابقات الأزواج» مع ${esc(you)}. الألعاب: ${S.cfg.g.map(k => '«' + esc(GAME_INFO[k].t) + '»').join('، ')}.</p>
+    <p class="small muted">ستجيب من جهازك، ثم تحصل على «رمز إجابات» ترسله إلى ${esc(you)}.</p>
+    <button class="btn block" type="button" data-act="beginlink" style="margin-top:12px">ابدأ</button></section>
+  <div class="note" role="note"><span aria-hidden="true">🔒</span><span>الإجابات لا تُحفظ على أي خادم.</span></div>`;
+}
+function vCode() {
+  const r = S.role, me = nameOf(r), you = nameOf(other(r));
+  const msg = `رمز إجابات ${me} في «مسابقات الأزواج»:\n${S.codeOwn}`;
+  return `<section class="card">
+    <span class="who">${esc(me)}</span>
+    <h2>أحسنت! هذا رمز إجاباتك</h2>
+    <p class="muted">انسخ الرمز وأرسله إلى ${esc(you)}. فيه إجاباتك وإعدادات المسابقة، فلا ترسله لغيره.</p>
+    <textarea id="ownCode" readonly aria-label="رمز الإجابات">${esc(S.codeOwn)}</textarea>
+    <div class="row" style="margin-top:10px"><button class="btn sm" type="button" data-copy="${esc(S.codeOwn)}">نسخ الرمز</button>
+      <a class="btn sm alt" target="_blank" rel="noopener" href="${esc(waHref(msg))}">إرسال عبر واتساب</a></div>
+  </section>
+  <section class="card">
+    <h2>مقارنة النتيجة</h2>
+    <p class="muted">حين يصلك رمز ${esc(you)} ألصقه هنا لترى المقارنة.</p>
+    <label class="fld" for="pasteCode">رمز ${esc(you)}</label>
+    <textarea id="pasteCode" placeholder="ألصق الرمز هنا" aria-label="رمز الطرف الآخر">${esc(S.paste)}</textarea>
+    <p class="err" id="err" role="alert">${esc(S.pasteErr)}</p>
+    <button class="btn block" type="button" data-act="compare">عرض المقارنة</button>
+  </section>`;
+}
+function doCompare() {
+  const t = $('#pasteCode').value; S.paste = t;
+  const p = parseCode(t);
+  const fail = m => { S.pasteErr = m; $('#err').textContent = m; };
+  if (p.err) return fail(p.err);
+  if (p.r === S.role) return fail('هذا رمزك أنت. ألصق رمز ' + nameOf(other(S.role)) + '.');
+  if (!sameCfg(p.cfg, S.cfg)) return fail('هذا الرمز من مسابقة أخرى (إعدادات مختلفة).');
+  S.A[p.r] = p.a; S.ov = {w: {}, h: {}}; S.pasteErr = '';
+  go('result');
+}
+
+/* ---------- عرض النتيجة من رمزين ---------- */
+function vTwo() {
+  return `<section class="card"><h2>عرض النتيجة من رمزين</h2>
+    <p class="muted">ألصق رمز الزوجة ورمز الزوج (بأي ترتيب) لتظهر المقارنة. تُحلَّل الرموز في هذه الصفحة فقط.</p>
+    <label class="fld" for="codeA">الرمز الأول</label><textarea id="codeA" placeholder="ألصق الرمز الأول" aria-label="الرمز الأول">${esc(S.two.a)}</textarea>
+    <label class="fld" for="codeB" style="margin-top:12px">الرمز الثاني</label><textarea id="codeB" placeholder="ألصق الرمز الثاني" aria-label="الرمز الثاني">${esc(S.two.b)}</textarea>
+    <p class="err" id="err" role="alert">${esc(S.twoErr)}</p>
+    <div class="row"><button class="btn" type="button" data-act="show2">عرض النتيجة</button><button class="btn ghost" type="button" data-act="home">رجوع</button></div></section>`;
+}
+function doTwo() {
+  const a = $('#codeA').value, b = $('#codeB').value; S.two = {a, b};
+  const fail = m => { S.twoErr = m; $('#err').textContent = m; };
+  const p1 = parseCode(a), p2 = parseCode(b);
+  if (p1.err) return fail('الرمز الأول: ' + p1.err);
+  if (p2.err) return fail('الرمز الثاني: ' + p2.err);
+  if (p1.r === p2.r) return fail('الرمزان من الطرف نفسه. نحتاج رمز الزوجة ورمز الزوج.');
+  if (!sameCfg(p1.cfg, p2.cfg)) return fail('الرمزان من مسابقتين مختلفتين (إعدادات مختلفة).');
+  S.cfg = p1.cfg; S.A = {w: null, h: null}; S.A[p1.r] = p1.a; S.A[p2.r] = p2.a; S.ov = {w: {}, h: {}}; S.twoErr = ''; S.mode = 'two';
+  go('result');
+}
+function vBad() {
+  return `<section class="card center"><h2>الرابط غير صالح</h2><p class="muted">${esc(S.err || 'تعذّر قراءة هذا الرابط. اطلب من الطرف الآخر إرساله من جديد.')}</p>
+    <button class="btn" type="button" data-act="home">إلى الشاشة الرئيسية</button></section>`;
+}
+
+/* ---------- النتيجة ---------- */
+function effective(r, i) {   // هل نجح توقع r (يتوقع إجابة الآخر) في السؤال i؟
+  const o = S.ov[r][i]; if (typeof o === 'boolean') return o;
+  const a = S.A[r].k[i][1], b = S.A[other(r)].k[i][0];
+  return match(a, b);
+}
+const knowScore = r => S.cfg.q.reduce((n, _, i) => n + (effective(r, i) ? 1 : 0), 0);
+function knowHtml() {
+  const cfg = S.cfg, N = cfg.q.length, nw = cfg.w, nh = cfg.h;
+  const rows = cfg.q.map((q, i) => {
+    const line = (r) => {
+      const o = other(r), nm = nameOf(r), ok = effective(r, i);
+      return `<div class="ln"><span class="tag ${o}">${esc(nameOf(o))}</span>
+        <span class="ans"><b>${esc(S.A[o].k[i][0]) || '—'}</b><small>توقّع ${esc(nm)}: ${esc(S.A[r].k[i][1]) || '—'}</small></span>
+        <button class="badge ${ok ? 'ok' : 'bad'}" type="button" data-ov="${r}:${i}" aria-label="توقع ${esc(nm)} ${ok ? 'صحيح' : 'خاطئ'}. اضغط للتصحيح" title="اضغط للتصحيح">${ok ? '✅' : '❌'}</button></div>`;
+    };
+    return `<div class="qres"><h4>${i + 1}. ${esc(q)}</h4>${line('h')}${line('w')}</div>`;
+  }).join('');
+  return `<div class="stats">
+      <div class="stat w"><b>${knowScore('w')} من ${N}</b><span>معرفة ${esc(nw)} بـ${esc(nh)}</span></div>
+      <div class="stat h"><b>${knowScore('h')} من ${N}</b><span>معرفة ${esc(nh)} بـ${esc(nw)}</span></div></div>
+    <p class="muted small">تُحسب الشارة تلقائيًا بعد تطبيع النص (التشكيل والهمزات والتاء المربوطة والألف المقصورة). <b>اضغط على أي شارة لتصحيحها</b> إن رأيتما أن الإجابتين متطابقتان في المعنى.</p>
+    ${rows}`;
+}
+function legendHtml() {
+  return `<div class="legend"><span><i class="dot w"></i>${esc(S.cfg.w)}</span><span><i class="dot h"></i>${esc(S.cfg.h)}</span></div>`;
+}
+function barsHtml(names, sw, sh, max) {
+  return names.map((n, i) => `<div class="brow"><div class="bname">${esc(n)}</div>
+    <div class="btrack" role="img" aria-label="${esc(S.cfg.w)}: ${sw[i]} من ${max}"><div class="bfill w" style="width:${Math.round(sw[i] / max * 100)}%"></div><span>${sw[i]}</span></div>
+    <div class="btrack" role="img" aria-label="${esc(S.cfg.h)}: ${sh[i]} من ${max}"><div class="bfill h" style="width:${Math.round(sh[i] / max * 100)}%"></div><span>${sh[i]}</span></div></div>`).join('');
+}
+const topOf = sc => { const m = Math.max(...sc); return sc.map((v, i) => v === m ? i : -1).filter(i => i >= 0); };
+function typesHtml() {
+  const cfg = S.cfg, sc = {w: [0, 0, 0, 0], h: [0, 0, 0, 0]};
+  ['w', 'h'].forEach(r => S.A[r].t.forEach(v => sc[r][v]++));
+  const tw = topOf(sc.w), th = topOf(sc.h);
+  const card = (r, tops) => `<div class="pcard ${r}"><h4>${esc(nameOf(r))}: ${tops.map(i => TYPES[i].n).join(' و')}</h4>
+    ${tops.map(i => `<p><b>${TYPES[i].n}:</b> ${esc(TYPES[i].d)}</p>`).join('')}
+    <div class="need"><b>ما يحتاجه في العلاقة:</b> ${tops.map(i => esc(TYPES[i].need)).join(' ')}</div></div>`;
+  const inter = tw.filter(i => th.includes(i));
+  let verdict;
+  if (inter.length) verdict = '<b>تشابه:</b> ' + esc(T_SAME[inter[0]]);
+  else { const a = tw[0], b = th[0], k = Math.min(a, b) + '-' + Math.max(a, b); verdict = '<b>تكامل:</b> ' + esc(T_DIFF[k]); }
+  return `${legendHtml()}${barsHtml(TYPES.map(t => t.n), sc.w, sc.h, T_Q.length)}${card('w', tw)}${card('h', th)}<div class="verdict">${verdict}</div>`;
+}
+function loveHtml() {
+  const sc = {w: [0, 0, 0, 0, 0], h: [0, 0, 0, 0, 0]};
+  ['w', 'h'].forEach(r => S.A[r].l.forEach(v => sc[r][v]++));
+  const max = 4, tw = topOf(sc.w), th = topOf(sc.h);
+  const card = (r, tops) => `<div class="pcard ${r}"><h4>${esc(nameOf(r))}: ${tops.map(i => LANGS[i].n).join(' و')}</h4>
+    ${tops.map(i => `<p><b>${LANGS[i].n}:</b> ${esc(LANGS[i].d)}</p>`).join('')}
+    <div class="need"><b>كيف يُعبَّر عن الحب لـ${esc(nameOf(r))}؟</b> ${tops.map(i => esc(LANGS[i].tip)).join(' ')}</div></div>`;
+  const inter = tw.filter(i => th.includes(i));
+  const verdict = inter.length
+    ? `<b>تشابه:</b> تتشاركان لغة الحب «${esc(LANGS[inter[0]].n)}»، فمن السهل أن يفهم كل منكما ما يسعد الآخر. ومع ذلك اسألا بعضكما عن التفاصيل، فلكل شخص طريقته في اللغة نفسها.`
+    : `<b>تكامل:</b> لغة ${esc(S.cfg.w)} الأولى «${esc(LANGS[tw[0]].n)}» ولغة ${esc(S.cfg.h)} الأولى «${esc(LANGS[th[0]].n)}». لا نعبّر عن الحب بما نحبه نحن، بل بما يحبه الطرف الآخر. جرّبا هذا الأسبوع أن يعبّر كل منكما بلغة الآخر.`;
+  return `${legendHtml()}${barsHtml(LANGS.map(l => l.n), sc.w, sc.h, max)}${card('w', tw)}${card('h', th)}<div class="verdict">${verdict}</div>
+    <p class="muted small" style="margin-top:8px">الحد الأقصى لكل لغة أربع نقاط، لأن كل لغة تظهر في أربعة اختيارات.</p>`;
+}
+function vResult() {
+  const cfg = S.cfg;
+  return `<section class="card center"><h1 style="font-size:30px">النتيجة</h1><p class="muted">${esc(cfg.w)} و${esc(cfg.h)}</p></section>
+  ${cfg.g.includes('know') ? `<section class="card"><h2>كم تعرفني؟</h2><div id="knowBox">${knowHtml()}</div></section>` : ''}
+  ${cfg.g.includes('types') ? `<section class="card"><h2>أنماط الشخصية</h2>${typesHtml()}</section>` : ''}
+  ${cfg.g.includes('love') ? `<section class="card"><h2>لغات الحب</h2>${loveHtml()}</section>` : ''}
+  <p class="disclaimer">هذه ألعاب للتعارف وفتح الحوار وليست اختبارات علمية ولا تشخيصًا.</p>
+  <div class="row" style="margin-top:16px"><button class="btn alt" type="button" data-act="home">العودة إلى الرئيسية</button></div>`;
+}
+function afterResult() {}
+
+/* ---------- الأحداث ---------- */
+app.addEventListener('click', e => {
+  const b = e.target.closest('[data-act],[data-del],[data-copy],[data-ov]'); if (!b) return;
+  if (b.dataset.copy) return void copyText(b.dataset.copy);
+  if (b.dataset.ov) { const [r, i] = b.dataset.ov.split(':'); S.ov[r][+i] = !effective(r, +i); $('#knowBox').innerHTML = knowHtml(); return; }
+  if (b.dataset.del != null) { S.draft.q.splice(+b.dataset.del, 1); go('setup'); return; }
+  switch (b.dataset.act) {
+    case 'new': S.draft = S.draft || freshDraft(); S.err = ''; S.mode = ''; go('setup'); break;
+    case 'two': S.twoErr = ''; go('two'); break;
+    case 'show2': doTwo(); break;
+    case 'home': toHome(); break;
+    case 'addq': addQuestion(); break;
+    case 'resetq': S.draft.q = DEFAULT_Q.slice(); S.draft.newQ = ''; go('setup'); break;
+    case 'startdev': { const c = readDraft(); if (c) { S.cfg = c; S.mode = 'dev'; S.A = {w: null, h: null}; beginRole('w'); } break; }
+    case 'mklinks': { const c = readDraft(); if (c) { S.cfg = c; S.mode = 'links'; go('links'); } break; }
+    case 'backsetup': go('setup'); break;
+    case 'prev': prevStep(); break;
+    case 'next': nextStep(); break;
+    case 'starth': beginRole('h'); break;
+    case 'beginlink': beginRole(S.linkRole); break;
+    case 'compare': doCompare(); break;
+  }
+});
+app.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.q != null) S.draft.q[+t.dataset.q] = t.value;
+  else if (t.id === 'newQ') S.draft.newQ = t.value;
+  else if (t.id === 'nameW') S.draft.w = t.value;
+  else if (t.id === 'nameH') S.draft.h = t.value;
+  else if (t.dataset.k != null) S.cur.k[+t.dataset.k][+t.dataset.i] = t.value;
+});
+app.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.game) { S.draft.g[t.dataset.game] = t.checked; go('setup'); }
+  else if (t.dataset.t != null) S.cur.t[+t.dataset.t] = +t.value;
+  else if (t.dataset.l != null) S.cur.l[+t.dataset.l] = +t.value;
+});
+app.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.id === 'newQ') { e.preventDefault(); addQuestion(); }
+});
+function addQuestion() {
+  const D = S.draft, v = (D.newQ || '').trim().slice(0, MAX_Q);
+  if (!v) { S.err = 'اكتب نص السؤال أولًا.'; go('setup'); return; }
+  if (D.q.length >= MAX_QUESTIONS) return;
+  D.q.push(v); D.newQ = ''; S.err = ''; go('setup');
+  const n = $('#newQ'); if (n && !n.disabled) n.focus();
+}
+function readDraft() {
+  const D = S.draft;
+  const g = GAMES.filter(k => D.g[k]);
+  if (!g.length) { S.err = 'اختر لعبة واحدة على الأقل.'; $('#err').textContent = S.err; return null; }
+  const q = D.q.map(x => clean(x, MAX_Q)).filter(x => x).slice(0, MAX_QUESTIONS);
+  if (g.includes('know') && !q.length) { S.err = 'أضف سؤالًا واحدًا على الأقل للعبة «كم تعرفني؟».'; $('#err').textContent = S.err; return null; }
+  S.err = '';
+  return cleanCfg({w: clean(D.w, MAX_NAME) || '', h: clean(D.h, MAX_NAME) || '', g, q: g.includes('know') ? q : []});
+}
+function toHome() {
+  S.mode = ''; S.cfg = null; S.A = {w: null, h: null}; S.cur = null; S.err = '';
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  go('home');
+}
+$('#homeBtn').addEventListener('click', toHome);
+$('#themeBtn').addEventListener('click', () => {
+  const root = document.documentElement, cur = root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  root.dataset.theme = cur === 'dark' ? 'light' : 'dark';
+});
+
+/* ---------- فتح الرابط الخاص: #p-{w|h}-{نص} ---------- */
+function route() {
+  const m = /^#p-([wh])-([0-9a-z]+)$/i.exec(location.hash || '');
+  if (!m) { if (S.mode === 'link') toHome(); return; }
+  try {
+    const cfg = cleanCfg(dec(m[2]));
+    if (!cfg) throw new Error('cfg');
+    S.cfg = cfg; S.mode = 'link'; S.linkRole = m[1].toLowerCase(); S.A = {w: null, h: null};
+    go('welcome');
+  } catch (e) {
+    S.err = 'الرابط ناقص أو تالف. اطلب من الطرف الآخر إرساله من جديد.'; S.mode = ''; go('bad');
+  }
+}
+window.addEventListener('hashchange', route);
+if (location.hash) route(); else render();
+</script>
+</body>
+</html>
