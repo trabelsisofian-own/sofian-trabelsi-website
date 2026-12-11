@@ -623,7 +623,7 @@ var LVP={ar:function(h,w){return 'نحو '+h+' ساعة في المنصة · ن�
           + '<details><summary>'+esc(tx('list'))+'</summary><ol>'+x.ut.map(function(u){ return '<li>'+esc(u[L] || u.en)+'</li>'; }).join('')+'</ol></details>'
           + (pr ? '<p class="lv-price">'+esc(pr)+'</p>' : '')
           + '<div class="lv-acts"><button type="button" class="btn gold" data-lvreg="'+x.p+'|'+x.pk+'">'+esc(tx('reg'))+'</button>'
-          + '<a class="btn royal" href="/zeitouna/app/#'+x.p+'">'+esc(tx('enter'))+'</a></div>'
+          + '<a class="btn royal" href="/zeitouna/app/#lv-'+x.k+'">'+esc(tx('enter'))+'</a></div>'
           + '<p class="lv-code">'+esc(tx('entnote'))+'</p></article>';
       });
       out += '</div>';
