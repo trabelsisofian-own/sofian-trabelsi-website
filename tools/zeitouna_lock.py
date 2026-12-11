@@ -25,7 +25,7 @@ publish (anything already opened or downloaded stays readable).
 SOURCE.html must contain  <main id="app"></main>  and end with one
 final <script>...</script> (the application).
 """
-import sys, re, json, base64, secrets, os
+import sys, re, json, base64, secrets, os, gzip
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 from cryptography.hazmat.primitives import hashes
@@ -76,9 +76,13 @@ function tryWrap(raw,code,quiet){
     if(o.x&&new Date().toISOString().slice(0,10)>o.x){clearSaved();btn.disabled=false;btn.textContent='فتح المنصة · Öffnen';show('انتهت صلاحية هذا الرمز. تواصل مع الأكاديمية للتجديد. / Code abgelaufen.');return}
     return crypto.subtle.importKey('raw',u8(o.k),'AES-GCM',false,['decrypt']).then(function(mk){
       return crypto.subtle.decrypt({name:'AES-GCM',iv:u8(P.iv)},mk,u8(P.ct))}).then(function(js){
-      try{(keep.checked?localStorage:sessionStorage).setItem(KEY,code)}catch(e){}
-      window.ZT_SCOPE=o.s||'all';window.ZT_ID=code.slice(0,4);window.ZT_EXP=o.x||'';
-      var s=document.createElement('script');s.textContent=new TextDecoder().decode(js);document.body.appendChild(s)})
+      function run(txt){
+        try{(keep.checked?localStorage:sessionStorage).setItem(KEY,code)}catch(e){}
+        window.ZT_SCOPE=o.s||'all';window.ZT_ID=code.slice(0,4);window.ZT_EXP=o.x||'';
+        var s=document.createElement('script');s.textContent=txt;document.body.appendChild(s)}
+      if(!P.z){run(new TextDecoder().decode(js));return}
+      if(typeof DecompressionStream==='undefined'){fail('هذا المتصفح قديم ولا يفتح المنصة. حدّث المتصفح. / Browser zu alt.');return}
+      return new Response(new Blob([js]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer().then(function(b){run(new TextDecoder().decode(b))})})
   }).catch(bad);
 }
 function open(code,quiet){
@@ -117,7 +121,7 @@ def build(src, codes_file):
     if j < i or not s[j+9:].strip().startswith('</body>'): sys.exit('expected the application script to be the last script')
     js = s[i+8:j]
     key, iv = secrets.token_bytes(32), secrets.token_bytes(12)
-    data = {'v': 1, 'iter': ITER, 'iv': b64(iv), 'ct': b64(AESGCM(key).encrypt(iv, js.encode(), None)), 'wraps': {}}
+    data = {'v': 1, 'z': 1, 'iter': ITER, 'iv': b64(iv), 'ct': b64(AESGCM(key).encrypt(iv, gzip.compress(js.encode(), 9, mtime=0), None)), 'wraps': {}}
     for c, scope, exp in parse_codes(codes_file):
         salt, wiv = secrets.token_bytes(16), secrets.token_bytes(12)
         payload = json.dumps({'k': b64(key), 's': scope, 'x': exp}).encode()
@@ -134,7 +138,8 @@ def unlock(src, out, code):
     if not w: sys.exit('code not valid')
     try: o = json.loads(AESGCM(kdf(code, base64.b64decode(w['salt']))).decrypt(base64.b64decode(w['iv']), base64.b64decode(w['ct']), None))
     except Exception: sys.exit('code not valid')
-    js = AESGCM(base64.b64decode(o['k'])).decrypt(base64.b64decode(P['iv']), base64.b64decode(P['ct']), None).decode()
+    raw = AESGCM(base64.b64decode(o['k'])).decrypt(base64.b64decode(P['iv']), base64.b64decode(P['ct']), None)
+    js = (gzip.decompress(raw) if P.get('z') else raw).decode()
     a, b = s.index(L0), s.index(L1) + len(L1)
     page = s[:a] + '<script>' + js + '</script>' + s[b:]
     ga, gb = page.index(G0), page.index(G1) + len(G1)
