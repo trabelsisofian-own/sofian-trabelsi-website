@@ -18,8 +18,12 @@ CODES file: one per line:  CODE  [kids|adults|all]  [exp=YYYY-MM-DD]  [# note]
   entry at once, so the number of codes does not slow the login down.
   exp= makes the code stop working after that date (the visitor's clock is used).
   scope kids   = only the kids portal; adults = only the adults portal; all (default).
-  The scope is enforced by the platform interface; it is a convenience, not a
-  second lock: a student who holds any valid code can read the whole script.
+  scope lv:<track>[,<track>...] = only those levels (pre, adults=A1, adultsL2..4, kids, kidsL1..5).
+  Every level's lessons, tests and stories (the ZFULL data in the source, between the
+  /*ZDATA*/ and /*ZDATA-END*/ markers) are encrypted separately with their own key. A
+  code only carries the keys of the levels it covers, so a student cannot read the
+  other levels, even in the page source. What every code can read is the platform
+  program itself and the two starter units built into it (kids, adults, pre).
 To add a student add a line and rebuild; to revoke, delete the line, rebuild and
 publish (anything already opened or downloaded stays readable).
 SOURCE.html must contain  <main id="app"></main>  and end with one
@@ -38,6 +42,20 @@ G0, G1 = '<!--ZT-GATE-START-->', '<!--ZT-GATE-END-->'
 L0, L1 = '<!--ZT-LOADER-START-->', '<!--ZT-LOADER-END-->'
 ID_LEN = 4
 DST = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'zeitouna', 'app', 'index.html')
+
+ZRE = re.compile(r'/\*ZDATA\*/const ZFULL=(.*?);/\*ZDATA-END\*/', re.S)
+ZPLACE = '/*ZDATA*/const ZFULL=window.ZT_TRK||{};/*ZDATA-END*/'
+KIDS = re.compile(r'kids|kidsL\d')
+
+def zjson(o):
+    return json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c').replace('\u2028', '\\u2028').replace('\u2029', '\\u2029')
+
+def tracks_for(scope, allt):
+    if scope == 'all': return list(allt)
+    if scope == 'kids': return [t for t in allt if KIDS.fullmatch(t)]
+    if scope == 'adults': return [t for t in allt if not KIDS.fullmatch(t)]
+    if scope.startswith('lv:'): return [t for t in allt if t in scope[3:].split(',')]
+    return list(allt)
 
 def kdf(code, salt):
     return PBKDF2HMAC(hashes.SHA256(), 32, salt, ITER).derive(norm(code).encode())
@@ -65,6 +83,10 @@ function show(t){msg.style.display='block';msg.textContent=t}
 function fail(t){show(t);btn.disabled=false;btn.textContent='فتح المنصة · Öffnen';inp.focus()}
 function clearSaved(){try{localStorage.removeItem(KEY);sessionStorage.removeItem(KEY)}catch(e){}}
 window.ztLock=function(){clearSaved();location.href='/zeitouna/app/'};
+function loadTracks(o){window.ZT_TRK={};var ks=Object.keys(o.t||{});
+  return Promise.all(ks.map(function(t){var e=(P.trk||{})[t];if(!e)return;
+    return crypto.subtle.importKey('raw',u8(o.t[t]),'AES-GCM',false,['decrypt']).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:u8(e.iv)},k,u8(e.ct))})
+    .then(function(b){return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}).then(function(tx){window.ZT_TRK[t]=JSON.parse(tx)})}))}
 function tryWrap(raw,code,quiet){
   var w=P.wraps[code.slice(0,4)];
   function bad(){clearSaved();btn.disabled=false;btn.textContent='فتح المنصة · Öffnen';if(!quiet)fail('الرمز غير صحيح. تأكد منه أو تواصل مع الأكاديمية. / Code ungültig.')}
@@ -82,7 +104,7 @@ function tryWrap(raw,code,quiet){
         var s=document.createElement('script');s.textContent=txt;document.body.appendChild(s)}
       if(!P.z){run(new TextDecoder().decode(js));return}
       if(typeof DecompressionStream==='undefined'){fail('هذا المتصفح قديم ولا يفتح المنصة. حدّث المتصفح. / Browser zu alt.');return}
-      return new Response(new Blob([js]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer().then(function(b){run(new TextDecoder().decode(b))})})
+      return new Response(new Blob([js]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer().then(function(b){var txt=new TextDecoder().decode(b);return loadTracks(o).then(function(){run(txt)})})})
   }).catch(bad);
 }
 function open(code,quiet){
@@ -121,11 +143,19 @@ def build(src, codes_file):
     i = s.rindex('<script>'); j = s.rindex('</script>')
     if j < i or not s[j+9:].strip().startswith('</body>'): sys.exit('expected the application script to be the last script')
     js = s[i+8:j]
+    zm = ZRE.search(js)
+    tracks = json.loads(zm.group(1)) if zm else {}
+    if zm and tracks: js = js[:zm.start()] + ZPLACE + js[zm.end():]
     key, iv = secrets.token_bytes(32), secrets.token_bytes(12)
-    data = {'v': 1, 'z': 1, 'iter': ITER, 'iv': b64(iv), 'ct': b64(AESGCM(key).encrypt(iv, gzip.compress(js.encode(), 9, mtime=0), None)), 'wraps': {}}
+    data = {'v': 1, 'z': 1, 'iter': ITER, 'iv': b64(iv), 'ct': b64(AESGCM(key).encrypt(iv, gzip.compress(js.encode(), 9, mtime=0), None)), 'trk': {}, 'wraps': {}}
+    tkeys = {}
+    for t, d in tracks.items():
+        tk, tiv = secrets.token_bytes(32), secrets.token_bytes(12)
+        tkeys[t] = tk
+        data['trk'][t] = {'iv': b64(tiv), 'ct': b64(AESGCM(tk).encrypt(tiv, gzip.compress(json.dumps(d, ensure_ascii=False, separators=(',', ':')).encode(), 9, mtime=0), None))}
     for c, scope, exp in parse_codes(codes_file):
         salt, wiv = secrets.token_bytes(16), secrets.token_bytes(12)
-        payload = json.dumps({'k': b64(key), 's': scope, 'x': exp}).encode()
+        payload = json.dumps({'k': b64(key), 's': scope, 'x': exp, 't': {t: b64(tkeys[t]) for t in tracks_for(scope, tkeys)}}).encode()
         data['wraps'][c[:ID_LEN]] = {'salt': b64(salt), 'iv': b64(wiv), 'ct': b64(AESGCM(kdf(c, salt)).encrypt(wiv, payload, None))}
     page = s[:i] + L0 + '<script id="ztData" type="application/json">' + json.dumps(data, separators=(',', ':')) + '</script>' + LOADER + L1 + s[j+9:]
     page = page.replace(MAIN, '<main id="app">' + G0 + GATE + G1 + '</main>')
@@ -141,6 +171,12 @@ def unlock(src, out, code):
     except Exception: sys.exit('code not valid')
     raw = AESGCM(base64.b64decode(o['k'])).decrypt(base64.b64decode(P['iv']), base64.b64decode(P['ct']), None)
     js = (gzip.decompress(raw) if P.get('z') else raw).decode()
+    if P.get('trk') and ZPLACE in js:
+        got = {}
+        for t, e in P['trk'].items():
+            if t in o.get('t', {}):
+                got[t] = json.loads(gzip.decompress(AESGCM(base64.b64decode(o['t'][t])).decrypt(base64.b64decode(e['iv']), base64.b64decode(e['ct']), None)))
+        js = js.replace(ZPLACE, '/*ZDATA*/const ZFULL=' + zjson(got) + ';/*ZDATA-END*/')
     a, b = s.index(L0), s.index(L1) + len(L1)
     page = s[:a] + '<script>' + js + '</script>' + s[b:]
     ga, gb = page.index(G0), page.index(G1) + len(G1)
