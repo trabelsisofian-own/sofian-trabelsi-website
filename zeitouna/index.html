@@ -231,6 +231,7 @@ html:not([lang="ar"]) .hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.14
 .foot{background:var(--navy);color:#C9D3F5;padding:34px 0;text-align:center;font-size:15px}
 .foot nav{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center;margin-bottom:12px}
 .foot a{color:#fff;text-decoration:none}.foot a:hover{text-decoration:underline}
+.foot .visits{display:block;margin-top:6px;font-size:13px;opacity:.85}.foot .visits b{font-weight:600;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -347,6 +348,7 @@ html:not([lang="ar"]) .hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.14
   <nav aria-label="أقسام الموقع" data-i18n-attr="aria-label:foot.sections"><a href="/#mawadda" data-i18n="nav.mawadda">مودة للاستشارات الأسرية</a><a href="/zeitouna/" data-i18n="brand.name">زيتونة أكاديمي</a><a href="/#home" data-i18n="nav.sofian">سفيان الطرابلسي</a></nav>
   <nav aria-label="روابط قانونية" data-i18n-attr="aria-label:foot.legal"><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></nav>
   <small>© <span id="yr"></span> <span data-i18n="brand.name">زيتونة أكاديمي</span></small>
+  <span class="visits" id="visits" hidden><span data-i18n="foot.visits">عدد الزوار</span> <b></b></span>
 </div></footer>
 
 <dialog id="reg" class="reg" aria-labelledby="regTitle"></dialog>
@@ -646,6 +648,18 @@ var LVP={ar:function(h,w){return 'نحو '+arN(h,['ساعة واحدة','ساع�
     var b = e.target.closest('[data-lvreg]'); if (!b) return;
     var a = b.getAttribute('data-lvreg').split('|'); openReg(a[0], a[1]);
   });
+  /* visitor counter: same GoatCounter site as the main site (no cookies, no personal profiles) */
+  (function(){
+    var GC = 'sofiantrabelsi';
+    var sc = document.createElement('script'); sc.async = true; sc.src = 'https://gc.zgo.at/count.js';
+    sc.dataset.goatcounter = 'https://' + GC + '.goatcounter.com/count'; sc.dataset.goatcounterSettings = '{"no_onload": true}';
+    sc.onload = function(){ try { window.goatcounter.count({ path: '/zeitouna', title: document.title }); } catch(e){} };
+    document.head.appendChild(sc);
+    fetch('https://' + GC + '.goatcounter.com/counter/TOTAL.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+      var n = d && parseInt(String(d.count).replace(/\D/g, ''), 10); if (!isFinite(n)) return;
+      var v = document.getElementById('visits'); v.querySelector('b').textContent = n.toLocaleString('en-US'); v.hidden = false;
+    }).catch(function(){});
+  })();
   document.getElementById('ztLangCur').addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); });
   document.getElementById('ztLangList').addEventListener('click', function(e){
     var a = e.target.closest('a[data-lang]'); if (!a) return;
