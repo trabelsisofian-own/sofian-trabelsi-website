@@ -19,11 +19,12 @@ CODES file: one per line:  CODE  [kids|adults|all]  [exp=YYYY-MM-DD]  [# note]
   exp= makes the code stop working after that date (the visitor's clock is used).
   scope kids   = only the kids portal; adults = only the adults portal; all (default).
   scope lv:<track>[,<track>...] = only those levels (pre, adults=A1, adultsL2..4, kids, kidsL1..5).
-  Every level's lessons, tests and stories (the ZFULL data in the source, between the
-  /*ZDATA*/ and /*ZDATA-END*/ markers) are encrypted separately with their own key. A
+  Every level's lessons, tests and stories are encrypted separately with their own key:
+  the ZFULL data in the source (between /*ZDATA*/ and /*ZDATA-END*/) and the starter
+  units of kids, pre and A1 (the ZBASE data, between /*ZBASE*/ and /*ZBASE-END*/). A
   code only carries the keys of the levels it covers, so a student cannot read the
-  other levels, even in the page source. What every code can read is the platform
-  program itself and the two starter units built into it (kids, adults, pre).
+  other levels, even in the page source. What every code can read is only the platform
+  program itself (interface, texts, logic).
 To add a student add a line and rebuild; to revoke, delete the line, rebuild and
 publish (anything already opened or downloaded stays readable).
 SOURCE.html must contain  <main id="app"></main>  and end with one
