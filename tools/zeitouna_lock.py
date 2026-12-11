@@ -11,7 +11,12 @@ Usage (keep SOURCE and CODES files OUTSIDE this public repository):
   python3 tools/zeitouna_lock.py unlock zeitouna/app/index.html OUT.html CODE
   python3 tools/zeitouna_lock.py newcodes 10
 
-CODES file: one per line:  CODE  [kids|adults|all]  [# student name]
+CODES file: one per line:  CODE  [kids|adults|all]  [exp=YYYY-MM-DD]  [# note]
+  A code is 16 characters (XXXX-XXXX-XXXX-XXXX). Its first group is a public id
+  (shown inside the platform as the subscription number, so a leaked code can be
+  traced to the student it was issued to); the browser uses it to find the right
+  entry at once, so the number of codes does not slow the login down.
+  exp= makes the code stop working after that date (the visitor's clock is used).
   scope kids   = only the kids portal; adults = only the adults portal; all (default).
   The scope is enforced by the platform interface; it is a convenience, not a
   second lock: a student who holds any valid code can read the whole script.
@@ -31,6 +36,7 @@ norm = lambda c: ''.join(c.split()).replace('-', '').upper()
 MAIN = '<main id="app"></main>'
 G0, G1 = '<!--ZT-GATE-START-->', '<!--ZT-GATE-END-->'
 L0, L1 = '<!--ZT-LOADER-START-->', '<!--ZT-LOADER-END-->'
+ID_LEN = 4
 DST = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'zeitouna', 'app', 'index.html')
 
 def kdf(code, salt):
@@ -59,24 +65,26 @@ function show(t){msg.style.display='block';msg.textContent=t}
 function fail(t){show(t);btn.disabled=false;btn.textContent='فتح المنصة · Öffnen';inp.focus()}
 function clearSaved(){try{localStorage.removeItem(KEY);sessionStorage.removeItem(KEY)}catch(e){}}
 window.ztLock=function(){clearSaved();location.href='/zeitouna/app/'};
-function tryWrap(i,raw,code,quiet){
-  if(i>=P.wraps.length){clearSaved();if(quiet){btn.disabled=false;btn.textContent='فتح المنصة · Öffnen';return}fail('الرمز غير صحيح. تأكد منه أو تواصل مع الأكاديمية. / Code ungültig.');return}
-  var w=P.wraps[i];
+function tryWrap(raw,code,quiet){
+  var w=P.wraps[code.slice(0,4)];
+  function bad(){clearSaved();btn.disabled=false;btn.textContent='فتح المنصة · Öffnen';if(!quiet)fail('الرمز غير صحيح. تأكد منه أو تواصل مع الأكاديمية. / Code ungültig.')}
+  if(!w){bad();return}
   crypto.subtle.deriveKey({name:'PBKDF2',salt:u8(w.salt),iterations:P.iter,hash:'SHA-256'},raw,{name:'AES-GCM',length:256},false,['decrypt'])
   .then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:u8(w.iv)},k,u8(w.ct))})
   .then(function(pt){
     var o=JSON.parse(new TextDecoder().decode(pt));
+    if(o.x&&new Date().toISOString().slice(0,10)>o.x){clearSaved();btn.disabled=false;btn.textContent='فتح المنصة · Öffnen';show('انتهت صلاحية هذا الرمز. تواصل مع الأكاديمية للتجديد. / Code abgelaufen.');return}
     return crypto.subtle.importKey('raw',u8(o.k),'AES-GCM',false,['decrypt']).then(function(mk){
       return crypto.subtle.decrypt({name:'AES-GCM',iv:u8(P.iv)},mk,u8(P.ct))}).then(function(js){
       try{(keep.checked?localStorage:sessionStorage).setItem(KEY,code)}catch(e){}
-      window.ZT_SCOPE=o.s||'all';
+      window.ZT_SCOPE=o.s||'all';window.ZT_ID=code.slice(0,4);window.ZT_EXP=o.x||'';
       var s=document.createElement('script');s.textContent=new TextDecoder().decode(js);document.body.appendChild(s)})
-  },function(){return 'no'}).then(function(r){if(r==='no')tryWrap(i+1,raw,code,quiet)},function(){tryWrap(i+1,raw,code,quiet)});
+  }).catch(bad);
 }
 function open(code,quiet){
   if(!(window.crypto&&crypto.subtle&&window.TextEncoder)){fail('هذا المتصفح لا يدعم فتح المنصة. استعمل متصفحًا حديثًا واتصالًا آمنًا (https).');return}
   code=norm(code);btn.disabled=true;btn.textContent='جارٍ التحقق… · Prüfung…';msg.style.display='none';
-  crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']).then(function(raw){tryWrap(0,raw,code,quiet)});
+  crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']).then(function(raw){tryWrap(raw,code,quiet)});
 }
 form.addEventListener('submit',function(e){e.preventDefault();if(!inp.value.trim()){inp.focus();return}open(inp.value,false)});
 try{var saved=localStorage.getItem(KEY)||sessionStorage.getItem(KEY);if(saved)open(saved,true)}catch(e){}
@@ -84,15 +92,22 @@ try{var saved=localStorage.getItem(KEY)||sessionStorage.getItem(KEY);if(saved)op
 </script>'''
 
 def parse_codes(path):
-    out = []
+    out, ids = [], set()
     for line in open(path, encoding='utf-8'):
         body = line.split('#')[0].split()
         if not body: continue
-        scope = body[1].lower() if len(body) > 1 else 'all'
-        if scope not in ('kids', 'adults', 'all'): sys.exit('bad scope: ' + line.strip())
-        out.append((body[0], scope))
+        c = norm(body[0])
+        if not re.fullmatch(r'[A-Z0-9]{16}', c): sys.exit('code must be 16 characters: ' + body[0])
+        scope, exp = 'all', ''
+        for t in body[1:]:
+            if t.lower().startswith('exp='):
+                exp = t[4:]
+                if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', exp): sys.exit('bad date: ' + t)
+            elif t.lower() in ('kids', 'adults', 'all'): scope = t.lower()
+            else: sys.exit('bad token: ' + t)
+        if c[:ID_LEN] in ids: sys.exit('duplicate id: ' + c[:ID_LEN])
+        ids.add(c[:ID_LEN]); out.append((c, scope, exp))
     if not out: sys.exit('no codes')
-    if len({norm(c) for c, _ in out}) != len(out): sys.exit('duplicate code')
     return out
 
 def build(src, codes_file):
@@ -102,11 +117,11 @@ def build(src, codes_file):
     if j < i or not s[j+9:].strip().startswith('</body>'): sys.exit('expected the application script to be the last script')
     js = s[i+8:j]
     key, iv = secrets.token_bytes(32), secrets.token_bytes(12)
-    data = {'v': 1, 'iter': ITER, 'iv': b64(iv), 'ct': b64(AESGCM(key).encrypt(iv, js.encode(), None)), 'wraps': []}
-    for c, scope in parse_codes(codes_file):
+    data = {'v': 1, 'iter': ITER, 'iv': b64(iv), 'ct': b64(AESGCM(key).encrypt(iv, js.encode(), None)), 'wraps': {}}
+    for c, scope, exp in parse_codes(codes_file):
         salt, wiv = secrets.token_bytes(16), secrets.token_bytes(12)
-        payload = json.dumps({'k': b64(key), 's': scope}).encode()
-        data['wraps'].append({'salt': b64(salt), 'iv': b64(wiv), 'ct': b64(AESGCM(kdf(c, salt)).encrypt(wiv, payload, None))})
+        payload = json.dumps({'k': b64(key), 's': scope, 'x': exp}).encode()
+        data['wraps'][c[:ID_LEN]] = {'salt': b64(salt), 'iv': b64(wiv), 'ct': b64(AESGCM(kdf(c, salt)).encrypt(wiv, payload, None))}
     page = s[:i] + L0 + '<script id="ztData" type="application/json">' + json.dumps(data, separators=(',', ':')) + '</script>' + LOADER + L1 + s[j+9:]
     page = page.replace(MAIN, '<main id="app">' + G0 + GATE + G1 + '</main>')
     open(DST, 'w', encoding='utf-8').write(page)
@@ -115,12 +130,10 @@ def build(src, codes_file):
 def unlock(src, out, code):
     s = open(src, encoding='utf-8').read()
     P = json.loads(re.search(r'<script id="ztData" type="application/json">(.*?)</script>', s, re.S).group(1))
-    for w in P['wraps']:
-        try:
-            o = json.loads(AESGCM(kdf(code, base64.b64decode(w['salt']))).decrypt(base64.b64decode(w['iv']), base64.b64decode(w['ct']), None))
-            break
-        except Exception: continue
-    else: sys.exit('code not valid')
+    w = P['wraps'].get(norm(code)[:ID_LEN])
+    if not w: sys.exit('code not valid')
+    try: o = json.loads(AESGCM(kdf(code, base64.b64decode(w['salt']))).decrypt(base64.b64decode(w['iv']), base64.b64decode(w['ct']), None))
+    except Exception: sys.exit('code not valid')
     js = AESGCM(base64.b64decode(o['k'])).decrypt(base64.b64decode(P['iv']), base64.b64decode(P['ct']), None).decode()
     a, b = s.index(L0), s.index(L1) + len(L1)
     page = s[:a] + '<script>' + js + '</script>' + s[b:]
@@ -130,7 +143,11 @@ def unlock(src, out, code):
 
 def newcodes(n):
     al = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
-    for _ in range(n): print('-'.join(''.join(secrets.choice(al) for _ in range(4)) for _ in range(3)))
+    seen = set()
+    while len(seen) < n:
+        c = ''.join(secrets.choice(al) for _ in range(16))
+        if c[:ID_LEN] in seen: continue
+        seen.add(c[:ID_LEN]); print('-'.join(c[i:i+4] for i in range(0, 16, 4)))
 
 if __name__ == '__main__':
     a = sys.argv[1:]
