@@ -43,18 +43,21 @@ L0, L1 = '<!--ZT-LOADER-START-->', '<!--ZT-LOADER-END-->'
 ID_LEN = 4
 DST = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'zeitouna', 'app', 'index.html')
 
-ZRE = re.compile(r'/\*ZDATA\*/const ZFULL=(.*?);/\*ZDATA-END\*/', re.S)
-ZPLACE = '/*ZDATA*/const ZFULL=window.ZT_TRK||{};/*ZDATA-END*/'
+# data regions of the application that are encrypted per level (prefix 'b.' = the starter units of that level)
+REGIONS = [('ZDATA', 'ZFULL', 'window.ZT_TRK', ''), ('ZBASE', 'ZBASE', 'window.ZT_BASE', 'b.')]
+def region_re(m, v): return re.compile(r'/\*' + m + r'\*/const ' + v + r'=(.*?);/\*' + m + r'-END\*/', re.S)
+def region_place(m, v, w): return '/*' + m + '*/const ' + v + '=' + w + '||{};/*' + m + '-END*/'
 KIDS = re.compile(r'kids|kidsL\d')
 
 def zjson(o):
     return json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c').replace('\u2028', '\\u2028').replace('\u2029', '\\u2029')
 
 def tracks_for(scope, allt):
+    base = lambda t: t[2:] if t.startswith('b.') else t
     if scope == 'all': return list(allt)
-    if scope == 'kids': return [t for t in allt if KIDS.fullmatch(t)]
-    if scope == 'adults': return [t for t in allt if not KIDS.fullmatch(t)]
-    if scope.startswith('lv:'): return [t for t in allt if t in scope[3:].split(',')]
+    if scope == 'kids': return [t for t in allt if KIDS.fullmatch(base(t))]
+    if scope == 'adults': return [t for t in allt if not KIDS.fullmatch(base(t))]
+    if scope.startswith('lv:'): return [t for t in allt if base(t) in scope[3:].split(',')]
     return list(allt)
 
 def kdf(code, salt):
@@ -83,10 +86,10 @@ function show(t){msg.style.display='block';msg.textContent=t}
 function fail(t){show(t);btn.disabled=false;btn.textContent='فتح المنصة · Öffnen';inp.focus()}
 function clearSaved(){try{localStorage.removeItem(KEY);sessionStorage.removeItem(KEY)}catch(e){}}
 window.ztLock=function(){clearSaved();location.href='/zeitouna/app/'};
-function loadTracks(o){window.ZT_TRK={};var ks=Object.keys(o.t||{});
+function loadTracks(o){window.ZT_TRK={};window.ZT_BASE={};var ks=Object.keys(o.t||{});
   return Promise.all(ks.map(function(t){var e=(P.trk||{})[t];if(!e)return;
     return crypto.subtle.importKey('raw',u8(o.t[t]),'AES-GCM',false,['decrypt']).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:u8(e.iv)},k,u8(e.ct))})
-    .then(function(b){return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}).then(function(tx){window.ZT_TRK[t]=JSON.parse(tx)})}))}
+    .then(function(b){return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}).then(function(tx){if(t.indexOf('b.')===0)window.ZT_BASE[t.slice(2)]=JSON.parse(tx);else window.ZT_TRK[t]=JSON.parse(tx)})}))}
 function tryWrap(raw,code,quiet){
   var w=P.wraps[code.slice(0,4)];
   function bad(){clearSaved();btn.disabled=false;btn.textContent='فتح المنصة · Öffnen';if(!quiet)fail('الرمز غير صحيح. تأكد منه أو تواصل مع الأكاديمية. / Code ungültig.')}
@@ -143,9 +146,13 @@ def build(src, codes_file):
     i = s.rindex('<script>'); j = s.rindex('</script>')
     if j < i or not s[j+9:].strip().startswith('</body>'): sys.exit('expected the application script to be the last script')
     js = s[i+8:j]
-    zm = ZRE.search(js)
-    tracks = json.loads(zm.group(1)) if zm else {}
-    if zm and tracks: js = js[:zm.start()] + ZPLACE + js[zm.end():]
+    tracks = {}
+    for m, v, w, pre in REGIONS:
+        zm = region_re(m, v).search(js)
+        d = json.loads(zm.group(1)) if zm else {}
+        if zm and d:
+            js = js[:zm.start()] + region_place(m, v, w) + js[zm.end():]
+            for t, x in d.items(): tracks[pre + t] = x
     key, iv = secrets.token_bytes(32), secrets.token_bytes(12)
     data = {'v': 1, 'z': 1, 'iter': ITER, 'iv': b64(iv), 'ct': b64(AESGCM(key).encrypt(iv, gzip.compress(js.encode(), 9, mtime=0), None)), 'trk': {}, 'wraps': {}}
     tkeys = {}
@@ -171,12 +178,13 @@ def unlock(src, out, code):
     except Exception: sys.exit('code not valid')
     raw = AESGCM(base64.b64decode(o['k'])).decrypt(base64.b64decode(P['iv']), base64.b64decode(P['ct']), None)
     js = (gzip.decompress(raw) if P.get('z') else raw).decode()
-    if P.get('trk') and ZPLACE in js:
-        got = {}
-        for t, e in P['trk'].items():
-            if t in o.get('t', {}):
-                got[t] = json.loads(gzip.decompress(AESGCM(base64.b64decode(o['t'][t])).decrypt(base64.b64decode(e['iv']), base64.b64decode(e['ct']), None)))
-        js = js.replace(ZPLACE, '/*ZDATA*/const ZFULL=' + zjson(got) + ';/*ZDATA-END*/')
+    if P.get('trk'):
+        for m, v, w, pre in REGIONS:
+            got = {}
+            for t, e in P['trk'].items():
+                if t.startswith('b.') == (pre == 'b.') and t in o.get('t', {}):
+                    got[t[len(pre):]] = json.loads(gzip.decompress(AESGCM(base64.b64decode(o['t'][t])).decrypt(base64.b64decode(e['iv']), base64.b64decode(e['ct']), None)))
+            js = js.replace(region_place(m, v, w), '/*' + m + '*/const ' + v + '=' + zjson(got) + ';/*' + m + '-END*/')
     a, b = s.index(L0), s.index(L1) + len(L1)
     page = s[:a] + '<script>' + js + '</script>' + s[b:]
     ga, gb = page.index(G0), page.index(G1) + len(G1)
