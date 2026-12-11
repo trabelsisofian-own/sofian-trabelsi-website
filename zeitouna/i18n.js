@@ -131,7 +131,8 @@ window.ZT_I18N={
   "reg.thanks": "Danke! Sende die Nachricht in WhatsApp oder per E-Mail ab, dann melden wir uns bald bei dir.",
   "app.start": "Mit Zugangscode öffnen",
   "app.kids": "Zum Kinderportal",
-  "app.adults": "Zum Erwachsenenportal"
+  "app.adults": "Zum Erwachsenenportal",
+  "nav.levels": "Stufen"
  },
  "en": {
   "hero.lead": "A digital academy for learning Arabic as a foreign language: structured paths for children and adults, a test after every lesson, and progress saved on your device.",
@@ -265,7 +266,8 @@ window.ZT_I18N={
   "reg.thanks": "Thank you! Finish by sending the message in WhatsApp or your email, and we’ll get back to you soon.",
   "app.start": "Enter with your access code",
   "app.kids": "Enter the kids portal",
-  "app.adults": "Enter the adults portal"
+  "app.adults": "Enter the adults portal",
+  "nav.levels": "Levels"
  },
  "fr": {
   "hero.lead": "Une académie numérique pour apprendre l’arabe langue étrangère : des parcours structurés pour les enfants et les adultes, un test après chaque leçon et une progression enregistrée sur votre appareil.",
@@ -399,7 +401,8 @@ window.ZT_I18N={
   "reg.thanks": "Merci ! Terminez en envoyant le message dans WhatsApp ou par e-mail, et nous reviendrons vers vous bientôt.",
   "app.start": "Entrer avec votre code d’accès",
   "app.kids": "Entrer dans le portail enfants",
-  "app.adults": "Entrer dans le portail adultes"
+  "app.adults": "Entrer dans le portail adultes",
+  "nav.levels": "Niveaux"
  },
  "tr": {
   "brand.motto": "Arapça öğreniyoruz, güzelliğini keşfediyoruz ve kültürünü yaşıyoruz.",
@@ -533,6 +536,7 @@ window.ZT_I18N={
   "reg.thanks": "Teşekkürler! Mesajı WhatsApp’ta veya e-postanızda göndererek tamamlayın, en kısa sürede size dönelim.",
   "app.start": "Erişim koduyla giriş yap",
   "app.kids": "Çocuk portalına gir",
-  "app.adults": "Yetişkin portalına gir"
+  "app.adults": "Yetişkin portalına gir",
+  "nav.levels": "Seviyeler"
  }
 };
