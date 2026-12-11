@@ -366,7 +366,7 @@ html:not([lang="ar"]) .hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.14
   /* Course prices shown in the form. Leave empty to show "set at registration".
      "def" is the price for the whole path; "levels" can override a single level (keys: kids: buds, explorers, creators,
      advanced, pioneers, masters; adults: prep, A1, A2, B1, B2). Write the text exactly as it should appear, e.g. "49 €". */
-  var PRICES = { kids: { def: "", levels: {} }, adults: { def: "", levels: {} } };
+  var PRICES = { kids: { def: "49 €", levels: {} }, adults: { def: "49 €", levels: { prep: "9 €" } } };
   var D = window.ZT_I18N || {};          /* tr / de / en / fr; Arabic is the page itself */
   var NAMES = {ar:'العربية', tr:'Türkçe', de:'Deutsch', en:'English', fr:'Français'};
   var lang = 'ar';
