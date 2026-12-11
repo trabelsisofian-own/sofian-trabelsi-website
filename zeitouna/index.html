@@ -169,6 +169,8 @@ html:not([lang="ar"]) .hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.14
 .reg-ok{margin:0 0 8px;color:var(--ok);font-weight:700;font-size:15px}
 .reg-act{display:flex;flex-wrap:wrap;gap:10px}
 .reg-act .btn{padding:12px 20px;font-size:16px;flex:1 1 auto}
+.reg-toast{position:fixed;inset-inline:16px;bottom:20px;margin-inline:auto;max-width:520px;z-index:200;background:var(--navy);color:#fff;border:1px solid var(--gold);border-radius:16px;padding:14px 18px;font-weight:600;font-size:15.5px;line-height:1.7;text-align:center;box-shadow:0 18px 44px -14px rgba(5,8,40,.7);cursor:pointer}
+.reg-toast[hidden]{display:none}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn.ghost:hover{background:var(--sky)}
 @media (prefers-color-scheme:dark){.reg-price strong{color:var(--gold)}.reg-seg button[aria-pressed="true"]{background:var(--gold);color:#1a1405}.reg-priv a{color:var(--gold)}}
@@ -321,6 +323,7 @@ html:not([lang="ar"]) .hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.14
 </div></footer>
 
 <dialog id="reg" class="reg" aria-labelledby="regTitle"></dialog>
+<div class="reg-toast" id="regToast" role="status" aria-live="polite" hidden></div>
 
 <script>
 (function(){
@@ -471,6 +474,9 @@ html:not([lang="ar"]) .hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.14
   function closeReg(){ R.open = false; if (typeof dlg.close === 'function') dlg.close(); else dlg.removeAttribute('open'); }
   dlg.addEventListener('close', function(){ R.open = false; });
   dlg.addEventListener('click', function(e){ if (e.target === dlg) closeReg(); });
+  var toastEl = document.getElementById('regToast'), toastTimer;
+  function toast(m){ toastEl.textContent = m; toastEl.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(function(){ toastEl.hidden = true; }, 9000); }
+  toastEl.addEventListener('click', function(){ toastEl.hidden = true; });
   function clean(x){ return String(x || '').replace(/[\r\n\t]+/g, ' ').replace(/\s{2,}/g, ' ').trim(); }
   function validate(){
     collect();
@@ -511,8 +517,9 @@ html:not([lang="ar"]) .hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.14
     var subject = 'طلب تسجيل في زيتونة أكاديمي';
     var url = how === 'mail' ? 'mailto:' + CONTACT.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(msg)
                              : 'https://wa.me/' + CONTACT.whatsapp + '?text=' + encodeURIComponent(msg);
-    ok.textContent = t('reg.sent','فُتح تطبيق الإرسال. إن لم يفتح، انسخ الطلب وأرسله بنفسك.');
     if (how === 'mail') location.href = url; else window.open(url, '_blank', 'noopener');
+    R.v = {}; closeReg();   /* the form closes right after sending; nothing is kept */
+    toast(t('reg.thanks','شكرًا لك! أكمل إرسال الرسالة في واتساب أو بريدك، وسنتواصل معك قريبًا.'));
   });
   dlg.addEventListener('change', function(e){
     if (e.target.name === 'level') { R.v.level = e.target.value; var P = document.getElementById('regPrice'), price = priceOf(R.portal, R.v.level);

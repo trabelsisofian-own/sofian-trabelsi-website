@@ -130,7 +130,7 @@ window.ZT_I18N={
   "reg.err.consent": "Bitte stimme zu, um fortzufahren.",
   "reg.hint.kids": "Der Kinderkurs gilt für 5 bis 14 Jahre. Du kannst fortfahren, wir klären gemeinsam den passenden Kurs.",
   "reg.hint.adults": "Der Erwachsenenkurs gilt ab 15 Jahren. Du kannst fortfahren, wir klären gemeinsam den passenden Kurs.",
-  "reg.sent": "Die Sende-App wurde geöffnet. Falls nicht, kopiere die Anfrage und sende sie selbst."
+  "reg.thanks": "Danke! Sende die Nachricht in WhatsApp oder per E-Mail ab, dann melden wir uns bald bei dir."
  },
  "en": {
   "hero.lead": "A digital academy for learning Arabic as a foreign language: structured paths for children and adults, a test after every lesson, and progress saved to your account.",
@@ -261,7 +261,7 @@ window.ZT_I18N={
   "reg.err.consent": "Please agree to continue.",
   "reg.hint.kids": "The kids path is for ages 5 to 14. You can continue and we’ll find the right path together.",
   "reg.hint.adults": "The adult path is for ages 15 and up. You can continue and we’ll find the right path together.",
-  "reg.sent": "The sending app has opened. If it didn’t, copy the request and send it yourself."
+  "reg.thanks": "Thank you! Finish by sending the message in WhatsApp or your email, and we’ll get back to you soon."
  },
  "fr": {
   "hero.lead": "Une académie numérique pour apprendre l’arabe langue étrangère : des parcours structurés pour les enfants et les adultes, un test après chaque leçon et une progression enregistrée dans votre compte.",
@@ -392,7 +392,7 @@ window.ZT_I18N={
   "reg.err.consent": "Veuillez accepter pour continuer.",
   "reg.hint.kids": "Le parcours enfants s’adresse aux 5–14 ans. Vous pouvez continuer, nous trouverons ensemble le parcours adapté.",
   "reg.hint.adults": "Le parcours adultes s’adresse aux 15 ans et plus. Vous pouvez continuer, nous trouverons ensemble le parcours adapté.",
-  "reg.sent": "L’application d’envoi s’est ouverte. Sinon, copiez la demande et envoyez-la vous-même."
+  "reg.thanks": "Merci ! Terminez en envoyant le message dans WhatsApp ou par e-mail, et nous reviendrons vers vous bientôt."
  },
  "tr": {
   "brand.motto": "Arapça öğreniyoruz, güzelliğini keşfediyoruz ve kültürünü yaşıyoruz.",
@@ -523,6 +523,6 @@ window.ZT_I18N={
   "reg.err.consent": "Devam etmek için onay gerekir.",
   "reg.hint.kids": "Çocuk yolu 5–14 yaş içindir. Devam edebilirsiniz; en uygun yolu birlikte değerlendiririz.",
   "reg.hint.adults": "Yetişkin yolu 15 yaş ve üzeri içindir. Devam edebilirsiniz; en uygun yolu birlikte değerlendiririz.",
-  "reg.sent": "Gönderme uygulaması açıldı. Açılmazsa talebi kopyalayıp kendiniz gönderin."
+  "reg.thanks": "Teşekkürler! Mesajı WhatsApp’ta veya e-postanızda göndererek tamamlayın, en kısa sürede size dönelim."
  }
 };
