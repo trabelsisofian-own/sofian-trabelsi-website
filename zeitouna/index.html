@@ -125,6 +125,10 @@ html:not([lang="ar"]) .hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.14
 .kids .chips span{background:rgba(120,80,0,.14)}.adults .chips span{background:rgba(255,255,255,.14)}
 .portal .btn{margin-top:auto}
 .portal.kids .btn{background:var(--navy);color:#fff}.portal.adults .btn{background:var(--gold);color:#1a1405}
+.portal .p-acts{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.portal .p-acts .btn{margin-top:0;padding:12px 22px;font-size:16px}
+.portal.kids .btn.ghost{background:transparent;color:var(--navy);border-color:var(--navy)}
+.portal.adults .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
 .portal svg.hd{width:96px;height:96px;margin-bottom:6px}
 .levels{direction:ltr}
 /* steps */
@@ -227,10 +231,11 @@ html:not([lang="ar"]) .hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.14
   <div>
     <span class="kicker" data-i18n="hero.kicker">أكاديمية رقمية لتعليم العربية</span>
     <h1 data-i18n-html="hero.h1">تعلّم <span>العربية</span><br>لغير الناطقين بها</h1>
-    <p class="lead" data-i18n="hero.lead">أكاديمية رقمية لتعليم العربية لغير الناطقين بها: مسارات منظمة للأطفال والكبار، واختبار بعد كل درس، وتقدّم محفوظ في حسابك.</p>
+    <p class="lead" data-i18n="hero.lead">أكاديمية رقمية لتعليم العربية لغير الناطقين بها: مسارات منظمة للأطفال والكبار، واختبار بعد كل درس، وتقدّم محفوظ على جهازك.</p>
     <p class="motto" data-i18n="brand.motto">نتعلم العربية، نكتشف جمالها، ونعيش ثقافتها.</p>
     <div class="cta">
-      <a class="btn gold" data-portal="kids" href="/#contact"></a>
+      <a class="btn gold" data-app="start" href="/zeitouna/app/"></a>
+      <a class="btn line" data-portal="kids" href="/#contact"></a>
       <a class="btn line" data-portal="adults" href="/#contact"></a>
     </div>
     <p class="hero-note" id="heroNote"></p>
@@ -260,14 +265,14 @@ html:not([lang="ar"]) .hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.14
       <span class="ages" data-i18n="portals.kidsAges">من 5 إلى 14 سنة</span><h3 data-i18n="portals.kidsTitle">بوابة الأطفال</h3>
       <p data-i18n="portals.kidsDesc">خمس مراحل يرافق فيها الهدهدُ الطفلَ، بالصور والأصوات والألعاب والنجوم، وولي الأمر يتابع كل خطوة.</p>
       <div class="chips" data-i18n-list="portals.kidsStages"><span>البراعم</span><span>المستكشفون</span><span>المبدعون</span><span>المتقدمون</span><span>الرواد</span></div>
-      <a class="btn" data-portal="kids" href="/#contact"></a>
+      <div class="p-acts"><a class="btn" data-app="kids" href="/zeitouna/app/#kids"></a><a class="btn ghost" data-portal="kids" href="/#contact"></a></div>
     </article>
     <article class="portal adults" id="adults">
       <span class="ic" style="background:rgba(255,255,255,.14);color:var(--gold);width:96px;height:96px;margin-bottom:6px"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.6 2.7 3 6 3s6-1.4 6-3v-4.5M22 9v6"/></svg></span>
       <span class="ages" data-i18n="portals.adultsAges">من 15 سنة فما فوق</span><h3 data-i18n="portals.adultsTitle">بوابة الكبار</h3>
       <p data-i18n="portals.adultsDesc">من الحروف إلى الإتقان، بلغة الحياة اليومية والعمل والدراسة والسفر، مع اختبار لتحديد المستوى قبل البدء.</p>
       <div class="chips levels" data-i18n-list="portals.adultsLevels"><span>التمهيدي</span><span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span><span>C2</span></div>
-      <a class="btn" data-portal="adults" href="/#contact"></a>
+      <div class="p-acts"><a class="btn" data-app="adults" href="/zeitouna/app/#adults"></a><a class="btn ghost" data-portal="adults" href="/#contact"></a></div>
     </article>
   </div>
 </div></section>
@@ -287,10 +292,10 @@ html:not([lang="ar"]) .hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.14
 <section class="sec alt" id="steps"><div class="wrap">
   <div class="head"><h2 data-i18n="steps.title">كيف تبدأ؟</h2></div>
   <ol class="steps">
-    <li><p data-i18n="steps.one">أنشئ حسابك، وأضف أبناءك إن كانوا سيتعلمون معنا.</p></li>
+    <li><p data-i18n="steps.one">ابدأ التعلم مباشرة من بوابة الأطفال أو الكبار، دون إنشاء حساب.</p></li>
     <li><p data-i18n="steps.two">يحدد الكبار مستواهم باختبار قصير، ويبدأ الأطفال من مرحلتهم.</p></li>
     <li><p data-i18n="steps.three">تعلّم درسًا، واستمع إلى كلماته، ثم اجتز اختباره.</p></li>
-    <li><p data-i18n="steps.four">العب، واقرأ القصص، واحصل على شهادة كل مستوى.</p></li>
+    <li><p data-i18n="steps.four">العب، واقرأ القصص، واطلب شهادة كل مستوى من الأكاديمية.</p></li>
   </ol>
 </div></section>
 
@@ -304,8 +309,8 @@ html:not([lang="ar"]) .hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.14
   <div class="faq">
     <details><summary data-i18n="faq.q1">هل أحتاج إلى معرفة سابقة بالعربية؟</summary><p data-i18n="faq.a1">لا. مسار الكبار يبدأ بالمستوى التمهيدي للحروف والأصوات، ومرحلة البراعم للأطفال تبدأ من الصفر.</p></details>
     <details><summary data-i18n="faq.q2">ماذا يحدث إذا لم أنجح في الاختبار؟</summary><p data-i18n="faq.a2">يبقى الدرس التالي مغلقًا، وتظهر الأسئلة التي أخطأت فيها مع الإجابات الصحيحة، ثم يمكنك إعادة الاختبار متى شئت.</p></details>
-    <details><summary data-i18n="faq.q3">هل يُحفظ تقدمي؟</summary><p data-i18n="faq.a3">نعم. النتائج والمحاولات والنقاط محفوظة في حسابك، وتبقى بعد الخروج والعودة ومن أي جهاز.</p></details>
-    <details><summary data-i18n="faq.q4">بأي لغة تُشرح التعليمات؟</summary><p data-i18n="faq.a4">بالعربية أو الألمانية أو الإنجليزية أو الفرنسية، حسب اختيارك. أما المحتوى التعليمي نفسه فبالعربية.</p></details>
+    <details><summary data-i18n="faq.q3">هل يُحفظ تقدمي؟</summary><p data-i18n="faq.a3">نعم، لكن على جهازك فقط: تُحفظ النتائج والمحاولات والنقاط في متصفح هذا الجهاز وتبقى بعد الخروج والعودة ما لم تمسح بيانات المتصفح، ولا تنتقل بين الأجهزة.</p></details>
+    <details><summary data-i18n="faq.q4">بأي لغة تُشرح التعليمات؟</summary><p data-i18n="faq.a4">بالعربية أو الألمانية أو الإنجليزية. أما المحتوى التعليمي نفسه فبالعربية.</p></details>
   </div>
 </div></section>
 
@@ -358,6 +363,10 @@ html:not([lang="ar"]) .hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.14
       var kids = a.getAttribute('data-portal') === 'kids';
       a.href = '#register';
       a.textContent = t(kids ? 'reg.kids' : 'reg.adults', kids ? 'سجّل في مسار الأطفال' : 'سجّل في مسار الكبار');
+    });
+    document.querySelectorAll('[data-app]').forEach(function(a){
+      var w = a.getAttribute('data-app');
+      a.textContent = w === 'kids' ? t('app.kids', 'ادخل بوابة الأطفال') : w === 'adults' ? t('app.adults', 'ادخل بوابة الكبار') : t('app.start', 'ابدأ التعلم الآن');
     });
     document.getElementById('heroNote').textContent = t('hero.note', 'املأ استمارة التسجيل وسنتواصل معك بالتفاصيل.');
   }
@@ -529,6 +538,8 @@ html:not([lang="ar"]) .hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.14
       if (off) { var anchor = dlg.querySelector('[name="birth"]').closest('label'); anchor.insertAdjacentHTML('afterend', '<p class="reg-hint" role="note">'+esc(t(k ? 'reg.hint.kids' : 'reg.hint.adults', k ? 'مسار الأطفال من 5 إلى 14 سنة. يمكنك المتابعة وسنراجع معك المسار الأنسب.' : 'مسار الكبار من 15 سنة فما فوق. يمكنك المتابعة وسنراجع معك المسار الأنسب.'))+'</p>'); } }
   });
   document.addEventListener('click', function(e){
+    var ap = e.target.closest('[data-app]');
+    if (ap) { try { var lg = localStorage.getItem('zt-lang'); if (lg === 'ar' || lg === 'de' || lg === 'en') localStorage.setItem('allimni-lang', lg); } catch (x) {} return; }
     var a = e.target.closest('[data-portal],[data-reg]'); if (!a || dlg.contains(a)) return;
     e.preventDefault(); openReg(a.getAttribute('data-portal') || a.getAttribute('data-reg'));
   });
