@@ -108,6 +108,7 @@ def parse_codes(path):
                 exp = t[4:]
                 if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', exp): sys.exit('bad date: ' + t)
             elif t.lower() in ('kids', 'adults', 'all'): scope = t.lower()
+            elif re.fullmatch(r'lv:(pre|adults|adultsL[2-6]|kids|kidsL[1-5])(,(pre|adults|adultsL[2-6]|kids|kidsL[1-5]))*', t): scope = t  # one or more levels (track ids)
             else: sys.exit('bad token: ' + t)
         if c[:ID_LEN] in ids: sys.exit('duplicate id: ' + c[:ID_LEN])
         ids.add(c[:ID_LEN]); out.append((c, scope, exp))
