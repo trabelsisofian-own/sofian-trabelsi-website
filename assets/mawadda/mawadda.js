@@ -205,13 +205,13 @@
   const stageName = id => (STAGES.find(s => s.id === id) || {}).t || '';
 
   /* ---------- pages: every tab is its own page ---------- */
-  const MWP = {home: 'الرئيسية', about: 'من نحن', how: 'كيف نعمل', session: 'كيف تتم الجلسة', packages: 'الباقات', book: 'احجز موعدًا', limits: 'ما لا نقدمه', tools: 'أدوات مجانية', method: 'منهجنا', services: 'الخدمات والباقات', courses: 'الدورات', library: 'مكتبة المشكلات', quiz: 'اعرف نفسك', advisor: 'للمستشار', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب', discover: 'اكتشف نمط شخصيتك', survey: 'استبيان الاحتياجات'};
-  const MWP_TITLE = {about: 'من نحن: المستشار ومنهجنا', how: 'كيف نعمل: الجلسة وحدود الخدمة والأسئلة', session: 'كيف تتم الجلسة؟', packages: 'الباقات والأسعار', book: 'احجز موعد استشارتك', limits: 'ما لا نقدمه', tools: 'أدوات أسرية مجانية للتحميل', method: 'منهجنا في الإرشاد الأسري', services: 'الاستشارات الأسرية والباقات', courses: 'الدورات التدريبية', library: 'مكتبة المشكلات ورحلة الأسرة', quiz: 'اعرف نفسك: أسلوبك في التعامل', advisor: 'للمستشار الأسري', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب', discover: 'اكتشف نمط شخصيتك', survey: 'استبيان الاحتياجات: ما الذي يحتاجه كل منا؟'};
+  const MWP = {home: 'الرئيسية', about: 'من نحن', how: 'كيف نعمل', session: 'كيف تتم الجلسة', packages: 'الباقات', book: 'احجز موعدًا', limits: 'ما لا نقدمه', tools: 'أدوات مجانية', method: 'منهجنا', services: 'الخدمات والباقات', courses: 'الدورات', library: 'مكتبة المشكلات', quiz: 'اعرف نفسك', advisor: 'للمستشار', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب', discover: 'اكتشف نمط شخصيتك', survey: 'استبيان الاحتياجات', happiness: 'السعادة الزوجية'};
+  const MWP_TITLE = {about: 'من نحن: المستشار ومنهجنا', how: 'كيف نعمل: الجلسة وحدود الخدمة والأسئلة', session: 'كيف تتم الجلسة؟', packages: 'الباقات والأسعار', book: 'احجز موعد استشارتك', limits: 'ما لا نقدمه', tools: 'أدوات أسرية مجانية للتحميل', method: 'منهجنا في الإرشاد الأسري', services: 'الاستشارات الأسرية والباقات', courses: 'الدورات التدريبية', library: 'مكتبة المشكلات ورحلة الأسرة', quiz: 'اعرف نفسك: أسلوبك في التعامل', advisor: 'للمستشار الأسري', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب', discover: 'اكتشف نمط شخصيتك', survey: 'استبيان الاحتياجات: ما الذي يحتاجه كل منا؟', happiness: 'استبيان السعادة الزوجية: كم أنتما سعيدان؟'};
   const MWP_GO = {'mw-for': 'home', 'mw-about': 'about', 'mw-services': 'services', 'mw-courses': 'courses', 'mw-stages': 'library', 'mw-problems': 'library', 'mw-quiz': 'quiz', 'mw-advisor': 'advisor', 'mw-faq': 'how', 'mw-session': 'how', 'mw-limits': 'how', 'mw-packages': 'services', 'mw-method': 'about', 'mw-nikah': 'nikah'};
   /* two-level navigation: a few main sections, each with its own sub-pages */
   const MW_GROUPS = [
     {id: 'services', t: 'الخدمات', pages: ['services', 'courses', 'nikah']},
-    {id: 'tools', t: 'اختبارات وأدوات', pages: ['quiz', 'survey', 'library', 'tools']},
+    {id: 'tools', t: 'اختبارات وأدوات', pages: ['quiz', 'survey', 'happiness', 'library', 'tools']},
     {id: 'about', t: 'عن مودة', pages: ['about', 'how']}
   ];
   const MW_EXTRA_GROUP = {nikahdata: 'services', track: 'services', advisor: 'about'};
@@ -693,6 +693,108 @@
     SV.step = +to; renderSurvey(root); return true;
   }
 
+
+  /* ---------- marital happiness survey (anonymous; each answer is only counted, never linked to a person) ---------- */
+  const HP_Q = [
+    ['الصداقة', 'أشعر أن شريك حياتي صديقي المقرّب.', 'خصّصا 15 دقيقة كل يوم للحديث دون هاتف، عن اليوم لا عن المشكلات.'],
+    ['التواصل', 'أستطيع أن أقول ما أشعر به لشريكي دون خوف من السخرية أو الغضب.', 'ابدأ الجملة بـ«أنا أشعر…» بدل «أنت دائمًا…»، فهي أقرب إلى أن تُسمَع.'],
+    ['الاحترام', 'نتعامل باحترام حتى حين نختلف.', 'اتفقا على كلمات وأساليب لا تُستعمل في الخلاف، مثل الصراخ والتهكم.'],
+    ['حلّ الخلاف', 'حين نختلف نصل إلى حلّ يرضينا ولا نكرّر الخلاف نفسه.', 'إذا اشتدّ النقاش فخذا استراحة عشرين دقيقة ثم عودا إليه بهدوء.'],
+    ['التقدير', 'أشعر أن جهدي مُقدَّر، وأقدّر جهد شريكي.', 'قل كل يوم شكرًا صادقًا على أمر محدد فعله، لا شكرًا عامًا.'],
+    ['القرب', 'أشعر بالقرب العاطفي مع شريكي بما يرضينا.', 'القرب يبدأ بالتفاصيل الصغيرة: لمسة حانية، كلمة طيبة، اهتمام بما يشغل الآخر.'],
+    ['الأهداف المشتركة', 'لنا أهداف وأحلام مشتركة نعمل لها معًا.', 'اجلسا مرة في الشهر وارسما معًا هدفًا واحدًا صغيرًا للأسرة وخطوته الأولى.'],
+    ['الثقة والأمان', 'أثق بشريكي وأشعر بالأمان معه.', 'الثقة تُبنى بالوفاء بالوعود الصغيرة وبالصدق حتى حين يكون صعبًا.'],
+    ['الوقت المشترك', 'نقضي وقتًا ممتعًا معًا بانتظام.', 'ثبّتا موعدًا أسبوعيًا لكما وحدكما، ولو ساعة، ولا يُلغى إلا لضرورة.'],
+    ['الجانب الإيماني', 'نتشارك أجواءً إيمانية في بيتنا، كالدعاء والصلاة والعمل الخيّر.', 'ابدآ بعادة صغيرة مشتركة: دعاء قبل النوم، أو صدقة أسبوعية معًا.']
+  ];
+  const HP_SCALE = ['لا أوافق إطلاقًا', 'لا أوافق', 'محايد', 'أوافق', 'أوافق بشدة'];
+  const HP_BANDS = [
+    ['سعادة زوجية عالية', 'علاقتكما في حال طيبة. حافظا على ما يجمعكما، وواصلا الاستثمار في التفاصيل الصغيرة.'],
+    ['سعادة جيدة تحتاج تعزيزًا', 'فيها أسس قوية، وفيها أبواب يمكن أن تفتحاها لتصير أقرب وأهدأ.'],
+    ['علاقة فيها جوانب قوة وجوانب تحتاج عملًا', 'هذا شائع، وهو فرصة: اختارا جانبًا واحدًا أو اثنين وابدآ بهما بخطوات صغيرة ثابتة.'],
+    ['علاقة تحتاج اهتمامًا الآن', 'لا يعني هذا أن الأمر ميؤوس منه. الكثير من العلاقات تتحسن حين تجد من يعين على الحوار. ننصحك بجلسة مع مستشار.']
+  ];
+  const HP = {step: 0, i: 0, a: [], res: null, cnt: null};
+  const hpBand = sum => sum >= 43 ? 0 : sum >= 36 ? 1 : sum >= 28 ? 2 : 3;
+  const HAPPY = () => `
+    <section class="block"><div class="wrap">
+      <div class="sec-head"><div>${ic('quiz')}<h2>استبيان السعادة الزوجية</h2><div class="flourish">${rub()}${rub()}</div>
+        <p>عشر عبارات قصيرة عن علاقتكما. اختر ما يوافق شعورك، وتعرّف على جوانب القوة وما يحتاج عناية، مع خطوة عملية لكل جانب.</p></div></div>
+      <p class="mw-sv-anon">🔒 مجهول الهوية (Anonym): لا اسم، لا بريد، لا تسجيل. نعدّ الإجابات فقط ولا نربطها بك.</p>
+      <div class="mw-sv" id="mwHappy"></div>
+    </div></section>`;
+  const hpCode = (k, v) => 'hp-' + k + (v == null ? '' : '-' + v);
+  const hpFetch = code => { const g = typeof GC_CODE !== 'undefined' ? GC_CODE : ''; return g ? fetch(`https://${g}.goatcounter.com/counter/${code}.json`).then(r => r.ok ? r.json() : null).then(d => d ? parseInt(String(d.count).replace(/\D/g, ''), 10) || 0 : 0).catch(() => 0) : Promise.resolve(0); };
+  function hpCounts(root) {
+    if (HP.cnt && HP.cnt.at && Date.now() - HP.cnt.at < 60000) return;
+    hpFetch(hpCode('n')).then(n => { HP.cnt = {n, at: Date.now()}; if (document.body.contains(root) && HP.step === 0) renderHappy(root); });
+  }
+  function hpVote() {
+    let done = false; try { done = localStorage.getItem('mw_hp') === '1'; } catch (e) {}
+    if (done || !window.goatcounter || !window.goatcounter.count) return;
+    const sum = HP.a.reduce((x, y) => x + y, 0), ev = [hpCode('n'), hpCode('b', hpBand(sum))];
+    HP.a.forEach((v, i) => { if (v >= 4) ev.push(hpCode('q', i)); });
+    ev.forEach(p => { try { window.goatcounter.count({path: p, title: 'Mawadda happiness', event: true}); } catch (e) {} });
+    try { localStorage.setItem('mw_hp', '1'); } catch (e) {}
+  }
+  function hpLoad(root) {
+    HP.res = null;
+    setTimeout(() => {
+      Promise.all([hpFetch(hpCode('n')), Promise.all(HP_Q.map((_, i) => hpFetch(hpCode('q', i)))), Promise.all([0, 1, 2, 3].map(b => hpFetch(hpCode('b', b))))])
+        .then(([n, q, b]) => { HP.res = {n, q, b}; HP.cnt = {n, at: Date.now()}; if (HP.step === 2 && document.body.contains(root)) renderHappy(root); });
+    }, 1500);
+  }
+  function renderHappy(root) {
+    const box = $('#mwHappy', root); if (!box) return;
+    let h = '';
+    if (HP.step === 0) {
+      const n = HP.cnt && HP.cnt.n;
+      h = (n >= 5 ? `<p class="mw-sv-count" role="status"><span class="mw-sv-count-n">${n}</span><span class="mw-sv-count-t">شاركوا في الاستبيان حتى الآن</span></p>` : '') +
+        `<div class="mw-hp-intro"><p>تستغرق الإجابة دقيقتين تقريبًا. أجب بصدق، فلا توجد إجابة صحيحة وأخرى خاطئة، والنتيجة لك أنت.</p>
+        <button type="button" class="btn" data-hp-go="start">ابدأ الاستبيان</button>
+        <p class="mw-sv-note">هذا الاستبيان للتأمل والحوار بين الزوجين، وليس تشخيصًا ولا بديلًا عن استشارة مختص.</p></div>`;
+    } else if (HP.step === 1) {
+      const i = HP.i, q = HP_Q[i], cur = HP.a[i];
+      h = `<div class="mw-hp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${HP_Q.length}" aria-valuenow="${i + 1}"><span style="width:${(i + 1) / HP_Q.length * 100}%"></span></div>
+        <p class="mw-hp-count">العبارة ${i + 1} من ${HP_Q.length} · ${esc(q[0])}</p>
+        <h3 class="mw-hp-q">${esc(q[1])}</h3>
+        <div class="mw-hp-scale" role="group" aria-label="مدى الموافقة">${HP_SCALE.map((t, k) => `<button type="button" class="mw-opt${cur === k + 1 ? ' on' : ''}" data-hp-ans="${k + 1}" aria-pressed="${cur === k + 1}"><b>${k + 1}</b><span>${t}</span></button>`).join('')}</div>
+        <div class="mw-q-nav"><button type="button" class="btn small" data-hp-go="prev">${i === 0 ? 'إلغاء' : 'السابق'}</button>
+        <button type="button" class="btn" data-hp-go="next"${cur ? '' : ' disabled'}>${i === HP_Q.length - 1 ? 'أرِني النتيجة' : 'التالي'}</button></div>`;
+    } else {
+      const a = HP.a, sum = a.reduce((x, y) => x + y, 0), b = hpBand(sum), r = HP.res;
+      const ord = a.map((v, i) => ({v, i})).sort((x, y) => y.v - x.v || x.i - y.i), top = ord.slice(0, 3), low = ord.slice().reverse().slice(0, 3).filter(x => x.v <= 4);
+      const row = x => `<li><b>${esc(HP_Q[x.i][0])}</b> · ${esc(HP_SCALE[x.v - 1])}</li>`;
+      const showAgg = r && r.n >= 5;
+      h = `<p class="mw-wz-lead">شكرًا لمشاركتك. هذه نتيجتك.</p>
+        <div class="mw-hp-score"><div class="mw-hp-big"><b>${sum}</b><span>من 50</span></div><div><h3>${esc(HP_BANDS[b][0])}</h3><p>${esc(HP_BANDS[b][1])}</p></div></div>
+        <h3 class="mw-sv-h">جوانب القوة عندكما</h3><ul class="mw-sv-mine">${top.map(row).join('')}</ul>
+        <h3 class="mw-sv-h">ما يستحق عناية، وخطوة لكل جانب</h3>
+        ${low.length ? `<ul class="mw-hp-tips">${low.map(x => `<li><b>${esc(HP_Q[x.i][0])}</b><span>${esc(HP_Q[x.i][2])}</span></li>`).join('')}</ul>` : '<p class="mw-sv-note">كل إجاباتك مرتفعة، فواصلا على ما أنتما عليه.</p>'}
+        <h3 class="mw-sv-h">إجاباتك مقابل المشاركين</h3>
+        ${r === null ? '<p class="mw-loading">جارٍ تحميل نتيجة المشاركين…</p>' : showAgg ? `<ol class="mw-sv-res mw-hp-res">${HP_Q.map((q, i) => ({q, i, p: Math.round(r.q[i] / r.n * 100)})).map(x => `<li><span class="mw-sv-t">${esc(x.q[0])} <em>${esc(HP_SCALE[a[x.i] - 1])}</em></span><span class="mw-sv-bar"><i style="width:${Math.min(100, x.p)}%"></i></span><span class="mw-sv-p">${x.p}%</span></li>`).join('')}</ol>
+          <p class="mw-sv-note">النسبة هي حصة المشاركين (${r.n} مشاركًا) الذين اختاروا «أوافق» أو «أوافق بشدة» في هذه العبارة. إجاباتك وحدها لا تظهر لأحد.</p>` : '<p class="mw-sv-note">تظهر مقارنة المشاركين حين يصل عددهم إلى خمسة على الأقل، فعُد لاحقًا.</p>'}
+        <p class="mw-sv-note">هذه النتيجة للتأمل والحوار، وليست تشخيصًا ولا حكمًا على علاقتكما.</p>
+        <div class="mw-q-nav"><button type="button" class="btn small" data-hp-go="send">أرسل نتيجتي للمستشار (اختياري)</button><button type="button" class="btn small" data-hp-go="again">ابدأ من جديد</button></div>
+        <div class="mw-sv-cta"><p>${b >= 2 ? 'إن أحببتما أن نعمل على هذه الجوانب معًا، فالاستشارة الأولى مجانية:' : 'تعرّف على نمط شخصيتك أيضًا، مجانًا:'}</p>${b >= 2 ? '<a class="btn" href="#mawadda-book" data-go="mawadda-book">احجز استشارتك الأولى مجانًا</a>' : '<a class="btn" href="#mawadda-quiz" data-go="mawadda-quiz">اعرف نفسك</a>'}</div>`;
+    }
+    box.innerHTML = h;
+  }
+  function hpClick(e, root) {
+    const an = e.target.closest('[data-hp-ans]'); if (an) { HP.a[HP.i] = +an.dataset.hpAns; renderHappy(root); return true; }
+    const g = e.target.closest('[data-hp-go]'); if (!g) return false;
+    const to = g.dataset.hpGo;
+    if (to === 'start') { HP.step = 1; HP.i = 0; HP.a = []; renderHappy(root); return true; }
+    if (to === 'prev') { if (HP.i === 0) { HP.step = 0; } else HP.i--; renderHappy(root); return true; }
+    if (to === 'next') { if (!HP.a[HP.i]) return true; if (HP.i < HP_Q.length - 1) { HP.i++; renderHappy(root); } else { hpVote(); HP.step = 2; renderHappy(root); hpLoad(root); window.scrollTo({top: 0, behavior: 'smooth'}); } return true; }
+    if (to === 'again') { HP.step = 0; HP.i = 0; HP.a = []; HP.res = null; renderHappy(root); return true; }
+    if (to === 'send') {
+      const sum = HP.a.reduce((x, y) => x + y, 0);
+      sendRequest('', ['استبيان السعادة الزوجية', 'المجموع: ' + sum + ' من 50 (' + HP_BANDS[hpBand(sum)][0] + ')', HP_Q.map((q, i) => q[0] + ': ' + HP.a[i]).join(' / ')], 'السلام عليكم، هذه نتيجتي في استبيان السعادة الزوجية على منصة مودة.', 'استبيان السعادة الزوجية – مودة', 'wa'); return true;
+    }
+    return false;
+  }
+
   /* ---------- how a session works ---------- */
   const SESSION_QA = [
       ['كم تستغرق الجلسة؟', '45 دقيقة، يليها وقت راحة قبل الجلسة التالية.'],
@@ -1030,7 +1132,7 @@
           tl('#mawadda-book', 'احجز موعدًا', 'mawadda-book') + tl('#mawadda-services', 'الباقات والأسعار', 'mawadda-services'),
           '<span class="ap-glow"></span><img src="assets/mawadda/logo-family.svg?v=2" alt="" width="240" height="240" loading="lazy">')}
         ${tile('t-gold full', 'مجاني', 'اعرف نفسك قبل أن<br>تعرف شريك حياتك.', 'اختبار قصير يكشف نمطك وما تحتاجه من شريكك، بلا تسجيل ونتيجة فورية.',
-          tl('#mawadda-quiz', 'ابدأ الاختبار', 'mawadda-quiz') + tl('#mawadda-survey', 'استبيان الاحتياجات', 'mawadda-survey'),
+          tl('#mawadda-quiz', 'ابدأ الاختبار', 'mawadda-quiz') + tl('#mawadda-survey', 'استبيان الاحتياجات', 'mawadda-survey') + tl('#mawadda-happiness', 'استبيان السعادة الزوجية', 'mawadda-happiness'),
           '<div class="ap-dots">' + pat.map(x => `<span style="--c:${x[1]}">${x[0]}</span>`).join('') + '</div>')}
         ${tile('t-band', 'الدورات', 'عشر دورات<br>تبني بيتًا.', 'ورش عمل وكتاب خاص بكل دورة، وبداية مجانية بوحدة تجريبية.',
           tl('#mawadda-courses', 'استعرض الدورات', 'mawadda-courses'),
@@ -1137,6 +1239,7 @@
       track: () => nkBar() + TRACK(),
       discover: () => PROMO(),
       survey: () => SURVEY(),
+      happiness: () => HAPPY(),
       about: () => jump([['mw-about', 'المستشار'], ['mw-method', 'منهجنا']]) + `<div id="mw-about">${ABOUT()}</div><div id="mw-method">${METHOD()}</div>`,
       book: () => BOOK(),
       how: () => jump([['mw-session', 'كيف تتم الجلسة'], ['mw-limits', 'ما لا نقدمه'], ['mw-faq', 'أسئلة شائعة']]) + fold('mw-session', 'كيف تتم الجلسة', SESSION(false)) + fold('mw-limits', 'ما لا نقدمه', LIMITS()) + fold('mw-faq', 'أسئلة شائعة', FAQ_ALL()) + SEC.help(),
@@ -1520,7 +1623,8 @@
     flt.stage = 'all'; flt.q = '';
     quiz.i = 0; quiz.answers = []; quiz.done = false; quiz.order = []; quiz.started = false;
     SV.step = 0; SV.role = ''; SV.own = ['', '', '']; SV.picks = []; SV.res = null;
-    renderQuiz(root); renderPair(root); renderWiz(root); renderSurvey(root); svCounts(root); if (window.MW_TOPIC) { BK.topic = window.MW_TOPIC; window.MW_TOPIC = ''; } if ($('#mwBook', root)) renderBook(root); renderPackages(root);
+    HP.step = 0; HP.i = 0; HP.a = []; HP.res = null;
+    renderQuiz(root); renderPair(root); renderWiz(root); renderSurvey(root); renderHappy(root); svCounts(root); if (window.MW_TOPIC) { BK.topic = window.MW_TOPIC; window.MW_TOPIC = ''; } if ($('#mwBook', root)) renderBook(root); renderPackages(root);
     ensureData().then(() => { if (!document.body.contains(root)) return; renderList(root); renderCounts(root); renderAdvisor(root); renderLearn(root);  if (window.MW_OPEN) openProblem(window.MW_OPEN, root); });
 
     root.addEventListener('input', e => {
@@ -1530,7 +1634,7 @@
       const ck = e.target.closest('[data-wz-chk]'); if (ck) WIZ.checks[ck.dataset.wzChk] = ck.checked;
     });
     root.addEventListener('click', e => {
-      if (svClick(e, root) || bkClick(e, root)) return;
+      if (svClick(e, root) || hpClick(e, root) || bkClick(e, root)) return;
       const nl = e.target.closest('[data-nk-lang]');
       if (nl) {
         const l = nl.dataset.nkLang; if (!NK_LANGS.some(x => x[0] === l) || l === NKL) return;
