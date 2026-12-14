@@ -45,6 +45,7 @@ a{color:var(--plum)}
 .hero .sub{font-size:clamp(17px,3vw,22px);max-width:640px;margin:8px auto 0;color:#f6e7ef}
 .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:22px 0 0}
 .chip{padding:8px 16px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);font-weight:500;font-size:16px}
+.when{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0 0}.when span{padding:9px 18px;border-radius:14px;background:#f3dc92;color:#3a1230;font-weight:700;font-size:17px}
 .cta{display:inline-block;margin-top:26px;padding:15px 36px;border-radius:99px;background:linear-gradient(180deg,#f3dc92,#d9b45a);color:#3a1230;font-weight:700;font-size:19px;text-decoration:none;box-shadow:0 10px 26px -10px rgba(0,0,0,.6)}
 .cta:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 section{padding:46px 0 6px}
@@ -107,6 +108,7 @@ footer b{color:var(--plum)}
     <h1>أسرة <em>سعيدة</em></h1>
     <p class="sub">دورة أونلاين تفاعلية في أجواء رمضان: ألعاب وورش عمل تقرّب أفراد الأسرة من بعضهم، وتصنع ذكريات تبقى بعد الشهر الكريم.</p>
     <div class="chips"><span class="chip">🎲 ألعاب عائلية</span><span class="chip">🛠️ ورش عمل</span><span class="chip">💻 أونلاين من بيتكم</span><span class="chip">👨‍👩‍👧‍👦 للأسرة كلها</span></div>
+    <div class="when"><span>🗓️ الجمعة 29.01</span><span>🕖 من 19:00 إلى 21:00</span><span>🎁 مجانية بالكامل</span></div>
     <a class="cta" href="#register">سجّل الآن</a>
   </header>
 
@@ -142,7 +144,7 @@ footer b{color:var(--plum)}
     <h2>كيف تتم؟</h2>
     <div class="steps">
       <div class="step"><b>سجّل</b><span>الاسم والهاتف والبريد والبلد</span></div>
-      <div class="step"><b>نتواصل معك</b><span>نرسل لك الموعد والتفاصيل</span></div>
+      <div class="step"><b>نتواصل معك</b><span>نرسل لك رابط الحضور قبل الموعد</span></div>
       <div class="step"><b>تشارك أونلاين</b><span>من بيتك، بأي جهاز</span></div>
       <div class="step"><b>تطبّق</b><span>بخطوات عملية لأسرتك</span></div>
     </div>
@@ -151,7 +153,7 @@ footer b{color:var(--plum)}
   <section id="register">
     <div class="reg">
       <h2>سجّل في الدورة</h2>
-      <p class="lead">اكتب بياناتك واختر طريقة الإرسال، وسنتواصل معك بالموعد والتفاصيل.</p>
+      <p class="lead">التسجيل والدورة مجانيان بالكامل. اكتب بياناتك واختر طريقة الإرسال، وسنرسل لك رابط الحضور.</p>
       <form id="f" novalidate autocomplete="on">
         <label>الاسم الأول<input id="name" name="name" maxlength="40" autocomplete="given-name" required></label>
         <div class="row">
