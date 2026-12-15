@@ -783,7 +783,7 @@ dialog::backdrop{background:rgba(12,12,36,.6)}
 <dialog id="dlg"><form method="dialog" class="dlg" id="dlgForm" novalidate=""></form></dialog>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="assets/mawadda/mawadda.js?v=20261272"></script>
+<script src="assets/mawadda/mawadda.js?v=20261273"></script>
 <script>
 /* Source of the page for saving: a clean copy, without anything the viewer injects at load time. */
 const PRISTINE = (() => {
@@ -811,8 +811,8 @@ const CHANNELS = ['أم تونيزيا','هداية','الزيتونة','قنا�
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nl = s => esc(s).replace(/\n/g,'<br>');
-/* privacy: only local thumbnails are shown; remote YouTube thumbnails are never loaded before a click */
-function vThumb(v){ return (v.thumb && /^(\/|assets\/|\.\/)/.test(v.thumb)) ? v.thumb : ''; }
+/* privacy: thumbnails are self-hosted (assets/video-thumbs/<id>.jpg); nothing is requested from YouTube/Google before a click */
+function vThumb(v){ if (v.thumb && /^(\/|assets\/|\.\/)/.test(v.thumb)) return v.thumb; const id = ytId(v.url); return id ? 'assets/video-thumbs/'+id+'.jpg' : ''; }
 function ytId(u){ u=(u||'').trim(); const m = u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/); return m ? m[1] : (/^[\w-]{11}$/.test(u) ? u : ''); }
 let vFilter = 'الكل';
 const safeUrl = u => /^(https?:|mailto:|tel:)/i.test(u||'') ? u : (u ? 'https://' + u : '');
