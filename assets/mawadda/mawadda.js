@@ -163,7 +163,7 @@
     ['كم أحتاج من الوقت؟', 'يُنصح بوحدة في الأسبوع وتنفيذ ورشتها مع الشريك أو وحدك، فتُنجَز الدورة في أسابيع قليلة. لا يوجد موعد محدد، وتمضي بحسب وقتك.'],
     ['هل يناسبني إن كنت وحدي دون شريك؟', 'نعم، خاصة دورتا «التهيئة للزواج» و«الخطوبة الواعية»، وفي كل ورشة نسخة للفرد. أما دورات الأزواج فالأفضل أن تُنفَّذ ورشها مع الشريك.'],
     ['هل تغني المنصة عن العلاج النفسي أو الاستشارة؟', 'لا. المنصة تثقيفية وتدريبية ولا تقدّم علاجًا ولا تشخيصًا ولا أحكامًا شرعية أو قانونية. إن كان في أسرتك عنف أو خطر أو أفكار بإيذاء النفس فاطلب مساعدة مختص أو الطوارئ فورًا.'],
-    ['هل الاستشارة الأسرية عن بُعد أم حضورية؟', 'يُتفق على شكل الجلسة وموعدها عند التواصل. أرسل طلبك من «احجز استشارتك الأولى مجانًا» واذكر موضوعك.'],
+    ['هل الاستشارة الأسرية عن بُعد أم حضورية؟', 'الاستشارة الأولى المجانية تكون عن بُعد، عبر الإنترنت. أما الجلسات اللاحقة فيُتفق على شكلها وموعدها عند التواصل. أرسل طلبك من «احجز استشارتك الأولى مجانًا» واذكر موضوعك.'],
     ['كيف أدفع وما سياسة الاسترداد؟', 'تُحدَّد طريقة الدفع وشروط الاشتراك عند تأكيد طلبك، قبل أي دفع. اسأل عمّا يهمك وقت التواصل.'],
     ['هل بياناتي محفوظة؟', 'لا يخزّن الموقع بيانات طلبك؛ تُرسَل رسالتك عبر واتساب أو بريدك فقط عند ضغطك «إرسال». التفاصيل في صفحة الخصوصية.'],
     ['هل المحتوى متاح بالألمانية أو الإنجليزية؟', 'حاليًا بالعربية فقط، وستُضاف ترجمات لاحقًا.']
@@ -835,7 +835,7 @@
   const PACKAGES = () => `
     <section class="block"><div class="wrap">
       <div class="sec-head"><div>${ic('fee')}<h2>اختر ما يناسبك</h2><div class="flourish">${rub()}${rub()}</div>
-        <p>نبدأ دائمًا بجلسة تعريفية مجانية، ثم نقترح الباقة الأنسب لحالتك. لا التزام قبل أن تطمئن.</p></div></div>
+        <p>نبدأ دائمًا بجلسة تعريفية مجانية (45 دقيقة عبر الإنترنت، مرة واحدة لكل أسرة)، ثم نقترح الباقة الأنسب لحالتك. لا التزام قبل أن تطمئن.</p></div></div>
       <div class="mw-pk-grid" id="mwPkg"><p class="mw-loading">جارٍ تحميل الباقات…</p></div>
       <p class="mw-sv-note" id="mwPkgNote"></p>
       <div class="mw-ab-cta"><p>تريد أيضًا: <a href="#mawadda-nikah" data-go="mawadda-nikah">خدمة عقد الزواج</a> (150 €) أو <a href="#mawadda-courses" data-go="mawadda-courses">الدورات التدريبية</a>.</p>
@@ -938,7 +938,7 @@
   const BOOK = () => `
     <section class="block"><div class="wrap">
       <div class="sec-head"><div>${ic('services')}<h2>احجز استشارتك الأولى مجانًا</h2><div class="flourish">${rub()}${rub()}</div>
-        <p>اقترح الموعد الذي يناسبك، وسنردّ عليك قريبًا لتأكيده. مدة الجلسة 45 دقيقة.</p></div></div>
+        <p>اقترح الموعد الذي يناسبك، وسنردّ عليك قريبًا لتأكيده. الاستشارة الأولى مجانية: جلسة تعريفية مدتها 45 دقيقة عبر الإنترنت، مرة واحدة لكل أسرة، وغير ملزمة بأي اشتراك.</p></div></div>
       <div class="mw-bk" id="mwBook"></div>
     </div></section>`;
   const bkWhen = () => {
@@ -965,7 +965,7 @@
       <div class="mw-bk-side mw-bk-one">
         <p class="mw-sv-note">مواعيد العمل بتوقيت برلين: الاثنين إلى الخميس من 10:00 إلى 18:00، والسبت والأحد من 10:00 إلى 13:00. الجمعة عطلة.</p>
         <label class="mw-bk-f">الموضوع<select data-bk-f="topic"><option value="">اختر الموضوع (اختياري)</option>${BK_TOPICS.map(x => `<option${BK.topic === x ? ' selected' : ''}>${x}</option>`).join('')}</select></label>
-        <div class="mw-bk-mode"><button type="button" class="${BK.mode === 'online' ? 'on' : ''}" data-bk-mode="online">عن بُعد</button><button type="button" class="${BK.mode === 'in' ? 'on' : ''}" data-bk-mode="in">حضوري</button></div>
+        <p class="mw-sv-note">الاستشارة الأولى المجانية تكون عن بُعد، عبر الإنترنت.</p>
         <h3>الموعد الذي يناسبك</h3>
         <label class="mw-bk-f">اليوم المقترح<input data-bk-f="date" type="date" min="${min}" value="${esc(BK.f.date)}"></label>
         <label class="mw-bk-f">الوقت المناسب<select data-bk-f="part"><option value="">اختر الفترة</option>${BK_PARTS.map(x => `<option${BK.f.part === x ? ' selected' : ''}>${x}</option>`).join('')}</select></label>
@@ -977,7 +977,7 @@
         <label class="mw-bk-f">ملاحظات<textarea data-bk-f="notes" rows="2">${esc(BK.f.notes)}</textarea></label>
         <p class="mw-wz-err" id="mwBkErr" role="alert"></p>
         <button type="button" class="btn gold mw-big" data-bk-go>أرسل طلب الموعد</button>
-        <p class="mw-sv-note">سنردّ عليك قريبًا لتأكيد الموعد أو لنقترح عليك وقتًا قريبًا منه. الاستشارة الأولى مجانية.</p>
+        <p class="mw-sv-note">سنردّ عليك قريبًا لتأكيد الموعد أو لنقترح عليك وقتًا قريبًا منه. الاستشارة الأولى مجانية: 45 دقيقة عبر الإنترنت، مرة واحدة لكل أسرة.</p>
       </div>`;
   }
   function bkClick(e, root) {
@@ -1202,7 +1202,7 @@
         <div class="ap-grid">${SERVICES.map((v, i) => `<article class="ap-tile ${cls[i % 6]} sm"><div class="ap-txt"><span class="ap-ic" aria-hidden="true">${icon[i] || ''}</span><h3>${esc(v[0])}</h3><p>${esc(v[1])}</p><div class="ap-links"><button type="button" class="ap-lnk" data-session data-topic="${esc(v[2])}">اطلب هذه الاستشارة</button></div></div></article>`).join('')}</div>
       </div></section>
       <section class="block mw-ap-sec" id="mw-packages"><div class="wrap mw-ap-wrap">
-        <div class="ap-head"><h2>اختر ما يناسبك</h2><p>نبدأ دائمًا بجلسة تعريفية مجانية، ثم نقترح الباقة الأنسب لحالتك. لا التزام قبل أن تطمئن.</p></div>
+        <div class="ap-head"><h2>اختر ما يناسبك</h2><p>نبدأ دائمًا بجلسة تعريفية مجانية (45 دقيقة عبر الإنترنت، مرة واحدة لكل أسرة)، ثم نقترح الباقة الأنسب لحالتك. لا التزام قبل أن تطمئن.</p></div>
         <div class="mw-pk-grid ap-pk" id="mwPkg"><p class="mw-loading">جارٍ تحميل الباقات…</p></div>
         <p class="mw-sv-note ap-note" id="mwPkgNote"></p>
       </div></section>

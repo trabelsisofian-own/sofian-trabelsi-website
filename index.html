@@ -783,7 +783,7 @@ dialog::backdrop{background:rgba(12,12,36,.6)}
 <dialog id="dlg"><form method="dialog" class="dlg" id="dlgForm" novalidate=""></form></dialog>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="assets/mawadda/mawadda.js?v=20261271"></script>
+<script src="assets/mawadda/mawadda.js?v=20261272"></script>
 <script>
 /* Source of the page for saving: a clean copy, without anything the viewer injects at load time. */
 const PRISTINE = (() => {
@@ -1855,7 +1855,7 @@ function openSessionBooking(topic=''){
   if (topic && !['التعارف واختيار الشريك','الخطوبة','الحياة الزوجية','الحمل والإنجاب','تربية الأطفال','تحليل نمط الشخصية','جلسة ما قبل الزواج','موضوع آخر'].includes(topic)) topic = 'موضوع آخر';
   const c = state.contact;
   const sendBtns = (c.whatsapp?`<button class="btn" value="wa">إرسال عبر واتساب</button>`:'') + (c.email?`<button class="btn ghost" value="mail">إرسال بالبريد</button>`:'');
-  openDialog('طلب استشارة أسرية','الاستشارة الأولى مجانية. يُرسَل طلبك مباشرة، ونتواصل معك لتحديد موعد مناسب.',
+  openDialog('طلب استشارة أسرية','الاستشارة الأولى مجانية (45 دقيقة عبر الإنترنت، مرة واحدة لكل أسرة). يُرسَل طلبك مباشرة، ونتواصل معك لتحديد موعد مناسب.',
     `<label class="field"><span>الاسم الكامل *</span><input name="name" autocomplete="name"></label>
      <label class="field"><span>رقم الهاتف *</span><input name="phone" type="tel" dir="ltr" autocomplete="tel"></label>
      <label class="field"><span>المدينة والبلد</span><input name="city"></label>
