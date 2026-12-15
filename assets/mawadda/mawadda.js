@@ -1427,6 +1427,7 @@
 
   /* ---------- locked course: decrypt in the browser with the subscriber's code ---------- */
   const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const COURSE_CODES = {}; /* codes accepted in this session, so extra files of a course (the book PDF) can be fetched on demand */
   async function decryptCourse(cid, code) {
     if (!window.crypto || !crypto.subtle) throw new Error('nocrypto');
     const r = await fetch(base + 'locked/' + cid + '.json');
@@ -1450,6 +1451,7 @@
     const saved = (() => { try { return cid ? localStorage.getItem(KEYPREFIX + cid) || '' : ''; } catch (e) { return ''; } })();
     const run = async (id, code) => {
       const data = await decryptCourse(id, code);
+      COURSE_CODES[id] = code;
       try { localStorage.setItem(KEYPREFIX + id, code); } catch (e) {}
       showViewer(COURSES.find(x => x.id === id), data);
     };
@@ -1502,12 +1504,26 @@
       ${d.intro ? `<p class="mw-v-intro">${esc(d.intro)}</p>` : ''}
       ${d.sample ? '<div class="mw-v-sample"><span>هذه وحدة مجانية من الدورة. باقي الوحدات وورش العمل والكتاب لمشتركي الدورة.</span> <button type="button" class="btn gold small" data-v="join">اشترك في الدورة</button></div>' : ''}
       <div class="mw-v-tabs" role="tablist">${tabs.map((t, i) => `<button type="button" role="tab" data-tab="${t[0]}" aria-selected="${i === 0}">${t[1]}</button>`).join('')}</div>
-      ${tabs.map((t, i) => t[0] === 'slides' ? deckPane(t[2], i) : `<div class="mw-v-pane" data-pane="${t[0]}"${i ? ' hidden' : ''}>${t[2].map(x => `<article><h3>${esc(x.title)}</h3>${x.pdf ? '<p><a class="btn gold small" data-pdf download="book.pdf">تحميل الكتاب (PDF)</a></p>' : ''}<div>${x.html || ''}</div></article>`).join('')}</div>`).join('')}
+      ${tabs.map((t, i) => t[0] === 'slides' ? deckPane(t[2], i) : `<div class="mw-v-pane" data-pane="${t[0]}"${i ? ' hidden' : ''}>${t[2].map(x => `<article><h3>${esc(x.title)}</h3>${x.pdf ? '<p><a class="btn gold small" data-pdf download="book.pdf">تحميل الكتاب (PDF)</a></p>' : x.pdfFile ? `<p><button type="button" class="btn gold small" data-pdf-file="${esc(x.pdfFile)}">تحميل الكتاب (PDF)</button> <small data-pdf-status></small></p>` : ''}<div>${x.html || ''}</div></article>`).join('')}</div>`).join('')}
     </div>`;
     if (d.book && d.book.pdf) {
       const bytes = unb64(d.book.pdf), url = URL.createObjectURL(new Blob([bytes], {type: 'application/pdf'}));
       $$('[data-pdf]', v).forEach(a => { a.href = url; a.download = (d.book.title || 'book') + '.pdf'; });
     }
+    /* the book PDF is a separate encrypted file: fetched and decrypted only when the subscriber asks for it */
+    $$('[data-pdf-file]', v).forEach(btn => btn.addEventListener('click', async () => {
+      const st = btn.parentNode.querySelector('[data-pdf-status]'), file = btn.dataset.pdfFile, code = COURSE_CODES[c && c.id];
+      if (!code) { if (st) st.textContent = 'افتح الدورة برمزك من جديد ثم حمّل الكتاب.'; return; }
+      btn.disabled = true; if (st) st.textContent = 'جارٍ تحميل الكتاب، قد يستغرق لحظات…';
+      try {
+        const pdfData = await decryptCourse(file, code);
+        const url = URL.createObjectURL(new Blob([unb64(pdfData.pdf)], {type: 'application/pdf'}));
+        const a = document.createElement('a'); a.href = url; a.download = ((d.book && d.book.title) || 'book') + '.pdf';
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+        if (st) st.textContent = '';
+      } catch (e) { if (st) st.textContent = 'تعذّر تحميل الكتاب. حاول مرة أخرى أو تواصل معنا.'; }
+      btn.disabled = false;
+    }));
     document.body.appendChild(v); document.body.style.overflow = 'hidden';
     const close = () => { v.remove(); document.body.style.overflow = ''; };
     v.addEventListener('click', e => {
