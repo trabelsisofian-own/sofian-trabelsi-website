@@ -161,6 +161,7 @@ footer b{color:var(--plum)}
           <label>البريد الإلكتروني<input id="email" name="email" type="email" dir="ltr" maxlength="80" autocomplete="email" required></label>
         </div>
         <label>البلد<input id="country" name="country" maxlength="40" autocomplete="country-name" placeholder="مثال: ألمانيا" required></label>
+        <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:14px"><input type="checkbox" id="consent" style="margin-top:4px;width:auto"><span>بإرسالك هذه البيانات توافق على استخدامها للرد على طلبك والتسجيل في الدورة فقط، ولا نشاركها مع أحد. يمكنك سحب موافقتك أو طلب حذف بياناتك في أي وقت. التفاصيل في <a href="../datenschutz.html" target="_blank" rel="noopener">سياسة الخصوصية</a>.</span></label>
         <p class="err" id="err" role="alert"></p>
         <div class="send">
           <button class="btn wa" type="button" data-send="wa">إرسال عبر واتساب</button>
@@ -191,6 +192,7 @@ footer b{color:var(--plum)}
     if (!/^\+?[0-9 ()\-]{7,24}$/.test(v('phone'))) return 'اكتب رقم هاتف صحيحًا مع رمز الدولة.';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) return 'اكتب بريدًا إلكترونيًا صحيحًا.';
     if (!v('country')) return 'اكتب بلدك.';
+    if (!document.getElementById('consent').checked) return 'يلزم الموافقة على استخدام بياناتك للتسجيل.';
     return '';
   }
   function count(p){ try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path:p, title:'happy-family-course', event:true}); } catch(e){} }

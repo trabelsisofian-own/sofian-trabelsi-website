@@ -974,9 +974,10 @@
         <label class="mw-bk-f">الاسم الأول فقط (دون اللقب) *<input data-bk-f="name" value="${esc(BK.f.name)}" autocomplete="name"></label>
         <label class="mw-bk-f">رقم الهاتف (واتساب) *<input data-bk-f="phone" type="tel" dir="ltr" value="${esc(BK.f.phone)}" autocomplete="tel"></label>
         <label class="mw-bk-f">المدينة والبلد<input data-bk-f="city" value="${esc(BK.f.city)}"></label>
-        <label class="mw-bk-f">ملاحظات<textarea data-bk-f="notes" rows="2">${esc(BK.f.notes)}</textarea></label>
+        <label class="mw-bk-f">ملاحظات<small style="display:block;font-weight:400;opacity:.75">لا تكتب هنا تفاصيل حساسة (صحية أو دينية أو عن أشخاص آخرين). سنسألك عمّا يلزم في الجلسة.</small><textarea data-bk-f="notes" rows="2">${esc(BK.f.notes)}</textarea></label>
         <p class="mw-wz-err" id="mwBkErr" role="alert"></p>
         <button type="button" class="btn gold mw-big" data-bk-go>أرسل طلب الموعد</button>
+        <p class="mw-sv-note">بإرسالك هذه البيانات توافق على استخدامها للرد على طلبك وتنظيم الموعد أو التسجيل فقط، ولا نشاركها مع أحد. يمكنك سحب موافقتك أو طلب حذف بياناتك في أي وقت. التفاصيل في <a href="datenschutz.html" target="_blank" rel="noopener">سياسة الخصوصية</a>.</p>
         <p class="mw-sv-note">سنردّ عليك قريبًا لتأكيد الموعد أو لنقترح عليك وقتًا قريبًا منه. الاستشارة الأولى مجانية: 45 دقيقة عبر الإنترنت، مرة واحدة لكل أسرة.</p>
       </div>`;
   }
@@ -1411,12 +1412,14 @@
     const btns = (c.whatsapp ? '<button class="btn" value="wa">إرسال عبر واتساب</button>' : '') + (c.email ? '<button class="btn ghost" value="mail">إرسال بالبريد</button>' : '');
     openDialog('الاشتراك في دورة', 'يُرسَل طلبك مباشرة، وبعد تأكيد الاشتراك يصلك رمز الدخول الخاص بك.',
       `<label class="field"><span>الدورة *</span><select name="course">${COURSES.map(x => `<option value="${x.id}"${x.id === cid ? ' selected' : ''}>${esc(x.title)}</option>`).join('')}</select></label>
-       <label class="field"><span>الاسم الكامل *</span><input name="name" autocomplete="name"></label>
+       <label class="field"><span>الاسم الأول فقط (دون اللقب) *</span><input name="name" autocomplete="name"></label>
        <label class="field"><span>رقم الهاتف *</span><input name="phone" type="tel" dir="ltr" autocomplete="tel"></label>
        <label class="field"><span>المدينة والبلد</span><input name="city"></label>
-       <label class="field"><span>ملاحظات</span><textarea name="notes" style="min-height:70px"></textarea></label>`,
+       <label class="field"><span>ملاحظات</span><span style="display:block;font-size:12.5px;opacity:.75;font-weight:400">لا تكتب هنا تفاصيل حساسة (صحية أو دينية أو عن أشخاص آخرين). سنسألك عمّا يلزم في الجلسة.</span><textarea name="notes" style="min-height:70px"></textarea></label>
+       <label class="field" style="display:flex;gap:8px;align-items:flex-start;font-size:13.5px"><input type="checkbox" name="consent" style="margin-top:4px"><span>بإرسالك هذه البيانات توافق على استخدامها للرد على طلبك وتنظيم الموعد أو التسجيل فقط، ولا نشاركها مع أحد. يمكنك سحب موافقتك أو طلب حذف بياناتك في أي وقت. التفاصيل في <a href="datenschutz.html" target="_blank" rel="noopener">سياسة الخصوصية</a>.</span></label>`,
       btns, (how, fd) => {
         const name = (fd.get('name') || '').trim(), phone = (fd.get('phone') || '').trim();
+        if (!fd.get('consent')) { form.querySelector('#dlgErr').textContent = 'يلزم الموافقة على استخدام بياناتك للرد على طلبك.'; return; }
         if (!name || !phone) { form.querySelector('#dlgErr').textContent = 'أدخل اسمك ورقم هاتفك لإرسال الطلب.'; return; }
         const co = COURSES.find(x => x.id === fd.get('course')) || {};
         sendRequest('', [`الدورة: ${co.title || ''}`, `الاسم: ${name}`, `الهاتف: ${phone}`, fd.get('city') ? `المدينة: ${fd.get('city')}` : '', fd.get('notes') ? `ملاحظات: ${fd.get('notes')}` : ''].filter(Boolean),
