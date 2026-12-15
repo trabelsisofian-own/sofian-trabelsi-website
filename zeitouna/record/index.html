@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>تسجيل أصوات الحروف</title><link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+:root{--navy:#0E1B4D;--blue:#1F3FA6;--gold:#C9A227;--bg:#F6F8FF;--ink:#14213D;--mut:#5A6785;--line:#D8DFF2;--ok:#1E7F4F;--bad:#B3261E}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic","Tajawal","Amiri",system-ui,sans-serif;line-height:1.7}
+header{background:var(--navy);color:#fff;padding:18px 16px;text-align:center}h1{margin:0;font-size:1.25rem}
+main{max-width:640px;margin:0 auto;padding:16px}
+.note{background:#fff;border:1.5px solid var(--gold);border-radius:14px;padding:14px 16px;margin:0 0 16px;font-size:.95rem}
+.note ul{margin:6px 0 0;padding-inline-start:20px}
+h2{font-size:1.05rem;margin:22px 0 8px;color:var(--navy)}
+.row{display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 10px}
+.row.done{border-color:var(--ok)}.txt{font-size:2.3rem;font-weight:700;text-align:center;color:var(--navy);line-height:1.3}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:9px 14px;cursor:pointer;background:var(--blue);color:#fff}
+button.rec{background:var(--bad)}button.sec{background:#fff;color:var(--navy);border:1.5px solid var(--line)}button:disabled{opacity:.4;cursor:default}
+.st{font-size:.85rem;color:var(--mut)}.row.done .st{color:var(--ok)}
+.bar{position:sticky;bottom:0;background:#fff;border-top:1.5px solid var(--line);padding:12px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.bar b{color:var(--navy)}
+</style></head><body>
+<header><h1>تسجيل أصوات الحروف لزيتونة أكاديمي</h1></header>
+<main>
+<div class="note"><b>طريقة التسجيل:</b><ul>
+<li>اجلس في مكان هادئ وقرّب الهاتف من فمك (نحو 15 سم).</li>
+<li>اضغط «تسجيل»، انتظر ثانية، انطق الحرف بحركته <b>مرة واحدة وببطء ووضوح</b>، ثم اضغط «إيقاف».</li>
+<li>اضغط «استمع» لتتأكد، وأعد التسجيل إن لم يعجبك.</li>
+<li>سجّل أولًا قسم «الأهم»، ثم ما استطعت من القسم الثاني.</li>
+<li>التسجيلات تُحفظ على جهازك فقط، ولا تُرسل إلى أي مكان حتى تضغط «تنزيل الكل» وترسل الملف بنفسك.</li></ul></div>
+<h2>الأهم (يظهر في التمارين والدروس)</h2><div id="a"></div>
+<h2>إضافي (بقية الحروف بالفتحة والضمة والكسرة)</h2><div id="b"></div>
+</main>
+<div class="bar"><span>سُجّل <b id="n">0</b> من <b id="t">0</b></span><button id="dl" disabled>تنزيل الكل</button></div>
+<script>
+const NEEDED=["بَ", "بُ", "بِ", "بُو", "بِي", "تَ", "تُ", "تِ", "ثَ", "ثُ", "ثِ", "جَ", "حَ", "خَ", "سَ", "شَ", "صَ", "فَ", "قَ", "بَّ", "بْ", "بَا", "دَ", "ذَ", "ضَ", "طَ", "ظَ", "عَ", "غَ", "فَـ", "قُ", "قِ", "كَ", "لَـ", "لَوْ", "لِي", "هَ", "يَا"],EXTRA=["جُ", "جِ", "حُ", "حِ", "خُ", "خِ", "دُ", "دِ", "ذُ", "ذِ", "رَ", "رُ", "رِ", "زَ", "زُ", "زِ", "سُ", "سِ", "شُ", "شِ", "صُ", "صِ", "ضُ", "ضِ", "طُ", "طِ", "ظُ", "ظِ", "عُ", "عِ", "غُ", "غِ", "فُ", "فِ", "كُ", "كِ", "لَ", "لُ", "لِ", "مَ", "مُ", "مِ", "نَ", "نُ", "نِ", "هُ", "هِ"];
+const ITEMS=[...NEEDED,...EXTRA];const store=new Map();let mr=null,chunks=[],curIdx=-1,curStream=null;
+const $=s=>document.querySelector(s);
+function db(){return new Promise((res,rej)=>{const r=indexedDB.open("zrec",1);r.onupgradeneeded=()=>r.result.createObjectStore("c");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function dbPut(k,v){try{const d=await db();d.transaction("c","readwrite").objectStore("c").put(v,k)}catch(e){}}
+async function dbDel(k){try{const d=await db();d.transaction("c","readwrite").objectStore("c").delete(k)}catch(e){}}
+async function dbAll(){try{const d=await db();return await new Promise(res=>{const o={};const c=d.transaction("c").objectStore("c").openCursor();c.onsuccess=()=>{const x=c.result;if(x){o[x.key]=x.value;x.continue()}else res(o)};c.onerror=()=>res({})})}catch(e){return{}}}
+function row(i,t){const d=document.createElement("div");d.className="row";d.id="r"+i;
+ d.innerHTML=`<div class="txt">${t}</div><div class="ctl"><button class="rec" data-i="${i}" data-a="rec">● تسجيل</button><button class="sec" data-i="${i}" data-a="play" disabled>استمع</button><button class="sec" data-i="${i}" data-a="del" disabled>مسح</button><span class="st" id="s${i}">لم يُسجَّل</span></div>`;return d}
+function refresh(i){const r=$("#r"+i),has=store.has(i);r.classList.toggle("done",has);$("#s"+i).textContent=has?"تم التسجيل ✓":"لم يُسجَّل";r.querySelector('[data-a=play]').disabled=!has;r.querySelector('[data-a=del]').disabled=!has;$("#n").textContent=store.size;$("#dl").disabled=!store.size}
+NEEDED.forEach((t,i)=>$("#a").append(row(i,t)));EXTRA.forEach((t,j)=>$("#b").append(row(NEEDED.length+j,t)));$("#t").textContent=ITEMS.length;
+dbAll().then(o=>{for(const k in o){store.set(+k,o[k]);if($("#r"+k))refresh(+k)}});
+async function startRec(i,btn){
+ if(mr){stopRec();return}
+ try{curStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){alert("تعذّر استعمال الميكروفون. اسمح للصفحة بالوصول إلى الميكروفون ثم أعد المحاولة.");return}
+ chunks=[];curIdx=i;mr=new MediaRecorder(curStream);
+ mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+ mr.onstop=()=>{const type=mr.mimeType||"audio/webm";const b=new Blob(chunks,{type});store.set(curIdx,b);dbPut(curIdx,b);curStream.getTracks().forEach(t=>t.stop());const k=curIdx;mr=null;btn.textContent="● تسجيل";btn.classList.add("rec");refresh(k)};
+ mr.start();btn.textContent="■ إيقاف";$("#s"+i).textContent="جارٍ التسجيل…"}
+function stopRec(){if(mr&&mr.state!=="inactive")mr.stop()}
+document.addEventListener("click",e=>{const b=e.target.closest("button[data-a]");if(!b)return;const i=+b.dataset.i,a=b.dataset.a;
+ if(a==="rec")startRec(i,b);
+ if(a==="play"&&store.get(i)){const u=URL.createObjectURL(store.get(i));const au=new Audio(u);au.onended=()=>URL.revokeObjectURL(u);au.play()}
+ if(a==="del"){store.delete(i);dbDel(i);refresh(i)}});
+/* tiny ZIP writer (store only) */
+const T=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=T[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+function zip(files){const enc=new TextEncoder();const parts=[],cen=[];let off=0;
+ for(const f of files){const nm=enc.encode(f.name),c=crc(f.data),sz=f.data.length;
+  const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint16(10,0,true);h.setUint16(12,0x21,true);h.setUint32(14,c,true);h.setUint32(18,sz,true);h.setUint32(22,sz,true);h.setUint16(26,nm.length,true);h.setUint16(28,0,true);
+  parts.push(new Uint8Array(h.buffer),nm,f.data);
+  const g=new DataView(new ArrayBuffer(46));g.setUint32(0,0x02014b50,true);g.setUint16(4,20,true);g.setUint16(6,20,true);g.setUint16(8,0x0800,true);g.setUint16(10,0,true);g.setUint16(12,0,true);g.setUint16(14,0x21,true);g.setUint32(16,c,true);g.setUint32(20,sz,true);g.setUint32(24,sz,true);g.setUint16(28,nm.length,true);g.setUint32(42,off,true);
+  cen.push(new Uint8Array(g.buffer),nm);off+=30+nm.length+sz}
+ let cs=0;for(const p of cen)cs+=p.length;const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...cen,new Uint8Array(e.buffer)],{type:"application/zip"})}
+$("#dl").onclick=async()=>{const files=[],man={};
+ for(const [i,b] of [...store.entries()].sort((x,y)=>x[0]-y[0])){const ext=/mp4|m4a|aac/.test(b.type)?"m4a":/ogg/.test(b.type)?"ogg":"webm";const name=String(i+1).padStart(3,"0")+"."+ext;man[ITEMS[i]]=name;files.push({name,data:new Uint8Array(await b.arrayBuffer())})}
+ files.push({name:"manifest.json",data:new TextEncoder().encode(JSON.stringify(man,null,1))});
+ const a=document.createElement("a");a.href=URL.createObjectURL(zip(files));a.download="zeitouna-letters-audio.zip";document.body.append(a);a.click();a.remove()};
+</script></body></html>
