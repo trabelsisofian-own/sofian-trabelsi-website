@@ -866,9 +866,7 @@
         <p>أوراق عملية بصيغة PDF، حمّلها واطبعها واستعملها في بيتك. بلا تسجيل ولا رسوم.</p></div></div>
       <div class="mw-pk-grid">${TOOL_LIST.map(t => `<article class="mw-pk free"><span class="mw-pk-tag">${t[3]}</span><h3>${t[1]}</h3><p>${t[2]}</p>
         <a class="btn gold" href="assets/mawadda/tools/${t[0]}.pdf" download>تحميل الورقة (PDF)</a></article>`).join('')}</div>
-      <div class="mw-cards" style="margin-top:22px"><a class="mw-card" href="couples-games/"><h3>مسابقات الأزواج</h3>
-        <p>ست ألعاب قصيرة، وحوار موجّه خطوة بخطوة، للتعارف وحل الخلافات بهدوء: «كم تعرفني؟»، وأنماط الشخصية، ولغات الحب، وأسلوب الخلاف، ومن يقوم بماذا؟، وأكثر ما يرهقني. تلعبانها على جهاز واحد أو كلٌّ من جهازه، وتبقى الإجابات عندكما ولا تُحفظ على خادم.</p>
-        <span class="mw-go">ابدآ اللعب</span></a>
+      <div class="mw-cards" style="margin-top:22px">
       <a class="mw-card" href="family-plan/"><h3>خطة الأسرة الناجحة</h3>
         <p>منصة للتخطيط الاستراتيجي لأسرتكما: الرؤية لعشرين سنة في ستة مجالات (علاقتكما بالله، والفكر، والعاطفة والعلاقات، والصحة، والوظيفة، والمال)، ثم القيم والرسالة، وأهداف خمس سنوات وسنة وشهر، والوسائل. معها خطة نموذجية واقعية، وتطبعانها أو تحفظانها، وتبقى كتابتكما في متصفحكما فقط. تُفتح برمز الدخول لمشتركي مودة وعملائها.</p>
         <span class="mw-go">افتح المنصة</span></a></div>
@@ -1095,7 +1093,7 @@
           ${[['services', 'جلسات فردية أو للزوجين في كل مراحل الأسرة، وباقات وأسعار واضحة، ودورات تدريبية، وخدمة عقود الزواج.'], ['tools', 'اعرف نفسك وعبّر عن احتياجاتك، وتعلّم من مشكلات أسرية وحلول عملية، وحمّل أوراقًا جاهزة مجانًا.'], ['about', 'من نحن؟ المستشار ومنهجنا، وكيف تتم الجلسة، وما حدود الخدمة، وأجوبة الأسئلة الشائعة.']].map(([gid, desc]) => {
             const g = MW_GROUPS.find(x => x.id === gid);
             return `<div class="mw-card mw-grp"><h3><a href="#mawadda-${g.pages[0]}" data-go="mawadda-${g.pages[0]}">${g.t}</a></h3><p>${desc}</p>
-              <div class="mw-chips">${g.pages.map(k => `<a href="#mawadda-${k}" data-go="mawadda-${k}">${pname(k)}</a>`).join('')}${g.id === 'tools' ? `<a href="/couples-games/">${'مسابقات الأزواج'}</a><a href="/family-plan/">${'خطة الأسرة الناجحة'}</a>` : ''}</div>
+              <div class="mw-chips">${g.pages.map(k => `<a href="#mawadda-${k}" data-go="mawadda-${k}">${pname(k)}</a>`).join('')}${g.id === 'tools' ? `<a href="/family-plan/">${'خطة الأسرة الناجحة'}</a>` : ''}</div>
               <a class="mw-go" href="#mawadda-${g.pages[0]}" data-go="mawadda-${g.pages[0]}">افتح</a></div>`; }).join('')}
         </div>
       </div></section>`;
@@ -1120,9 +1118,6 @@
         ${tile('t-gold', 'خطة الأسرة', 'رؤية لعشرين سنة،<br>وخطوة لهذا الشهر.', 'منصة تخطيط استراتيجي للأسرة: الرؤية والقيم والأهداف والوسائل.',
           tl('/family-plan/', 'افتح المنصة'),
           '<div class="ap-steps"><span>عشرون سنة</span><span>خمس سنوات</span><span>سنة</span><span>شهر</span></div>')}
-        ${tile('t-band', 'ألعاب للأزواج', 'تعارفا،<br>ثم تحاورا.', 'ست ألعاب للتعارف وحل الخلافات، تُلعب على جهاز واحد أو برابطين.',
-          tl('/couples-games/', 'ابدآ اللعب'),
-          '<svg viewBox="0 0 120 108" width="190" height="171" focusable="false"><path d="M60 100S8 68 8 36C8 20 20 10 34 10c12 0 20 7 26 16C66 17 74 10 86 10c14 0 26 10 26 26 0 32-52 64-52 64Z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="44" cy="44" r="6" fill="currentColor"/><circle cx="76" cy="44" r="6" fill="currentColor"/></svg>')}
         ${tile('t-ivory full', 'مكتبة المشكلات', 'لكل مشكلة أسرية<br>طريق واضح.', 'حلول عملية مجانية مرتبة بمراحل الأسرة، من قبل الزواج إلى تربية الأبناء.',
           tl('#mawadda-library', 'تصفّح المكتبة', 'mawadda-library'),
           '<div class="ap-chips">' + STAGES.map(x => `<span>${esc(x.t)}</span>`).join('') + '</div>')}
@@ -1312,6 +1307,7 @@
         <button type="button" class="ap-lnk" data-mw-unlock="${c.id}">لدي رمز الدخول</button>
         ${c.survey ? `<a class="ap-lnk" href="#mawadda-survey" data-go="mawadda-survey">استبيان الاحتياجات</a>` : ''}
         ${c.happiness ? `<a class="ap-lnk" href="#mawadda-happiness" data-go="mawadda-happiness">استبيان السعادة الزوجية</a>` : ''}
+        ${c.games ? `<a class="ap-lnk" href="/couples-games/">مسابقات الأزواج</a>` : ''}
         ${c.promo ? `<a class="ap-lnk" href="${esc(c.promo)}">عن الدورة</a>` : ''}</div>
       <details class="ap-det"><summary>تفاصيل الدورة</summary><div class="ap-detbody">
         <h4>ماذا ستتعلم؟</h4>${li(c.outcomes)}
@@ -1497,7 +1493,7 @@
     const v = document.createElement('div');
     v.id = 'mwViewer'; v.className = 'mw-viewer'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true'); v.dir = 'rtl'; v.lang = 'ar'; v.dataset.noi18n = '1';
     v.innerHTML = `<div class="mw-v-box"><header><div><small>دورة</small><h2>${esc(c ? c.title : '')}</h2></div>
-        <div>${c && c.survey ? '<button type="button" class="btn small" data-v="survey">استبيان الاحتياجات</button> ' : ''}${c && c.happiness ? '<button type="button" class="btn small" data-v="happiness">استبيان السعادة الزوجية</button> ' : ''}<button type="button" class="btn small" data-v="print">طباعة</button> <button type="button" class="btn small" data-v="close">إغلاق</button></div></header>
+        <div>${c && c.survey ? '<button type="button" class="btn small" data-v="survey">استبيان الاحتياجات</button> ' : ''}${c && c.happiness ? '<button type="button" class="btn small" data-v="happiness">استبيان السعادة الزوجية</button> ' : ''}${c && c.games ? '<button type="button" class="btn small" data-v="games">مسابقات الأزواج</button> ' : ''}<button type="button" class="btn small" data-v="print">طباعة</button> <button type="button" class="btn small" data-v="close">إغلاق</button></div></header>
       ${d.intro ? `<p class="mw-v-intro">${esc(d.intro)}</p>` : ''}
       ${d.sample ? '<div class="mw-v-sample"><span>هذه وحدة مجانية من الدورة. باقي الوحدات وورش العمل والكتاب لمشتركي الدورة.</span> <button type="button" class="btn gold small" data-v="join">اشترك في الدورة</button></div>' : ''}
       <div class="mw-v-tabs" role="tablist">${tabs.map((t, i) => `<button type="button" role="tab" data-tab="${t[0]}" aria-selected="${i === 0}">${t[1]}</button>`).join('')}</div>
@@ -1532,7 +1528,7 @@
         return;
       }
       const a = e.target.closest('[data-v]'); if (!a) return;
-      if (a.dataset.v === 'close') close(); else if (a.dataset.v === 'survey') { close(); location.hash = 'mawadda-survey'; } else if (a.dataset.v === 'happiness') { close(); location.hash = 'mawadda-happiness'; } else if (a.dataset.v === 'join') { close(); openJoin(c.id); } else window.print();
+      if (a.dataset.v === 'close') close(); else if (a.dataset.v === 'survey') { close(); location.hash = 'mawadda-survey'; } else if (a.dataset.v === 'happiness') { close(); location.hash = 'mawadda-happiness'; } else if (a.dataset.v === 'games') { location.href = '/couples-games/'; } else if (a.dataset.v === 'join') { close(); openJoin(c.id); } else window.print();
     });
     document.addEventListener('keydown', function k(e) {
       if (!document.body.contains(v)) { document.removeEventListener('keydown', k); return; }

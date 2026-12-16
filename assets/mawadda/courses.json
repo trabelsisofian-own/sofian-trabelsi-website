@@ -64,6 +64,7 @@
   "stage": "marriage",
  "survey": true,
  "happiness": true,
+ "games": true,
   "audience": "للأزواج في أول الزواج وبعده",
   "pitch": "الخلاف طبيعي، والمشكلة في طريقة إدارته: نبرة تجرح، وصمت يتراكم، وتجاهل للتقدير.",
   "outcomes": [
@@ -126,6 +127,7 @@
   "stage": "marriage",
  "survey": true,
  "happiness": true,
+ "games": true,
   "audience": "للأزواج",
   "pitch": "تبرد العلاقة بصمت، لا بحدث واحد: انشغال وروتين وكلمات طيبة لا تُقال.",
   "outcomes": [
