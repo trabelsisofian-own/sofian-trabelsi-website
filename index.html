@@ -783,7 +783,7 @@ dialog::backdrop{background:rgba(12,12,36,.6)}
 <dialog id="dlg"><form method="dialog" class="dlg" id="dlgForm" novalidate=""></form></dialog>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="assets/mawadda/mawadda.js?v=20261275"></script>
+<script src="assets/mawadda/mawadda.js?v=20261276"></script>
 <script>
 /* Source of the page for saving: a clean copy, without anything the viewer injects at load time. */
 const PRISTINE = (() => {
@@ -1253,7 +1253,7 @@ function socialRail(){
 }
 function mawaddaBandHtml(){
   const ar = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const links = [['mawadda-services','الخدمات والباقات'],['mawadda-courses','الدورات'],['mawadda-quiz','اعرف نفسك'],['mawadda-survey','استبيان الاحتياجات'],['mawadda-happiness','السعادة الزوجية'],['mawadda-tools','أدوات مجانية'],['mawadda-how','كيف نعمل']];
+  const links = [['mawadda-services','الخدمات والباقات'],['mawadda-courses','الدورات'],['mawadda-quiz','اعرف نفسك'],['mawadda-happiness','السعادة الزوجية'],['mawadda-tools','أدوات مجانية'],['mawadda-how','كيف نعمل']];
   return `<section class="block mw-person-sec mw-promo-sec"><div class="wrap">
     <div class="mw-person mw-promo">
       <span class="mw-person-ph mw-promo-ph"><img src="assets/mawadda/logo-family.svg?v=2" alt="مودة للاستشارات الأسرية" width="150" height="150" loading="lazy"></span>
@@ -1393,7 +1393,7 @@ function render(){
     document.body.className = document.body.className.replace(/\btheme-\w+/g,'').trim(); if (th) document.body.classList.add('theme-'+th); }
   document.title = (view!=='home' ? (view==='hajj' ? 'الحج والعمرة' : view==='session' ? 'جلسة ما قبل الزواج' : view==='contact' ? 'التواصل' : view==='mawadda' ? 'مودة للاستشارات الأسرية' : prog ? prog.title : item ? item.x.title : PAGES[view].t) + ' — ' : '') + p.name;
   { const inMw = view==='mawadda' || view==='session', nl = document.getElementById('navLinks'), mp = window.MW_PAGE || 'home';
-    const NV = window.MW_NAV, MWN = {services:['services','courses','nikah'],tools:['quiz','survey','happiness','library','tools'],about:['about','how']};
+    const NV = window.MW_NAV, MWN = {services:['services','courses','nikah'],tools:['quiz','happiness','library','tools'],about:['about','how']};
     const MWT = {home:'الرئيسية',services:'الخدمات والباقات',packages:'الباقات',courses:'الدورات',nikah:'عقود الزواج',quiz:'اعرف نفسك',survey:'استبيان الاحتياجات',happiness:'السعادة الزوجية',library:'مكتبة المشكلات',tools:'أدوات مجانية',about:'من نحن',how:'كيف نعمل',method:'منهجنا',session:'كيف تتم الجلسة',limits:'ما لا نقدمه',faq:'أسئلة شائعة',advisor:'للمستشار',book:'احجز موعدًا'}, mg = NV.groupOf(mp);
     const cur = prog ? 'videos' : item ? item.kind : (PAGES[view]?.parent||view);
     const A = (go,t,more,on,ext) => `<a href="#${go}" data-go="${go}"${more?' class="nav-more"':''}${ext?' class="nav-ext"':''}${on?' aria-current="page"':''}>${t}</a>`;
