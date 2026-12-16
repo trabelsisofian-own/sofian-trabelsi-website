@@ -292,35 +292,11 @@
     quiz: () => `
       <section class="block" id="mw-quiz"><div class="wrap">
         <div class="sec-head"><div>${ic('quiz')}<h2>اعرف نفسك: أسلوبك في التعامل</h2><div class="flourish">${rub()}${rub()}</div>
-          <p>اثنا عشر سؤالًا قصيرًا تكشف أسلوبك الغالب بين أربعة أساليب، وما تحتاجه، وما قد يتعبك ويتعب شريكك، وكيف تتفاهم مع من يختلف عنك.</p></div></div>
-        <div class="mw-quiz" id="mwQuiz"></div>
+          <p>تعرّف على الأساليب الأربعة في التعامل: ما يميّز كل أسلوب، وما يحتاجه، وما قد يتعبه ويتعب شريكه. ثم اطلب اختبار نمط شخصيتك لنرد عليك بنتيجته.</p></div></div>
+        <div class="mw-quiz mw-quiz-req" id="mwQuizReq"><div class="mw-quiz-intro"><h3>اطلب اختبار «اعرف نمط شخصيتك»</h3><p>املأ بياناتك وسنرد عليك عبر واتساب أو البريد الإلكتروني بالاختبار ونتيجته.</p><button type="button" class="btn gold mw-big" data-mw-quizreq="1">اطلب الاختبار</button></div></div>
         <div class="mw-note"><strong>تنبيه:</strong> هذا الاختبار أداة تدريبية مبسّطة مأخوذة من فصل «أنماط الشخصيات» في كتاب «فن إدارة الحياة الزوجية»، وليس تشخيصًا علميًا. هو للفهم لا للحكم؛ فلا تضع نفسك أو شريكك في خانة وتغلق الباب، فالناس أعقد من أي تصنيف.</div>
 
         ${TYPES_HTML()}
-
-        <div class="mw-pair" id="mwPair">
-          <h3>قارن بين نمطين</h3>
-          <p>ماذا يحدث حين يلتقي أسلوبان؟ اختر نمطك ونمط شريكك (أو خطيبك) لتعرف مواضع التكامل ومواضع الاحتكاك.</p>
-          <div class="mw-pair-sel">
-            <label><span>نمطي</span><select id="mwA">${STYLE_KEYS.map(k => `<option value="${k}">${STYLES[k].name} (${STYLES[k].sub})</option>`).join('')}</select></label>
-            <label><span>نمط شريكي</span><select id="mwB">${STYLE_KEYS.map(k => `<option value="${k}">${STYLES[k].name} (${STYLES[k].sub})</option>`).join('')}</select></label>
-          </div>
-          <div class="mw-pair-out" id="mwPairOut" aria-live="polite"></div>
-        </div>
-
-        <div class="mw-who">
-          <h3>من هو الشريك الذي يناسبني؟</h3>
-          <ul>
-            <li><strong>التشابه الكامل ليس شرطًا للسعادة.</strong> فأثر تشابه سمات الشخصية في الرضا الزوجي يبدو محدودًا، بينما تلعب طريقة التعامل مع الخلاف والتقدير المتبادل دورًا أكبر.</li>
-            <li><strong>السؤال الأهم:</strong> ليس «هل نختلف؟» فنحن نختلف حتمًا، بل «كيف نتعامل مع اختلافنا؟».</li>
-            <li><strong>ما الذي تفعله إذن؟</strong> اكتب خمس صفات لا تتنازل عنها (القيم والدين والأمانة والاحترام…) وخمسًا تستطيع المرونة فيها، ثم قارن بها من تتعرف عليه.</li>
-          </ul>
-          <div class="mw-who-actions">
-            <button type="button" class="btn small" data-mw-open="choice-02">معايير اختيار الشريك</button>
-            <button type="button" class="btn small" data-mw-open="choice-07">أسئلة أساسية قبل الاتفاق</button>
-            <button type="button" class="btn small" data-mw-open="choice-08">علامات تحذير</button>
-          </div>
-        </div>
       </div></section>
     `,
     advisor: () => `
@@ -656,7 +632,7 @@
         : `<p class="mw-sv-note">اختياراتك: ${SV.picks.map(i => '«' + esc(list[i]) + '»').join('، ')}.<br>تظهر النسب الإجمالية حين يصل عدد كافٍ من الأصوات، فعُد لاحقًا.</p>`}
         <div class="mw-q-nav"><button type="button" class="btn small" data-sv-go="send">أرسل إجاباتي لفريق مودة (اختياري)</button><button type="button" class="btn small" data-sv-go="again">ابدأ من جديد</button></div>
         <p class="mw-sv-note">تصويتك أعلاه مجهول تمامًا. أما الإرسال عبر واتساب فاختياري، وسيظهر لنا رقمك عندها.</p>
-        <div class="mw-sv-cta"><p>تعرّف على نمط شخصيتك أيضًا، مجانًا:</p><a class="btn" href="#mawadda-quiz" data-go="mawadda-quiz">اعرف نفسك</a></div>`;
+        <div class="mw-sv-cta"><p>تعرّف على أساليب التعامل الأربعة أيضًا:</p><a class="btn" href="#mawadda-quiz" data-go="mawadda-quiz">اعرف نفسك</a></div>`;
     }
     box.innerHTML = h;
   }
@@ -776,7 +752,7 @@
           <p class="mw-sv-note">النسبة هي حصة المشاركين (${r.n} مشاركًا) الذين اختاروا «أوافق» أو «أوافق بشدة» في هذه العبارة. إجاباتك وحدها لا تظهر لأحد.</p>` : '<p class="mw-sv-note">تظهر مقارنة المشاركين حين يصل عددهم إلى خمسة على الأقل، فعُد لاحقًا.</p>'}
         <p class="mw-sv-note">هذه النتيجة للتأمل والحوار، وليست تشخيصًا ولا حكمًا على علاقتكما.</p>
         <div class="mw-q-nav"><button type="button" class="btn small" data-hp-go="send">أرسل نتيجتي للمستشار (اختياري)</button><button type="button" class="btn small" data-hp-go="again">ابدأ من جديد</button></div>
-        <div class="mw-sv-cta"><p>${b >= 2 ? 'إن أحببتما أن نعمل على هذه الجوانب معًا، فالاستشارة الأولى مجانية:' : 'تعرّف على نمط شخصيتك أيضًا، مجانًا:'}</p>${b >= 2 ? '<a class="btn" href="#mawadda-book" data-go="mawadda-book">احجز استشارتك الأولى مجانًا</a>' : '<a class="btn" href="#mawadda-quiz" data-go="mawadda-quiz">اعرف نفسك</a>'}</div>`;
+        <div class="mw-sv-cta"><p>${b >= 2 ? 'إن أحببتما أن نعمل على هذه الجوانب معًا، فالاستشارة الأولى مجانية:' : 'تعرّف على أساليب التعامل الأربعة أيضًا:'}</p>${b >= 2 ? '<a class="btn" href="#mawadda-book" data-go="mawadda-book">احجز استشارتك الأولى مجانًا</a>' : '<a class="btn" href="#mawadda-quiz" data-go="mawadda-quiz">اعرف نفسك</a>'}</div>`;
     }
     box.innerHTML = h;
   }
@@ -1045,8 +1021,8 @@
     </div></section>
     <section class="block"><div class="wrap mw-promo-cta">
       <h2>ابدأ رحلتك بمعرفة نفسك</h2>
-      <p>الاختبار مجاني ونتيجته تصلك فورًا، مع نصائح عملية تناسب نمطك.</p>
-      <a class="btn mw-big" href="#mawadda-quiz" data-go="mawadda-quiz">اكتشف نمط شخصيتك مجانًا</a>
+      <p>اطلب اختبار نمط شخصيتك ونرد عليك بنتيجته مع نصائح عملية تناسب نمطك.</p>
+      <a class="btn mw-big" href="#mawadda-quiz" data-go="mawadda-quiz">اطلب اختبار نمط شخصيتك</a>
     </div></section>`;
 
   window.mawaddaHtml = function () {
@@ -1059,15 +1035,15 @@
     const hero = page === 'discover' ? `
       <section class="page-hero mw-hero mw-promo">${lat('latGold', .55)}
         <div class="wrap">
-          <img class="mw-logo sm" src="assets/mawadda/logo-family.svg?v=2" alt="شعار مودة" width="88" height="88"><br><span class="mw-free-badge">✦ مجاني بالكامل ✦</span>
+          <img class="mw-logo sm" src="assets/mawadda/logo-family.svg?v=2" alt="شعار مودة" width="88" height="88"><br><span class="mw-free-badge">✦ اعرف نفسك ✦</span>
           <h1>اكتشف نمط شخصيتك</h1>
           <div class="flourish">${rub()}${rub()}</div>
           <p class="mw-promo-line">اعرف نفسك قبل أن تعرف زوجك المستقبلي</p>
-          <p class="page-intro">اختبار قصير من ${QUESTIONS.length} سؤالًا يكشف أسلوبك في التعامل، وما تحتاجه من شريك حياتك، وما قد يُتعبك في العلاقة. بلا تسجيل، وبلا رسوم، ونتيجتك فورية.</p>
+          <p class="page-intro">تعرّف على أساليب التعامل الأربعة، ثم اطلب اختبار نمط شخصيتك: املأ بياناتك وسنرد عليك عبر واتساب أو البريد.</p>
           <div class="mw-hero-actions">
-            <a class="btn gold mw-big" href="#mawadda-quiz" data-go="mawadda-quiz">ابدأ الاختبار المجاني الآن</a>
+            <a class="btn gold mw-big" href="#mawadda-quiz" data-go="mawadda-quiz">اطلب اختبار نمط شخصيتك</a>
           </div>
-          <ul class="mw-trust"><li>مجاني تمامًا</li><li>دون تسجيل</li><li>نتيجة فورية</li><li>يستغرق دقائق</li></ul>
+          <ul class="mw-trust"><li>أربعة أساليب</li><li>رد عبر واتساب أو البريد</li><li>خطوات عملية</li></ul>
         </div>
       </section>` : page === 'home' ? `
       <section class="page-hero mw-hero mw-ap-hero">${lat('latGold', .55)}
@@ -1404,6 +1380,25 @@
       });
   }
 
+  function openQuizRequest() {
+    const c = state.contact;
+    const btns = (c.whatsapp ? '<button class="btn" value="wa">إرسال عبر واتساب</button>' : '') + (c.email ? '<button class="btn ghost" value="mail">إرسال بالبريد</button>' : '');
+    openDialog('طلب اختبار «اعرف نمط شخصيتك»', 'املأ بياناتك وسنرد عليك عبر واتساب أو البريد الإلكتروني.',
+      `<label class="field"><span>الاسم الأول فقط (دون اللقب) *</span><input name="name" autocomplete="given-name"></label>
+       <label class="field"><span>رقم الهاتف (واتساب) *</span><input name="phone" type="tel" dir="ltr" autocomplete="tel"></label>
+       <label class="field"><span>البريد الإلكتروني</span><input name="email" type="email" dir="ltr" autocomplete="email"></label>
+       <label class="field"><span>المدينة والبلد</span><input name="city"></label>
+       <label class="field" style="display:flex;gap:8px;align-items:flex-start;font-size:13.5px"><input type="checkbox" name="consent" style="margin-top:4px"><span>بإرسالك هذه البيانات توافق على استخدامها للرد على طلبك فقط.</span></label>`,
+      btns, (how, fd) => {
+        const name = (fd.get('name') || '').trim(), phone = (fd.get('phone') || '').trim();
+        if (!fd.get('consent')) { form.querySelector('#dlgErr').textContent = 'يلزم الموافقة على استخدام بياناتك للرد على طلبك.'; return; }
+        if (!name || !phone) { form.querySelector('#dlgErr').textContent = 'أدخل اسمك ورقم هاتفك لإرسال الطلب.'; return; }
+        sendRequest('', ['الطلب: اختبار اعرف نمط شخصيتك', `الاسم: ${name}`, `الهاتف: ${phone}`, fd.get('email') ? `البريد: ${fd.get('email')}` : '', fd.get('city') ? `المدينة: ${fd.get('city')}` : ''].filter(Boolean),
+          'السلام عليكم، أرغب في اختبار «اعرف نمط شخصيتك».', 'طلب اختبار اعرف نمط شخصيتك', how);
+        dlg.close(); toast('فُتحت رسالة طلبك، اضغط «إرسال» لإتمامه.');
+      });
+  }
+
   function openJoin(cid) {
     const c = state.contact;
     const btns = (c.whatsapp ? '<button class="btn" value="wa">إرسال عبر واتساب</button>' : '') + (c.email ? '<button class="btn ghost" value="mail">إرسال بالبريد</button>' : '');
@@ -1665,6 +1660,7 @@
       if (e.target.closest('[data-cf-copy]') && out) { (navigator.clipboard ? navigator.clipboard.writeText(out.dataset.pack) : Promise.reject()).then(() => toast(cfS('copied')), () => toast(cfS('copyFail'))); return; }
       if (e.target.closest('[data-cf-dl]') && out) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([out.dataset.pack], {type: 'text/plain'})); a.download = out.dataset.ref + '.txt'; a.click(); return; }
       const jn = e.target.closest('[data-mw-join]'); if (jn) { openJoin(jn.dataset.mwJoin); return; }
+      if (e.target.closest('[data-mw-quizreq]')) { openQuizRequest(); return; }
       const wg = e.target.closest('[data-wz-goto]');
       if (wg) { WIZ.step = +wg.dataset.wzGoto || 1; WIZ.err = ''; renderWiz(root); scrollToId('mw-wiz', root); return; }
       if (e.target.closest('[data-wz-status]')) { location.hash = 'mawadda-track'; return; }
