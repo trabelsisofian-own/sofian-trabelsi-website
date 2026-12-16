@@ -867,9 +867,7 @@
       <div class="mw-pk-grid">${TOOL_LIST.map(t => `<article class="mw-pk free"><span class="mw-pk-tag">${t[3]}</span><h3>${t[1]}</h3><p>${t[2]}</p>
         <a class="btn gold" href="assets/mawadda/tools/${t[0]}.pdf" download>تحميل الورقة (PDF)</a></article>`).join('')}</div>
       <div class="mw-cards" style="margin-top:22px">
-      <a class="mw-card" href="family-plan/"><h3>خطة الأسرة الناجحة</h3>
-        <p>منصة للتخطيط الاستراتيجي لأسرتكما: الرؤية لعشرين سنة في ستة مجالات (علاقتكما بالله، والفكر، والعاطفة والعلاقات، والصحة، والوظيفة، والمال)، ثم القيم والرسالة، وأهداف خمس سنوات وسنة وشهر، والوسائل. معها خطة نموذجية واقعية، وتطبعانها أو تحفظانها، وتبقى كتابتكما في متصفحكما فقط. تُفتح برمز الدخول لمشتركي مودة وعملائها.</p>
-        <span class="mw-go">افتح المنصة</span></a></div>
+      </div>
       <div class="mw-ab-cta"><p>الأوراق وسيلة تساعد على الحوار، ولا تغني عن جلسة مع مستشار حين تحتاج إليها. وللاطلاع على حدود الخدمة: <a href="#mawadda-limits" data-go="mawadda-limits">ما لا نقدمه</a>.</p>
         <button type="button" class="btn gold" data-session>احجز استشارتك الأولى مجانًا</button></div>
     </div></section>`;
@@ -1093,7 +1091,7 @@
           ${[['services', 'جلسات فردية أو للزوجين في كل مراحل الأسرة، وباقات وأسعار واضحة، ودورات تدريبية، وخدمة عقود الزواج.'], ['tools', 'اعرف نفسك وعبّر عن احتياجاتك، وتعلّم من مشكلات أسرية وحلول عملية، وحمّل أوراقًا جاهزة مجانًا.'], ['about', 'من نحن؟ المستشار ومنهجنا، وكيف تتم الجلسة، وما حدود الخدمة، وأجوبة الأسئلة الشائعة.']].map(([gid, desc]) => {
             const g = MW_GROUPS.find(x => x.id === gid);
             return `<div class="mw-card mw-grp"><h3><a href="#mawadda-${g.pages[0]}" data-go="mawadda-${g.pages[0]}">${g.t}</a></h3><p>${desc}</p>
-              <div class="mw-chips">${g.pages.map(k => `<a href="#mawadda-${k}" data-go="mawadda-${k}">${pname(k)}</a>`).join('')}${g.id === 'tools' ? `<a href="/family-plan/">${'خطة الأسرة الناجحة'}</a>` : ''}</div>
+              <div class="mw-chips">${g.pages.map(k => `<a href="#mawadda-${k}" data-go="mawadda-${k}">${pname(k)}</a>`).join('')}</div>
               <a class="mw-go" href="#mawadda-${g.pages[0]}" data-go="mawadda-${g.pages[0]}">افتح</a></div>`; }).join('')}
         </div>
       </div></section>`;
@@ -1106,8 +1104,8 @@
         ${tile('t-ivory full', 'الاستشارات الأسرية', 'جلسات تُنصت إليكما،<br>وخطوات تُصلح.', 'جلسات فردية وللزوجين في كل مراحل الأسرة، بخطة واضحة وسرّية تامة.',
           tl('#mawadda-book', 'احجز موعدًا', 'mawadda-book') + tl('#mawadda-services', 'الباقات والأسعار', 'mawadda-services'),
           '<span class="ap-glow"></span><img src="assets/mawadda/logo-family.svg?v=2" alt="" width="240" height="240" loading="lazy">')}
-        ${tile('t-gold full', 'مجاني', 'اعرف نفسك قبل أن<br>تعرف شريك حياتك.', 'اختبار قصير يكشف نمطك وما تحتاجه من شريكك، بلا تسجيل ونتيجة فورية.',
-          tl('#mawadda-quiz', 'ابدأ الاختبار', 'mawadda-quiz'),
+        ${tile('t-gold full', 'اعرف نفسك', 'اعرف نفسك قبل أن<br>تعرف شريك حياتك.', 'تعرّف على أساليب التعامل الأربعة، ثم اطلب اختبار نمط شخصيتك ونرد عليك بنتيجته.',
+          tl('#mawadda-quiz', 'اعرف نمط شخصيتك', 'mawadda-quiz'),
           '<div class="ap-dots">' + pat.map(x => `<span style="--c:${x[1]}">${x[0]}</span>`).join('') + '</div>')}
         ${tile('t-band', 'الدورات', 'عشر دورات<br>تبني بيتًا.', 'ورش عمل وكتاب خاص بكل دورة، وبداية مجانية بوحدة تجريبية.',
           tl('#mawadda-courses', 'استعرض الدورات', 'mawadda-courses'),
@@ -1115,9 +1113,6 @@
         ${tile('t-ivory', 'عقود الزواج', 'من الوثائق إلى<br>يوم العقد.', 'أربع خطوات واضحة، ومعاينة شهادة فورية بأربع لغات.',
           tl('#mawadda-nikah', 'ابدآ الخطوات', 'mawadda-nikah') + tl('#mawadda-track', 'تتبّع طلبك', 'mawadda-track'),
           '<svg viewBox="0 0 200 240" width="170" height="204" focusable="false"><path d="M10 235V105C10 55 60 25 100 8C140 25 190 55 190 105V235Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M100 150c-26-18-22-40-8-40 5 0 8 3 8 8 0-5 3-8 8-8 14 0 18 22-8 40Z" fill="currentColor"/><path d="M100 62a14 14 0 1 0 12 20a11 11 0 1 1-12-20Z" fill="currentColor"/></svg>')}
-        ${tile('t-gold', 'خطة الأسرة', 'رؤية لعشرين سنة،<br>وخطوة لهذا الشهر.', 'منصة تخطيط استراتيجي للأسرة: الرؤية والقيم والأهداف والوسائل.',
-          tl('/family-plan/', 'افتح المنصة'),
-          '<div class="ap-steps"><span>عشرون سنة</span><span>خمس سنوات</span><span>سنة</span><span>شهر</span></div>')}
         ${tile('t-ivory full', 'مكتبة المشكلات', 'لكل مشكلة أسرية<br>طريق واضح.', 'حلول عملية مجانية مرتبة بمراحل الأسرة، من قبل الزواج إلى تربية الأبناء.',
           tl('#mawadda-library', 'تصفّح المكتبة', 'mawadda-library'),
           '<div class="ap-chips">' + STAGES.map(x => `<span>${esc(x.t)}</span>`).join('') + '</div>')}
@@ -1308,6 +1303,7 @@
         ${c.survey ? `<a class="ap-lnk" href="#mawadda-survey" data-go="mawadda-survey">استبيان الاحتياجات</a>` : ''}
         ${c.happiness ? `<a class="ap-lnk" href="#mawadda-happiness" data-go="mawadda-happiness">استبيان السعادة الزوجية</a>` : ''}
         ${c.games ? `<a class="ap-lnk" href="/couples-games/">مسابقات الأزواج</a>` : ''}
+        ${c.plan ? `<a class="ap-lnk" href="/family-plan/">منصة خطة الأسرة الناجحة</a>` : ''}
         ${c.promo ? `<a class="ap-lnk" href="${esc(c.promo)}">عن الدورة</a>` : ''}</div>
       <details class="ap-det"><summary>تفاصيل الدورة</summary><div class="ap-detbody">
         <h4>ماذا ستتعلم؟</h4>${li(c.outcomes)}
@@ -1493,7 +1489,7 @@
     const v = document.createElement('div');
     v.id = 'mwViewer'; v.className = 'mw-viewer'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true'); v.dir = 'rtl'; v.lang = 'ar'; v.dataset.noi18n = '1';
     v.innerHTML = `<div class="mw-v-box"><header><div><small>دورة</small><h2>${esc(c ? c.title : '')}</h2></div>
-        <div>${c && c.survey ? '<button type="button" class="btn small" data-v="survey">استبيان الاحتياجات</button> ' : ''}${c && c.happiness ? '<button type="button" class="btn small" data-v="happiness">استبيان السعادة الزوجية</button> ' : ''}${c && c.games ? '<button type="button" class="btn small" data-v="games">مسابقات الأزواج</button> ' : ''}<button type="button" class="btn small" data-v="print">طباعة</button> <button type="button" class="btn small" data-v="close">إغلاق</button></div></header>
+        <div>${c && c.survey ? '<button type="button" class="btn small" data-v="survey">استبيان الاحتياجات</button> ' : ''}${c && c.happiness ? '<button type="button" class="btn small" data-v="happiness">استبيان السعادة الزوجية</button> ' : ''}${c && c.games ? '<button type="button" class="btn small" data-v="games">مسابقات الأزواج</button> ' : ''}${c && c.plan ? '<button type="button" class="btn small" data-v="plan">منصة الخطة</button> ' : ''}<button type="button" class="btn small" data-v="print">طباعة</button> <button type="button" class="btn small" data-v="close">إغلاق</button></div></header>
       ${d.intro ? `<p class="mw-v-intro">${esc(d.intro)}</p>` : ''}
       ${d.sample ? '<div class="mw-v-sample"><span>هذه وحدة مجانية من الدورة. باقي الوحدات وورش العمل والكتاب لمشتركي الدورة.</span> <button type="button" class="btn gold small" data-v="join">اشترك في الدورة</button></div>' : ''}
       <div class="mw-v-tabs" role="tablist">${tabs.map((t, i) => `<button type="button" role="tab" data-tab="${t[0]}" aria-selected="${i === 0}">${t[1]}</button>`).join('')}</div>
@@ -1528,7 +1524,7 @@
         return;
       }
       const a = e.target.closest('[data-v]'); if (!a) return;
-      if (a.dataset.v === 'close') close(); else if (a.dataset.v === 'survey') { close(); location.hash = 'mawadda-survey'; } else if (a.dataset.v === 'happiness') { close(); location.hash = 'mawadda-happiness'; } else if (a.dataset.v === 'games') { location.href = '/couples-games/'; } else if (a.dataset.v === 'join') { close(); openJoin(c.id); } else window.print();
+      if (a.dataset.v === 'close') close(); else if (a.dataset.v === 'survey') { close(); location.hash = 'mawadda-survey'; } else if (a.dataset.v === 'happiness') { close(); location.hash = 'mawadda-happiness'; } else if (a.dataset.v === 'games') { location.href = '/couples-games/'; } else if (a.dataset.v === 'plan') { location.href = '/family-plan/'; } else if (a.dataset.v === 'join') { close(); openJoin(c.id); } else window.print();
     });
     document.addEventListener('keydown', function k(e) {
       if (!document.body.contains(v)) { document.removeEventListener('keydown', k); return; }
