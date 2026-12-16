@@ -211,10 +211,10 @@
   /* two-level navigation: a few main sections, each with its own sub-pages */
   const MW_GROUPS = [
     {id: 'services', t: 'الخدمات', pages: ['services', 'courses', 'nikah']},
-    {id: 'tools', t: 'اختبارات وأدوات', pages: ['quiz', 'happiness', 'library', 'tools']},
+    {id: 'tools', t: 'اختبارات وأدوات', pages: ['quiz', 'library', 'tools']},
     {id: 'about', t: 'عن مودة', pages: ['about', 'how']}
   ];
-  const MW_EXTRA_GROUP = {nikahdata: 'services', track: 'services', advisor: 'about', survey: 'services'};
+  const MW_EXTRA_GROUP = {nikahdata: 'services', track: 'services', advisor: 'about', survey: 'services', happiness: 'services'};
   window.MW_ALIAS = {packages: ['services', 'mw-packages'], method: ['about', 'mw-method'], session: ['how', 'mw-session'], limits: ['how', 'mw-limits'], faq: ['how', 'mw-faq']};
   const mwGroupOf = pg => { const g = MW_GROUPS.find(x => x.pages.includes(pg)); return g ? g.id : (MW_EXTRA_GROUP[pg] || ''); };
   window.MW_NAV = {groups: MW_GROUPS, groupOf: mwGroupOf, hash: k => (k === 'home' ? 'mawadda' : 'mawadda-' + k)};
@@ -1109,7 +1109,7 @@
           tl('#mawadda-book', 'احجز موعدًا', 'mawadda-book') + tl('#mawadda-services', 'الباقات والأسعار', 'mawadda-services'),
           '<span class="ap-glow"></span><img src="assets/mawadda/logo-family.svg?v=2" alt="" width="240" height="240" loading="lazy">')}
         ${tile('t-gold full', 'مجاني', 'اعرف نفسك قبل أن<br>تعرف شريك حياتك.', 'اختبار قصير يكشف نمطك وما تحتاجه من شريكك، بلا تسجيل ونتيجة فورية.',
-          tl('#mawadda-quiz', 'ابدأ الاختبار', 'mawadda-quiz') + tl('#mawadda-happiness', 'استبيان السعادة الزوجية', 'mawadda-happiness'),
+          tl('#mawadda-quiz', 'ابدأ الاختبار', 'mawadda-quiz'),
           '<div class="ap-dots">' + pat.map(x => `<span style="--c:${x[1]}">${x[0]}</span>`).join('') + '</div>')}
         ${tile('t-band', 'الدورات', 'عشر دورات<br>تبني بيتًا.', 'ورش عمل وكتاب خاص بكل دورة، وبداية مجانية بوحدة تجريبية.',
           tl('#mawadda-courses', 'استعرض الدورات', 'mawadda-courses'),
@@ -1311,6 +1311,7 @@
         <button type="button" class="ap-lnk" data-mw-sample="${c.id}">جرّب وحدة مجانية</button>
         <button type="button" class="ap-lnk" data-mw-unlock="${c.id}">لدي رمز الدخول</button>
         ${c.survey ? `<a class="ap-lnk" href="#mawadda-survey" data-go="mawadda-survey">استبيان الاحتياجات</a>` : ''}
+        ${c.happiness ? `<a class="ap-lnk" href="#mawadda-happiness" data-go="mawadda-happiness">استبيان السعادة الزوجية</a>` : ''}
         ${c.promo ? `<a class="ap-lnk" href="${esc(c.promo)}">عن الدورة</a>` : ''}</div>
       <details class="ap-det"><summary>تفاصيل الدورة</summary><div class="ap-detbody">
         <h4>ماذا ستتعلم؟</h4>${li(c.outcomes)}
@@ -1496,7 +1497,7 @@
     const v = document.createElement('div');
     v.id = 'mwViewer'; v.className = 'mw-viewer'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true'); v.dir = 'rtl'; v.lang = 'ar'; v.dataset.noi18n = '1';
     v.innerHTML = `<div class="mw-v-box"><header><div><small>دورة</small><h2>${esc(c ? c.title : '')}</h2></div>
-        <div>${c && c.survey ? '<button type="button" class="btn small" data-v="survey">استبيان الاحتياجات</button> ' : ''}<button type="button" class="btn small" data-v="print">طباعة</button> <button type="button" class="btn small" data-v="close">إغلاق</button></div></header>
+        <div>${c && c.survey ? '<button type="button" class="btn small" data-v="survey">استبيان الاحتياجات</button> ' : ''}${c && c.happiness ? '<button type="button" class="btn small" data-v="happiness">استبيان السعادة الزوجية</button> ' : ''}<button type="button" class="btn small" data-v="print">طباعة</button> <button type="button" class="btn small" data-v="close">إغلاق</button></div></header>
       ${d.intro ? `<p class="mw-v-intro">${esc(d.intro)}</p>` : ''}
       ${d.sample ? '<div class="mw-v-sample"><span>هذه وحدة مجانية من الدورة. باقي الوحدات وورش العمل والكتاب لمشتركي الدورة.</span> <button type="button" class="btn gold small" data-v="join">اشترك في الدورة</button></div>' : ''}
       <div class="mw-v-tabs" role="tablist">${tabs.map((t, i) => `<button type="button" role="tab" data-tab="${t[0]}" aria-selected="${i === 0}">${t[1]}</button>`).join('')}</div>
@@ -1531,7 +1532,7 @@
         return;
       }
       const a = e.target.closest('[data-v]'); if (!a) return;
-      if (a.dataset.v === 'close') close(); else if (a.dataset.v === 'survey') { close(); location.hash = 'mawadda-survey'; } else if (a.dataset.v === 'join') { close(); openJoin(c.id); } else window.print();
+      if (a.dataset.v === 'close') close(); else if (a.dataset.v === 'survey') { close(); location.hash = 'mawadda-survey'; } else if (a.dataset.v === 'happiness') { close(); location.hash = 'mawadda-happiness'; } else if (a.dataset.v === 'join') { close(); openJoin(c.id); } else window.print();
     });
     document.addEventListener('keydown', function k(e) {
       if (!document.body.contains(v)) { document.removeEventListener('keydown', k); return; }
