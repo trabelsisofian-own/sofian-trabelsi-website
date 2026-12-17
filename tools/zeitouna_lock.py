@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lock the Zeitouna learning platform behind per-student access codes.
+"""Lock the Allimni Academy learning platform behind per-student access codes.
 
 The site is static, so the platform's script (all lessons, tests, texts and
 logic) is stored encrypted. A random master key encrypts it; that key is
@@ -7,8 +7,8 @@ wrapped once per code, so every student gets a different code and one code can
 be revoked without touching the others. Nothing opens without a valid code.
 
 Usage (keep SOURCE and CODES files OUTSIDE this public repository):
-  python3 tools/zeitouna_lock.py build  SOURCE.html CODES.txt   # writes zeitouna/app/index.html
-  python3 tools/zeitouna_lock.py unlock zeitouna/app/index.html OUT.html CODE
+  python3 tools/zeitouna_lock.py build  SOURCE.html CODES.txt   # writes allimni/app/index.html
+  python3 tools/zeitouna_lock.py unlock allimni/app/index.html OUT.html CODE
   python3 tools/zeitouna_lock.py newcodes 10
 
 CODES file: one per line:  CODE  [kids|adults|all]  [exp=YYYY-MM-DD]  [# note]
@@ -42,7 +42,7 @@ MAIN = '<main id="app"></main>'
 G0, G1 = '<!--ZT-GATE-START-->', '<!--ZT-GATE-END-->'
 L0, L1 = '<!--ZT-LOADER-START-->', '<!--ZT-LOADER-END-->'
 ID_LEN = 4
-DST = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'zeitouna', 'app', 'index.html')
+DST = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'allimni', 'app', 'index.html')
 
 # data regions of the application that are encrypted per level (prefix 'b.' = the starter units of that level)
 REGIONS = [('ZDATA', 'ZFULL', 'window.ZT_TRK', ''), ('ZBASE', 'ZBASE', 'window.ZT_BASE', 'b.')]
@@ -65,7 +65,7 @@ def kdf(code, salt):
     return PBKDF2HMAC(hashes.SHA256(), 32, salt, ITER).derive(norm(code).encode())
 
 GATE = '''<section class="wrap" id="gate" style="padding:56px 20px 64px;max-width:520px;text-align:center">
-<h1 style="font-family:var(--display);margin:0 0 8px;font-size:2rem">زيتونة أكاديمي</h1>
+<h1 style="font-family:var(--display);margin:0 0 8px;font-size:2rem">علمني أكاديمي</h1>
 <p style="margin:0 0 4px">للدخول إلى المنصة اكتب رمز الدخول الذي أرسلته إليك الأكاديمية بعد التسجيل وإتمام الدفع.</p>
 <p class="note" style="direction:ltr;margin:0 0 20px">Zugangscode eingeben · Enter your access code</p>
 <form id="gateForm" autocomplete="off" style="text-align:start">
@@ -74,8 +74,8 @@ GATE = '''<section class="wrap" id="gate" style="padding:56px 20px 64px;max-widt
 <label class="check" style="font-weight:500;margin:0 0 12px"><input type="checkbox" id="gateKeep" checked><span>ابقَ مسجّلًا على هذا الجهاز <span class="note" style="direction:ltr;display:inline">/ Angemeldet bleiben</span></span></label>
 <div id="gateMsg" class="banner fail" style="display:none" role="alert"></div>
 <button class="btn primary" type="submit" id="gateBtn" style="width:100%">فتح المنصة · Öffnen</button></form>
-<p class="note" style="margin-top:18px">ليس لديك رمز؟ <a style="color:var(--royal);font-weight:700" href="/zeitouna/#register">سجّل في الأكاديمية</a> وسنرسل لك الرمز بعد الدفع.<br><span style="direction:ltr;display:inline-block">Noch kein Code? Melde dich an, wir senden ihn nach der Zahlung.</span></p>
-<p class="note"><a style="color:var(--royal)" href="/zeitouna/">← الصفحة التعريفية</a></p></section>'''
+<p class="note" style="margin-top:18px">ليس لديك رمز؟ <a style="color:var(--royal);font-weight:700" href="/allimni/#register">سجّل في الأكاديمية</a> وسنرسل لك الرمز بعد الدفع.<br><span style="direction:ltr;display:inline-block">Noch kein Code? Melde dich an, wir senden ihn nach der Zahlung.</span></p>
+<p class="note"><a style="color:var(--royal)" href="/allimni/">← الصفحة التعريفية</a></p></section>'''
 
 LOADER = r'''<script>
 (function(){'use strict';
@@ -86,7 +86,7 @@ function norm(c){return c.replace(/\s+/g,'').replace(/-/g,'').toUpperCase()}
 function show(t){msg.style.display='block';msg.textContent=t}
 function fail(t){show(t);btn.disabled=false;btn.textContent='فتح المنصة · Öffnen';inp.focus()}
 function clearSaved(){try{localStorage.removeItem(KEY);sessionStorage.removeItem(KEY)}catch(e){}}
-window.ztLock=function(){clearSaved();location.href='/zeitouna/app/'};
+window.ztLock=function(){clearSaved();location.href='/allimni/app/'};
 function loadTracks(o){window.ZT_TRK={};window.ZT_BASE={};var ks=Object.keys(o.t||{});
   return Promise.all(ks.map(function(t){var e=(P.trk||{})[t];if(!e)return;
     return crypto.subtle.importKey('raw',u8(o.t[t]),'AES-GCM',false,['decrypt']).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:u8(e.iv)},k,u8(e.ct))})
