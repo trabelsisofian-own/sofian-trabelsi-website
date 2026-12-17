@@ -685,7 +685,8 @@ section.block.mw-ap-sec#mw-help{padding-bottom:44px}
 .hub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .hub-card{display:flex;flex-direction:column;gap:12px;padding:30px 26px;border-radius:20px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--ink);box-shadow:0 10px 30px rgba(20,19,61,.08);transition:transform .2s,box-shadow .2s}
 .hub-card:hover{transform:translateY(-4px);box-shadow:0 16px 38px rgba(20,19,61,.16)}
-.hub-card .hub-ic{font-size:2.6rem;line-height:1}
+.hub-card .hub-logo{width:96px;height:96px;border-radius:50%;background:#fff;border:3px solid var(--gold);box-shadow:0 6px 18px rgba(20,19,61,.14);display:flex;align-items:center;justify-content:center;flex:none}
+.hub-card .hub-logo img{width:70px;height:70px;object-fit:contain}
 .hub-card h2{margin:0;font-family:var(--kufi);font-size:1.45rem;line-height:1.5}
 .hub-card p{margin:0;color:var(--muted);line-height:1.9;flex:1}
 .hub-card .btn{align-self:flex-start;pointer-events:none}

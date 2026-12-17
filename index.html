@@ -740,7 +740,7 @@ dialog::backdrop{background:rgba(12,12,36,.6)}
   .nav-sub{display:flex;flex-direction:column}
 }
 </style>
-<link rel="stylesheet" href="assets/mawadda/mawadda.css?v=20261271">
+<link rel="stylesheet" href="assets/mawadda/mawadda.css?v=20261272">
 </head>
 <body>
 <svg class="pat-defs" aria-hidden="true" focusable="false">
@@ -1285,11 +1285,11 @@ function videoHeadExtra(){
 
 /* ---------- main page: three sites ---------- */
 function hubHtml(){
-  const p = state.profile;
+  const p = state.profile, mk = p.mark || p.markLight;
   const C = [
-    ['mawadda','#mawadda','مودة للاستشارات الأسرية','استشارات أسرية وزوجية، دورات وأدوات مجانية، وعقود الزواج الإسلامي في ألمانيا.','ادخل مودة','🕊️'],
-    ['allimni','/allimni/','علمني أكاديمي للتنمية والإبداع','أكاديمية رقمية لتعليم العربية للأطفال: مراحل ممتعة، واختبار بعد كل درس، مع المعلّم «علمني».','ادخل الأكاديمية','🎓'],
-    ['personal','#home','الموقع الشخصي للداعية سفيان الطرابلسي','السيرة والمؤلفات والمحاضرات والخطب، ودليل الحج والعمرة، والتواصل والدعوات.','ادخل الموقع','📖']
+    ['mawadda','#mawadda','مودة للاستشارات الأسرية','استشارات أسرية وزوجية، دورات وأدوات مجانية، وعقود الزواج الإسلامي في ألمانيا.','ادخل مودة','assets/mawadda/logo-family.svg?v=2'],
+    ['allimni','/allimni/','علمني أكاديمي للتنمية والإبداع','أكاديمية رقمية لتعليم العربية للأطفال: مراحل ممتعة، واختبار بعد كل درس، مع المعلّم «علمني».','ادخل الأكاديمية','/allimni/emblem.png'],
+    ['personal','#home','الموقع الشخصي للداعية سفيان الطرابلسي','السيرة والمؤلفات والمحاضرات والخطب، ودليل الحج والعمرة، والتواصل والدعوات.','ادخل الموقع',mk]
   ];
   return `<section class="page-hero mw-hero hub-hero" id="top">${LAT('latGold',.55)}<div class="wrap">
     <p class="mw-role">${esc(p.name)}</p>
@@ -1297,7 +1297,7 @@ function hubHtml(){
     <div class="flourish">${RUB}${RUB}</div>
     <p class="page-intro">اختر الباب الذي تريده.</p>
   </div></section>
-  <section class="block"><div class="wrap"><div class="hub-grid">${C.map(([k,href,t,d,b,ic]) => `<a class="hub-card hub-${k}" href="${href}"${href.startsWith('#')?` data-go="${href.slice(1)}"`:''}><span class="hub-ic" aria-hidden="true">${ic}</span><h2>${t}</h2><p>${d}</p><span class="btn gold">${b}</span></a>`).join('')}</div></div></section>`;
+  <section class="block"><div class="wrap"><div class="hub-grid">${C.map(([k,href,t,d,b,ic]) => `<a class="hub-card hub-${k}" href="${href}"${href.startsWith('#')?` data-go="${href.slice(1)}"`:''}><span class="hub-logo" aria-hidden="true">${ic?`<img src="${ic}" alt="">`:''}</span><h2>${t}</h2><p>${d}</p><span class="btn gold">${b}</span></a>`).join('')}</div></div></section>`;
 }
 
 /* ---------- home ---------- */
