@@ -680,3 +680,14 @@ section.block.mw-ap-sec#mw-help{padding-bottom:44px}
 .mw-sv-p{text-align:end;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
 .mw-hp-res li{grid-template-columns:1fr 48px}
 @media (max-width:640px){.mw-hp-score{flex-direction:column;text-align:center}.mw-hp-q{font-size:19px}}
+
+/* main page: three sites */
+.hub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.hub-card{display:flex;flex-direction:column;gap:12px;padding:30px 26px;border-radius:20px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--ink);box-shadow:0 10px 30px rgba(20,19,61,.08);transition:transform .2s,box-shadow .2s}
+.hub-card:hover{transform:translateY(-4px);box-shadow:0 16px 38px rgba(20,19,61,.16)}
+.hub-card .hub-ic{font-size:2.6rem;line-height:1}
+.hub-card h2{margin:0;font-family:var(--kufi);font-size:1.45rem;line-height:1.5}
+.hub-card p{margin:0;color:var(--muted);line-height:1.9;flex:1}
+.hub-card .btn{align-self:flex-start;pointer-events:none}
+.hub-mawadda{border-top:5px solid var(--gold)}.hub-allimni{border-top:5px solid #2E3560}.hub-personal{border-top:5px solid var(--accent)}
+@media (max-width:860px){.hub-grid{grid-template-columns:1fr}}
