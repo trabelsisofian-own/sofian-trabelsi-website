@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"علمني أكاديمي","alternateName":"Allimni Academy","url":"https://www.sofian-trabelsi.de/allimni/","description":"أكاديمية رقمية لتعليم العربية لغير الناطقين بها، للأطفال والكبار.","inLanguage":"ar"}</script>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<script src="/allimni/i18n.js"></script>
+<script src="/allimni/i18n.js?v=3"></script>
 <style>
 :root{--navy:#0E1B4D;--royal:#1F3FA6;--gold:#C9A227;--gold-soft:#F4E8BE;--paper:#F5F7FD;--surface:#fff;--ink:#14204F;--muted:#57628C;--line:#DDE3F5;--sky:#E8EFFF;--ok:#1B7F4B;--bad:#B3361F;--kufi:'Reem Kufi','Noto Kufi Arabic',system-ui,sans-serif;--sans:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif}
 @media (prefers-color-scheme:dark){:root{--paper:#0A1030;--surface:#111A47;--ink:#EEF1FF;--muted:#A9B3DA;--line:#25336B;--sky:#15214F;--gold-soft:#2A2A18}}
@@ -243,7 +243,7 @@ html:not([lang="ar"]) .hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.14
     <div class="sn-grp"><a href="#portals" data-sec="portals" data-i18n="nav.portals">عالم الأطفال</a><div class="sn-sub"><a href="#levels" data-sec="levels" data-i18n="nav.levels">المستويات</a><a href="#kids" data-i18n="nav.kids">بوابة الأطفال</a></div></div>
     <div class="sn-grp"><a href="#how" data-sec="how goals steps try" data-i18n="nav.learn">كيف نتعلم</a><div class="sn-sub"><a href="#goals" data-sec="goals" data-i18n="nav.goals">ما الذي نريده</a><a href="#how" data-sec="how" data-i18n="nav.method">طريقتنا في التعلّم</a><a href="#steps" data-sec="steps" data-i18n="nav.steps">كيف تبدأ؟</a><a href="#try" data-sec="try" data-i18n="nav.try">جرّب الآن</a></div></div>
     <a href="#faq" data-sec="faq" data-i18n="nav.faq">أسئلة شائعة</a>
-    <a href="/#contact" data-i18n="nav.contact">تواصل معنا</a>
+    <a href="#faq" data-contact data-i18n="nav.contact">تواصل معنا</a>
     <a class="sn-ext" href="/#mawadda" data-i18n="nav.mawadda">مودة للاستشارات الأسرية</a><a class="sn-ext" href="/#home" data-i18n="nav.sofian">الموقع الشخصي</a>
     <div class="sn-grp sn-lang"><a href="#" id="ztLangCur" role="button" aria-haspopup="true" aria-label="اللغة" data-i18n-attr="aria-label:nav.lang"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-inline-end:6px"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg><span id="ztLangName">العربية</span></a><div class="sn-sub" id="ztLangList"><a href="?lang=ar" data-lang="ar" lang="ar" hreflang="ar">العربية</a><a href="?lang=tr" data-lang="tr" lang="tr" hreflang="tr">Türkçe</a><a href="?lang=de" data-lang="de" lang="de" hreflang="de">Deutsch</a><a href="?lang=en" data-lang="en" lang="en" hreflang="en">English</a><a href="?lang=fr" data-lang="fr" lang="fr" hreflang="fr">Français</a></div></div>
   </nav>
@@ -334,7 +334,7 @@ html:not([lang="ar"]) .hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.14
 <section class="band"><div class="wrap">
   <h2 data-i18n="contact.title">تواصل معنا</h2>
   <p data-i18n="contact.text">لأي سؤال عن البرامج أو الاشتراكات أو المدارس، راسلنا وسنرد عليك في أقرب وقت.</p>
-  <a class="btn gold" href="/#contact" data-i18n="contact.title">تواصل معنا</a>
+  <a class="btn gold" href="#faq" data-contact data-i18n="contact.title">تواصل معنا</a>
 </div></section>
 </main>
 
@@ -346,6 +346,7 @@ html:not([lang="ar"]) .hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.14
 </div></footer>
 
 <dialog id="reg" class="reg" aria-labelledby="regTitle"></dialog>
+<dialog id="ctc" class="reg" aria-labelledby="ctcTitle"></dialog>
 <div class="reg-toast" id="regToast" role="status" aria-live="polite" hidden></div>
 
 <script>
@@ -562,6 +563,79 @@ html:not([lang="ar"]) .hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.14
     e.preventDefault(); openReg(a.getAttribute('data-portal') || a.getAttribute('data-reg'));
   });
 
+
+  /* ---- contact: a short form for parents (topic, child's age, level of interest) ---- */
+  var cdlg = document.getElementById('ctc'), C = { open: false, v: {} };
+  var CT_AR = 'معلومات عن البرامج والمستويات · الاشتراك والدفع · مشكلة في الدخول أو الرمز · المدارس والمجموعات · تعاون أو شراكة · سؤال آخر'.split(' · ');
+  function ctCollect(){
+    if (!cdlg.querySelector('form')) return;
+    ['topic','guardian','phone','email','age','level','notes'].forEach(function(n){ var el = cdlg.querySelector('[name="'+n+'"]'); if (el) C.v[n] = el.value; });
+    var ck = cdlg.querySelector('[name="consent"]'); if (ck) C.v.consent = ck.checked;
+  }
+  function ctField(name, label, type, extra, req){
+    return '<label class="reg-f"><span>'+esc(label)+(req?' *':'')+'</span><input type="'+type+'" name="'+name+'" value="'+esc(C.v[name]||'')+'" '+(extra||'')+'></label>';
+  }
+  function ctRender(){
+    var v = C.v, loc = t('ct.topics', CT_AR.join(' · ')).split(' · '), L = levels('kids'), ages = '<option value="">'+esc(t('ct.ageNone','غير محدد'))+'</option>';
+    for (var a = 5; a <= 14; a++) ages += '<option value="'+a+'"'+(String(v.age)===String(a)?' selected':'')+'>'+a+'</option>';
+    cdlg.innerHTML = '<form class="reg-in" id="ctcForm" novalidate>'
+      + '<div class="reg-top"><h2 id="ctcTitle">'+esc(t('ct.title','تواصل معنا'))+'</h2><button type="button" class="reg-x" data-ct-close aria-label="'+esc(t('reg.close','إغلاق'))+'">×</button></div>'
+      + '<p class="reg-sub">'+esc(t('ct.sub','اكتب لنا عمّا تحتاجه وسنرد عليك في أقرب وقت.'))+'</p>'
+      + '<label class="reg-f"><span>'+esc(t('ct.topic','موضوع رسالتك'))+' *</span><select name="topic">'+CT_AR.map(function(x, i){ return '<option value="'+i+'"'+(String(v.topic||0)===String(i)?' selected':'')+'>'+esc(loc[i]||x)+'</option>'; }).join('')+'</select></label>'
+      + ctField('guardian', t('ct.name','اسمك (الاسم الأول)'), 'text', 'autocomplete="given-name" maxlength="60"', true)
+      + ctField('phone', t('reg.phone.kids','رقم هاتف ولي الأمر'), 'tel', 'dir="ltr" autocomplete="tel" inputmode="tel" maxlength="30"', true)
+      + ctField('email', t('reg.email','البريد الإلكتروني'), 'email', 'dir="ltr" autocomplete="email" maxlength="120"', false)
+      + '<label class="reg-f"><span>'+esc(t('ct.age','عمر الطفل'))+'</span><select name="age">'+ages+'</select></label>'
+      + '<label class="reg-f"><span>'+esc(t('ct.level','المستوى المهتم به'))+'</span><select name="level"><option value="">'+esc(t('ct.ageNone','غير محدد'))+'</option>'
+      + L.map(function(x){ return '<option value="'+x.k+'"'+(v.level===x.k?' selected':'')+'>'+esc(x.label)+'</option>'; }).join('')+'</select></label>'
+      + '<label class="reg-f"><span>'+esc(t('ct.msg','رسالتك'))+'</span><small style="display:block;opacity:.75;font-weight:400">'+esc(t('ct.msgNote','لا تكتب بيانات حساسة عن الطفل أو عن أشخاص آخرين.'))+'</small><textarea name="notes" rows="4" maxlength="800" placeholder="'+esc(t('ct.ph','ما الذي تريد معرفته؟'))+'">'+esc(v.notes||'')+'</textarea></label>'
+      + '<label class="reg-ck"><input type="checkbox" name="consent"'+(v.consent?' checked':'')+'><span>'+esc(t('ct.consent','أوافق على استخدام هذه البيانات للرد على رسالتي فقط.'))+'</span></label>'
+      + '<p class="reg-priv">'+esc(t('reg.privacy','تُفتح الرسالة في واتساب أو في بريدك لترسلها بنفسك، ولا تُحفظ بياناتك على هذا الموقع.'))+' <a href="/datenschutz.html">Datenschutz</a></p>'
+      + '<p class="reg-err" id="ctcErr" role="alert" aria-live="assertive"></p>'
+      + '<div class="reg-act"><button type="button" class="btn gold" data-ct-send="wa">'+esc(t('reg.wa','إرسال عبر واتساب'))+'</button>'
+      + '<button type="button" class="btn royal" data-ct-send="mail">'+esc(t('reg.mail','إرسال بالبريد'))+'</button>'
+      + '<button type="button" class="btn ghost" data-ct-send="copy">'+esc(t('reg.copy','نسخ الطلب'))+'</button></div>'
+      + '<p class="reg-ok" id="ctcOk" role="status" aria-live="polite"></p></form>';
+  }
+  function openContact(){
+    C.open = true; ctRender();
+    if (typeof cdlg.showModal === 'function') { if (!cdlg.open) cdlg.showModal(); } else cdlg.setAttribute('open','');
+    var f = cdlg.querySelector('select'); if (f) f.focus();
+  }
+  function closeContact(){ C.open = false; if (typeof cdlg.close === 'function') cdlg.close(); else cdlg.removeAttribute('open'); }
+  cdlg.addEventListener('close', function(){ C.open = false; });
+  cdlg.addEventListener('click', function(e){
+    if (e.target === cdlg || e.target.closest('[data-ct-close]')) { closeContact(); return; }
+    var go = e.target.closest('[data-ct-send]'); if (!go) return;
+    ctCollect();
+    var v = C.v, err = document.getElementById('ctcErr'), how = go.getAttribute('data-ct-send');
+    cdlg.querySelectorAll('[aria-invalid]').forEach(function(el){ el.removeAttribute('aria-invalid'); });
+    function bad(name, m){ err.textContent = m; var el = cdlg.querySelector('[name="'+name+'"]'); if (el) { el.setAttribute('aria-invalid','true'); el.focus(); } }
+    if (!clean(v.guardian) || !clean(v.phone)) { bad(!clean(v.guardian) ? 'guardian' : 'phone', t('ct.err.required','أدخل اسمك ورقم هاتفك لنتمكن من الرد.')); return; }
+    if (!/^\+?[0-9][0-9 ()\/.\-]{5,28}[0-9]$/.test(clean(v.phone))) { bad('phone', t('reg.err.phone','رقم الهاتف غير صحيح.')); return; }
+    if (clean(v.email) && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(clean(v.email))) { bad('email', t('reg.err.email','البريد الإلكتروني غير صحيح.')); return; }
+    if (!v.consent) { bad('consent', t('reg.err.consent','يلزم الموافقة للمتابعة.')); return; }
+    err.textContent = '';
+    var lv = levels('kids').filter(function(x){ return x.k === v.level; })[0];
+    var lines = ['السلام عليكم، أتواصل معكم من صفحة «علمني أكاديمي».', 'الموضوع: ' + CT_AR[+v.topic || 0], 'الاسم: ' + clean(v.guardian), 'الهاتف: ' + clean(v.phone)];
+    if (clean(v.email)) lines.push('البريد: ' + clean(v.email));
+    if (v.age) lines.push('عمر الطفل: ' + v.age);
+    if (lv) lines.push('المستوى المهتم به: ' + lv.ar);
+    if (clean(v.notes)) lines.push('الرسالة: ' + clean(v.notes));
+    lines.push('لغة الواجهة: ' + NAMES[lang]);
+    var msg = lines.join('\n'), ok = document.getElementById('ctcOk');
+    if (how === 'copy') { copyText(msg, function(){ ok.textContent = t('reg.copied','تم نسخ الطلب.'); }); return; }
+    var url = how === 'mail' ? 'mailto:' + CONTACT.email + '?subject=' + encodeURIComponent('تواصل من علمني أكاديمي: ' + CT_AR[+v.topic || 0]) + '&body=' + encodeURIComponent(msg)
+                             : 'https://wa.me/' + CONTACT.whatsapp + '?text=' + encodeURIComponent(msg);
+    if (how === 'mail') location.href = url; else window.open(url, '_blank', 'noopener');
+    C.v = {}; closeContact();
+    toast(t('ct.thanks','شكرًا لك! أكمل إرسال الرسالة في واتساب أو بريدك، وسنتواصل معك قريبًا.'));
+  });
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('[data-contact]'); if (!a || cdlg.contains(a)) return;
+    e.preventDefault(); openContact();
+  });
+
   /* ---- language: Arabic is the markup itself; the other four come from i18n.js ---- */
   var els = [].slice.call(document.querySelectorAll('[data-i18n],[data-i18n-html],[data-i18n-attr],[data-i18n-list],[data-i18n-meta]'));
   els.forEach(function(el){
@@ -591,7 +665,7 @@ html:not([lang="ar"]) .hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.14
     document.title = (!ar && d['meta.title']) ? d['meta.title'] : docTitle;
     document.getElementById('ztLangName').textContent = NAMES[l];
     [].forEach.call(document.querySelectorAll('#ztLangList a'), function(a){ if (a.getAttribute('data-lang') === l) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
-    labelPortals(); draw(); drawLevels(); if (R.open) { collect(); renderReg(); }
+    labelPortals(); draw(); drawLevels(); if (R.open) { collect(); renderReg(); } if (C.open) { ctCollect(); ctRender(); }
   }
   function ok(l){ return l === 'ar' || (NAMES[l] && D[l]); }
   function choose(l, fromUser){

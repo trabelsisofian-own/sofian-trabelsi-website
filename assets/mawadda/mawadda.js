@@ -196,7 +196,7 @@
       fetch(base + 'problems.json').then(r => { if (!r.ok) throw 0; return r.json(); }),
       fetch(base + 'advisor.json').then(r => { if (!r.ok) throw 0; return r.json(); }).catch(() => null),
       fetch(base + 'courses.json').then(r => r.ok ? r.json() : []).catch(() => [])
-    ]).then(([p, a, c]) => { LIB = p; ADV = a; COURSES = c; loadError = false; })
+    ]).then(([p, a, c]) => { LIB = p; ADV = a; COURSES = c; window.MW_COURSES = c; loadError = false; })
       .catch(() => { loadError = true; loading = null; });
     return loading;
   }
@@ -208,6 +208,7 @@
 
   /* ---------- pages: every tab is its own page ---------- */
   const MWP = {home: 'الرئيسية', about: 'من نحن', how: 'كيف نعمل', session: 'كيف تتم الجلسة', packages: 'الباقات', book: 'احجز موعدًا', limits: 'ما لا نقدمه', tools: 'أدوات مجانية', method: 'منهجنا', services: 'الخدمات والباقات', courses: 'الدورات', library: 'مكتبة المشكلات', quiz: 'اعرف نفسك', advisor: 'للمستشار', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب', discover: 'اكتشف نمط شخصيتك', survey: 'استبيان الاحتياجات', happiness: 'السعادة الزوجية'};
+  window.MW_PAGES = MWP;
   const MWP_TITLE = {about: 'من نحن: المستشار ومنهجنا', how: 'كيف نعمل: الجلسة وحدود الخدمة والأسئلة', session: 'كيف تتم الجلسة؟', packages: 'الباقات والأسعار', book: 'احجز موعد استشارتك', limits: 'ما لا نقدمه', tools: 'أدوات أسرية مجانية للتحميل', method: 'منهجنا في الإرشاد الأسري', services: 'الاستشارات الأسرية والباقات', courses: 'الدورات التدريبية', library: 'مكتبة المشكلات ورحلة الأسرة', quiz: 'اعرف نفسك: أسلوبك في التعامل', advisor: 'للمستشار الأسري', faq: 'أسئلة شائعة', nikah: 'عقود الزواج', nikahdata: 'بيانات عقد الزواج', track: 'تتبّع الطلب', discover: 'اكتشف نمط شخصيتك', survey: 'استبيان الاحتياجات: ما الذي يحتاجه كل منا؟', happiness: 'استبيان السعادة الزوجية: كم أنتما سعيدان؟'};
   const MWP_GO = {'mw-for': 'home', 'mw-about': 'about', 'mw-services': 'services', 'mw-courses': 'courses', 'mw-stages': 'library', 'mw-problems': 'library', 'mw-quiz': 'quiz', 'mw-advisor': 'advisor', 'mw-faq': 'how', 'mw-session': 'how', 'mw-limits': 'how', 'mw-packages': 'services', 'mw-method': 'about', 'mw-nikah': 'nikah'};
   /* two-level navigation: a few main sections, each with its own sub-pages */

@@ -674,6 +674,7 @@ dialog::backdrop{background:rgba(12,12,36,.6)}
 .links>a:hover,.links>.nav-grp>a:hover{color:var(--nav-gold)}
 .links>a[aria-current],.links>.nav-grp>a[aria-current]{color:var(--nav-main)}
 .links>a.nav-ext{color:var(--nav-gold);font-weight:700}
+.links>a.nav-ct{color:var(--nav-gold);font-weight:700;border:1px solid currentColor;border-radius:999px;padding:2px 14px}
 .links a::after,.links a[aria-current]::after{background:var(--nav-gold)}
 .menu-btn{display:none;flex:none;width:46px;height:46px;padding:0;border:0;border-radius:10px;background:transparent;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:6px}
 .menu-btn span{display:block;width:28px;height:3.5px;border-radius:3px;background:var(--nav-ink);transition:transform .2s,opacity .2s}
@@ -783,7 +784,7 @@ dialog::backdrop{background:rgba(12,12,36,.6)}
 <dialog id="dlg"><form method="dialog" class="dlg" id="dlgForm" novalidate=""></form></dialog>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="assets/mawadda/mawadda.js?v=20261283"></script>
+<script src="assets/mawadda/mawadda.js?v=20261290"></script>
 <script>
 /* Source of the page for saving: a clean copy, without anything the viewer injects at load time. */
 const PRISTINE = (() => {
@@ -1221,6 +1222,7 @@ function contactHtml(){
   return `<section class="block" id="contact"><div class="wrap contact">
     <div><div class="sec-head" style="margin-bottom:16px"><div>${secIcon('contact')}<h2>التواصل</h2><div class="flourish">${RUB}${RUB}</div></div></div>
       <p style="color:var(--muted);margin:0;max-width:30em">للدعوات إلى المحاضرات والخطب والتدريب، أو للاستفسار عن الدورات.</p>
+      <p style="margin:18px 0 0"><button type="button" class="btn gold" data-contact>أرسل رسالتك</button></p>
       <span class="ctl" style="margin-top:16px"><button type="button" class="icon-btn" data-profile>تعديل بيانات التواصل</button></span></div>
     <ul class="ways">
       ${c.phoneTN?`<li><span>الهاتف (تونس)</span><a href="tel:${esc(c.phoneTN.replace(/[^\d+]/g,''))}">${esc(c.phoneTN)}</a></li>`:''}
@@ -1319,7 +1321,7 @@ function homeHtml(){
       <p class="page-intro">${nl(p.statement)}</p>
       <div class="mw-hero-actions">
         <a class="btn gold" href="#about" data-go="about">السيرة الذاتية</a>
-        <a class="btn on-band" href="#contact" data-go="contact">تواصل معي</a>
+        <a class="btn on-band" href="#contact" data-contact>تواصل معي</a>
       </div>
       ${state.highlights.length?`<ul class="mw-trust">${state.highlights.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>`:''}
       <span class="ctl"><button type="button" class="icon-btn" data-profile>تعديل البيانات الشخصية</button></span>
@@ -1416,12 +1418,13 @@ function render(){
     const A = (go,t,more,on,ext) => `<a href="#${go}" data-go="${go}"${more?' class="nav-more"':''}${ext?' class="nav-ext"':''}${on?' aria-current="page"':''}>${t}</a>`;
     const ZT = '';
     const XL = (href,t) => `<a href="${href}" class="nav-ext">${t}</a>`;
+    const CT = '<a href="#contact" data-contact class="nav-ct">تواصل معنا</a>';
     nl.querySelectorAll(':scope > a, :scope > .nav-grp').forEach(a => a.remove());
     nl.insertAdjacentHTML('afterbegin', view==='hub'
-      ? A('mawadda','مودة للاستشارات الأسرية',0,false,1) + XL('/allimni/','علمني أكاديمي للتنمية والإبداع') + A('home','الموقع الشخصي للداعية سفيان الطرابلسي',0,false,1)
+      ? A('mawadda','مودة للاستشارات الأسرية',0,false,1) + XL('/allimni/','علمني أكاديمي للتنمية والإبداع') + A('home','الموقع الشخصي للداعية سفيان الطرابلسي',0,false,1) + CT
       : inMw
-      ? A('mawadda',MWT.home,0,mp==='home') + NV.groups.map(g => `<div class="nav-grp">${A(NV.hash(g.pages[0]),g.t,0,g.id===mg)}<div class="nav-sub">${g.pages.map(k => A(NV.hash(k),MWT[k],0,k===mp)).join('')}${''}</div></div>`).join('') + A('mawadda-book',MWT.book,0,mp==='book') + ZT + XL('/allimni/','علمني أكاديمي') + A('home','الموقع الشخصي',0,false,1)
-      : [['home','سفيان الطرابلسي'],['about','السيرة الذاتية'],['hajj','الحج والعمرة'],['books','الكتب'],['videos','الفيديوهات'],['contact','التواصل']].map(([go,t]) => A(go,t,0,go===cur)).join('') + A('mawadda','مودة للاستشارات الأسرية',0,false,1) + XL('/allimni/','علمني أكاديمي للتنمية والإبداع') + ZT); }
+      ? A('mawadda',MWT.home,0,mp==='home') + NV.groups.map(g => `<div class="nav-grp">${A(NV.hash(g.pages[0]),g.t,0,g.id===mg)}<div class="nav-sub">${g.pages.map(k => A(NV.hash(k),MWT[k],0,k===mp)).join('')}${''}</div></div>`).join('') + A('mawadda-book',MWT.book,0,mp==='book') + CT + ZT + XL('/allimni/','علمني أكاديمي') + A('home','الموقع الشخصي',0,false,1)
+      : [['home','سفيان الطرابلسي'],['about','السيرة الذاتية'],['hajj','الحج والعمرة'],['books','الكتب'],['videos','الفيديوهات']].map(([go,t]) => A(go,t,0,go===cur)).join('') + CT + A('mawadda','مودة للاستشارات الأسرية',0,false,1) + XL('/allimni/','علمني أكاديمي للتنمية والإبداع') + ZT); }
   document.getElementById('app').innerHTML = (view==='hajj' ? hajjHtml() : view==='session' ? sessionPageHtml() : view==='mawadda' ? mawaddaHtml() : view==='contact' ? contactPageHtml() : view==='hub' ? hubHtml() : view==='home' ? homeHtml() : prog ? programPageHtml(view) : item ? itemPageHtml(item) : pageHtml(view)) + ((view==='hajj' || view==='mawadda' || view==='session' || view==='hub') ? '' : mawaddaBandHtml()) + (view==='hajj' ? '' : footerHtml());
   if (view==='hajj') loadHajj();
   if (view==='mawadda') mawaddaMount();
@@ -1676,6 +1679,7 @@ document.addEventListener('click', e => {
 
 /* ---------- navigation ---------- */
 document.addEventListener('click', e => {
+  const ct = e.target.closest('[data-contact]'); if (ct){ e.preventDefault(); openContactForm(); return; }
   const go = e.target.closest('[data-go]');
   if (go){ e.preventDefault(); go_(go.dataset.go); return; }
   const it = e.target.closest('[data-intro]'); if (it){ openIntro(it.dataset.intro); return; }
@@ -1883,6 +1887,84 @@ function openSessionBooking(topic=''){
       const url = how==='mail' ? `mailto:${c.email}?subject=${encodeURIComponent('طلب استشارة أسرية')}&body=${encodeURIComponent(msg)}`
                                : `https://wa.me/${c.whatsapp.replace(/\D/g,'')}?text=${encodeURIComponent(msg)}`;
       window.open(url,'_blank','noopener'); dlg.close(); toast('فُتحت رسالة طلبك، اضغط «إرسال» لإتمامه.');
+    });
+}
+
+/* ---------- contact: one form per page, with the details that page needs ---------- */
+const CF_SENS = 'لا تكتب هنا تفاصيل حساسة (صحية أو دينية أو عن أشخاص آخرين). سنسألك عمّا يلزم لاحقًا.';
+const CF_CITY = {n:'city', l:'المدينة والبلد'}, CF_WHEN = {n:'when', l:'الوقت المناسب للتواصل'};
+const CF = {
+  personal: {n:'الموقع الشخصي', sub:'للدعوة إلى المحاضرات والخطب والتدريب، أو للاستفسار والتعاون.', info:[],
+    topics:['دعوة لإلقاء محاضرة أو خطبة','تدريب أو ورشة عمل','استفسار عن كتاب أو دورة','تعاون إعلامي أو شراكة','سؤال آخر'],
+    extra:[{n:'org', l:'الجهة أو المسجد أو المركز'}, CF_CITY, {n:'date', l:'التاريخ المقترح (إن وُجد)'}], ph:'اكتب تفاصيل دعوتك أو سؤالك…'},
+  hajj: {n:'الحج والعمرة', sub:'اسأل عن دليل الحج والعمرة أو رتّب مجموعتك.', info:[],
+    topics:['استفسار عن دليل الحج والعمرة','رحلة حج','رحلة عمرة','مجموعة أو حملة','سؤال آخر'],
+    extra:[{n:'season', l:'الموسم أو التاريخ المتوقع'}, {n:'people', l:'عدد الأشخاص', type:'number'}, {n:'from', l:'بلد السفر'}], ph:'ما الذي تريد معرفته؟'},
+  session: {n:'جلسة ما قبل الزواج', sub:'لتحجز جلسة أو تسأل عن محاورها.', info:['الاستشارة الأولى مجانية: 45 دقيقة عبر الإنترنت، مرة واحدة لكل أسرة.'],
+    topics:['حجز جلسة ما قبل الزواج','سؤال عن محاور الجلسة','استشارة قبل الاتفاق'],
+    extra:[{n:'state', l:'حالتكما', type:'select', opts:['نتعارف','مخطوبان','عقدنا ولم نتزوج بعد','أخرى']}, CF_CITY, CF_WHEN], ph:'ما الذي تودّان مناقشته؟'},
+  mwConsult: {n:'مودة للاستشارات الأسرية', sub:'احكِ لنا باختصار ما تحتاجه، وسنرد عليك لنحدد معك الخطوة المناسبة.', info:['الاستشارة الأولى مجانية: 45 دقيقة عبر الإنترنت، مرة واحدة لكل أسرة.'],
+    topics:['استشارة فردية','استشارة للزوجين','استشارة قبل الزواج','استشارة والدية وتربوية','باقة أو اشتراك','سؤال آخر'],
+    extra:[{n:'who', l:'لمن الاستشارة؟', type:'select', opts:['لي أنا','لنا نحن الزوجين','لأحد أبنائي','لأحد أفراد أسرتي']}, CF_CITY, CF_WHEN], ph:'اشرح باختصار ما يشغلك، دون ذكر أسماء الآخرين.'},
+  mwCourses: {n:'دورات مودة', sub:'اسأل عن دورة أو اشترك فيها.', info:['بعد تأكيد الاشتراك يصلك رمز الدخول الخاص بك.'],
+    topics:['استفسار عن دورة','الاشتراك في دورة','مشكلة في فتح الدورة أو الرمز','دورة لمؤسستنا أو مجموعتنا'],
+    extra:[{n:'course', l:'الدورة', type:'courses'}, CF_CITY], ph:'ما الذي تريد معرفته عن الدورة؟'},
+  mwNikah: {n:'عقود الزواج', sub:'للاستفسار عن عقد الزواج الإسلامي أو متابعة طلبك.', info:['إن كان لديكما رقم طلب (MW-XXXXX) فاذكراه لنتابع حالته.'],
+    topics:['عقد زواج إسلامي وشهادة عقد شرعية','متابعة طلب سابق','الأوراق والشروط','سؤال آخر'],
+    extra:[{n:'ref', l:'رقم الطلب (إن وُجد)', ltr:true}, CF_CITY, {n:'date', l:'التاريخ المتوقع للعقد'}], ph:'اكتبا استفساركما…'},
+  mwTools: {n:'اختبارات وأدوات مودة', sub:'سؤال عن اختبار أو أداة أو استبيان؟', info:[],
+    topics:['اختبار «اعرف نمط شخصيتك»','أداة أو استبيان','مكتبة المشكلات','سؤال آخر'], extra:[CF_CITY], ph:'ما الذي تريد معرفته؟'},
+  mwAdvisor: {n:'للمستشار الأسري', sub:'للانضمام إلى مودة أو طلب مواد للمستشارين.', info:[],
+    topics:['الانضمام أو العمل مع مودة','طلب دليل أو مواد','سؤال آخر'], extra:[CF_CITY], ph:'عرّفنا بنفسك وبما تحتاجه…'}
+};
+function cfKey(){
+  if (view==='hajj') return 'hajj';
+  if (view==='session') return 'session';
+  if (view==='mawadda'){ const p = window.MW_PAGE || 'home';
+    if (p==='courses') return 'mwCourses';
+    if (['nikah','nikahdata','track'].includes(p)) return 'mwNikah';
+    if (['quiz','library','tools','discover','survey','happiness'].includes(p)) return 'mwTools';
+    if (p==='advisor') return 'mwAdvisor';
+    return 'mwConsult'; }
+  return 'personal';
+}
+function openContactForm(){
+  const X = CF[cfKey()], c = state.contact;
+  const page = view==='mawadda' ? 'مودة · ' + (((window.MW_PAGES||{})[window.MW_PAGE||'home']) || 'الرئيسية')
+    : (X.n==='الموقع الشخصي' ? (PAGES[view] ? 'الموقع الشخصي · ' + PAGES[view].t : 'الموقع الشخصي') : X.n);
+  const labels = {};
+  const fld = e => {
+    labels[e.n] = e.l;
+    if (e.type==='courses'){
+      const L = (window.MW_COURSES||[]).map(k => k.title).filter(Boolean);
+      return L.length ? `<label class="field"><span>${e.l}</span><select name="x_${e.n}"><option value="">لا أعرف بعد</option>${L.map(o=>`<option>${esc(o)}</option>`).join('')}</select></label>`
+        : `<label class="field"><span>${e.l}</span><input name="x_${e.n}"></label>`; }
+    if (e.type==='select') return `<label class="field"><span>${e.l}</span><select name="x_${e.n}"><option value="">—</option>${e.opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select></label>`;
+    return `<label class="field"><span>${e.l}</span><input name="x_${e.n}"${e.type==='number'?' type="number" min="1" inputmode="numeric" dir="ltr"':e.ltr?' dir="ltr"':''}></label>`;
+  };
+  const sendBtns = (c.whatsapp?`<button class="btn" value="wa">إرسال عبر واتساب</button>`:'') + (c.email?`<button class="btn ghost" value="mail">إرسال بالبريد</button>`:'');
+  openDialog('تواصل معنا · ' + X.n, X.sub,
+    (X.info.length ? `<ul class="sub" style="margin:0 0 12px;padding-inline-start:18px;font-size:13.5px">${X.info.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>` : '') +
+    `<label class="field"><span>موضوع رسالتك *</span><select name="topic">${X.topics.map(t=>`<option>${esc(t)}</option>`).join('')}</select></label>
+     <label class="field"><span>الاسم الأول فقط (دون اللقب) *</span><input name="name" autocomplete="given-name"></label>
+     <label class="field"><span>رقم الهاتف (واتساب) *</span><input name="phone" type="tel" dir="ltr" autocomplete="tel"></label>
+     <label class="field"><span>البريد الإلكتروني</span><input name="email" type="email" dir="ltr" autocomplete="email"></label>` +
+    X.extra.map(fld).join('') +
+    `<label class="field"><span>رسالتك</span><span style="display:block;font-size:12.5px;opacity:.75;font-weight:400">${CF_SENS}</span><textarea name="notes" rows="4" placeholder="${esc(X.ph)}"></textarea></label>
+     <label class="field" style="display:flex;gap:8px;align-items:flex-start;font-size:13.5px"><input type="checkbox" name="consent" style="margin-top:4px"><span>بإرسالك هذه البيانات توافق على استخدامها للرد على رسالتك فقط، ولا نشاركها مع أحد.</span></label>`,
+    sendBtns, (how, fd) => {
+      const name=(fd.get('name')||'').trim(), phone=(fd.get('phone')||'').trim(), email=(fd.get('email')||'').trim(), err=form.querySelector('#dlgErr');
+      form.querySelectorAll('.field').forEach(f=>f.classList.remove('invalid'));
+      if (!name || !phone){ err.textContent='أدخل اسمك ورقم هاتفك لنتمكن من الرد.';
+        if(!name) form.querySelector('[name=name]').closest('.field').classList.add('invalid');
+        if(!phone) form.querySelector('[name=phone]').closest('.field').classList.add('invalid'); return; }
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ err.textContent='البريد الإلكتروني غير صحيح.'; form.querySelector('[name=email]').closest('.field').classList.add('invalid'); return; }
+      if (!fd.get('consent')){ err.textContent='يلزم الموافقة على استخدام بياناتك للرد على رسالتك.'; return; }
+      const ex = X.extra.map(e => (fd.get('x_'+e.n)||'').toString().trim() ? `${e.l}: ${(fd.get('x_'+e.n)||'').toString().trim()}` : '').filter(Boolean);
+      const msg = [`السلام عليكم، أتواصل معكم من صفحة «${page}».`, `الموضوع: ${fd.get('topic')}`, `الاسم: ${name}`, `الهاتف: ${phone}`, email?`البريد: ${email}`:'', ...ex, (fd.get('notes')||'').trim()?`الرسالة: ${(fd.get('notes')||'').trim()}`:''].filter(Boolean).join('\n');
+      const url = how==='mail' ? `mailto:${c.email}?subject=${encodeURIComponent('تواصل من صفحة '+page+': '+fd.get('topic'))}&body=${encodeURIComponent(msg)}`
+                               : `https://wa.me/${c.whatsapp.replace(/\D/g,'')}?text=${encodeURIComponent(msg)}`;
+      window.open(url,'_blank','noopener'); dlg.close(); toast('فُتحت رسالتك، اضغط «إرسال» لإتمامها.');
     });
 }
 
