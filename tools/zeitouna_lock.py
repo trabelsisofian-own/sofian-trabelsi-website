@@ -7,7 +7,9 @@ wrapped once per code, so every student gets a different code and one code can
 be revoked without touching the others. Nothing opens without a valid code.
 
 Usage (keep SOURCE and CODES files OUTSIDE this public repository):
-  python3 tools/zeitouna_lock.py build  SOURCE.html CODES.txt   # writes allimni/app/index.html
+  python3 tools/zeitouna_lock.py build  SOURCE.html CODES.txt [MASTER.txt]  # writes allimni/app/index.html
+  With MASTER.txt (a secret kept outside the repo, also set on the gate server) every code needs a
+  one-time check with the gate server, which allows each code on at most 2 devices (see workers/kn-gate).
   python3 tools/zeitouna_lock.py unlock allimni/app/index.html OUT.html CODE
   python3 tools/zeitouna_lock.py newcodes 10
 
@@ -30,7 +32,7 @@ publish (anything already opened or downloaded stays readable).
 SOURCE.html must contain  <main id="app"></main>  and end with one
 final <script>...</script> (the application).
 """
-import sys, re, json, base64, secrets, os, gzip
+import sys, re, json, base64, secrets, os, gzip, hmac, hashlib
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 from cryptography.hazmat.primitives import hashes
@@ -61,8 +63,14 @@ def tracks_for(scope, allt):
     if scope.startswith('lv:'): return [t for t in allt if base(t) in scope[3:].split(',')]
     return list(allt)
 
-def kdf(code, salt):
-    return PBKDF2HMAC(hashes.SHA256(), 32, salt, ITER).derive(norm(code).encode())
+GATE_URL = 'https://kn-gate.mawadda-sofian.workers.dev/bind'
+def code_hash(code): return hashlib.sha256(('allimni:' + norm(code)).encode()).hexdigest()
+def pepper(code, master):
+    # secret the gate server hands out only to a device that is allowed to use this code
+    return hmac.new(master.encode(), code_hash(code).encode(), hashlib.sha256).hexdigest() if master else ''
+def kdf(code, salt, master=''):
+    pw = norm(code) + (':' + pepper(code, master) if master else '')
+    return PBKDF2HMAC(hashes.SHA256(), 32, salt, ITER).derive(pw.encode())
 
 GATE = '''<section class="wrap" id="gate" style="padding:56px 20px 64px;max-width:520px;text-align:center">
 <h1 style="font-family:var(--display);margin:0 0 8px;font-size:2rem">علمني أكاديمي</h1>
@@ -85,12 +93,23 @@ function u8(s){var d=atob(s),a=new Uint8Array(d.length);for(var i=0;i<d.length;i
 function norm(c){return c.replace(/\s+/g,'').replace(/-/g,'').toUpperCase()}
 function show(t){msg.style.display='block';msg.textContent=t}
 function fail(t){show(t);btn.disabled=false;btn.textContent='فتح المنصة · Öffnen';inp.focus()}
-function clearSaved(){try{localStorage.removeItem(KEY);sessionStorage.removeItem(KEY)}catch(e){}}
+function clearSaved(){try{localStorage.removeItem(KEY);sessionStorage.removeItem(KEY);localStorage.removeItem(KEY+'-p');sessionStorage.removeItem(KEY+'-p')}catch(e){}}
 window.ztLock=function(){clearSaved();location.href='/allimni/app/'};
 function loadTracks(o){window.ZT_TRK={};window.ZT_BASE={};var ks=Object.keys(o.t||{});
   return Promise.all(ks.map(function(t){var e=(P.trk||{})[t];if(!e)return;
     return crypto.subtle.importKey('raw',u8(o.t[t]),'AES-GCM',false,['decrypt']).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:u8(e.iv)},k,u8(e.ct))})
     .then(function(b){return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}).then(function(tx){if(t.indexOf('b.')===0)window.ZT_BASE[t.slice(2)]=JSON.parse(tx);else window.ZT_TRK[t]=JSON.parse(tx)})}))}
+function sha(t){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join('')})}
+function dev(){var t='';try{t=localStorage.getItem('zt-dev')||''}catch(e){}
+  if(!t){var a=new Uint8Array(18);crypto.getRandomValues(a);t=btoa(String.fromCharCode.apply(null,a)).replace(/\+/g,'-').replace(/\//g,'_');try{localStorage.setItem('zt-dev',t)}catch(e){}}return t}
+function getPepper(code,quiet){
+  if(!P.g)return Promise.resolve('');
+  if(quiet){try{var c=JSON.parse(localStorage.getItem(KEY+'-p')||sessionStorage.getItem(KEY+'-p')||'null');if(c&&c.c===code&&c.s)return Promise.resolve(c.s)}catch(e){}}
+  return sha('allimni:'+code).then(function(h){return fetch(P.g,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({h:h,t:dev()})}).then(function(r){return r.json()}).then(function(j){
+    if(j&&j.ok&&j.s)return j.s;
+    throw {msg:j&&j.r==='limit'?'هذا الرمز مفعّل على الحد الأقصى من الأجهزة (جهازان). تواصل مع الأكاديمية. / Code auf zu vielen Geräten aktiv.':'الرمز غير صحيح. تأكد منه أو تواصل مع الأكاديمية. / Code ungültig.'}
+  },function(){throw {msg:'يلزم اتصال بالإنترنت عند أول دخول على هذا الجهاز. / Beim ersten Öffnen ist eine Internetverbindung nötig.'}})})
+}
 function tryWrap(raw,code,quiet){
   var w=P.wraps[code.slice(0,4)];
   function bad(){clearSaved();btn.disabled=false;btn.textContent='فتح المنصة · Öffnen';if(!quiet)fail('الرمز غير صحيح. تأكد منه أو تواصل مع الأكاديمية. / Code ungültig.')}
@@ -103,7 +122,7 @@ function tryWrap(raw,code,quiet){
     return crypto.subtle.importKey('raw',u8(o.k),'AES-GCM',false,['decrypt']).then(function(mk){
       return crypto.subtle.decrypt({name:'AES-GCM',iv:u8(P.iv)},mk,u8(P.ct))}).then(function(js){
       function run(txt){
-        try{(keep.checked?localStorage:sessionStorage).setItem(KEY,code)}catch(e){}
+        try{var st=keep.checked?localStorage:sessionStorage;st.setItem(KEY,code);if(window.ZT_PEP)st.setItem(KEY+'-p',JSON.stringify({c:code,s:window.ZT_PEP}))}catch(e){}
         window.ZT_SCOPE=o.s||'all';window.ZT_ID=code.slice(0,4);window.ZT_EXP=o.x||'';
         var s=document.createElement('script');s.textContent=txt;document.body.appendChild(s)}
       if(!P.z){run(new TextDecoder().decode(js));return}
@@ -114,7 +133,8 @@ function tryWrap(raw,code,quiet){
 function open(code,quiet){
   if(!(window.crypto&&crypto.subtle&&window.TextEncoder)){fail('هذا المتصفح لا يدعم فتح المنصة. استعمل متصفحًا حديثًا واتصالًا آمنًا (https).');return}
   code=norm(code);btn.disabled=true;btn.textContent='جارٍ التحقق… · Prüfung…';msg.style.display='none';
-  crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']).then(function(raw){tryWrap(raw,code,quiet)});
+  getPepper(code,quiet).then(function(s){window.ZT_PEP=s;return crypto.subtle.importKey('raw',new TextEncoder().encode(code+(s?':'+s:'')),'PBKDF2',false,['deriveKey']).then(function(raw){tryWrap(raw,code,quiet)})})
+  .catch(function(e){btn.disabled=false;btn.textContent='فتح المنصة · Öffnen';if(!quiet)fail((e&&e.msg)||'تعذّر التحقق. أعد المحاولة. / Prüfung fehlgeschlagen.')});
 }
 form.addEventListener('submit',function(e){e.preventDefault();if(!inp.value.trim()){inp.focus();return}open(inp.value,false)});
 try{var saved=localStorage.getItem(KEY)||sessionStorage.getItem(KEY);if(saved)open(saved,true)}catch(e){}
@@ -141,7 +161,8 @@ def parse_codes(path):
     if not out: sys.exit('no codes')
     return out
 
-def build(src, codes_file):
+def build(src, codes_file, master_file=None):
+    master = open(master_file).read().strip() if master_file else ''
     s = open(src, encoding='utf-8').read()
     if MAIN not in s: sys.exit('main#app not found')
     i = s.rindex('<script>'); j = s.rindex('</script>')
@@ -156,26 +177,30 @@ def build(src, codes_file):
             for t, x in d.items(): tracks[pre + t] = x
     key, iv = secrets.token_bytes(32), secrets.token_bytes(12)
     data = {'v': 1, 'z': 1, 'iter': ITER, 'iv': b64(iv), 'ct': b64(AESGCM(key).encrypt(iv, gzip.compress(js.encode(), 9, mtime=0), None)), 'trk': {}, 'wraps': {}}
+    if master: data['g'] = GATE_URL
     tkeys = {}
     for t, d in tracks.items():
         tk, tiv = secrets.token_bytes(32), secrets.token_bytes(12)
         tkeys[t] = tk
         data['trk'][t] = {'iv': b64(tiv), 'ct': b64(AESGCM(tk).encrypt(tiv, gzip.compress(json.dumps(d, ensure_ascii=False, separators=(',', ':')).encode(), 9, mtime=0), None))}
+    hashes_out = []
     for c, scope, exp in parse_codes(codes_file):
+        hashes_out.append(code_hash(c))
         salt, wiv = secrets.token_bytes(16), secrets.token_bytes(12)
         payload = json.dumps({'k': b64(key), 's': scope, 'x': exp, 't': {t: b64(tkeys[t]) for t in tracks_for(scope, tkeys)}}).encode()
-        data['wraps'][c[:ID_LEN]] = {'salt': b64(salt), 'iv': b64(wiv), 'ct': b64(AESGCM(kdf(c, salt)).encrypt(wiv, payload, None))}
+        data['wraps'][c[:ID_LEN]] = {'salt': b64(salt), 'iv': b64(wiv), 'ct': b64(AESGCM(kdf(c, salt, master)).encrypt(wiv, payload, None))}
     page = s[:i] + L0 + '<script id="ztData" type="application/json">' + json.dumps(data, separators=(',', ':')) + '</script>' + LOADER + L1 + s[j+9:]
     page = page.replace(MAIN, '<main id="app">' + G0 + GATE + G1 + '</main>')
     open(DST, 'w', encoding='utf-8').write(page)
+    if master: json.dump(hashes_out, open(os.path.splitext(codes_file)[0] + '.hashes.json', 'w'))
     print('wrote', os.path.normpath(DST), len(page), 'bytes,', len(data['wraps']), 'codes')
 
-def unlock(src, out, code):
+def unlock(src, out, code, master=''):
     s = open(src, encoding='utf-8').read()
     P = json.loads(re.search(r'<script id="ztData" type="application/json">(.*?)</script>', s, re.S).group(1))
     w = P['wraps'].get(norm(code)[:ID_LEN])
     if not w: sys.exit('code not valid')
-    try: o = json.loads(AESGCM(kdf(code, base64.b64decode(w['salt']))).decrypt(base64.b64decode(w['iv']), base64.b64decode(w['ct']), None))
+    try: o = json.loads(AESGCM(kdf(code, base64.b64decode(w['salt']), master)).decrypt(base64.b64decode(w['iv']), base64.b64decode(w['ct']), None))
     except Exception: sys.exit('code not valid')
     raw = AESGCM(base64.b64decode(o['k'])).decrypt(base64.b64decode(P['iv']), base64.b64decode(P['ct']), None)
     js = (gzip.decompress(raw) if P.get('z') else raw).decode()
@@ -202,7 +227,7 @@ def newcodes(n):
 
 if __name__ == '__main__':
     a = sys.argv[1:]
-    if a[:1] == ['build'] and len(a) == 3: build(a[1], a[2])
-    elif a[:1] == ['unlock'] and len(a) == 4: unlock(*a[1:])
+    if a[:1] == ['build'] and len(a) in (3, 4): build(*a[1:])
+    elif a[:1] == ['unlock'] and len(a) in (4, 5): unlock(*a[1:4], open(a[4]).read().strip() if len(a) == 5 else '')
     elif a[:1] == ['newcodes'] and len(a) == 2: newcodes(int(a[1]))
     else: print(__doc__)
