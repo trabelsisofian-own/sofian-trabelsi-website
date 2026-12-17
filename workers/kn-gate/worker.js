@@ -1,0 +1,26 @@
+// Single-use gate for the "know yourself" test codes.
+// POST /use  {h: sha256("mawadda-kn:"+CODE), t: random-device-token}
+//  -> {ok:true}                first use (token is bound to the code), or same device again
+//  -> {ok:false, r:"used"}     already used by another device
+//  -> {ok:false, r:"invalid"}  not a valid code hash
+// Only hashes are stored; no personal data.
+const ALLOWED = new Set(["126bc8f1e7976d76a873009c8c74986549ba861d84c467fb908251acf192e628", "49e05ffe5b0afd1a57fb388a1f717b893373c3cfcccb7cf6c26fcff63562d70b", "2fd9cd6396fcbcf37aa8b66e26998c963a626a86e02222ce9bab5c10093b0b9d", "4052bd9770a2c7063e90f8fa9d68d0d6de0de2465cdcc16b5d736398903e1aba", "c2db299e04b4468651e30342ecf64d0d211fd0b062d614910708f9f7b4dd170e", "341e14cc48a6c58f2bf92cd1b268cd6fce0ce4183dec28095a473a935ad100ba", "bda3327f85baaa8974c1b5325f2dcef692cdce843c90e45044da9c68d60476f5", "a02471d009f36329938fb101f0124a1991b8bcf18d658c9e39dfeed258533d51", "38242329375dad6df499db1b6db9248c137dabb0235696b728e57e39e10357e9", "42678a77fd6bead683bd02c331a308818f1fee1cb7ec31f52c7b0f14858bb43a", "0c4d6c1ccc1fc93224f1af3adbd63c2c34541ca29535b3c040cf32e4f3687721", "5c8d70a6a8aa8133c8b0796662c042676ea5362cf47ce30894448e47bd77e68d", "eb418475e7d34fb8b6cf380a0fc6acdedd0fd51a6e2821c578bdadd4a4905568", "294e5a77cf2ef3a420406c3dd5f026b58a129ed84034412658e280560916bfc3", "852bb93f2e708c782b4b9b7c4e48f11876c18b28f51fe1e75ef5adbf204c00b9", "fc938758f26c1f73a1b0234d79c6f68544350483c3f32ef2fa387ef1fb4656e0", "5b5a7ba446becbc1738a48f93377bbafafd85417e3377fdc889ae2ee91d934b0", "a0bf25d3e6826d86797d2584ad912a936f3d99a4b3b95e7c2ac5e05ec995f440", "7c276b3fd5674bc4d6fd8152aca2e8831d0b7b21420672242faf1d8529ba1b17", "67086d8c360f55030ed268aea6d8b5c4869d5ac061bb94fefffe0a64839b664e", "13126e06bca495f403b642024242258ddc405864fd2f589cf98bb66d988623e4", "1dc1052451d76e9ed6a2fc2af44bb88ec8b8989169cddaf31f745317e322055e", "193b8fc525dd79a3e0f49e635214d52d60f53914e402192a66a65e910cd73804", "f79eca30e6844ba861a3912388445071fc598ad3f493ab63e9e36beaa24af590", "972873a9e0ff403af7e2401914898c938b56b703f48a1345da78de1f6fcea12d", "e75776a6da6774c51791350db54f55368773505dad55d8217f0c86f947534a0d", "96e4e3a4d1bbe72cb9a58c2e8cfdded904d8af9d46da703d3e62a625a6acd83e", "cb88417dac65d45dbf6a7cdaba7c2f3a431f43e022273e31785e084c1cb3cf2f", "c37d399decaf9658fe980c7eb0c83963dd320707599a7d990fe7bdb41fb4e814", "238a44613b5b285efe217bf9758a4cb8d78ba5b7d9388caf129d51ea8cb98495", "58692f0fe409f87d6ad16f705f250a1bfa64eedb0e1e316294a82282c603aab0", "b429dd4283732d9f17a9b6ed3e478fe13c9a2e90702d67f0d3bad1fff48c12b6", "aa792e2e423da0499360f43a40ee6c9e987ebd45d353890edc2cd22591341773", "9e69d319f2c056ea4a9d5fc796133c339d444ecc666ae3faa78ec1aec3e9d173", "e4e92e015d0b4555bd2dbcf8e3dbf7feb84f403a56f7671638fb39a13c1b30f9", "9eb852bc19d28096cb2c6d907c576f64155a89b2e2ae0f4d95206a997417c999", "0377c50f0875ed5b01817178aee35c43e24fd11fe65a0d1157691593e3473fbb", "3e286637f0246731e2e32c28e8b06d8c7c4fd1580c7aae6473b5c9d7d3cc8fad", "2f69343181704eb81893bb3975876554f7638b35e76699e123a47948d7092225", "e6a6e5d45754116979db1b8a40c440733afa57e379380f03fb50a0d558d250c1", "b3a380eb7569c7d64b9c59ac2b8d28baa2031688c6ea48199babad1fbf9cd8a8", "bafb1357aa112b1ab603aa37a180842a61a5a9c237ad0113954bf3c22a50d489", "3a65149da85ba668f3bbf52310f0dda381e3e8d3133082dcbc2ff4cc2d634603", "202fbd35ed2bb7ee44011294e8b7759643b7e11ebe4d22178318f8f4d37c0857", "1e76226e5e366fb0d74363c3cf34e4f96188bfba077d51eb0eb0a77d18ccc01d", "66a05ff5c2d094193a5c58d6a42ca38e12539430c4d2eb7a50bc8e063259b448", "fd7c0a843bac97b290e09fe54f0d70ee4a148eb7979b5a346d3e2165e80f65f7", "7ed6ce96a8c6eff32d1e71e069a81d56881dfaaeef5e4b48445d2f1b08d6d002", "def3682ef756c6d6d61a1e3deb4f20456c78b65f2835acf963b98414e02783e3", "c34a865301a11046508652631f8aa50c4e578dba901f319ae43605c10f6e4cb0"]);
+const ORIGINS = ['https://www.sofian-trabelsi.de', 'https://sofian-trabelsi.de'];
+const cors = (o) => ({ 'Access-Control-Allow-Origin': ORIGINS.includes(o) ? o : ORIGINS[0], 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Vary': 'Origin' });
+const json = (b, st, o) => new Response(JSON.stringify(b), { status: st || 200, headers: { 'Content-Type': 'application/json', ...cors(o) } });
+export default {
+  async fetch(req, env) {
+    const o = req.headers.get('Origin') || '';
+    if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(o) });
+    const u = new URL(req.url);
+    if (req.method !== 'POST' || u.pathname !== '/use') return json({ ok: false, r: 'not_found' }, 404, o);
+    if (o && !ORIGINS.includes(o)) return json({ ok: false, r: 'forbidden' }, 403, o);
+    let b; try { b = await req.json(); } catch (e) { return json({ ok: false, r: 'bad_request' }, 400, o); }
+    const h = String(b.h || '').toLowerCase(), t = String(b.t || '');
+    if (!/^[0-9a-f]{64}$/.test(h) || !/^[A-Za-z0-9_-]{16,64}$/.test(t)) return json({ ok: false, r: 'bad_request' }, 400, o);
+    if (!ALLOWED.has(h)) return json({ ok: false, r: 'invalid' }, 200, o);
+    const cur = await env.USED.get(h);
+    if (cur === null) { await env.USED.put(h, t); return json({ ok: true }, 200, o); }
+    return json(cur === t ? { ok: true } : { ok: false, r: 'used' }, 200, o);
+  },
+};
