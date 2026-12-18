@@ -1119,6 +1119,15 @@
           '<div class="ap-chips">' + STAGES.map(x => `<span>${esc(x.t)}</span>`).join('') + '</div>')}
       </div></div></section>`;
     /* the rest of the home page in the same tile style: who it is for, the counselor, and help */
+    /* intro video (voice-over, 1:42) */
+    const apVideo = () => `
+      <section class="block mw-ap-sec" id="mw-video"><div class="wrap mw-ap-wrap">
+        <div class="ap-vid">
+          <div class="ap-vid-txt"><span class="ap-eyebrow">تعرّف على مودة</span><h2>شاهد مودة في أقل من دقيقتين</h2>
+            <p>من طلب الاستشارة إلى الاشتراك في الدورة: أربع خطوات بسيطة في فيديو واحد.</p>
+            <div class="ap-links"><button type="button" class="ap-pill" data-session>احجز استشارتك الأولى مجانًا</button></div></div>
+          <video class="ap-vid-v" controls playsinline preload="none" poster="mawadda-videos/mawadda-intro-poster.jpg" src="mawadda-videos/mawadda-intro.mp4" aria-label="فيديو تعريفي بمنصة مودة"></video>
+        </div></div></section>`;
     const apFor = () => {
       const ics = (SEC.for().match(/<svg viewBox="0 0 24 24"[\s\S]*?<\/svg>/g) || []);
       const rows = [
@@ -1192,7 +1201,7 @@
     const jump = a => `<nav class="mw-jump" aria-label="أقسام الصفحة"><div class="wrap">${a.map(x => `<button type="button" data-mw-go="${x[0]}">${x[1]}</button>`).join('')}</div></nav>`;
     const fold = (id, t, body) => `<details class="mw-fold" id="${id}" open><summary><span class="wrap"><b>${t}</b><i class="mw-more" aria-hidden="true"></i></span></summary>${body}</details>`;
     const bodies = {
-      home: () => apTiles() + apFor() + apPerson() + apHelp(),
+      home: () => apVideo() + apTiles() + apFor() + apPerson() + apHelp(),
       services: () => apServices() + apHelp(),
       courses: () => apCourses() + apHelp(),
       library: () => SEC.stages() + SEC.problems() + SEC.help(),
