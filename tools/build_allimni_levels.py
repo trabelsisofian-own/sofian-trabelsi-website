@@ -26,6 +26,7 @@ out = out[:a] + nav + out[b:]
 out = re.sub(r'<title>.*?</title>', '<title>مستويات علمني أكاديمي للأطفال</title>', out, count=1)
 out = re.sub(r'(<meta name="description" data-i18n-meta="meta.desc" content=")[^"]*', r'\1مستويات علمني أكاديمي: البراعم والمستكشفون والمبدعون، ماذا يتعلّم الطفل في كل مستوى وكم يستغرق', out, count=1)
 out = out.replace('data-i18n-meta="meta.desc"', 'data-i18n-meta="lvp.meta"', 1)
+out = out.replace('<link rel="canonical" href="https://www.sofian-trabelsi.de/allimni/">','<link rel="canonical" href="https://www.sofian-trabelsi.de/allimni/levels/">',1)
 out += '' if out.endswith('\n') else '\n'
 open('allimni/levels/index.html', 'w', encoding='utf-8').write(out)
 print('levels page', len(out))
