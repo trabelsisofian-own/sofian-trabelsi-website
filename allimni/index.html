@@ -268,6 +268,25 @@ html:not([lang="ar"]) .hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.14
 .tb-txt{padding-bottom:40px;max-width:520px}.tb-txt h2{font-family:var(--kufi);font-size:clamp(28px,3.6vw,42px);margin:0 0 8px;line-height:1.3}.tb-txt p{margin:0 0 18px;color:#DCE4FF}
 .tb-art{display:flex;align-items:flex-end;gap:6px;line-height:0}.tb-art svg{display:block}
 @media (max-width:860px){.tryband{flex-direction:column;align-items:center;text-align:center;padding:30px 20px 0}.tb-txt{padding-bottom:10px}.tb-art svg{width:110px;height:auto}}
+
+/* how + steps redesign */
+#how .card{position:relative;overflow:hidden;border-radius:26px;padding:34px 24px 28px;box-shadow:0 10px 26px rgba(14,27,77,.07);transition:transform .2s,box-shadow .2s}
+#how .card:before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--ac,#4C74D9)}
+#how .card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(14,27,77,.13)}
+#how .card .ic{width:72px;height:72px;background:var(--ac,#4C74D9);color:#fff;box-shadow:0 8px 16px rgba(14,27,77,.18)}
+#how .card .ic svg{width:34px;height:34px}
+#how .card:nth-child(1){--ac:#4C74D9}#how .card:nth-child(2){--ac:#C9A227}#how .card:nth-child(3){--ac:#E0674F}#how .card:nth-child(4){--ac:#2F9E7A}#how .card:nth-child(5){--ac:#8A5BD0}#how .card:nth-child(6){--ac:#1F3FA6}
+#how .card:nth-child(2) .ic{color:var(--navy)}
+@media (prefers-color-scheme:dark){#how .card .ic{color:#fff}#how .card:nth-child(2) .ic{color:var(--navy)}}
+#steps.sec{background:linear-gradient(150deg,var(--royal),var(--navy));color:#fff;position:relative;overflow:hidden}
+#steps .head h2{color:#fff}
+#steps .steps{position:relative;gap:18px}
+#steps .steps:before{content:"";position:absolute;top:50px;inset-inline:12%;border-top:3px dashed rgba(201,162,39,.7);z-index:0}
+#steps .steps li{background:#fff;color:var(--navy);border:0;border-radius:26px;padding:0 20px 26px;text-align:center;z-index:1;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+#steps .steps li::before{width:64px;height:64px;font-size:30px;margin:-4px auto 14px;background:var(--gold);color:var(--navy);box-shadow:0 0 0 7px #fff,0 8px 18px rgba(0,0,0,.25);position:relative;top:-18px;margin-bottom:-4px}
+#steps .steps p{font-size:16.5px;line-height:1.75;color:var(--navy)}
+#steps .steps li{padding-top:18px}
+@media (max-width:860px){#steps .steps:before{display:none}#steps .steps li{padding-top:12px}}
 </style>
 </head>
 <body>
