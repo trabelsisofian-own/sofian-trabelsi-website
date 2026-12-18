@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"علمني أكاديمي","alternateName":"Allimni Academy","url":"https://www.sofian-trabelsi.de/allimni/","description":"أكاديمية رقمية لتعليم العربية لغير الناطقين بها، للأطفال والكبار.","inLanguage":"ar"}</script>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<script src="/allimni/i18n.js?v=3"></script>
+<script src="/allimni/i18n.js?v=4"></script>
 <style>
 :root{--navy:#0E1B4D;--royal:#1F3FA6;--gold:#C9A227;--gold-soft:#F4E8BE;--paper:#F5F7FD;--surface:#fff;--ink:#14204F;--muted:#57628C;--line:#DDE3F5;--sky:#E8EFFF;--ok:#1B7F4B;--bad:#B3361F;--kufi:'Reem Kufi','Noto Kufi Arabic',system-ui,sans-serif;--sans:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif}
 @media (prefers-color-scheme:dark){:root{--paper:#0A1030;--surface:#111A47;--ink:#EEF1FF;--muted:#A9B3DA;--line:#25336B;--sky:#15214F;--gold-soft:#2A2A18}}
@@ -100,6 +100,13 @@ html:not([lang="ar"]) .hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.14
 /* sections */
 .sec{padding:76px 0}
 .sec.alt{background:var(--sky)}
+.vid-in{display:grid;grid-template-columns:1fr auto;gap:44px;align-items:center}
+.vid-eb{display:inline-block;font-weight:700;font-size:16px;color:var(--gold-text,#8A6919);letter-spacing:.3px}
+.vid-txt h2{font-family:var(--kufi);font-weight:700;font-size:clamp(30px,4.2vw,48px);line-height:1.3;margin:6px 0 12px}
+.vid-txt p{margin:0 0 12px;max-width:520px}.vid-note{color:var(--muted);font-size:15px}.vid-txt .btn{margin-top:10px}
+.vid-v{width:min(340px,100%);aspect-ratio:9/16;object-fit:cover;border-radius:28px;border:3px solid var(--gold);background:#000;box-shadow:0 22px 54px rgba(14,27,77,.28);display:block}
+@media (max-width:860px){.vid-in{grid-template-columns:1fr;gap:24px;text-align:center;justify-items:center}.vid-txt p{margin-inline:auto}.vid-v{width:min(300px,86vw)}}
+
 .lv-h{font-family:var(--kufi);font-size:clamp(24px,3vw,32px);margin:38px 0 16px;color:var(--navy)}
 @media (prefers-color-scheme:dark){.lv-h{color:var(--gold)}}
 .lv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;align-items:start}
@@ -264,6 +271,14 @@ html:not([lang="ar"]) .hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.14
       <span class="node done">أ</span><span class="bar on"></span><span class="node done">ب</span><span class="bar on"></span><span class="node done">ت</span><span class="bar on"></span><span class="node open">ث</span><span class="bar"></span><span class="node lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="bar"></span><span class="node lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
     </div>
   </div>
+</div></section>
+
+<section class="sec alt" id="video"><div class="wrap vid-in">
+  <div class="vid-txt"><span class="vid-eb" data-i18n="vid.eyebrow">تعرّف على الأكاديمية</span><h2 data-i18n="vid.title">شاهد علمني أكاديمي في دقيقتين</h2>
+    <p data-i18n="vid.sub">كيف نعلّم العربية للأطفال خطوة خطوة، من الحرف الأول إلى الشهادة.</p>
+    <p class="vid-note" data-i18n="vid.note">الفيديو بالعربية.</p>
+    <a class="btn gold" href="#try" data-i18n="vid.cta">جرّب الآن دون تسجيل</a></div>
+  <video class="vid-v" controls playsinline preload="none" poster="/allimni/allimni-intro-poster.jpg" src="/allimni/allimni-intro.mp4" aria-label="فيديو تعريفي بعلمني أكاديمي"></video>
 </div></section>
 
 <section class="sec" id="goals"><div class="wrap">
