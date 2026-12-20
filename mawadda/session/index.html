@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>جلستك الاستشارية | مَوَدّة</title>
+<link rel="icon" href="../../assets/mawadda/logo-family.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FBF5EF;--berry:#8E2E5A;--berry-d:#6E1F44;--gold:#C49A3C;--gold-d:#9C7424;--ink:#3B1F2C;--ink6:#5A3446;--blush:#F3E1E8}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--cream);color:var(--ink);font-family:'IBM Plex Sans Arabic',sans-serif;padding:24px}
+.card{width:100%;max-width:520px;background:#fff;border:2px solid var(--gold);border-radius:28px;padding:36px 28px;text-align:center;box-shadow:0 10px 30px rgba(110,31,68,.08)}
+.logo{width:96px;height:96px;margin:0 auto 6px;display:block}
+.brand{font:700 20px 'El Messiri',serif;color:var(--berry);margin:0 0 18px}
+h1{font:700 30px/1.3 'El Messiri',serif;color:var(--berry-d);margin:0 0 10px}
+p{margin:0 0 18px;line-height:1.8;color:var(--ink6);font-size:17px}
+.btn{display:block;width:100%;background:var(--berry);color:#FFF8F2;border:3px solid var(--gold);border-radius:999px;padding:16px 20px;font:600 20px 'IBM Plex Sans Arabic',sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--berry-d)}
+.btn.sec{background:#fff;color:var(--berry);margin-top:12px;font-size:17px;padding:12px 20px;border-width:2px}
+.tips{list-style:none;margin:22px 0 0;padding:16px 18px;background:var(--blush);border-radius:18px;text-align:right;font-size:15px;line-height:1.9;color:var(--ink6)}
+.tips li::before{content:"•";color:var(--gold-d);margin-left:8px}
+.sig{margin-top:22px;font-size:14px;color:var(--gold-d)}
+</style>
+</head>
+<body>
+<main class="card">
+  <img class="logo" src="../../assets/mawadda/logo-family.svg" alt="مَوَدّة">
+  <div class="brand">مَوَدّة للاستشارات الأسرية</div>
+  <h1>جلستك الاستشارية</h1>
+  <p>أهلًا بك. اضغط الزر أدناه للانضمام إلى الجلسة في الموعد المتفق عليه.</p>
+  <a class="btn" id="join" href="https://meet.google.com/mou-kooc-pyc" rel="noopener">انضم إلى الجلسة الآن</a>
+  <button class="btn sec" id="copy" type="button">نسخ رابط الجلسة</button>
+  <ul class="tips">
+    <li>اختر مكانًا هادئًا وخاصًا، وتأكد من الإنترنت قبل الموعد بدقائق.</li>
+    <li>جرّب الكاميرا والميكروفون قبل الدخول.</li>
+    <li>الجلسة سرّية، فلا تشارك هذا الرابط مع أحد.</li>
+  </ul>
+  <div class="sig">مَوَدّة | نحو اختيار واعٍ وحياة زوجية سعيدة.</div>
+</main>
+<script>
+document.getElementById('copy').addEventListener('click',function(){
+  var u=document.getElementById('join').href,b=this;
+  function ok(){b.textContent='تم النسخ ✓';setTimeout(function(){b.textContent='نسخ رابط الجلسة'},2000)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,function(){window.prompt('انسخ الرابط:',u)})}
+  else{window.prompt('انسخ الرابط:',u)}
+});
+</script>
+</body>
+</html>
