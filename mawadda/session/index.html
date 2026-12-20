@@ -30,7 +30,7 @@ p{margin:0 0 18px;line-height:1.8;color:var(--ink6);font-size:17px}
   <div class="brand">مَوَدّة للاستشارات الأسرية</div>
   <h1>جلستك الاستشارية</h1>
   <p>أهلًا بك. اضغط الزر أدناه للانضمام إلى الجلسة في الموعد المتفق عليه.</p>
-  <a class="btn" id="join" href="https://meet.google.com/mou-kooc-pyc" rel="noopener">انضم إلى الجلسة الآن</a>
+  <a class="btn" id="join" href="https://meet.google.com/mou-kooc-pyc" target="_blank" rel="noopener">انضم إلى الجلسة الآن</a>
   <button class="btn sec" id="copy" type="button">نسخ رابط الجلسة</button>
   <ul class="tips">
     <li>اختر مكانًا هادئًا وخاصًا، وتأكد من الإنترنت قبل الموعد بدقائق.</li>
@@ -40,6 +40,12 @@ p{margin:0 0 18px;line-height:1.8;color:var(--ink6);font-size:17px}
   <div class="sig">مَوَدّة | نحو اختيار واعٍ وحياة زوجية سعيدة.</div>
 </main>
 <script>
+document.getElementById('join').addEventListener('click',function(e){
+  var w=Math.min(1100,screen.availWidth-80),h=Math.min(760,screen.availHeight-120);
+  var l=Math.max(0,Math.round((screen.availWidth-w)/2)),t=Math.max(0,Math.round((screen.availHeight-h)/2));
+  var win=window.open(this.href,'mawadda-session','popup=yes,noopener,width='+w+',height='+h+',left='+l+',top='+t);
+  if(win){e.preventDefault();try{win.focus()}catch(x){}}
+});
 document.getElementById('copy').addEventListener('click',function(){
   var u=document.getElementById('join').href,b=this;
   function ok(){b.textContent='تم النسخ ✓';setTimeout(function(){b.textContent='نسخ رابط الجلسة'},2000)}
