@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex,nofollow">
+<title>أداة المستشار: تحليل التقييم الأولي | مودة</title>
+<link rel="icon" type="image/png" href="/assets/logo-mark.png"><link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+:root{--bg:#fbf6ef;--card:#fff;--ink:#2b1f33;--muted:#6d5f72;--line:#eadfd0;--plum:#6b2349;--gold:#b8892b;--night:#2a1233}
+@media (prefers-color-scheme:dark){:root{--bg:#170f1c;--card:#251a2d;--ink:#f6ecf4;--muted:#c3b3c6;--line:#3b2a45;--plum:#e387ae;--gold:#e6bf66;--night:#120a16}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-size:17px;line-height:1.85}
+h1,h2,h3{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;line-height:1.35;margin:0 0 .5em}
+a{color:var(--plum)}.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;font-size:15px}
+.top a{text-decoration:none;font-weight:600}
+.hero{border-radius:24px;padding:36px 26px;color:#fff;background:radial-gradient(120% 90% at 85% 0,#a8457a 0,#6b2349 45%,#2a1233 100%)}
+.hero h1{font-size:clamp(26px,5vw,38px)}.hero p{margin:.4em 0 1.1em;opacity:.95}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;background:var(--gold);color:#2a1233;font-weight:700;text-decoration:none;margin:4px 6px 4px 0}
+.btn.alt{background:transparent;color:#fff;border:2px solid #fff}
+section{margin:34px 0}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:12px 0}
+ul{padding-inline-start:1.3em}li{margin:.3em 0}.note{border-inline-start:4px solid var(--gold);background:var(--card);padding:14px 18px;border-radius:12px;font-size:15.5px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin:10px 0}summary{cursor:pointer;font-weight:700}
+footer{margin:40px 0 30px;font-size:14px;color:var(--muted);text-align:center}footer a{margin:0 8px}
+
+.wrap{max-width:760px}.hero.s{padding:26px 24px}
+.btn{border:0;cursor:pointer;font:inherit;font-weight:700}.btn.ghost{background:transparent;color:var(--plum);border:2px solid var(--plum)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 18px}.bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.item{margin:20px 0}.item p{margin:0 0 8px;font-weight:600}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.scale label{display:block;text-align:center;border:2px solid var(--line);border-radius:12px;padding:8px 2px;font-size:13px;line-height:1.35;cursor:pointer;background:var(--card)}
+.scale input{position:absolute;opacity:0;pointer-events:none}.scale label:has(input:checked){border-color:var(--plum);background:var(--plum);color:#fff}
+.yn{display:flex;gap:8px;flex-wrap:wrap}.yn label{flex:1 1 90px;text-align:center;border:2px solid var(--line);border-radius:12px;padding:10px 6px;cursor:pointer;background:var(--card)}.yn input{position:absolute;opacity:0}.yn label:has(input:checked){border-color:var(--plum);background:var(--plum);color:#fff}
+.row{display:grid;grid-template-columns:130px 1fr 42px;align-items:center;gap:10px;margin:10px 0}.row .t{height:16px;background:var(--line);border-radius:8px;overflow:hidden}.row .t i{display:block;height:100%;border-radius:8px}
+.good{background:#2e8b57}.mid{background:#d9a21b}.low{background:#c2410c}.na{background:#999}
+.chip{display:inline-block;border-radius:999px;padding:2px 12px;margin:3px;border:1px solid var(--line);background:var(--card);font-size:15px}
+.alert{border:2px solid #c2410c;background:var(--card);border-radius:14px;padding:14px 18px;margin:14px 0}.alert b{color:#c2410c}
+code.c{display:block;direction:ltr;text-align:left;font-size:18px;word-break:break-all;background:var(--card);border:1px dashed var(--plum);border-radius:12px;padding:12px;margin:8px 0}
+.hide{display:none!important}.small{font-size:14px;color:var(--muted)}
+.exit{position:fixed;left:12px;bottom:12px;z-index:5;background:#c2410c;color:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;border:0;cursor:pointer}
+@media print{.exit,.noprint,.top,footer{display:none!important}.hero{background:#fff!important;color:#000!important;border:1px solid #000}body{background:#fff;color:#000}}
+@media (max-width:520px){.row{grid-template-columns:100px 1fr 38px}.scale label{font-size:11.5px}}
+
+.wrap{max-width:980px}table{width:100%;border-collapse:collapse;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:center}th:first-child,td:first-child{text-align:right}
+.gap{color:#c2410c;font-weight:700}textarea{width:100%;min-height:240px;border-radius:12px;border:1px solid var(--line);padding:12px;font:inherit;background:var(--card);color:var(--ink)}
+input.in{width:100%;direction:ltr;padding:10px;border-radius:10px;border:1px solid var(--line);font-size:16px;background:var(--card);color:var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+bdi{unicode-bidi:isolate;direction:ltr;white-space:nowrap}</style></head><body><div class="wrap">
+<div class="top"><a href="/">مودة</a><span class="small">أداة المستشار</span></div>
+<header class="hero s"><h1>أداة المستشار: تحليل التقييم الأولي</h1><p>ألصق رمز كل طرف، فتحسب الأداة الفروق والمجالات ذات الأولوية وتقترح مسودة نصائح تراجعها وتعدّلها بنفسك قبل إرسالها.</p></header>
+<main>
+<section class="card"><h2>الرموز</h2><p class="small">الأداة تعمل داخل متصفحك فقط، ولا ترسل الرموز إلى أي خادم.</p>
+<div class="grid2"><div><label>رمز الطرف الأول</label><input class="in" id="a" placeholder="M1H..."></div><div><label>رمز الطرف الثاني (اختياري)</label><input class="in" id="b" placeholder="M1W..."></div>
+<div><label>رمز سابق للطرف الأول (اختياري)</label><input class="in" id="a0"></div><div><label>رمز سابق للطرف الثاني (اختياري)</label><input class="in" id="b0"></div></div><div id="err" class="small"></div></section>
+<div id="out" class="hide">
+<div id="alerts"></div>
+<section class="card"><h2>النتائج والفروق</h2><div style="overflow-x:auto"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div><p class="small">الفرق من 20 نقطة فأكثر يظهر بالأحمر، ويعني أن الطرفين يقيّمان المجال نفسه بصورة مختلفة.</p></section>
+<section class="card"><h2>الخلاصة</h2><div id="sum"></div></section>
+<section class="card"><h2>مسودة النصائح للمراجعة</h2><p class="small">هذه مسودة مقترحة آلياً من الدرجات وحدها. قد تخفي الإجابات ظروفاً أو مخاطر لا تظهر في الأرقام، فعدّلها وراجعها قبل إرسالها. لا يُرسَل أي شيء إلى العميل تلقائياً.</p>
+<textarea id="draft"></textarea><p><button class="btn" id="copy" type="button">انسخ النص</button></p></section>
+</div>
+</main>
+<footer><a href="/mawadda/">مودة</a></footer></div>
+<script src="../core.js"></script>
+<script>
+(function(){
+const TIPS={"comm": [["خصّصا 15 دقيقة يومياً للحديث دون هواتف، وبلا مواضيع مهام.", "تدرّبا على قاعدة التلخيص: يتكلم واحد ثم يلخّص الآخر ما فهمه قبل أن يرد.", "ابدأ بوصف الشعور والموقف بدل اللوم: «أشعر بـ… عندما…»."], "هذا الأسبوع: ثلاث جلسات حوار قصيرة (10 إلى 15 دقيقة) مع التلخيص المتبادل."], "conf": [["اتفقا على إشارة للتوقف المؤقت عند ارتفاع التوتر، مع موعد للعودة إلى الموضوع خلال 24 ساعة.", "ناقشا موضوعاً واحداً في كل مرة، ولا تفتحا قديماً في وسط الخلاف الحالي.", "اسألا: ما الحاجة التي وراء هذا الخلاف عند كل منا؟"], "هذا الأسبوع: عند أول خلاف، جرّبا إشارة التوقف ثم العودة بعد هدوء."], "trust": [["تحدثا عن موقف واحد أضعف الثقة، بهدف الفهم لا المحاسبة.", "اتفقا على وعد صغير واضح يمكن الوفاء به كل يوم.", "عبّرا عن التقدير حين يفي أحدكما بما اتفقتما عليه."], "هذا الأسبوع: وعد صغير واحد يلتزم به كل طرف، ثم تقويمه معاً في نهاية الأسبوع."], "close": [["خصّصا وقتاً ثابتاً أسبوعياً للقاء ممتع بينكما بلا مهام.", "تبادلا كل يوم كلمة تقدير محددة عن شيء فعله الآخر.", "اسألا بعضكما: ما الذي يشعرك بقربي أكثر؟"], "هذا الأسبوع: لقاء ممتع واحد لا يقل عن ساعة، وكلمة تقدير يومية."], "kids": [["اتفقا مسبقاً على قواعد قليلة وواضحة في التربية، وناقشا الخلافات بعيداً عن الأبناء.", "وزّعا مهام رعاية الأبناء بصورة معلنة، وراجعاها كل أسبوع.", "احرصا أن يرى الأبناء منكما احتراماً متبادلاً حتى عند الاختلاف."], "هذا الأسبوع: جلسة 20 دقيقة للاتفاق على قاعدتين تربويتين فقط."], "money": [["اعقدا اجتماعاً مالياً قصيراً كل أسبوع أو كل أسبوعين بنبرة هادئة.", "حدّدا أولويات الإنفاق والادخار معاً وسجّلاها.", "اتفقا على سقف للإنفاق الفردي لا يحتاج إلى استئذان."], "هذا الأسبوع: كتابة ثلاث أولويات مالية مشتركة، كل طرف على حدة ثم المقارنة."], "family": [["حدّدا معاً حدوداً لطيفة وواضحة للزيارات والتدخلات.", "يتحدث كل طرف مع أهله هو، ويُظهر الدعم لشريكه أمامهم.", "اتفقا على جملة مشتركة تقولانها عند تجاوز الحدود."], "هذا الأسبوع: كتابة ثلاث حدود يتفقان عليها مع الأهل، وكيف سيعلنانها بلطف."], "stress": [["حدّدا أكبر ضغط خارجي الآن، وتعاملا معه كفريق لا كل واحد وحده.", "خصّصا وقتاً للراحة أو للمشي معاً دون هموم.", "اتفقا ألّا يُفرغ أحدكما ضغطه على الآخر، وأن تتبادلا الدعم بكلمات محددة."], "هذا الأسبوع: جلسة راحة أسبوعية، ومحادثة مدتها 10 دقائق عن أكبر ضغط."], "sat": [["اكتبا معاً ما يرضيكما في العلاقة، وما تتمنيان تحسينه.", "حدّدا هدفاً صغيراً واحداً لهذا الشهر.", "احتفلا بما تحقق، حتى لو كان بسيطاً."], "هذا الأسبوع: كتابة ثلاث نقاط رضا وهدف شهري واحد."]};
+const D=MW.DOMAINS,$=id=>document.getElementById(id);
+const roleN={H:'الزوج',W:'الزوجة',X:'الطرف'};
+function read(id){const v=$(id).value.trim();if(!v)return null;const p=MW.decode(v);return p||{error:'format'}}
+function run(){
+ const A=read('a'),B=read('b'),A0=read('a0'),B0=read('b0');const errs=[];
+ [['الأول',A],['الثاني',B],['السابق للأول',A0],['السابق للثاني',B0]].forEach(([n,x])=>{if(x&&x.error)errs.push('رمز '+n+' غير صالح')});
+ $('err').textContent=errs.join(' · ');
+ if(!A||A.error){$('out').classList.add('hide');return}
+ const hasB=B&&!B.error;$('out').classList.remove('hide');
+ const na=hasB?(A.role===B.role&&A.role!=='X'?'الطرف الأول':null):null;
+ const nameA=roleN[A.role]+(hasB&&B.role===A.role?' (الأول)':''),nameB=hasB?roleN[B.role]+(B.role===A.role?' (الثاني)':''):'';
+ // alerts
+ let al='';const names={1:'الخوف من الشريك',2:'التعرض للأذى أو التهديد',4:'التحكم أو العزل',8:'أفكار إيذاء النفس'};
+ [[A,nameA],[B,nameB]].forEach(([x,n])=>{if(x&&!x.error&&x.flags){const l=[1,2,4,8].filter(b=>x.flags&b).map(b=>names[b]).join('، ');
+  al+=`<div class="alert"><b>تنبيه حول ${n}:</b> أبلغ عن: ${l}. <br>لا تناقش هذه الإجابات في جلسة مشتركة ولا تُظهرها للطرف الآخر. تواصل مع الشخص على انفراد وبسرية، وقيّم الأمان أولاً، وأحِل إلى الجهات المختصة عند الحاجة (<bdi dir="ltr">112</bdi> للطوارئ، <bdi dir="ltr">116 016</bdi> للعنف ضد النساء، <bdi dir="ltr">0800 111 0 111</bdi> للدعم النفسي). وإن وُجد خطر فوري فلا تؤجل.</div>`}});
+ $('alerts').innerHTML=al;
+ // table
+ let th='<tr><th>المجال</th><th>'+nameA+'</th>'+(hasB?'<th>'+nameB+'</th><th>الفرق</th><th>المتوسط</th>':'')+(A0&&!A0.error?'<th>تغير '+nameA+'</th>':'')+(hasB&&B0&&!B0.error?'<th>تغير '+nameB+'</th>':'')+'</tr>';$('th').innerHTML=th;
+ const rows=[];D.forEach((d,i)=>{const a=A.scores[i],b=hasB?B.scores[i]:null;let r='<tr><td>'+d.name+'</td><td>'+(a==null?'—':a)+'</td>';
+  let avg=null,gap=null;
+  if(hasB){gap=(a!=null&&b!=null)?Math.abs(a-b):null;avg=(a!=null&&b!=null)?Math.round((a+b)/2):(a!=null?a:b);r+='<td>'+(b==null?'—':b)+'</td><td class="'+(gap>=20?'gap':'')+'">'+(gap==null?'—':gap)+'</td><td>'+(avg==null?'—':avg)+'</td>'}else avg=a;
+  if(A0&&!A0.error){const p=A0.scores[i];r+='<td>'+(a!=null&&p!=null?(a-p>0?'▲ +':a-p<0?'▼ ':'= ')+(a-p):'—')+'</td>'}
+  if(hasB&&B0&&!B0.error){const p=B0.scores[i];r+='<td>'+(b!=null&&p!=null?(b-p>0?'▲ +':b-p<0?'▼ ':'= ')+(b-p):'—')+'</td>'}
+  rows.push({i,name:d.name,id:d.id,avg,gap});$('tb').innerHTML=(i?$('tb').innerHTML:'')+r+'</tr>'});
+ const valid=rows.filter(r=>r.avg!=null);
+ const focus=valid.slice().sort((x,y)=>x.avg-y.avg).slice(0,3);
+ const strong=valid.filter(r=>r.avg>=70).sort((x,y)=>y.avg-x.avg).slice(0,3);
+ const gaps=rows.filter(r=>r.gap!=null&&r.gap>=20).sort((x,y)=>y.gap-x.gap);
+ $('sum').innerHTML='<p><b>نقاط القوة:</b> '+(strong.length?strong.map(r=>`<span class="chip">${r.name} · ${r.avg}</span>`).join(''):'لا توجد مجالات بلغت 70 فأكثر.')+'</p><p><b>أهم ثلاث مجالات تحتاج إلى عناية:</b> '+focus.map(r=>`<span class="chip">${r.name} · ${r.avg}</span>`).join('')+'</p>'+(hasB?'<p><b>أكبر فروق التقييم بين الطرفين:</b> '+(gaps.length?gaps.map(r=>`<span class="chip">${r.name} · فرق ${r.gap}</span>`).join(''):'لا توجد فروق كبيرة.')+'</p>':'');
+ // draft
+ let t='مسودة للمراجعة قبل الإرسال\n\nمرحباً،\nبناءً على استبيانكما الأولي، هذه ثلاث نقاط نقترح أن نعمل عليها أولاً:\n';
+ focus.forEach((r,k)=>{const T=TIPS[r.id];t+=`\n${k+1}. ${r.name}\n`+T[0].map(x=>'• '+x).join('\n')+'\n'});
+ if(gaps.length&&hasB)t+='\nملاحظة: لاحظنا أن تقييمكما يختلف في: '+gaps.map(r=>r.name).join('، ')+'. هذا طبيعي، وسنتحدث عنه في الجلسة.\n';
+ t+='\nمهمة صغيرة واحدة لهذا الأسبوع:\n'+TIPS[focus[0].id][1]+'\n\nبعد أسبوع سنرسل لكما أسئلة متابعة قصيرة، وبعد أربعة إلى ستة أسابيع نعيد الاستبيان لنرى ما تحسّن.\n\nمع التقدير،';
+ $('draft').value=t;
+}
+['a','b','a0','b0'].forEach(id=>$(id).addEventListener('input',run));
+$('copy').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText($('draft').value);$('copy').textContent='تم النسخ';setTimeout(()=>$('copy').textContent='انسخ النص',2000)};
+})();
+</script></body></html>
