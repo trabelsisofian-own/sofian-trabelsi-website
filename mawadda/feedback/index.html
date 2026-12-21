@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex,nofollow">
+<title>رأيك في الجلسة | مودة</title>
+<link rel="icon" type="image/png" href="/assets/logo-mark.png"><link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+:root{--bg:#fbf6ef;--card:#fff;--ink:#2b1f33;--muted:#6d5f72;--line:#eadfd0;--plum:#6b2349;--gold:#b8892b}
+@media (prefers-color-scheme:dark){:root{--bg:#170f1c;--card:#251a2d;--ink:#f6ecf4;--muted:#c3b3c6;--line:#3b2a45;--plum:#e387ae;--gold:#e6bf66}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-size:17px;line-height:1.85}
+h1,h2{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;line-height:1.35;margin:0 0 .5em}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px 40px}
+.top{padding:14px 0;font-size:15px}.top a{color:var(--plum);text-decoration:none;font-weight:600}
+.hero{border-radius:22px;padding:26px 22px;color:#fff;background:radial-gradient(120% 90% at 85% 0,#a8457a 0,#6b2349 45%,#2a1233 100%)}
+.hero h1{font-size:clamp(24px,5vw,32px)}.hero p{margin:.3em 0 0;opacity:.95}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:14px 0}
+.item{margin:18px 0}.item p{margin:0 0 8px;font-weight:600}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.scale label{display:block;text-align:center;border:2px solid var(--line);border-radius:12px;padding:8px 2px;font-size:12.5px;line-height:1.35;cursor:pointer;background:var(--card)}
+.scale input{position:absolute;opacity:0;pointer-events:none}.scale label:has(input:checked){border-color:var(--plum);background:var(--plum);color:#fff}
+.btn{border:0;cursor:pointer;font:inherit;font-weight:700;padding:12px 24px;border-radius:999px;background:var(--gold);color:#2a1233}.btn[disabled]{opacity:.45;cursor:not-allowed}
+code.c{display:block;direction:ltr;text-align:left;font-size:19px;word-break:break-all;background:var(--card);border:1px dashed var(--plum);border-radius:12px;padding:12px;margin:8px 0}
+.hide{display:none!important}.small{font-size:14px;color:var(--muted)}
+</style></head><body><div class="wrap">
+<div class="top"><a href="/">مودة للاستشارات الأسرية</a></div>
+<header class="hero"><h1>رأيك في الجلسة</h1><p>أربعة أسئلة قصيرة تعيننا على تحسين خدمتنا. تستغرق أقل من دقيقة.</p></header>
+<main>
+<section class="card"><p class="small" style="margin:0">لا تُرسَل إجاباتك إلى أي خادم ولا تُحفَظ. في النهاية يظهر رمز قصير يحوي الدرجات الأربع وتاريخ اليوم فقط، دون اسم، وأنت من يقرر إرساله إلينا.</p></section>
+<form id="f" class="card"></form>
+<section id="out" class="card hide"><h2>شكرًا لك</h2><p>أرسل هذا الرمز إلى المستشار في المحادثة نفسها:</p><code class="c" id="code"></code><p><button class="btn" id="copy" type="button">انسخ الرمز</button></p><p class="small">جزاك الله خيرًا على وقتك وصراحتك.</p></section>
+</main></div>
+<script>
+(function(){
+var Q=['شعرتُ أنني سُمعتُ وفُهمتُ في الجلسة.','كانت الجلسة مفيدة وعملية بالنسبة لي.','الخطوات المقترحة واضحة وأستطيع تطبيقها.','شعرتُ بالأمان والسرية في الجلسة.'],L=['لا أوافق إطلاقًا','لا أوافق','محايد','أوافق','أوافق تمامًا'];
+var f=document.getElementById('f'),h='';
+Q.forEach(function(q,i){h+='<div class="item"><p>'+(i+1)+'. '+q+'</p><div class="scale">'+L.map(function(l,j){return '<label><input type="radio" name="q'+i+'" value="'+(j+1)+'">'+l+'</label>'}).join('')+'</div></div>'});
+f.innerHTML=h+'<button class="btn" id="go" type="button" disabled>احصل على الرمز</button>';
+function ck(s){var t=0;for(var i=0;i<s.length;i++)t=(t*31+s.charCodeAt(i))%1296;return t.toString(36).toUpperCase().padStart(2,'0')}
+function done(){return Q.every(function(_,i){return f.querySelector('input[name=q'+i+']:checked')})}
+f.addEventListener('change',function(){document.getElementById('go').disabled=!done()});
+document.getElementById('go').onclick=function(){
+ if(!done())return;var d=new Date().toISOString().slice(2,10).replace(/-/g,'');
+ var sc=Q.map(function(_,i){return f.querySelector('input[name=q'+i+']:checked').value}).join('');
+ var body='MF1'+d+sc,code=body+ck(body),pretty=code.replace(/^(MF1)(\d{6})(\d{4})(.{2})$/,'$1-$2-$3-$4');
+ document.getElementById('code').textContent=pretty;f.classList.add('hide');document.getElementById('out').classList.remove('hide');window.scrollTo(0,0);
+ document.getElementById('copy').onclick=function(){try{navigator.clipboard.writeText(pretty);this.textContent='تم النسخ'}catch(e){}}
+};
+})();
+</script></body></html>
