@@ -1099,7 +1099,7 @@
     /* home page in the style of large, calm product tiles: one idea per tile, two links each */
     const tl = (href, t, go) => `<a class="ap-lnk" href="${href}"${go ? ` data-go="${go}"` : ''}>${t}</a>`;
     const tile = (cls, eyebrow, h, p, links, vis) => `<article class="ap-tile ${cls}"><div class="ap-txt"><span class="ap-eyebrow">${eyebrow}</span><h3>${h}</h3><p>${p}</p><div class="ap-links">${links}</div></div><div class="ap-vis" aria-hidden="true">${vis}</div></article>`;
-    const pat = [['الحازم', '#B8741A'], ['المتفاعل', '#A23B63'], ['المتعاون', '#1F7490'], ['المدقّق', '#2B2A78']];
+    const pat = [['الحازم', '#B8741A'], ['المتفاعل', '#7A4FC0'], ['المتعاون', '#1F7490'], ['المدقّق', '#2B2A78']];
     const apTiles = () => `
       <section class="block mw-ap-sec"><div class="wrap mw-ap-wrap"><div class="ap-grid">
         ${tile('t-ivory full', 'الاستشارات الأسرية', 'جلسات تُنصت إليكما،<br>وخطوات تُصلح.', 'جلسات فردية وللزوجين في كل مراحل الأسرة، بخطة واضحة وسرّية تامة.',
