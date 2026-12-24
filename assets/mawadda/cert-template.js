@@ -85,9 +85,9 @@
   <div class="rule"><i></i>${star(11, 1)}<i></i></div></div>`;
 
     let lead;
-    if (draft) lead = `<p class="dnote">مسودة تلقائية للمعاينة فقط، مبنية على البيانات التي أدخلتماها. ليست شهادة معتمدة، ولا تُنسب إلى مودة ولا إلى المستشار.
+    if (draft) lead = `<p class="dnote">مسودة تلقائية للمعاينة فقط، مبنية على البيانات التي أدخلتماها. ليست شهادة معتمدة، ولا تُنسب إلى سفيان الطرابلسي ولا إلى المستشار.
       <small>Automatisch erstellter Entwurf nur zur Ansicht. Keine gültige Urkunde. · Automatically generated draft for preview only. Not a valid certificate. · Yalnızca önizleme için otomatik taslak; geçerli bir belge değildir.</small></p>`;
-    else lead = `<p class="lead">تشهد «مودة للاستشارات الأسرية» بأنه جرى عقد الزواج بين الطرفين المذكورين أدناه.
+    else lead = `<p class="lead">تشهد «سفيان الطرابلسي للاستشارات الأسرية» بأنه جرى عقد الزواج بين الطرفين المذكورين أدناه.
    <small>Hiermit wird bescheinigt, dass zwischen den unten genannten Personen die Ehe geschlossen wurde. · This certifies that the marriage contract was concluded between the parties named below. · Aşağıda adı geçen taraflar arasında evlilik akdinin yapıldığını belgeler.</small></p>`;
 
     const quote = `<p class="quote">﴿ وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾ <small>und Er hat zwischen euch Zuneigung und Barmherzigkeit gesetzt · and He placed between you affection and mercy · aranıza sevgi ve merhamet koydu (30:21)</small></p>`;
@@ -103,7 +103,7 @@
     <div class="by">أجرى هذا العقد وشهد عليه: سفيان الطرابلسي
      <small>Diese Eheschließung wurde von Sofian Trabelsi vollzogen und bezeugt. · This marriage contract was conducted and witnessed by Sofian Trabelsi. · Bu nikâh akdi Sofian Trabelsi tarafından yapılmış ve şahitlik edilmiştir.</small></div>
     ${civil}
-   </div><div class="seal">مودة<br>للاستشارات<br>الأسرية</div></div>`;
+   </div><div class="seal">سفيان<br>الطرابلسي<br>للاستشارات</div></div>`;
 
     const html = `<div class="mwc${draft ? ' is-draft' : ''}" dir="rtl" lang="ar"><div class="page"><div class="frame"><div class="inner">${orn('tl')}${orn('tr')}${orn('bl')}${orn('br')}
   <img class="wm" src="${logo}" alt="">${draft ? `<div class="dwm"><span>مسودة<small>ENTWURF · DRAFT · TASLAK</small></span></div>` : ''}
