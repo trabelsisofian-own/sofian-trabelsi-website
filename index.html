@@ -86,7 +86,7 @@ header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;height:0;o
 .brand img{height:40px;width:auto}
 .brand .brand-mw{height:44px;width:44px;display:block!important;filter:drop-shadow(0 2px 4px rgba(0,0,0,.18))}
 .brand.is-mw{font-size:19px}
-.brand.is-mw{min-width:0}.brand.is-mw span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brand.is-mw{min-width:0}.brand.is-mw span{min-width:0;white-space:nowrap;line-height:1.25;font-size:.92em}
 @media (max-width:420px){html:not([lang=ar]) .brand.is-mw{font-size:14px;line-height:1.15}html:not([lang=ar]) .brand.is-mw span{white-space:normal;overflow:visible}html:not([lang=ar]) .brand{max-width:calc(100% - 64px)}}@media (max-width:420px){.brand.is-mw{font-size:16.5px;gap:8px}.brand.is-mw .brand-mw{height:38px;width:38px}}
 .links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:center}
 .links::-webkit-scrollbar{display:none}
@@ -1403,7 +1403,7 @@ function render(){
   { const inMw = view==='mawadda' || view==='session', br = document.getElementById('brand');
     br.classList.toggle('is-mw', inMw);
     br.setAttribute('href', inMw ? '#mawadda' : view==='hub' ? '#top' : '#home'); br.dataset.go = inMw ? 'mawadda' : view==='hub' ? 'top' : 'home';
-    br.innerHTML = inMw ? `<img class="brand-mw" src="assets/mawadda/logo-family.svg?v=2" alt="" width="44" height="44"><span>سفيان الطرابلسي للاستشارات الأسرية</span>`
+    br.innerHTML = inMw ? `<img class="brand-mw" src="assets/mawadda/logo-family.svg?v=2" alt="" width="44" height="44"><span>سفيان الطرابلسي<br>للاستشارات الأسرية</span>`
       : (markD?`<img class="m-dk" src="${markD}" alt="">`:'') + (markL?`<img class="m-lt" src="${markL}" alt="">`:'') + `<span>${esc(p.name)}</span>`; }
   if (view!=='home' && view!=='hub' && view!=='hajj' && view!=='session' && view!=='mawadda' && view!=='contact' && !PAGES[view] && !progById(view) && !findItem(view)) view = view.startsWith('tv-') ? 'tv' : view.startsWith('bk-') ? 'books' : view.startsWith('cr-') ? 'courses' : view.startsWith('vd-') ? 'videos' : 'mawadda';
   const prog = PAGES[view] ? null : progById(view);

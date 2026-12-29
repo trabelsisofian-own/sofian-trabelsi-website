@@ -1105,16 +1105,16 @@
         ${tile('t-ivory full', 'الاستشارات الأسرية', 'جلسات تُنصت إليكما،<br>وخطوات تُصلح.', 'جلسات فردية وللزوجين في كل مراحل الأسرة، بخطة واضحة وسرّية تامة.',
           tl('#mawadda-book', 'احجز موعدًا', 'mawadda-book') + tl('#mawadda-services', 'الباقات والأسعار', 'mawadda-services'),
           '<span class="ap-glow"></span><img src="assets/mawadda/logo-family.svg?v=2" alt="" width="240" height="240" loading="lazy">')}
-        ${tile('t-gold full', 'اعرف نفسك', 'اعرف نفسك قبل أن<br>تعرف شريك حياتك.', 'تعرّف على أساليب التعامل الأربعة، ثم اطلب اختبار نمط شخصيتك ونرد عليك بنتيجته.',
+        ${tile('t-band full', 'اعرف نفسك', 'اعرف نفسك قبل أن<br>تعرف شريك حياتك.', 'تعرّف على أساليب التعامل الأربعة، ثم اطلب اختبار نمط شخصيتك ونرد عليك بنتيجته.',
           tl('#mawadda-quiz', 'اعرف نمط شخصيتك', 'mawadda-quiz'),
           '<div class="ap-dots">' + pat.map(x => `<span style="--c:${x[1]}">${x[0]}</span>`).join('') + '</div>')}
-        ${tile('t-band', 'الدورات', 'عشر دورات<br>تبني بيتًا.', 'ورش عمل وكتاب خاص بكل دورة، وبداية مجانية بوحدة تجريبية.',
+        ${tile('t-gold full', 'الدورات', 'عشر دورات<br>تبني بيتًا.', 'ورش عمل وكتاب خاص بكل دورة، وبداية مجانية بوحدة تجريبية.',
           tl('#mawadda-courses', 'استعرض الدورات', 'mawadda-courses'),
           '<span class="ap-big">10</span>')}
-        ${tile('t-ivory', 'عقود الزواج', 'من الوثائق إلى<br>يوم العقد.', 'أربع خطوات واضحة، ومعاينة شهادة فورية بأربع لغات.',
+        ${tile('t-ivory full', 'عقود الزواج', 'من الوثائق إلى<br>يوم العقد.', 'أربع خطوات واضحة، ومعاينة شهادة فورية بأربع لغات.',
           tl('#mawadda-nikah', 'ابدآ الخطوات', 'mawadda-nikah') + tl('#mawadda-track', 'تتبّع طلبك', 'mawadda-track'),
           '<svg viewBox="0 0 200 240" width="170" height="204" focusable="false"><path d="M10 235V105C10 55 60 25 100 8C140 25 190 55 190 105V235Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M100 150c-26-18-22-40-8-40 5 0 8 3 8 8 0-5 3-8 8-8 14 0 18 22-8 40Z" fill="currentColor"/><path d="M100 62a14 14 0 1 0 12 20a11 11 0 1 1-12-20Z" fill="currentColor"/></svg>')}
-        ${tile('t-ivory full', 'مكتبة المشكلات', 'لكل مشكلة أسرية<br>طريق واضح.', 'حلول عملية مجانية مرتبة بمراحل الأسرة، من قبل الزواج إلى تربية الأبناء.',
+        ${tile('t-band full', 'مكتبة المشكلات', 'لكل مشكلة أسرية<br>طريق واضح.', 'حلول عملية مجانية مرتبة بمراحل الأسرة، من قبل الزواج إلى تربية الأبناء.',
           tl('#mawadda-library', 'تصفّح المكتبة', 'mawadda-library'),
           '<div class="ap-chips">' + STAGES.map(x => `<span>${esc(x.t)}</span>`).join('') + '</div>')}
       </div></div></section>`;
