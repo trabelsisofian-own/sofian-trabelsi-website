@@ -712,3 +712,4 @@ section.block.mw-ap-sec#mw-help{padding-bottom:44px}
 
 /* hero name: two centred lines */
 .mw-ap-hero h1 .h1-l{display:block;white-space:nowrap}.mw-ap-hero:not(.mw-pagehead) h1{max-width:none;text-align:center;font-size:clamp(30px,8vw,76px);line-height:1.3}
+.mw-ap-sub .h1-l{display:block}.mw-ap-sub{max-width:none}@media (max-width:420px){.mw-ap-sub{font-size:clamp(14px,4.1vw,17px)}.mw-ap-sub .h1-l{white-space:nowrap}}

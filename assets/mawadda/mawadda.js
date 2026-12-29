@@ -1048,7 +1048,7 @@
           <img class="mw-logo" src="assets/mawadda/logo-family.svg?v=2" alt="شعار الاستشارات الأسرية" width="168" height="168">
           <h1><span class="h1-l">سفيان الطرابلسي</span><span class="h1-l">للاستشارات الأسرية</span></h1>
           <p class="mw-ap-tag">بيتٌ أهدأ. علاقةٌ أقوى.</p>
-          <p class="mw-ap-sub">استشارات أسرية، ودورات تدريبية، ومكتبة حلول مجانية في مكان واحد.</p>
+          <p class="mw-ap-sub"><span class="h1-l">استشارات أسرية، ودورات تدريبية،</span><span class="h1-l">ومكتبة حلول مجانية في مكان واحد.</span></p>
           <div class="mw-ap-cta">
             <a class="ap-pill" href="#mawadda-book" data-go="mawadda-book">احجز استشارتك الأولى مجانًا</a>
             <a class="ap-lnk" href="#mawadda-quiz" data-go="mawadda-quiz">اكتشف نمط شخصيتك</a>
