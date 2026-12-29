@@ -31,8 +31,8 @@
   --accent:#1E1D58; --accent-soft:#ECEBF5; --gold:#B28B2E; --gold-text:#8A6919; --gold-light:#D9B964;
   --band:#1E1D58; --band-deep:#16154A; --band-ink:#F4F3FB; --band-muted:#B9B8DA; --band-line:rgba(217,185,100,.28);
   --danger:#A3302F;
-  --kufi:"Reem Kufi","Segoe UI",Tahoma,sans-serif;
-  --naskh:"Amiri","Traditional Arabic","Times New Roman",serif;
+  --kufi:"El Messiri","Segoe UI",Tahoma,sans-serif;
+  --naskh:"El Messiri","Segoe UI",Tahoma,sans-serif;
   --sans:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
   color-scheme:light;
   box-sizing:border-box;
@@ -113,7 +113,7 @@ header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;height:0;o
 .hero .wrap{position:relative;display:grid;grid-template-columns:1.3fr .7fr;gap:64px;align-items:center;padding-top:84px;padding-bottom:96px}
 .hero h1{font-family:var(--kufi);font-weight:700;font-size:clamp(50px,7vw,88px);line-height:1.2;margin:0 0 10px;letter-spacing:0}
 .hero .role{font-size:19px;color:var(--gold-light);margin:0 0 36px;font-weight:500}
-.hero blockquote{position:relative;font-family:var(--naskh);font-size:clamp(22px,2.4vw,28px);line-height:2;margin:0 0 40px;max-width:32em;color:var(--band-ink)}
+.hero blockquote{position:relative;font-family:var(--sans);font-size:clamp(22px,2.4vw,28px);line-height:2;margin:0 0 40px;max-width:32em;color:var(--band-ink)}
 .hero blockquote .rub{width:18px;height:18px;margin-inline-end:10px;vertical-align:-2px}
 .hero .actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .hero-foot{position:relative;border-top:1px solid var(--band-line);background:var(--band-deep)}
@@ -140,7 +140,7 @@ section.block.alt{background:var(--surface)}
 .sep{padding:0 0;margin:-23px 0;position:relative;z-index:1}
 
 /* about */
-.about-lead{font-family:var(--naskh);font-size:22px;line-height:2.05;margin:0 0 56px;max-width:40em}
+.about-lead{font-family:var(--sans);font-size:22px;line-height:2.05;margin:0 0 56px;max-width:40em}
 .about-grid{display:grid;grid-template-columns:1.1fr 1fr .8fr;gap:48px}
 .col h3{font-family:var(--kufi);font-weight:600;font-size:22px;margin:0 0 16px;color:var(--gold-text)}
 .stars{list-style:none;margin:0;padding:0}
@@ -301,7 +301,7 @@ body:not(.editing) .page-tools.vtools{display:flex}
 .page-hero h1{font-family:var(--kufi);font-weight:700;font-size:clamp(44px,6vw,72px);line-height:1.25;margin:0}
 .page-hero .flourish{width:220px;margin:18px auto 0}
 .page-hero .flourish::before{flex:1}
-.page-intro{font-family:var(--naskh);font-size:clamp(20px,2.2vw,24px);line-height:2;max-width:34em;margin:28px auto 0}
+.page-intro{font-family:var(--sans);font-size:clamp(20px,2.2vw,24px);line-height:2;max-width:34em;margin:28px auto 0}
 .page-count{margin:18px 0 0;color:var(--gold-light);font-size:15px}
 .page-hero .icon-btn{margin-top:18px;background:transparent;color:var(--band-ink);border-color:rgba(244,243,251,.35)}
 .page-tools{display:flex;justify-content:flex-start;margin-bottom:28px}
@@ -716,7 +716,7 @@ dialog::backdrop{background:rgba(12,12,36,.6)}
 @media (max-width:640px){.session-open .btn{width:100%}}.links a.nav-ext{color:var(--gold-light,#d9b45b)}
 @media (min-width:1001px){.links a.nav-more{display:none}}
 .mw-promo{box-shadow:0 22px 50px -26px rgba(14,15,60,.85)!important}
-.mw-promo h2{font-size:clamp(24px,3.4vw,32px)!important;line-height:1.5;font-family:"El Messiri","Reem Kufi",sans-serif!important;font-weight:600}
+.mw-promo h2{font-size:clamp(24px,3.4vw,32px)!important;line-height:1.5;font-family:"El Messiri",sans-serif!important;font-weight:600}
 .mw-promo-ph{background:rgba(255,255,255,.92)!important;padding:14px!important}
 .mw-promo-ph img{border-radius:0!important;object-fit:contain!important}
 .mw-promo-sec{padding-block:30px}
