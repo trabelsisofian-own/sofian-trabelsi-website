@@ -709,3 +709,6 @@ section.block.mw-ap-sec#mw-help{padding-bottom:44px}
 /* every tile on the page has the same height */
 .ap-tile,.ap-tile.full,.ap-tile.sm,.ap-grid>.ap-tile.full,.ap-course{min-height:700px;justify-content:center}
 @media (max-width:760px){.ap-tile,.ap-tile.full,.ap-tile.sm,.ap-grid>.ap-tile.full,.ap-course{min-height:700px}}
+
+/* hero name: two centred lines */
+.mw-ap-hero h1 .h1-l{display:block;white-space:nowrap}.mw-ap-hero:not(.mw-pagehead) h1{max-width:none;text-align:center;font-size:clamp(30px,8vw,76px);line-height:1.3}

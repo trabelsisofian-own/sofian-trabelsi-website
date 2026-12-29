@@ -1046,7 +1046,7 @@
       <section class="page-hero mw-hero mw-ap-hero">${lat('latGold', .55)}
         <div class="wrap">
           <img class="mw-logo" src="assets/mawadda/logo-family.svg?v=2" alt="شعار الاستشارات الأسرية" width="168" height="168">
-          <h1>سفيان الطرابلسي للاستشارات الأسرية</h1>
+          <h1><span class="h1-l">سفيان الطرابلسي</span><span class="h1-l">للاستشارات الأسرية</span></h1>
           <p class="mw-ap-tag">بيتٌ أهدأ. علاقةٌ أقوى.</p>
           <p class="mw-ap-sub">استشارات أسرية، ودورات تدريبية، ومكتبة حلول مجانية في مكان واحد.</p>
           <div class="mw-ap-cta">
