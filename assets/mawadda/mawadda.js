@@ -1119,14 +1119,14 @@
           '<div class="ap-chips">' + STAGES.map(x => `<span>${esc(x.t)}</span>`).join('') + '</div>')}
       </div></div></section>`;
     /* the rest of the home page in the same tile style: who it is for, the counselor, and help */
-    /* intro video (voice-over, 1:42) */
+    /* intro video (voice-over, 1:32) */
     const apVideo = () => `
       <section class="block mw-ap-sec" id="mw-video"><div class="wrap mw-ap-wrap">
         <div class="ap-vid">
           <div class="ap-vid-txt"><span class="ap-eyebrow">تعرّف علينا</span><h2>شاهد الخدمات في أقل من دقيقتين</h2>
             <p>من طلب الاستشارة إلى الاشتراك في الدورة: أربع خطوات بسيطة في فيديو واحد.</p>
             <div class="ap-links"><button type="button" class="ap-pill" data-session>احجز استشارتك الأولى مجانًا</button></div></div>
-          <video class="ap-vid-v" controls playsinline preload="none" poster="mawadda-videos/mawadda-intro-poster.jpg" src="mawadda-videos/mawadda-intro.mp4" aria-label="فيديو تعريفي بالمنصة"></video>
+          <video class="ap-vid-v" controls playsinline preload="none" poster="mawadda-videos/mawadda-intro-poster.jpg?v=2" src="mawadda-videos/mawadda-intro.mp4?v=2" aria-label="فيديو تعريفي بالمنصة"></video>
         </div></div></section>`;
     const apFor = () => {
       const ics = (SEC.for().match(/<svg viewBox="0 0 24 24"[\s\S]*?<\/svg>/g) || []);
