@@ -31,7 +31,7 @@ function startTurn(){ if(G.mode!=='local'||!S.pending) return; const h=S.pending
 async function connect(){
   ui.scr='net'; if(net?.db){ render(); return }
   net={state:'load'}; render(); const t=setTimeout(()=>{ if(net.state==='load'){ net.state='slow'; render() } },10000);
-  const db=await window.claude?.use?.('db').catch(()=>null), user=db&&await window.claude.use('user').catch(()=>null);
+  const db=await window.P2P.db().catch(()=>null), user=db&&{id:async()=>window.P2P.uid};
   if(!db){ clearTimeout(t); net={state:'none'}; render(); return }
   net.db=db; net.uid=(await user?.id?.())||null;
   const err=()=>{ clearTimeout(t); net.state='err'; render() };
@@ -60,12 +60,13 @@ const hijabPick=()=>`<label>مظهر الزوجة في الرسم</label><div cl
 function home(){ const l=ls.get('yby-local');
   return `<h1>يدًا بيد</h1><p>ابنيا بيتكما وحياتكما معًا. كل عمل يحتاج إلى الاثنين، وما يفعله طرف وحده لا يكتمل.</p>
   ${l?'<button class="go" data-a="resume">متابعة لعبتنا على هذا الجهاز</button>':''}
-  <button class="${l?'':'go'}" data-a="scr:local" style="width:100%;margin-top:10px">${l?'لعبة جديدة':'لنبدأ اللعب'}</button>
+  <button class="${l?'':'go'}" data-a="net" style="width:100%;margin-top:10px">العبا من هاتفين مختلفين</button>
+  <button data-a="scr:local" style="width:100%;margin-top:10px">${l?'لعبة جديدة':'لنبدأ اللعب'}</button>
   <h3>كيف تلعبان؟</h3><ul><li><b>اختارا سرًا</b>، ثم تُكشف الإجابتان. إن اختلفتما، تحدثا وحاولا ثانية.</li><li><b>تبادلا ما تعرفان.</b> كل طرف يرى نصف المعلومات فقط.</li><li><b>تقاسما التعب.</b> ما يرهق أحدكما قد يكون سهلًا على الآخر.</li></ul><p class="soft" style="margin-top:28px"><a href="/">موقع سفيان الطرابلسي</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></p>` }
 function localSetup(){ return `<h2>من سيلعب؟</h2><label for="n0">اسم الزوج</label><input id="n0" maxlength="16" autocomplete="off"><label for="n1">اسم الزوجة</label><input id="n1" maxlength="16" autocomplete="off">${hijabPick()}<button class="go" data-a="startLocal">لنبدأ</button><button class="plain" data-a="scr:home">رجوع</button>` }
 function netScr(){ const s=net?.state, back='<button class="plain" data-a="scr:home">رجوع</button>';
-  if(s==='none') return `<h2>اللعب على هاتفين غير متاح هنا</h2><p>افتح الصفحة من حسابك على claude.ai، أو العبا على جهاز واحد.</p><button class="go" data-a="scr:local">اللعب على جهاز واحد</button>${back}`;
-  if(s==='err') return `<h2>انقطع الاتصال باللعبة</h2><p>أعد فتح الصفحة لتكملا من حيث توقفتما.</p>${back}`;
+  if(s==='none') return `<h2>لم يتم الاتصال</h2><p>أُلغي الاتصال أو أن المتصفح لا يدعم الاتصال المباشر. جرّبا مرة ثانية من متصفح حديث، أو العبا على جهاز واحد.</p><button class="go" data-a="reconnect">إعادة المحاولة</button><button class="go" data-a="scr:local">اللعب على جهاز واحد</button>${back}`;
+  if(s==='err') return `<h2>انقطع الاتصال بشريكك</h2><p>اقتران جديد يكمل لعبتكما من حيث توقفتما، فاللعبة محفوظة على هاتفيكما.</p><button class="go" data-a="reconnect">اقتران جديد</button>${back}`;
   if(s!=='ok') return `<h2>جارٍ الاتصال…</h2><p>${s==='slow'?'الاتصال أبطأ من المعتاد. ما زلنا نحاول.':'نبحث عن لعبتكما.'}</p>${back}`;
   if(!net.run) return `<h2>لا توجد لعبة بعد</h2><p>ابدأ اللعبة، ثم ليفتح شريكك الصفحة نفسها على هاتفه.</p><button class="go" data-a="netNew">بدء لعبة جديدة</button>${back}`;
   const free=[0,1].filter(i=>!net.seats[i]);
@@ -116,7 +117,7 @@ function render(){
   const st=$('status'); if(st&&S.pending){ const o=1-me(); st.textContent=S.pending.has[me()]?`بانتظار ${G.names[o]||'شريكك'}. المشروع لا يكتمل دون الطرفين.`:S.pending.has[o]?`${G.names[o]||'شريكك'}: تم الاختيار، وبقي اختيارك.`:G.mode==='net'&&!G.names[o]?'لم ينضم شريكك بعد. أرسل إليه رابط الصفحة.':'' } }
 
 const act={
-  scr:v=>{ ui.scr=v }, hij:v=>{ ui.hijab=v==='1' }, net:connect, netNew, claim:v=>claim(+v),
+  scr:v=>{ ui.scr=v }, reconnect:()=>{ net=null; connect() }, hij:v=>{ ui.hijab=v==='1' }, net:connect, netNew, claim:v=>claim(+v),
   resume:()=>openLocal(ls.get('yby-local')),
   startLocal:()=>{ const n=[ui.n0,ui.n1].map(x=>(x||'').trim().slice(0,16)); if(!n[0]||!n[1]) return toast('اكتبا الاسمين أولًا.'); openLocal({run:newRun(),names:n,hijab:ui.hijab,moves:{}}); saveLocal() },
   uncover:()=>{ cover=false; draft={}; top() }, hand:()=>{ view=1-view; cover=true; draft={}; lone=false; top() },
@@ -131,7 +132,7 @@ $('main').addEventListener('input',e=>{ if(e.target.id==='note') draft.note=e.ta
 /* إصدار جديد من الصفحة لا يفقد مكان اللاعب */
 const hot=window.claude?.hot; hot?.snapshot?.(()=>({ui,draft,view,cover,mode:G?.mode||null}));
 const boot=d=>{ if(d?.ui) ui={...ui,...d.ui}; 
-  if(d?.mode==='local'&&ls.get('yby-local')){ openLocal(ls.get('yby-local')); view=d.view; cover=d.cover; draft=d.draft||{} } else if(d?.mode==='net'||ui.scr==='net') { connect(); return }
+  if(d?.mode==='local'&&ls.get('yby-local')){ openLocal(ls.get('yby-local')); view=d.view; cover=d.cover; draft=d.draft||{} } else if(d?.mode==='net'||ui.scr==='net'||window.P2P?.hasOffer()) { connect(); return }
   render() };
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }
