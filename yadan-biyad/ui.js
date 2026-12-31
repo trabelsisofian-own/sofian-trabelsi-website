@@ -62,7 +62,7 @@ function home(){ const l=ls.get('yby-local');
   ${l?'<button class="go" data-a="resume">متابعة لعبتنا على هذا الجهاز</button>':''}
   <button class="${l?'':'go'}" data-a="net" style="width:100%;margin-top:10px">العبا من هاتفين مختلفين</button>
   <button data-a="scr:local" style="width:100%;margin-top:10px">${l?'لعبة جديدة':'لنبدأ اللعب'}</button>
-  <h3>كيف تلعبان؟</h3><ul><li><b>اختارا سرًا</b>، ثم تُكشف الإجابتان. إن اختلفتما، تحدثا وحاولا ثانية.</li><li><b>تبادلا ما تعرفان.</b> كل طرف يرى نصف المعلومات فقط.</li><li><b>تقاسما التعب.</b> ما يرهق أحدكما قد يكون سهلًا على الآخر.</li></ul><p class="soft" style="margin-top:28px">واتساب: <a href="https://wa.me/4917682010828"><bdi dir="ltr">+49 176 82010828</bdi></a> · <a href="https://www.sofian-trabelsi.de/"><bdi dir="ltr">www.sofian-trabelsi.de</bdi></a><br><a href="/">موقع سفيان الطرابلسي</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></p>` }
+  <h3>كيف تلعبان؟</h3><ul><li><b>اختارا سرًا</b>، ثم تُكشف الإجابتان. إن اختلفتما، تحدثا وحاولا ثانية.</li><li><b>تبادلا ما تعرفان.</b> كل طرف يرى نصف المعلومات فقط.</li><li><b>تقاسما التعب.</b> ما يرهق أحدكما قد يكون سهلًا على الآخر.</li><li><b>تحركا معًا.</b> بعد كل مشروع تحدٍّ حركي قصير: طرف يتحرك والآخر يعدّ.</li></ul><p class="soft" style="margin-top:28px">واتساب: <a href="https://wa.me/4917682010828"><bdi dir="ltr">+49 176 82010828</bdi></a> · <a href="https://www.sofian-trabelsi.de/"><bdi dir="ltr">www.sofian-trabelsi.de</bdi></a><br><a href="/">موقع سفيان الطرابلسي</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></p>` }
 function localSetup(){ return `<h2>من سيلعب؟</h2><label for="n0">اسم الزوج</label><input id="n0" maxlength="16" autocomplete="off"><label for="n1">اسم الزوجة</label><input id="n1" maxlength="16" autocomplete="off">${hijabPick()}<button class="go" data-a="startLocal">لنبدأ</button><button class="plain" data-a="scr:home">رجوع</button>` }
 function netScr(){ const s=net?.state, back='<button class="plain" data-a="scr:home">رجوع</button>';
   if(s==='none') return `<h2>لم يتم الاتصال</h2><p>أُلغي الاتصال أو أن المتصفح لا يدعم الاتصال المباشر. جرّبا مرة ثانية من متصفح حديث، أو العبا على جهاز واحد.</p><button class="go" data-a="reconnect">إعادة المحاولة</button><button class="go" data-a="scr:local">اللعب على جهاز واحد</button>${back}`;
@@ -102,6 +102,30 @@ function result(r){ let t,d='';
   const df=(l,v)=>v?`<span class="${v>0?'up':'down'}">${l} ${num(v,1)}</span>`:'', x=r.before,y=r.after;
   const delta=df('المال',y.m-x.m)+(y.e[0]-x.e[0]===y.e[1]-x.e[1]?df('الطاقة',y.e[0]-x.e[0]):[0,1].map(i=>df('طاقة '+nm(i),y.e[i]-x.e[i])).join(''))+df('المودة',y.l-x.l);
   return `<p class="who">${stageOf(r)}</p><h2>${t}</h2><p>${d}</p>${r.why==='wrong'?checks(r):''}${picks(r)}<div class="delta">${delta}</div>${r.notes.map(n=>`<p>${n.debt?'أنتما في دَين، والهم يأخذ من المودة. وفّرا في الخطوة القادمة.':`${nm(n.tired)}: الطاقة نفدت، ويحتاج الأمر إلى راحة. خففا الحمل في المرة القادمة.`}</p>`).join('')}<button class="go" data-a="next">${retry?'حاولا مرة أخرى':'متابعة'}</button>` }
+/* تحدي الحركة: بوابة في الواجهة فقط، لا تدخل في حساب النتائج */
+let ch=null, chT=0;
+const needsMove=r=>r.out==='built'&&r.si<S.total-1;
+const chOn=()=>ch&&G&&ch.run===G.run&&ch.seen===seen;
+const chStop=()=>{ clearInterval(chT); chT=0 };
+const chEnd=()=>{ chStop(); ch=null };
+const chMove=()=>{ const m=ch.calm?CALM[ch.k%CALM.length]:MOVES[ch.k%MOVES.length]; return {...m,s:m.s+ch.extra} };
+const secs=s=>s>10?`${s} ثانية`:`${s} ثوانٍ`;
+function chOpen(r){ chStop(); const k=r.si/2; ch={run:G.run,seen,k,who:G.mode==='net'?G.seat:k%2,turn:0,ph:'ready',n:0,extra:0,calm:false} }
+function chStart(){ if(ch.ph==='count'||ch.ph==='run') return; chStop(); ch.ph='count'; ch.n=0; ch.end=Date.now()+3000;
+  chT=setInterval(()=>{ if(!chOn()) return chEnd(); const left=ch.end-Date.now();
+    if(left<=0){ if(ch.ph==='count'){ ch.ph='run'; ch.end=Date.now()+chMove().s*1000 } else { chStop(); ch.ph=G.mode==='net'?'ask':'lost' } render(); return }
+    const e=$('tm'); if(e) e.textContent=Math.ceil(left/1000) },100) }
+function chTap(){ if(ch.ph!=='run') return; ch.n++; const m=chMove(); if(ch.n>=m.n){ chStop(); ch.ph='won' } else { const e=$('cn'); if(e) e.textContent=ch.n } }
+function chScreen(){ const m=chMove(), w=nm(ch.who), o=nm(1-ch.who), net=G.mode==='net', last=net||ch.turn===1;
+  const calm=ch.calm?'<button class="plain" data-a="chCalm">العودة إلى التمرين الأول</button>':'<button class="plain" data-a="chCalm">لا يناسبني الآن، أريد تمرينًا أهدأ</button>';
+  const head=`<p class="who">استراحة حركة، دور ${w}</p>`;
+  if(ch.ph==='count') return head+`<h2>استعداد…</h2><div class="big" id="tm">3</div><p>${m.t}: ${m.n} مرات في ${secs(m.s)}</p>`;
+  if(ch.ph==='run') return net?head+`<h2>${m.t}</h2><div class="big" id="tm">${m.s}</div><p>المطلوب: ${m.n} مرات</p>`
+    :head+`<p class="clock">الوقت المتبقي: <b id="tm">${m.s}</b></p><button class="tap" data-a="chTap"><b><span id="cn">0</span> من ${m.n}</b><small>${o}: اضغط هنا مع كل حركة</small></button>`;
+  if(ch.ph==='ask') return head+`<h2>انتهى الوقت</h2><p>هل اكتملت ${m.n} مرات؟</p><button class="go" data-a="chYes">نعم، اكتملت</button><button data-a="chAgain" style="width:100%;margin-top:10px">لا، محاولة أخرى بوقت أطول</button>`;
+  if(ch.ph==='lost') return head+`<h2>اقتربتما!</h2><p>العدد: ${ch.n} من ${m.n}. في المحاولة القادمة وقت أطول.</p><button class="go" data-a="chAgain">محاولة أخرى</button>${calm}`;
+  if(ch.ph==='won') return head+`<h2>أحسنتما!</h2><p>${last?'تحركتما، والآن تكملان بناء بيتكما.':`اكتمل تحدي ${w}. الآن دور ${o}، فتبادلا الهاتف.`}</p><button class="go" data-a="chNext">${last?'مواصلة اللعبة':'دور '+o}</button>`;
+  return head+`<h2>${m.t}</h2><p><b>${m.n} مرات في ${secs(m.s)}.</b> ${m.d}</p><p>${net?'ضع الهاتف أمامك، ثم ابدأ. يعد العداد ثلاث ثوانٍ قبل البداية.':`الهاتف في يد ${o} للعدّ: ضغطة على الزر مع كل حركة.`}</p><button class="go" data-a="chStart">ابدأ</button>${calm}` }
 function finale(){ const win=S.over==='win', s=S.stats, low=S.money<1500?'اكتبا ميزانية الشهر معًا على ورقة واحدة':S.love<60?'اخرجا في نزهة قصيرة دون هواتف':Math.min(...S.energy)<50?'تبادلا مهمة منزلية واحدة لمدة أسبوع':'اطبخا وصفة جديدة معًا';
   return `<h2>${!win?'حان وقت استراحة':S.love>=80&&S.money>0?'بيت عامر بالمودة':S.love>=50?'بداية قوية لحياة طويلة':'بيت قائم، والمودة تحتاج إلى عناية'}</h2><p>${win?'انتهت السنة الأولى، وبيتكما قائم بأيديكما معًا.':'نفدت المودة قبل أن يكتمل البيت. كل بيت يمر بأيام صعبة، والبداية الجديدة متاحة.'}</p>
   <div class="two"><div class="pick"><b>اتفاق من أول مرة</b>${s.first}</div><div class="pick"><b>خلاف تحدثتما فيه</b>${s.talks}</div><div class="pick"><b>مشاريع مكتملة</b>${S.built.length} من 6</div><div class="pick"><b>تصرف منفرد</b>${s.alone}</div></div>
@@ -117,9 +141,10 @@ function render(){
   if(!G){ paint({home,local:localSetup,net:netScr}[ui.scr]()); return }
   const at=(r||S.pending)?.si;
   $('hud').innerHTML=`<span title="المال">${IC.m}${num(v.money)}</span><span title="المودة">${IC.l}${v.love}%</span><span title="الطاقة">${IC.e}<bdi>${nm(0)}</bdi> ${v.energy[0]}، <bdi>${nm(1)}</bdi> ${v.energy[1]}</span>${at!=null?`<small>الخطوة ${at+1} من ${S.total}</small>`:''}`;
-  paint(r?result(r):S.over?finale()+album()+foot():turn(S.pending)+album()+foot());
+  paint(r&&chOn()?chScreen()+(ch.ph==='run'?'':foot()):r?result(r):S.over?finale()+album()+foot():turn(S.pending)+album()+foot());
   const st=$('status'); if(st&&S.pending){ const o=1-me(); st.textContent=S.pending.has[me()]?`بانتظار ${G.names[o]||'شريكك'}. المشروع لا يكتمل دون الطرفين.`:S.pending.has[o]?`${G.names[o]||'شريكك'}: تم الاختيار، وبقي اختيارك.`:G.mode==='net'&&!G.names[o]?'لم ينضم شريكك بعد. أرسل إليه رابط الصفحة.':'' } }
 
+const advance=()=>{ seen++; ls.set(seenKey(),seen); if(seen>=S.results.length) startTurn(); top() };
 const act={
   scr:v=>{ ui.scr=v }, reconnect:()=>{ net=null; connect() }, hij:v=>{ ui.hijab=v==='1' }, net:connect, netNew, claim:v=>claim(+v),
   resume:()=>openLocal(ls.get('yby-local')),
@@ -127,9 +152,11 @@ const act={
   uncover:()=>{ cover=false; draft={}; top() }, hand:()=>{ view=1-view; cover=true; draft={}; lone=false; top() },
   pick:v=>{ draft.pick=+v }, tog:v=>{ const s=new Set(draft.pick||[]); s.has(+v)?s.delete(+v):s.add(+v); draft.pick=[...s].sort() },
   send:()=>submit({pick:draft.pick}), lone:()=>{ lone=!lone }, alone:()=>submit({pick:0,alone:true}),
-  next:()=>{ seen++; ls.set(seenKey(),seen); if(seen>=S.results.length) startTurn(); top() },
+  chStart, chTap, chYes:()=>{ ch.ph='won' }, chCalm:()=>{ ch.calm=!ch.calm; ch.extra=0; ch.ph='ready' }, chAgain:()=>{ ch.extra+=2; ch.ph='ready'; chStart() },
+  chNext:()=>{ if(G.mode==='local'&&ch.turn===0){ ch={...ch,turn:1,who:1-ch.who,ph:'ready',n:0,extra:0,calm:false}; top(); return } chEnd(); advance() },
+  next:()=>{ const r=S.results[seen]; if(r&&needsMove(r)){ chOpen(r); top() } else advance() },
   again:()=>{ if(G.mode==='local'){ ui.scr='local'; ui.n0=G.names[0]; ui.n1=G.names[1]; ui.hijab=G.hijab; G=S=null } else netNew() },
-  exit:()=>{ G=S=null; ui.scr='home'; draft={}; lone=false } };
+  exit:()=>{ chEnd(); G=S=null; ui.scr='home'; draft={}; lone=false } };
 $('main').addEventListener('click',e=>{ const b=e.target.closest('[data-a]'); if(!b||b.disabled) return; const [a,v]=b.dataset.a.split(':'); const id=b.dataset.a; act[a](v); render(); document.querySelector(`[data-a="${id}"]`)?.focus({preventScroll:true}) });
 $('main').addEventListener('input',e=>{ if(e.target.id==='note') draft.note=e.target.value; else ui[e.target.id]=e.target.value });
 
