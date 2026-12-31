@@ -3,6 +3,7 @@
 {
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const SIGNAL=''; // رابط الخادم الوسيط بعد نشره (workers/yby-signal). فارغ = نسخ ولصق يدويًا.
 const KEY='yby-p2p-docs', UID='yby-uid';
 let uid=localStorage.getItem(UID); if(!uid){ uid=Math.random().toString(36).slice(2)+Date.now().toString(36); try{ localStorage.setItem(UID,uid) }catch{} }
 let docs=new Map(); try{ for(const [k,v] of JSON.parse(localStorage.getItem(KEY)||'[]')) docs.set(k,v) }catch{}
@@ -36,6 +37,8 @@ const newPC=()=>new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com
 const gathered=p=>new Promise(res=>{ if(p.iceGatheringState==='complete') return res(); const t=setTimeout(res,4500); p.addEventListener('icegatheringstatechange',()=>{ if(p.iceGatheringState==='complete'){ clearTimeout(t); res() } }) });
 const link=code=>location.origin+location.pathname+'#j='+code;
 
+const sig=async(path,body)=>{ const r=await fetch(SIGNAL+path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{}); let j={}; try{ j=await r.json() }catch{} return {st:r.status,...j} };
+
 /* واجهة الاقتران */
 let ov=null;
 function closeOverlay(){ ov?.remove(); ov=null }
@@ -51,6 +54,11 @@ async function host(){
   pc=newPC(); const c=pc.createDataChannel('yby'); wire(c);
   await pc.setLocalDescription(await pc.createOffer()); await gathered(pc);
   const code=await pack({t:'o',s:pc.localDescription.sdp}), url=link(code);
+  if(SIGNAL){ try{ let room=null; for(let i=0;i<8&&!room;i++){ const c=String(1000+Math.floor(Math.random()*9000)); const r=await sig('/r/'+c,{offer:code}); if(r.st===200&&r.ok) room=c; else if(r.st!==409) throw 0 }
+      if(room){ overlay(`<h2>رمز الغرفة</h2><p>اطلب من شريكك أن يفتح اللعبة ويضغط «لدي رمز الغرفة» ثم يكتب هذا الرمز:</p><p dir="ltr" style="font:800 56px/1.1 monospace;letter-spacing:.2em;text-align:center;color:var(--rose);margin:14px 0">${room}</p><p class="soft" id="msg">بانتظار شريكك… (الرمز صالح 10 دقائق)</p><button class="plain" id="cancel">إلغاء</button>`);
+        $('#cancel').onclick=()=>{ stopPoll=true; pc.close(); closeOverlay(); resolveReady?.(null) }; let stopPoll=false;
+        for(let i=0;i<400&&!stopPoll;i++){ await new Promise(r=>setTimeout(r,1500)); if(ch&&ch.readyState==='open') return; const r=await sig('/r/'+room+'/answer').catch(()=>({})); if(r.answer){ await pc.setRemoteDescription({type:'answer',sdp:(await unpack(r.answer)).s}); return } }
+        return } }catch{} }
   overlay(`<h2>الخطوة ١: أرسل الرابط إلى شريكك</h2><p>يفتح شريكك الرابط على هاتفه، فيظهر له رمز قصير يرسله إليك.</p>
     ${box('lnk',url)}<div class="two" style="margin:10px 0"><button id="cp1">نسخ الرابط</button><a id="wa1" href="${wa('تعال نلعب «يدًا بيد» معًا من هاتفينا: '+url)}" target="_blank" rel="noopener"><button style="width:100%">إرسال بالواتساب</button></a></div>
     <h2 style="font-size:24px">الخطوة ٢: الصق رمز شريكك</h2><textarea id="ans" rows="3" placeholder="الصق هنا الرمز الذي أرسله لك" style="width:100%;font:13px/1.4 monospace;direction:ltr;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:10px"></textarea>
@@ -60,12 +68,18 @@ async function host(){
   $('#join').onclick=async()=>{ try{ const a=await unpack($('#ans').value); if(a.t!=='a') throw 0; $('#msg').textContent='جارٍ الاتصال…'; await pc.setRemoteDescription({type:'answer',sdp:a.s});
       setTimeout(()=>{ if(!ch||ch.readyState!=='open'){ const m=$('#msg'); if(m) m.textContent='لم يكتمل الاتصال. قد تكون الشبكتان تمنعان الاتصال المباشر، جرّبا الواي فاي نفسه، أو أعيدا المحاولة.' } },12000) }
     catch{ $('#msg').textContent='الرمز غير صحيح. انسخه كاملًا من رسالة شريكك.' } } }
-async function guest(offerCode){
+async function guestRoom(room){
+  overlay('<h2>جارٍ الانضمام…</h2><p>لحظات.</p>');
+  const r=await sig('/r/'+room).catch(()=>({}));
+  if(!r.offer){ overlay('<h2>الرمز غير صحيح أو انتهت صلاحيته</h2><p>اطلب من شريكك رمزًا جديدًا.</p><button class="go" id="x">إغلاق</button>'); $('#x').onclick=()=>{ closeOverlay(); resolveReady?.(null) }; return }
+  return guest(r.offer,room) }
+async function guest(offerCode,room){
   overlay('<h2>جارٍ الانضمام…</h2><p>لحظات.</p>');
   let o; try{ o=await unpack(offerCode); if(o.t!=='o') throw 0 }catch{ overlay('<h2>الرابط غير صحيح</h2><p>اطلب من شريكك رابطًا جديدًا.</p><button class="go" id="x">إغلاق</button>'); $('#x').onclick=()=>{ closeOverlay(); resolveReady?.(null) }; return }
   pc=newPC(); pc.ondatachannel=e=>wire(e.channel);
   await pc.setRemoteDescription({type:'offer',sdp:o.s}); await pc.setLocalDescription(await pc.createAnswer()); await gathered(pc);
   const code=await pack({t:'a',s:pc.localDescription.sdp});
+  if(room){ const r=await sig('/r/'+room+'/answer',{answer:code}).catch(()=>({})); if(r.ok){ overlay('<h2>جارٍ الاتصال بشريكك…</h2><p>لحظات.</p><button class="plain" id="cancel">إلغاء</button>'); $('#cancel').onclick=()=>{ pc.close(); closeOverlay(); resolveReady?.(null) }; return } }
   overlay(`<h2>أرسل هذا الرمز إلى شريكك</h2><p>انسخه وأرسله له (واتساب مثلًا)، فيلصقه عنده ويبدأ الاتصال.</p>${box('ans',code)}
     <div class="two" style="margin:10px 0"><button id="cp2">نسخ الرمز</button><a href="${wa(code)}" target="_blank" rel="noopener"><button style="width:100%">إرسال بالواتساب</button></a></div>
     <p class="soft" id="msg">بانتظار اتصال شريكك…</p><button class="plain" id="cancel">إلغاء</button>`);
@@ -76,7 +90,7 @@ window.P2P={ uid, hasOffer:()=>/^#j=/.test(location.hash),
     if(!('RTCPeerConnection' in window)||!('CompressionStream' in window)) return null;
     if(!ready) ready=new Promise(r=>resolveReady=r);
     const m=location.hash.match(/^#j=(.+)$/); if(m){ history.replaceState(null,'',location.pathname); guest(m[1]) }
-    else { overlay(`<h2>اللعب من هاتفين</h2><p>يتصل هاتفاكما ببعضهما مباشرة، ولا يُحفظ شيء على أي خادم.</p><button class="go" id="h">إنشاء غرفة وإرسال رابطها</button><p class="soft" style="margin-top:12px">إن وصلك رابط من شريكك، افتحه مباشرة.</p><button class="plain" id="c">إلغاء</button>`);
-      $('#h').onclick=host; $('#c').onclick=()=>{ closeOverlay(); resolveReady?.(null) } }
+    else { overlay(`<h2>اللعب من هاتفين</h2><p>يتصل هاتفاكما ببعضهما مباشرة، ولا يُحفظ شيء على أي خادم.</p><button class="go" id="h">إنشاء غرفة وإرسال رابطها</button><p class="soft" style="margin-top:12px">إن وصلك رابط من شريكك، افتحه مباشرة.</p>${SIGNAL?'<label for="rc">لدي رمز الغرفة</label><input id="rc" inputmode="numeric" maxlength="4" placeholder="0000" dir="ltr" autocomplete="off"><button id="rj" style="width:100%;margin-top:8px">انضمام</button>':''}<button class="plain" id="c">إلغاء</button>`);
+      $('#h').onclick=host; if(SIGNAL) $('#rj').onclick=()=>{ const c=($('#rc').value||'').trim(); if(/^\d{4}$/.test(c)) guestRoom(c); else $('#rc').focus() }; $('#c').onclick=()=>{ closeOverlay(); resolveReady?.(null) } }
     return ready } };
 }
