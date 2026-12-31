@@ -25,7 +25,8 @@ function simulate(run,moves){
       const key=[si,att,ph,rd].join('-'), a=moves[key+'-0'], b=moves[key+'-1'], base={key,si,att,ph,rd,type,p,choice}, before=snap();
       if(ph==='do') base.pz=puzzle(run,si,att,p);
       const fail=why=>{ S.stats.fails++; if(why==='alone') S.stats.alone++;
-        add(type==='project'?{m:-250,e:-5,l:-5}:{m:-200,e:-6,l:-5});
+        // اتفاق على خيار لا يناسب الشرطين لا ينقص المودة: الاتفاق نفسه نجاح
+        add(type==='project'?{m:-250,e:-5,l:why==='wrong'?0:-5}:{m:-200,e:-6,l:-5});
         push({...base,out:'fail',why,a,b,end:true},before); };
       if((a&&a.alone)||(b&&b.alone)){ fail('alone'); if(S.love<=0) break; if(type==='event') break; att++; rd=0; continue }
       if(!a||!b){ S.pending={...base,has:[!!a,!!b],mine:[a,b]}; return S }
