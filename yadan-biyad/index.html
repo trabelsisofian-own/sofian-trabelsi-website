@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>يدًا بيد</title>
+<link rel="canonical" href="https://www.sofian-trabelsi.de/yadan-biyad/">
+<meta name="description" content="لعبة تعاونية للأزواج: ابنيا بيتكما وحياتكما معًا، فلا شيء يكتمل بيد واحدة.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+.soft a{color:inherit;display:inline-block;padding:10px 0}
+:root{color-scheme:light dark;--sky:light-dark(#7fd3d6,#1c2350);--sky2:light-dark(#d5f1e4,#4a3a78);--hill:light-dark(#58b5a8,#2a2f66);--hill2:light-dark(#3d9a8e,#202552);
+--bg:light-dark(#fff,#0F0F24);--ink:light-dark(#14134A,#ECEBF7);--soft:light-dark(#5D5C7A,#A9A8C8);--card:light-dark(#F1F0FA,#17173A);--line:light-dark(#DDDCF0,#2A2A52);
+--rose:light-dark(#2B2A78,#C3C2F4);--onrose:light-dark(#fff,#14134A);--sun:#E8C964;--wall:light-dark(#fff3e6,#ffe2b0);--wall2:light-dark(#E8E6F5,#C3C2F4);--stone:light-dark(#5A58B0,#3E3C9A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+#app{min-height:100%;display:grid;grid-template-rows:auto auto 1fr}
+#scene{background:linear-gradient(var(--sky),var(--sky2));position:relative;overflow:hidden}
+#scene svg{display:block;width:100%;max-height:46vh}
+#scene text{font-family:"El Messiri","IBM Plex Sans Arabic",sans-serif}
+.ghost{opacity:.13}.item{animation:pop .6s both}@keyframes pop{from{opacity:0;transform:translateY(-14px)}}
+#hud{display:none;gap:8px 16px;flex-wrap:wrap;align-items:center;padding:10px 16px;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px}
+#hud.on{display:flex}#hud span{display:inline-flex;gap:6px;align-items:center}#hud svg{width:20px;height:20px;flex:none}
+#hud small{font-size:13px;font-weight:500;margin-inline-start:auto}
+main{padding:20px max(16px,5vw) 40px;max-width:680px;width:100%;margin:auto;margin-top:0}
+h1,h2{font-family:"El Messiri","IBM Plex Sans Arabic",sans-serif;font-weight:400;line-height:1.15;margin:0 0 8px;text-wrap:balance}
+h1{font-size:46px}h2{font-size:33px}h3{font-size:18px;margin:20px 0 8px}p{margin:0 0 14px}
+.who{color:var(--rose);font-weight:800;margin:0 0 4px}.soft{color:var(--soft);font-size:15px}
+button{font:700 17px/1.35 "IBM Plex Sans Arabic",sans-serif;color:var(--ink);cursor:pointer;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:10px 16px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.go{background:var(--rose);border-color:var(--rose);color:var(--onrose);width:100%;font-size:19px;margin-top:12px}
+.plain{background:none;border-color:transparent;color:var(--soft);font-size:15px;font-weight:500;text-decoration:underline;width:100%}
+.opts{display:grid;gap:10px}.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:start;width:100%}
+.opt b{display:block}.opt small{font-weight:500;font-size:15px;color:var(--soft)}
+.opt[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:var(--onrose)}.opt[aria-pressed=true] small{color:inherit}
+.fx{flex:none;font-size:14px;text-align:end;line-height:1.5}.fx i{display:block;font-style:normal;white-space:nowrap}
+.know{background:var(--sun);color:#14134A;border-radius:14px;padding:12px 16px;margin:0 0 14px}.know b{font-size:18px}
+input{font:16px "IBM Plex Sans Arabic",sans-serif;width:100%;min-height:48px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+label{display:block;font-weight:700;margin:14px 0 6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick{background:var(--card);border-radius:14px;padding:12px 14px}.pick b{display:block;color:var(--rose);font-size:15px}.pick q{display:block;margin-top:6px;font-size:15px}
+.delta{display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:700;margin:14px 0}.up{color:light-dark(#19714f,#7fe3b4)}.down{color:var(--rose)}
+#status{font-weight:700;margin:14px 0 0;min-height:1.6em}
+#toast{position:fixed;bottom:16px;inset-inline:16px;max-width:500px;margin:auto;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;display:none}
+ol,ul{margin:0 0 14px;padding-inline-start:22px}li{margin-bottom:6px}
+details{margin-top:24px;border-top:2px solid var(--line);padding-top:12px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+bdi{unicode-bidi:isolate}
+@media(min-width:1000px){#app{grid-template:auto 1fr/1.15fr 1fr;height:100%}#scene{grid-row:1/3;display:flex;align-items:flex-end}#scene svg{max-height:100%}#hud{grid-column:2}main{grid-column:2;overflow:auto;padding-top:32px;max-height:100%}}
+@media(prefers-reduced-motion:reduce){.item{animation:none}}
+</style></head><body>
+<div id="app"><div id="scene"></div><div id="hud"></div><main id="main"><h1>يدًا بيد</h1><p>جارٍ فتح البيت…</p></main></div><div id="toast" role="status"></div>
+<script src="data.js"></script><script src="engine.js"></script><script src="scene.js"></script><script src="ui.js"></script>
+</body></html>
