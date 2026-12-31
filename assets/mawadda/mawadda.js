@@ -869,6 +869,13 @@
         <p>أوراق عملية بصيغة PDF، حمّلها واطبعها واستعملها في بيتك. بلا تسجيل ولا رسوم.</p></div></div>
       <div class="mw-pk-grid">${TOOL_LIST.map(t => `<article class="mw-pk free"><span class="mw-pk-tag">${t[3]}</span><h3>${t[1]}</h3><p>${t[2]}</p>
         <a class="btn gold" href="assets/mawadda/tools/${t[0]}.pdf" download>تحميل الورقة (PDF)</a></article>`).join('')}</div>
+      <div class="sec-head" style="margin-top:34px"><div><h2>ألعاب مجانية للأزواج</h2><div class="flourish">${rub()}${rub()}</div>
+        <p>العبا معًا على الهاتف، بلا تسجيل ولا رسوم.</p></div></div>
+      <div class="mw-pk-grid">
+        <article class="mw-pk free"><span class="mw-pk-tag">للزوجين</span><h3>يدًا بيد</h3><p>لعبة تعاونية تبنيان فيها بيتكما خطوة خطوة، وكل عمل فيها يحتاج إلى الاثنين. يمكن اللعب من جهاز واحد أو من هاتفين مختلفين عن بعد.</p>
+          <a class="btn gold" href="/yadan-biyad/">العبا الآن</a></article>
+        <article class="mw-pk free"><span class="mw-pk-tag">للزوجين</span><h3>مسابقات الأزواج</h3><p>أسئلة ممتعة تتعرفان بها أكثر على بعضكما، وتفتح بينكما حوارًا هادئًا.</p>
+          <a class="btn gold" href="/couples-games/">ابدآ المسابقة</a></article></div>
       <div class="mw-ab-cta"><p>الأوراق وسيلة تساعد على الحوار، ولا تغني عن جلسة مع مستشار حين تحتاج إليها. وللاطلاع على حدود الخدمة: <a href="#mawadda-limits" data-go="mawadda-limits">ما لا نقدمه</a>.</p>
         <button type="button" class="btn gold" data-session>احجز استشارتك الأولى مجانًا</button></div>
     </div></section>`;
