@@ -1313,6 +1313,7 @@
         ${c.survey ? `<a class="ap-lnk" href="#mawadda-survey" data-go="mawadda-survey">استبيان الاحتياجات</a>` : ''}
         ${c.happiness ? `<a class="ap-lnk" href="#mawadda-happiness" data-go="mawadda-happiness">استبيان السعادة الزوجية</a>` : ''}
         ${c.games ? `<a class="ap-lnk" href="/couples-games/">مسابقات الأزواج</a>` : ''}
+        ${c.games ? `<a class="ap-lnk" href="/yadan-biyad/">لعبة «يدًا بيد»</a>` : ''}
         ${c.plan ? `<a class="ap-lnk" href="/family-plan/">منصة خطة الأسرة الناجحة</a>` : ''}
         ${c.promo ? `<a class="ap-lnk" href="${esc(c.promo)}">عن الدورة</a>` : ''}</div>
       <details class="ap-det"><summary>تفاصيل الدورة</summary><div class="ap-detbody">
