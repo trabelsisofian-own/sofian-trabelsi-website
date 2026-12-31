@@ -1,11 +1,11 @@
-# yby-signal — الخادم الوسيط للعبة «يدًا بيد»
+# yby-signal: خادم غرف لعبة «يدًا بيد»
 
-خادم صغير جدًا يوصل رمز الاتصال بين الهاتفين عبر رمز غرفة من 4 أرقام. لا تمر اللعبة نفسها به، ولا يُخزَّن شيء شخصي، وتُحذف كل غرفة بعد 10 دقائق.
+يربط هاتفين برمز من 4 أرقام، ويمرر بينهما الأسماء والاختيارات والرسائل القصيرة. الرمز يعمل مرة واحدة خلال 30 دقيقة، وتُحذف بيانات الغرفة كلها بعد 24 ساعة من فتحها.
 
-## النشر (مرة واحدة)
-1. ثبّت Wrangler وسجّل الدخول: `npm i -g wrangler && wrangler login`
-2. من هذا المجلد: `wrangler deploy`
-3. سيظهر رابط مثل `https://yby-signal.<حسابك>.workers.dev`.
-4. ضعه في `yadan-biyad/p2p.js` في السطر `const SIGNAL = '';` ثم ارفع التعديل.
+## التفعيل (مرة واحدة)
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/trabelsisofian-own/sofian-trabelsi-website/tree/main/workers/yby-signal)
 
-إن بقي `SIGNAL` فارغًا أو تعذّر الوصول إلى الخادم، تعمل اللعبة بطريقة نسخ الرابط والرمز كما هي.
+اترك الاسم `yby-signal` كما هو. اللعبة تتصل بـ `https://yby-signal.mawadda-sofian.workers.dev` (السطر `BASE` في `yadan-biyad/relay.js`) وتكتشف الخادم تلقائيًا. إن لم يكن متاحًا تعود اللعبة إلى طريقة نسخ الرابط والرمز.
+
+## تجربة محلية
+`npx wrangler dev --var DEV_ORIGIN:http://localhost:8123`

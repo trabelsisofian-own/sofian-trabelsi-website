@@ -34,7 +34,7 @@ async function connect(){
   const db=await window.P2P.db().catch(()=>null), user=db&&{id:async()=>window.P2P.uid};
   if(!db){ clearTimeout(t); net={state:'none'}; render(); return }
   net.db=db; net.uid=(await user?.id?.())||null;
-  const err=()=>{ clearTimeout(t); net.state='err'; render() };
+  const err=()=>{ clearTimeout(t); net.state='err'; if(G?.mode==='net'){ chEnd(); G=S=null; draft={} } render() };
   db.doc('game/current').onSnapshot(s=>{ if(!s.exists&&s.metadata.fromCache) return; clearTimeout(t); net.state='ok'; const run=s.exists?s.data().run:null; if(run!==net.run){ net.run=run; follow(run,err) } render() },err) }
 function follow(run,err){
   net.off?.forEach(f=>f()); net.off=[]; net.seats={}; net.moves={}; if(G?.mode==='net'){ G=null; S=null; draft={} }
@@ -66,12 +66,12 @@ function home(){ const l=ls.get('yby-local');
 function localSetup(){ return `<h2>من سيلعب؟</h2><label for="n0">اسم الزوج</label><input id="n0" maxlength="16" autocomplete="off"><label for="n1">اسم الزوجة</label><input id="n1" maxlength="16" autocomplete="off">${hijabPick()}<button class="go" data-a="startLocal">لنبدأ</button><button class="plain" data-a="scr:home">رجوع</button>` }
 function netScr(){ const s=net?.state, back='<button class="plain" data-a="scr:home">رجوع</button>';
   if(s==='none') return `<h2>لم يتم الاتصال</h2><p>أُلغي الاتصال أو أن المتصفح لا يدعم الاتصال المباشر. جرّبا مرة ثانية من متصفح حديث، أو العبا على جهاز واحد.</p><button class="go" data-a="reconnect">إعادة المحاولة</button><button class="go" data-a="scr:local">اللعب على جهاز واحد</button>${back}`;
-  if(s==='err') return `<h2>انقطع الاتصال بشريكك</h2><p>اقتران جديد يكمل لعبتكما من حيث توقفتما، فاللعبة محفوظة على هاتفيكما.</p><button class="go" data-a="reconnect">اقتران جديد</button>${back}`;
+  if(s==='err') return `<h2>انقطع الاتصال بشريكك</h2><p>اتصال جديد يكمل لعبتكما من حيث توقفتما، فاللعبة محفوظة على هاتفيكما.</p><button class="go" data-a="reconnect">اتصال جديد</button>${back}`;
   if(s!=='ok') return `<h2>جارٍ الاتصال…</h2><p>${s==='slow'?'الاتصال أبطأ من المعتاد. ما زلنا نحاول.':'نبحث عن لعبتكما.'}</p>${back}`;
   if(!net.run) return `<h2>لا توجد لعبة بعد</h2><p>ابدأ اللعبة، ثم ليفتح شريكك الصفحة نفسها على هاتفه.</p><button class="go" data-a="netNew">بدء لعبة جديدة</button>${back}`;
   const free=[0,1].filter(i=>!net.seats[i]);
   return `<h2>من أنت؟</h2>${free.length?`<label for="name">اسمك</label><input id="name" maxlength="16" autocomplete="off">${free.includes(1)?hijabPick():''}<h3>اختر مكانك</h3>`:'<p>اختر مكانك لتكمل اللعبة.</p>'}
-  <div class="two">${[0,1].map(i=>{ const t=net.seats[i], other=t&&t.uid&&net.uid&&t.uid!==net.uid; return `<button data-a="claim:${i}" ${other?'disabled':''}>${['الزوج','الزوجة'][i]}${t?`<br><small>${esc(t.name)}${other?' (مشغول)':''}</small>`:''}</button>` }).join('')}</div>${back}` }
+  <div class="two">${[0,1].map(i=>{ const t=net.seats[i], other=t&&t.uid&&net.uid&&t.uid!==net.uid; return `<button data-a="claim:${i}" ${other?'disabled':''}>${['الزوج','الزوجة'][i]}${t?`<br><small>${esc(t.name)}${other?' (مشغول)':''}</small>`:''}</button>` }).join('')}</div>${window.P2P.leave?'<button class="plain" data-a="leaveRoom">غرفة أخرى</button>':''}${back}` }
 const stageOf=q=>q.type==='event'?'حدث مفاجئ':q.p.stage;
 function task(q,ro){ const i=me(), p=q.p; let h='';
   if(q.ph==='vote') h=`<h3>${esc(p.ask||'ماذا نفعل؟')}</h3><div class="opts">${p.opts.map((o,k)=>`<button class="opt" data-a="pick:${k}" aria-pressed="${draft.pick===k}" ${ro?'disabled':''}><span><b>${o.t}</b><small>${o.d}</small></span>${fxList(o.fx)}</button>`).join('')}</div>`;
@@ -146,7 +146,7 @@ function render(){
 
 const advance=()=>{ seen++; ls.set(seenKey(),seen); if(seen>=S.results.length) startTurn(); top() };
 const act={
-  scr:v=>{ ui.scr=v }, reconnect:()=>{ net=null; connect() }, hij:v=>{ ui.hijab=v==='1' }, net:connect, netNew, claim:v=>claim(+v),
+  scr:v=>{ ui.scr=v }, reconnect:()=>{ net?.off?.forEach(f=>f()); net=null; connect() }, leaveRoom:()=>{ net?.off?.forEach(f=>f()); window.P2P.leave?.(); net=null; connect() }, hij:v=>{ ui.hijab=v==='1' }, net:connect, netNew, claim:v=>claim(+v),
   resume:()=>openLocal(ls.get('yby-local')),
   startLocal:()=>{ const n=[ui.n0,ui.n1].map(x=>(x||'').trim().slice(0,16)); if(!n[0]||!n[1]) return toast('اكتبا الاسمين أولًا.'); openLocal({run:newRun(),names:n,hijab:ui.hijab,moves:{}}); saveLocal() },
   uncover:()=>{ cover=false; draft={}; top() }, hand:()=>{ view=1-view; cover=true; draft={}; lone=false; top() },
